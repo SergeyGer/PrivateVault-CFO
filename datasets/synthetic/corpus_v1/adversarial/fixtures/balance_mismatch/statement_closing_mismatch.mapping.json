@@ -1,0 +1,17 @@
+{
+  "account_kind": "asset",
+  "columns": {
+    "amount": "amount",
+    "booking_date": "booking_date",
+    "closing_balance": "closing_balance",
+    "counterparty": "counterparty",
+    "currency": "currency",
+    "description": "description",
+    "opening_balance": "opening_balance",
+    "reference": "reference",
+    "value_date": "value_date"
+  },
+  "date_format": "%d.%m.%Y",
+  "delimiter": ";",
+  "locale": "de"
+}

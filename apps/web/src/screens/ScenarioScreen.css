@@ -1,0 +1,307 @@
+/* Scenario Lab — deterministic stress testing */
+
+.scenario-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.86fr) minmax(0, 1.36fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.scenario-form,
+.scenario-results {
+  min-width: 0;
+}
+
+.scenario-results {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.scenario-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.scenario-fieldset:disabled {
+  opacity: 0.72;
+}
+
+.baseline-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: rgba(4, 10, 8, 0.22);
+}
+
+.shock-toggle {
+  align-items: flex-start;
+}
+
+.shock-toggle strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.shock-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.shock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.shock-grid .shock-card {
+  padding: 12px;
+}
+
+.shock-card .form-grid {
+  gap: 11px 10px;
+}
+
+.shock-card .input,
+.shock-card .select {
+  padding: 8px 9px;
+  font-size: 0.82rem;
+}
+
+.shock-card .field-label {
+  font-size: 0.7rem;
+}
+
+/* ------------------------------------------------------------ verdict */
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: 14px;
+}
+
+.verdict-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.verdict-title svg {
+  flex: none;
+}
+
+.verdict-text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.verdict-success {
+  border-color: rgba(63, 221, 154, 0.3);
+  background:
+    radial-gradient(420px 160px at 0% 0%, rgba(63, 221, 154, 0.11), transparent 70%),
+    rgba(63, 221, 154, 0.04);
+}
+
+.verdict-success .verdict-title svg {
+  color: var(--emerald);
+}
+
+.verdict-danger {
+  border-color: rgba(255, 140, 125, 0.35);
+  background:
+    radial-gradient(420px 160px at 0% 0%, rgba(255, 140, 125, 0.12), transparent 70%),
+    rgba(255, 140, 125, 0.045);
+}
+
+.verdict-danger .verdict-title svg {
+  color: var(--red);
+}
+
+.verdict-info {
+  border-color: rgba(134, 201, 255, 0.28);
+  background: rgba(134, 201, 255, 0.06);
+}
+
+/* --------------------------------------------------------------- KPIs */
+
+.scenario-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  gap: 10px;
+}
+
+.scenario-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 12px 11px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+}
+
+.scenario-kpi-label {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.scenario-kpi strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.scenario-kpi-base {
+  color: var(--muted);
+  font-size: 0.64rem;
+  line-height: 1.4;
+}
+
+.scenario-chart-block {
+  padding-top: 13px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.scenario-screen .result-section-title {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.scenario-metrics {
+  padding-top: 11px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.scenario-metrics > summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.scenario-metrics > summary:hover {
+  color: var(--text-2);
+}
+
+.scenario-metrics[open] > summary {
+  margin-bottom: 9px;
+  color: var(--text-2);
+}
+
+.scenario-mc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.scenario-mc-grid .scenario-kpi strong {
+  font-size: 0.95rem;
+}
+
+.scenario-raw {
+  padding-top: 6px;
+}
+
+.scenario-raw > summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.73rem;
+  cursor: pointer;
+}
+
+.scenario-raw > summary:hover {
+  color: var(--text-2);
+}
+
+.scenario-raw .kv-tree {
+  margin-top: 9px;
+}
+
+.scenario-screen .answer-list-block {
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.016);
+}
+
+.scenario-screen .answer-list-block .bullet-list {
+  font-size: 0.81rem;
+}
+
+.scenario-screen .evidence-snippet {
+  margin: 8px 0 0;
+  padding: 9px 11px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 9px 9px 0;
+  background: rgba(230, 192, 92, 0.05);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------- responsive */
+
+@media (max-width: 1180px) {
+  .scenario-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shock-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 860px) {
+  .shock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .baseline-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .shock-card {
+    padding: 11px;
+  }
+}

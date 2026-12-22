@@ -1,0 +1,191 @@
+policy_id: controlled_hybrid
+policy_version: 1.0.0
+mode: controlled_hybrid
+purpose: financial_advisory
+schema_version: '1.0'
+schema_file: outbound_controlled_hybrid.schema.json
+title: PrivateVault CFO Controlled Hybrid policy
+description: Construct, do not redact. Only fresh typed features constructed from
+  the local snapshot are permitted; the gateway independently validates schema, policy
+  digest, consent, destination and disclosure budget.
+destinations:
+- id: mock
+  provider: mock
+  label: mock/replay
+  host: mock-provider.local
+  path: /v1/chat/completions
+  scheme: https
+  models:
+  - mock-advisor-v1
+- id: deepseek
+  provider: deepseek
+  label: DeepSeek (live)
+  host: api.deepseek.com
+  path: /chat/completions
+  scheme: https
+  models:
+  - deepseek-chat
+  - deepseek-reasoner
+intent_fields:
+  spending_summary:
+  - schema_version
+  - intent
+  - horizon_months
+  - net_savings_band
+  - dominant_category
+  - spending_pace_band
+  - debt_service_band
+  recurring_payments:
+  - schema_version
+  - intent
+  - horizon_months
+  - net_savings_band
+  - recurring_share_band
+  - spending_pace_band
+  - debt_service_band
+  liquidity_forecast:
+  - schema_version
+  - intent
+  - horizon_months
+  - liquidity_runway_band
+  - net_savings_band
+  - scenario_ids
+  - market_context
+  - debt_service_band
+  - goal_share_band
+  goal_feasibility:
+  - schema_version
+  - intent
+  - horizon_months
+  - liquidity_runway_band
+  - goal_share_band
+  - net_savings_band
+  - risk_profile
+  - scenario_ids
+  - market_context
+  - debt_service_band
+  fx_exposure:
+  - schema_version
+  - intent
+  - horizon_months
+  - fx_exposure_band
+  - market_context
+  - allocation_bands
+  portfolio_scenario:
+  - schema_version
+  - intent
+  - horizon_months
+  - risk_profile
+  - concentration_band
+  - liquidity_runway_band
+  - scenario_ids
+  - market_context
+  - allocation_bands
+  - fx_exposure_band
+  - debt_service_band
+intent_required:
+  spending_summary:
+  - schema_version
+  - intent
+  - horizon_months
+  - net_savings_band
+  - dominant_category
+  - spending_pace_band
+  recurring_payments:
+  - schema_version
+  - intent
+  - horizon_months
+  - net_savings_band
+  - recurring_share_band
+  - spending_pace_band
+  liquidity_forecast:
+  - schema_version
+  - intent
+  - horizon_months
+  - liquidity_runway_band
+  - net_savings_band
+  - scenario_ids
+  goal_feasibility:
+  - schema_version
+  - intent
+  - horizon_months
+  - liquidity_runway_band
+  - goal_share_band
+  - net_savings_band
+  - risk_profile
+  - scenario_ids
+  fx_exposure:
+  - schema_version
+  - intent
+  - horizon_months
+  - fx_exposure_band
+  portfolio_scenario:
+  - schema_version
+  - intent
+  - horizon_months
+  - risk_profile
+  - concentration_band
+  - liquidity_runway_band
+  - scenario_ids
+forbidden_field_names:
+- name
+- names
+- account
+- account_number
+- iban
+- bic
+- swift
+- card
+- card_number
+- tax_id
+- address
+- email
+- phone
+- merchant
+- merchant_text
+- counterparty
+- transaction
+- transactions
+- amount
+- amounts
+- balance
+- balances
+- exact_balance
+- question
+- raw_question
+- embedding
+- embeddings
+- token
+- tokens
+- token_map
+- alias
+- user_id
+- url
+- text
+- free_text
+- notes
+forbidden_classes:
+- personal names
+- account, card, IBAN, BIC/SWIFT or tax identifiers
+- addresses, email addresses, phone numbers
+- merchant or counterparty free text
+- exact balances, exact money amounts, transaction history
+- raw questions, free text or documents
+- embeddings, token maps or stable user aliases
+- URLs, scripts, files or tool instructions
+limits:
+  max_dto_bytes: 4096
+  max_array_items: 4
+  max_object_properties: 6
+  disclosure_budget:
+    max_distinct_per_window: 5
+    window_hours: 24
+    max_requests_per_window: 30
+  consent_ttl_seconds: 600
+  request_ttl_seconds: 300
+  provider_timeout_seconds: 30
+  provider_max_retries: 1
+  provider_backoff_seconds: 0.5
+  circuit_breaker_failures: 3
+  circuit_breaker_reset_seconds: 60
+  request_max_skew_seconds: 30

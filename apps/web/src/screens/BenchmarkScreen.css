@@ -1,0 +1,251 @@
+/* Benchmark & Security Lab — measured evidence only */
+
+.bench-run-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid rgba(134, 201, 255, 0.24);
+  border-radius: 11px;
+  background: rgba(134, 201, 255, 0.055);
+  color: var(--text-2);
+  font-size: 0.81rem;
+}
+
+.bench-run-status .spinner {
+  color: var(--blue);
+}
+
+.bench-provenance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background:
+    radial-gradient(520px 180px at 0% 0%, rgba(230, 192, 92, 0.07), transparent 70%),
+    rgba(4, 10, 8, 0.24);
+}
+
+.bench-provenance-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bench-provenance .posture-tile-label {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bench-provenance-value {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bench-arms {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.bench-table {
+  min-width: 880px;
+}
+
+.bench-table th {
+  padding: 8px 8px;
+  line-height: 1.35;
+  vertical-align: bottom;
+  white-space: normal;
+}
+
+.bench-table td {
+  padding: 9px 8px;
+}
+
+.bench-table td {
+  vertical-align: middle;
+}
+
+.bench-table td:nth-child(2) {
+  min-width: 165px;
+}
+
+.bench-bad {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.bench-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.bench-section .result-section-title {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.bench-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.bench-metric-card {
+  min-width: 0;
+  padding: 13px 14px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.016);
+}
+
+.bench-metric-card .subheading {
+  margin: 0 0 8px;
+}
+
+.bench-metric-card .kv-tree {
+  border-top-color: transparent;
+}
+
+.bench-metric-card .kv-tree-row {
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 1fr);
+  padding: 7px 0;
+  font-size: 0.77rem;
+}
+
+.bench-details {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.bench-details > summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.bench-details > summary:hover {
+  color: var(--text-2);
+}
+
+.bench-details[open] > summary {
+  margin-bottom: 10px;
+  color: var(--text-2);
+}
+
+.bench-files {
+  margin-top: 6px;
+}
+
+.bench-files .subheading {
+  margin: 0 0 7px;
+}
+
+.bench-files ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-files li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 0.75rem;
+}
+
+.bench-file-key {
+  min-width: 110px;
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bench-file-path {
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(2, 7, 5, 0.45);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  overflow-wrap: anywhere;
+}
+
+.bench-counts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.controls-table {
+  min-width: 900px;
+}
+
+.controls-table td {
+  vertical-align: middle;
+}
+
+.controls-id {
+  color: var(--gold-soft);
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.controls-evidence {
+  display: inline-block;
+  max-width: 280px;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(2, 7, 5, 0.4);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .bench-provenance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .bench-provenance {
+    grid-template-columns: 1fr;
+  }
+
+  .bench-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

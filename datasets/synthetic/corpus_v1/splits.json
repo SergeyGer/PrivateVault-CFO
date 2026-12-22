@@ -1,0 +1,51 @@
+{
+  "by_profile": {
+    "P01": "train",
+    "P02": "train",
+    "P03": "train",
+    "P04": "train",
+    "P05": "train",
+    "P06": "train",
+    "P07": "dev",
+    "P08": "dev",
+    "P09": "test",
+    "P10": "test"
+  },
+  "corpus_version": "corpus_v1",
+  "dev": [
+    "P07",
+    "P08"
+  ],
+  "policy": "profile_disjoint",
+  "schema_version": "1.0",
+  "splits": {
+    "dev": [
+      "P07",
+      "P08"
+    ],
+    "test": [
+      "P09",
+      "P10"
+    ],
+    "train": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ]
+  },
+  "test": [
+    "P09",
+    "P10"
+  ],
+  "train": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06"
+  ]
+}

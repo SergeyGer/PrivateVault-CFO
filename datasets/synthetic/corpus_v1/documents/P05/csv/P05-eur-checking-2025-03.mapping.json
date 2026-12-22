@@ -1,0 +1,20 @@
+{
+  "account_iban": "DE42999100050051000501",
+  "account_key": "P05-eur-checking",
+  "account_kind": "asset",
+  "columns": {
+    "account_ref": "account_ref",
+    "amount": "amount",
+    "booking_date": "booking_date",
+    "closing_balance": "closing_balance",
+    "counterparty": "counterparty",
+    "currency": "currency",
+    "description": "description",
+    "opening_balance": "opening_balance",
+    "reference": "reference",
+    "value_date": "value_date"
+  },
+  "date_format": "%d.%m.%Y",
+  "delimiter": ";",
+  "locale": "de"
+}

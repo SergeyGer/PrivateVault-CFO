@@ -1,0 +1,8 @@
+schema_version: '1.0'
+policies:
+- id: strict_hybrid
+  file: strict_hybrid.yaml
+  mode: strict_hybrid
+- id: controlled_hybrid
+  file: controlled_hybrid.yaml
+  mode: controlled_hybrid

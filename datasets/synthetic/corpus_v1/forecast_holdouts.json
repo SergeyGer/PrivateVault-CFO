@@ -1,0 +1,2387 @@
+{
+  "as_of": "2026-12-22",
+  "base_currency": "EUR",
+  "corpus_version": "corpus_v1",
+  "definition": "Monthly income/expenses are base-currency sums of statement rows with kind income/expense (transfers excluded), converted at booking-date FX. Each holdout origin is the final training month; target months are the three chronological months after it.",
+  "history_end": "2026-11-30",
+  "holdout_horizon_months": 3,
+  "profiles": {
+    "P01": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 271750,
+          "income_base_minor": 417906,
+          "month": "2023-12",
+          "net_base_minor": 146156
+        },
+        {
+          "expenses_base_minor": 279586,
+          "income_base_minor": 411625,
+          "month": "2024-01",
+          "net_base_minor": 132039
+        },
+        {
+          "expenses_base_minor": 225590,
+          "income_base_minor": 419656,
+          "month": "2024-02",
+          "net_base_minor": 194066
+        },
+        {
+          "expenses_base_minor": 330190,
+          "income_base_minor": 411625,
+          "month": "2024-03",
+          "net_base_minor": 81435
+        },
+        {
+          "expenses_base_minor": 296870,
+          "income_base_minor": 420288,
+          "month": "2024-04",
+          "net_base_minor": 123418
+        },
+        {
+          "expenses_base_minor": 500969,
+          "income_base_minor": 533638,
+          "month": "2024-05",
+          "net_base_minor": 32669
+        },
+        {
+          "expenses_base_minor": 279530,
+          "income_base_minor": 411625,
+          "month": "2024-06",
+          "net_base_minor": 132095
+        },
+        {
+          "expenses_base_minor": 314117,
+          "income_base_minor": 411625,
+          "month": "2024-07",
+          "net_base_minor": 97508
+        },
+        {
+          "expenses_base_minor": 288045,
+          "income_base_minor": 505241,
+          "month": "2024-08",
+          "net_base_minor": 217196
+        },
+        {
+          "expenses_base_minor": 292153,
+          "income_base_minor": 411625,
+          "month": "2024-09",
+          "net_base_minor": 119472
+        },
+        {
+          "expenses_base_minor": 210488,
+          "income_base_minor": 506564,
+          "month": "2024-10",
+          "net_base_minor": 296076
+        },
+        {
+          "expenses_base_minor": 220109,
+          "income_base_minor": 419656,
+          "month": "2024-11",
+          "net_base_minor": 199547
+        },
+        {
+          "expenses_base_minor": 300055,
+          "income_base_minor": 526733,
+          "month": "2024-12",
+          "net_base_minor": 226678
+        },
+        {
+          "expenses_base_minor": 326417,
+          "income_base_minor": 411625,
+          "month": "2025-01",
+          "net_base_minor": 85208
+        },
+        {
+          "expenses_base_minor": 219119,
+          "income_base_minor": 419656,
+          "month": "2025-02",
+          "net_base_minor": 200537
+        },
+        {
+          "expenses_base_minor": 313576,
+          "income_base_minor": 411625,
+          "month": "2025-03",
+          "net_base_minor": 98049
+        },
+        {
+          "expenses_base_minor": 264258,
+          "income_base_minor": 422635,
+          "month": "2025-04",
+          "net_base_minor": 158377
+        },
+        {
+          "expenses_base_minor": 622754,
+          "income_base_minor": 419656,
+          "month": "2025-05",
+          "net_base_minor": -203098
+        },
+        {
+          "expenses_base_minor": 268067,
+          "income_base_minor": 411625,
+          "month": "2025-06",
+          "net_base_minor": 143558
+        },
+        {
+          "expenses_base_minor": 246827,
+          "income_base_minor": 411625,
+          "month": "2025-07",
+          "net_base_minor": 164798
+        },
+        {
+          "expenses_base_minor": 247739,
+          "income_base_minor": 419656,
+          "month": "2025-08",
+          "net_base_minor": 171917
+        },
+        {
+          "expenses_base_minor": 285645,
+          "income_base_minor": 411625,
+          "month": "2025-09",
+          "net_base_minor": 125980
+        },
+        {
+          "expenses_base_minor": 221541,
+          "income_base_minor": 411625,
+          "month": "2025-10",
+          "net_base_minor": 190084
+        },
+        {
+          "expenses_base_minor": 239957,
+          "income_base_minor": 507876,
+          "month": "2025-11",
+          "net_base_minor": 267919
+        },
+        {
+          "expenses_base_minor": 272277,
+          "income_base_minor": 411625,
+          "month": "2025-12",
+          "net_base_minor": 139348
+        },
+        {
+          "expenses_base_minor": 254310,
+          "income_base_minor": 411625,
+          "month": "2026-01",
+          "net_base_minor": 157315
+        },
+        {
+          "expenses_base_minor": 247672,
+          "income_base_minor": 419656,
+          "month": "2026-02",
+          "net_base_minor": 171984
+        },
+        {
+          "expenses_base_minor": 278990,
+          "income_base_minor": 411625,
+          "month": "2026-03",
+          "net_base_minor": 132635
+        },
+        {
+          "expenses_base_minor": 277429,
+          "income_base_minor": 411625,
+          "month": "2026-04",
+          "net_base_minor": 134196
+        },
+        {
+          "expenses_base_minor": 253756,
+          "income_base_minor": 419656,
+          "month": "2026-05",
+          "net_base_minor": 165900
+        },
+        {
+          "expenses_base_minor": 278965,
+          "income_base_minor": 411625,
+          "month": "2026-06",
+          "net_base_minor": 132660
+        },
+        {
+          "expenses_base_minor": 238455,
+          "income_base_minor": 411625,
+          "month": "2026-07",
+          "net_base_minor": 173170
+        },
+        {
+          "expenses_base_minor": 225137,
+          "income_base_minor": 419656,
+          "month": "2026-08",
+          "net_base_minor": 194519
+        },
+        {
+          "expenses_base_minor": 280441,
+          "income_base_minor": 411625,
+          "month": "2026-09",
+          "net_base_minor": 131184
+        },
+        {
+          "expenses_base_minor": 210097,
+          "income_base_minor": 411625,
+          "month": "2026-10",
+          "net_base_minor": 201528
+        },
+        {
+          "expenses_base_minor": 292998,
+          "income_base_minor": 419656,
+          "month": "2026-11",
+          "net_base_minor": 126658
+        }
+      ],
+      "split": "train"
+    },
+    "P02": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 303205,
+          "income_base_minor": 436900,
+          "month": "2023-12",
+          "net_base_minor": 133695
+        },
+        {
+          "expenses_base_minor": 235059,
+          "income_base_minor": 442826,
+          "month": "2024-01",
+          "net_base_minor": 207767
+        },
+        {
+          "expenses_base_minor": 304962,
+          "income_base_minor": 441676,
+          "month": "2024-02",
+          "net_base_minor": 136714
+        },
+        {
+          "expenses_base_minor": 294277,
+          "income_base_minor": 436900,
+          "month": "2024-03",
+          "net_base_minor": 142623
+        },
+        {
+          "expenses_base_minor": 232302,
+          "income_base_minor": 436900,
+          "month": "2024-04",
+          "net_base_minor": 204598
+        },
+        {
+          "expenses_base_minor": 438696,
+          "income_base_minor": 441680,
+          "month": "2024-05",
+          "net_base_minor": 2984
+        },
+        {
+          "expenses_base_minor": 369595,
+          "income_base_minor": 436900,
+          "month": "2024-06",
+          "net_base_minor": 67305
+        },
+        {
+          "expenses_base_minor": 239975,
+          "income_base_minor": 436900,
+          "month": "2024-07",
+          "net_base_minor": 196925
+        },
+        {
+          "expenses_base_minor": 230680,
+          "income_base_minor": 441678,
+          "month": "2024-08",
+          "net_base_minor": 210998
+        },
+        {
+          "expenses_base_minor": 331539,
+          "income_base_minor": 443809,
+          "month": "2024-09",
+          "net_base_minor": 112270
+        },
+        {
+          "expenses_base_minor": 273085,
+          "income_base_minor": 533743,
+          "month": "2024-10",
+          "net_base_minor": 260658
+        },
+        {
+          "expenses_base_minor": 218135,
+          "income_base_minor": 441669,
+          "month": "2024-11",
+          "net_base_minor": 223534
+        },
+        {
+          "expenses_base_minor": 275889,
+          "income_base_minor": 436900,
+          "month": "2024-12",
+          "net_base_minor": 161011
+        },
+        {
+          "expenses_base_minor": 275410,
+          "income_base_minor": 436900,
+          "month": "2025-01",
+          "net_base_minor": 161490
+        },
+        {
+          "expenses_base_minor": 238806,
+          "income_base_minor": 441682,
+          "month": "2025-02",
+          "net_base_minor": 202876
+        },
+        {
+          "expenses_base_minor": 257707,
+          "income_base_minor": 573213,
+          "month": "2025-03",
+          "net_base_minor": 315506
+        },
+        {
+          "expenses_base_minor": 254742,
+          "income_base_minor": 548763,
+          "month": "2025-04",
+          "net_base_minor": 294021
+        },
+        {
+          "expenses_base_minor": 529432,
+          "income_base_minor": 441683,
+          "month": "2025-05",
+          "net_base_minor": -87749
+        },
+        {
+          "expenses_base_minor": 272545,
+          "income_base_minor": 436900,
+          "month": "2025-06",
+          "net_base_minor": 164355
+        },
+        {
+          "expenses_base_minor": 207736,
+          "income_base_minor": 436900,
+          "month": "2025-07",
+          "net_base_minor": 229164
+        },
+        {
+          "expenses_base_minor": 249535,
+          "income_base_minor": 441687,
+          "month": "2025-08",
+          "net_base_minor": 192152
+        },
+        {
+          "expenses_base_minor": 367052,
+          "income_base_minor": 436900,
+          "month": "2025-09",
+          "net_base_minor": 69848
+        },
+        {
+          "expenses_base_minor": 250883,
+          "income_base_minor": 436900,
+          "month": "2025-10",
+          "net_base_minor": 186017
+        },
+        {
+          "expenses_base_minor": 277426,
+          "income_base_minor": 441686,
+          "month": "2025-11",
+          "net_base_minor": 164260
+        },
+        {
+          "expenses_base_minor": 318988,
+          "income_base_minor": 436900,
+          "month": "2025-12",
+          "net_base_minor": 117912
+        },
+        {
+          "expenses_base_minor": 229442,
+          "income_base_minor": 442304,
+          "month": "2026-01",
+          "net_base_minor": 212862
+        },
+        {
+          "expenses_base_minor": 228688,
+          "income_base_minor": 549965,
+          "month": "2026-02",
+          "net_base_minor": 321277
+        },
+        {
+          "expenses_base_minor": 270889,
+          "income_base_minor": 436900,
+          "month": "2026-03",
+          "net_base_minor": 166011
+        },
+        {
+          "expenses_base_minor": 226948,
+          "income_base_minor": 436900,
+          "month": "2026-04",
+          "net_base_minor": 209952
+        },
+        {
+          "expenses_base_minor": 219102,
+          "income_base_minor": 441683,
+          "month": "2026-05",
+          "net_base_minor": 222581
+        },
+        {
+          "expenses_base_minor": 341333,
+          "income_base_minor": 436900,
+          "month": "2026-06",
+          "net_base_minor": 95567
+        },
+        {
+          "expenses_base_minor": 252408,
+          "income_base_minor": 436900,
+          "month": "2026-07",
+          "net_base_minor": 184492
+        },
+        {
+          "expenses_base_minor": 279278,
+          "income_base_minor": 441677,
+          "month": "2026-08",
+          "net_base_minor": 162399
+        },
+        {
+          "expenses_base_minor": 313297,
+          "income_base_minor": 436900,
+          "month": "2026-09",
+          "net_base_minor": 123603
+        },
+        {
+          "expenses_base_minor": 235444,
+          "income_base_minor": 436900,
+          "month": "2026-10",
+          "net_base_minor": 201456
+        },
+        {
+          "expenses_base_minor": 228586,
+          "income_base_minor": 441679,
+          "month": "2026-11",
+          "net_base_minor": 213093
+        }
+      ],
+      "split": "train"
+    },
+    "P03": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2024-06",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 307129,
+          "income_base_minor": 396375,
+          "month": "2024-06",
+          "net_base_minor": 89246
+        },
+        {
+          "expenses_base_minor": 265127,
+          "income_base_minor": 396375,
+          "month": "2024-07",
+          "net_base_minor": 131248
+        },
+        {
+          "expenses_base_minor": 226008,
+          "income_base_minor": 405630,
+          "month": "2024-08",
+          "net_base_minor": 179622
+        },
+        {
+          "expenses_base_minor": 276772,
+          "income_base_minor": 497063,
+          "month": "2024-09",
+          "net_base_minor": 220291
+        },
+        {
+          "expenses_base_minor": 229252,
+          "income_base_minor": 396375,
+          "month": "2024-10",
+          "net_base_minor": 167123
+        },
+        {
+          "expenses_base_minor": 442617,
+          "income_base_minor": 405607,
+          "month": "2024-11",
+          "net_base_minor": -37010
+        },
+        {
+          "expenses_base_minor": 291971,
+          "income_base_minor": 396375,
+          "month": "2024-12",
+          "net_base_minor": 104404
+        },
+        {
+          "expenses_base_minor": 238069,
+          "income_base_minor": 396375,
+          "month": "2025-01",
+          "net_base_minor": 158306
+        },
+        {
+          "expenses_base_minor": 264149,
+          "income_base_minor": 405617,
+          "month": "2025-02",
+          "net_base_minor": 141468
+        },
+        {
+          "expenses_base_minor": 309144,
+          "income_base_minor": 396375,
+          "month": "2025-03",
+          "net_base_minor": 87231
+        },
+        {
+          "expenses_base_minor": 282857,
+          "income_base_minor": 516644,
+          "month": "2025-04",
+          "net_base_minor": 233787
+        },
+        {
+          "expenses_base_minor": 206595,
+          "income_base_minor": 405620,
+          "month": "2025-05",
+          "net_base_minor": 199025
+        },
+        {
+          "expenses_base_minor": 263265,
+          "income_base_minor": 396375,
+          "month": "2025-06",
+          "net_base_minor": 133110
+        },
+        {
+          "expenses_base_minor": 294304,
+          "income_base_minor": 396375,
+          "month": "2025-07",
+          "net_base_minor": 102071
+        },
+        {
+          "expenses_base_minor": 269796,
+          "income_base_minor": 405626,
+          "month": "2025-08",
+          "net_base_minor": 135830
+        },
+        {
+          "expenses_base_minor": 309704,
+          "income_base_minor": 396375,
+          "month": "2025-09",
+          "net_base_minor": 86671
+        },
+        {
+          "expenses_base_minor": 237661,
+          "income_base_minor": 396375,
+          "month": "2025-10",
+          "net_base_minor": 158714
+        },
+        {
+          "expenses_base_minor": 562028,
+          "income_base_minor": 405623,
+          "month": "2025-11",
+          "net_base_minor": -156405
+        },
+        {
+          "expenses_base_minor": 274078,
+          "income_base_minor": 396375,
+          "month": "2025-12",
+          "net_base_minor": 122297
+        },
+        {
+          "expenses_base_minor": 362361,
+          "income_base_minor": 396375,
+          "month": "2026-01",
+          "net_base_minor": 34014
+        },
+        {
+          "expenses_base_minor": 261899,
+          "income_base_minor": 405620,
+          "month": "2026-02",
+          "net_base_minor": 143721
+        },
+        {
+          "expenses_base_minor": 285568,
+          "income_base_minor": 396375,
+          "month": "2026-03",
+          "net_base_minor": 110807
+        },
+        {
+          "expenses_base_minor": 267611,
+          "income_base_minor": 396375,
+          "month": "2026-04",
+          "net_base_minor": 128764
+        },
+        {
+          "expenses_base_minor": 280358,
+          "income_base_minor": 405617,
+          "month": "2026-05",
+          "net_base_minor": 125259
+        },
+        {
+          "expenses_base_minor": 311075,
+          "income_base_minor": 396375,
+          "month": "2026-06",
+          "net_base_minor": 85300
+        },
+        {
+          "expenses_base_minor": 216455,
+          "income_base_minor": 396375,
+          "month": "2026-07",
+          "net_base_minor": 179920
+        },
+        {
+          "expenses_base_minor": 286288,
+          "income_base_minor": 405620,
+          "month": "2026-08",
+          "net_base_minor": 119332
+        },
+        {
+          "expenses_base_minor": 321898,
+          "income_base_minor": 516158,
+          "month": "2026-09",
+          "net_base_minor": 194260
+        },
+        {
+          "expenses_base_minor": 274346,
+          "income_base_minor": 396375,
+          "month": "2026-10",
+          "net_base_minor": 122029
+        },
+        {
+          "expenses_base_minor": 272409,
+          "income_base_minor": 405619,
+          "month": "2026-11",
+          "net_base_minor": 133210
+        }
+      ],
+      "split": "train"
+    },
+    "P04": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 300549,
+          "income_base_minor": 461900,
+          "month": "2023-12",
+          "net_base_minor": 161351
+        },
+        {
+          "expenses_base_minor": 231156,
+          "income_base_minor": 461900,
+          "month": "2024-01",
+          "net_base_minor": 230744
+        },
+        {
+          "expenses_base_minor": 231757,
+          "income_base_minor": 480280,
+          "month": "2024-02",
+          "net_base_minor": 248523
+        },
+        {
+          "expenses_base_minor": 327954,
+          "income_base_minor": 461900,
+          "month": "2024-03",
+          "net_base_minor": 133946
+        },
+        {
+          "expenses_base_minor": 259345,
+          "income_base_minor": 503967,
+          "month": "2024-04",
+          "net_base_minor": 244622
+        },
+        {
+          "expenses_base_minor": 548476,
+          "income_base_minor": 553510,
+          "month": "2024-05",
+          "net_base_minor": 5034
+        },
+        {
+          "expenses_base_minor": 280974,
+          "income_base_minor": 599751,
+          "month": "2024-06",
+          "net_base_minor": 318777
+        },
+        {
+          "expenses_base_minor": 250515,
+          "income_base_minor": 471118,
+          "month": "2024-07",
+          "net_base_minor": 220603
+        },
+        {
+          "expenses_base_minor": 251277,
+          "income_base_minor": 468379,
+          "month": "2024-08",
+          "net_base_minor": 217102
+        },
+        {
+          "expenses_base_minor": 376053,
+          "income_base_minor": 538363,
+          "month": "2024-09",
+          "net_base_minor": 162310
+        },
+        {
+          "expenses_base_minor": 278872,
+          "income_base_minor": 461900,
+          "month": "2024-10",
+          "net_base_minor": 183028
+        },
+        {
+          "expenses_base_minor": 229127,
+          "income_base_minor": 468378,
+          "month": "2024-11",
+          "net_base_minor": 239251
+        },
+        {
+          "expenses_base_minor": 256543,
+          "income_base_minor": 498945,
+          "month": "2024-12",
+          "net_base_minor": 242402
+        },
+        {
+          "expenses_base_minor": 236776,
+          "income_base_minor": 599922,
+          "month": "2025-01",
+          "net_base_minor": 363146
+        },
+        {
+          "expenses_base_minor": 343856,
+          "income_base_minor": 468380,
+          "month": "2025-02",
+          "net_base_minor": 124524
+        },
+        {
+          "expenses_base_minor": 244809,
+          "income_base_minor": 461900,
+          "month": "2025-03",
+          "net_base_minor": 217091
+        },
+        {
+          "expenses_base_minor": 251070,
+          "income_base_minor": 461900,
+          "month": "2025-04",
+          "net_base_minor": 210830
+        },
+        {
+          "expenses_base_minor": 575710,
+          "income_base_minor": 468386,
+          "month": "2025-05",
+          "net_base_minor": -107324
+        },
+        {
+          "expenses_base_minor": 220692,
+          "income_base_minor": 461900,
+          "month": "2025-06",
+          "net_base_minor": 241208
+        },
+        {
+          "expenses_base_minor": 271145,
+          "income_base_minor": 461900,
+          "month": "2025-07",
+          "net_base_minor": 190755
+        },
+        {
+          "expenses_base_minor": 260260,
+          "income_base_minor": 557449,
+          "month": "2025-08",
+          "net_base_minor": 297189
+        },
+        {
+          "expenses_base_minor": 293966,
+          "income_base_minor": 473848,
+          "month": "2025-09",
+          "net_base_minor": 179882
+        },
+        {
+          "expenses_base_minor": 284128,
+          "income_base_minor": 461900,
+          "month": "2025-10",
+          "net_base_minor": 177772
+        },
+        {
+          "expenses_base_minor": 235058,
+          "income_base_minor": 531133,
+          "month": "2025-11",
+          "net_base_minor": 296075
+        },
+        {
+          "expenses_base_minor": 273674,
+          "income_base_minor": 532883,
+          "month": "2025-12",
+          "net_base_minor": 259209
+        },
+        {
+          "expenses_base_minor": 357696,
+          "income_base_minor": 461900,
+          "month": "2026-01",
+          "net_base_minor": 104204
+        },
+        {
+          "expenses_base_minor": 258617,
+          "income_base_minor": 468380,
+          "month": "2026-02",
+          "net_base_minor": 209763
+        },
+        {
+          "expenses_base_minor": 254635,
+          "income_base_minor": 611276,
+          "month": "2026-03",
+          "net_base_minor": 356641
+        },
+        {
+          "expenses_base_minor": 258482,
+          "income_base_minor": 461900,
+          "month": "2026-04",
+          "net_base_minor": 203418
+        },
+        {
+          "expenses_base_minor": 269903,
+          "income_base_minor": 604233,
+          "month": "2026-05",
+          "net_base_minor": 334330
+        },
+        {
+          "expenses_base_minor": 227348,
+          "income_base_minor": 461900,
+          "month": "2026-06",
+          "net_base_minor": 234552
+        },
+        {
+          "expenses_base_minor": 245652,
+          "income_base_minor": 461900,
+          "month": "2026-07",
+          "net_base_minor": 216248
+        },
+        {
+          "expenses_base_minor": 248452,
+          "income_base_minor": 468375,
+          "month": "2026-08",
+          "net_base_minor": 219923
+        },
+        {
+          "expenses_base_minor": 264214,
+          "income_base_minor": 461900,
+          "month": "2026-09",
+          "net_base_minor": 197686
+        },
+        {
+          "expenses_base_minor": 218729,
+          "income_base_minor": 461900,
+          "month": "2026-10",
+          "net_base_minor": 243171
+        },
+        {
+          "expenses_base_minor": 236923,
+          "income_base_minor": 468371,
+          "month": "2026-11",
+          "net_base_minor": 231448
+        }
+      ],
+      "split": "train"
+    },
+    "P05": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2024-06",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 266789,
+          "income_base_minor": 410438,
+          "month": "2024-06",
+          "net_base_minor": 143649
+        },
+        {
+          "expenses_base_minor": 210996,
+          "income_base_minor": 382578,
+          "month": "2024-07",
+          "net_base_minor": 171582
+        },
+        {
+          "expenses_base_minor": 266594,
+          "income_base_minor": 380383,
+          "month": "2024-08",
+          "net_base_minor": 113789
+        },
+        {
+          "expenses_base_minor": 321452,
+          "income_base_minor": 500775,
+          "month": "2024-09",
+          "net_base_minor": 179323
+        },
+        {
+          "expenses_base_minor": 205171,
+          "income_base_minor": 525601,
+          "month": "2024-10",
+          "net_base_minor": 320430
+        },
+        {
+          "expenses_base_minor": 450594,
+          "income_base_minor": 458787,
+          "month": "2024-11",
+          "net_base_minor": 8193
+        },
+        {
+          "expenses_base_minor": 382680,
+          "income_base_minor": 371050,
+          "month": "2024-12",
+          "net_base_minor": -11630
+        },
+        {
+          "expenses_base_minor": 270621,
+          "income_base_minor": 372686,
+          "month": "2025-01",
+          "net_base_minor": 102065
+        },
+        {
+          "expenses_base_minor": 226050,
+          "income_base_minor": 380386,
+          "month": "2025-02",
+          "net_base_minor": 154336
+        },
+        {
+          "expenses_base_minor": 297093,
+          "income_base_minor": 371050,
+          "month": "2025-03",
+          "net_base_minor": 73957
+        },
+        {
+          "expenses_base_minor": 222616,
+          "income_base_minor": 371050,
+          "month": "2025-04",
+          "net_base_minor": 148434
+        },
+        {
+          "expenses_base_minor": 246276,
+          "income_base_minor": 380386,
+          "month": "2025-05",
+          "net_base_minor": 134110
+        },
+        {
+          "expenses_base_minor": 283508,
+          "income_base_minor": 371050,
+          "month": "2025-06",
+          "net_base_minor": 87542
+        },
+        {
+          "expenses_base_minor": 204829,
+          "income_base_minor": 371050,
+          "month": "2025-07",
+          "net_base_minor": 166221
+        },
+        {
+          "expenses_base_minor": 235241,
+          "income_base_minor": 480929,
+          "month": "2025-08",
+          "net_base_minor": 245688
+        },
+        {
+          "expenses_base_minor": 288519,
+          "income_base_minor": 371050,
+          "month": "2025-09",
+          "net_base_minor": 82531
+        },
+        {
+          "expenses_base_minor": 275979,
+          "income_base_minor": 380494,
+          "month": "2025-10",
+          "net_base_minor": 104515
+        },
+        {
+          "expenses_base_minor": 610519,
+          "income_base_minor": 380389,
+          "month": "2025-11",
+          "net_base_minor": -230130
+        },
+        {
+          "expenses_base_minor": 300507,
+          "income_base_minor": 371050,
+          "month": "2025-12",
+          "net_base_minor": 70543
+        },
+        {
+          "expenses_base_minor": 287882,
+          "income_base_minor": 371050,
+          "month": "2026-01",
+          "net_base_minor": 83168
+        },
+        {
+          "expenses_base_minor": 227613,
+          "income_base_minor": 380381,
+          "month": "2026-02",
+          "net_base_minor": 152768
+        },
+        {
+          "expenses_base_minor": 281683,
+          "income_base_minor": 371050,
+          "month": "2026-03",
+          "net_base_minor": 89367
+        },
+        {
+          "expenses_base_minor": 260069,
+          "income_base_minor": 375116,
+          "month": "2026-04",
+          "net_base_minor": 115047
+        },
+        {
+          "expenses_base_minor": 198143,
+          "income_base_minor": 459065,
+          "month": "2026-05",
+          "net_base_minor": 260922
+        },
+        {
+          "expenses_base_minor": 286080,
+          "income_base_minor": 371050,
+          "month": "2026-06",
+          "net_base_minor": 84970
+        },
+        {
+          "expenses_base_minor": 248520,
+          "income_base_minor": 371050,
+          "month": "2026-07",
+          "net_base_minor": 122530
+        },
+        {
+          "expenses_base_minor": 201326,
+          "income_base_minor": 380382,
+          "month": "2026-08",
+          "net_base_minor": 179056
+        },
+        {
+          "expenses_base_minor": 343368,
+          "income_base_minor": 446089,
+          "month": "2026-09",
+          "net_base_minor": 102721
+        },
+        {
+          "expenses_base_minor": 237611,
+          "income_base_minor": 371050,
+          "month": "2026-10",
+          "net_base_minor": 133439
+        },
+        {
+          "expenses_base_minor": 235895,
+          "income_base_minor": 380384,
+          "month": "2026-11",
+          "net_base_minor": 144489
+        }
+      ],
+      "split": "train"
+    },
+    "P06": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 287094,
+          "income_base_minor": 426900,
+          "month": "2023-12",
+          "net_base_minor": 139806
+        },
+        {
+          "expenses_base_minor": 230069,
+          "income_base_minor": 520019,
+          "month": "2024-01",
+          "net_base_minor": 289950
+        },
+        {
+          "expenses_base_minor": 300629,
+          "income_base_minor": 433685,
+          "month": "2024-02",
+          "net_base_minor": 133056
+        },
+        {
+          "expenses_base_minor": 254257,
+          "income_base_minor": 426900,
+          "month": "2024-03",
+          "net_base_minor": 172643
+        },
+        {
+          "expenses_base_minor": 270069,
+          "income_base_minor": 570577,
+          "month": "2024-04",
+          "net_base_minor": 300508
+        },
+        {
+          "expenses_base_minor": 548135,
+          "income_base_minor": 433685,
+          "month": "2024-05",
+          "net_base_minor": -114450
+        },
+        {
+          "expenses_base_minor": 316842,
+          "income_base_minor": 436002,
+          "month": "2024-06",
+          "net_base_minor": 119160
+        },
+        {
+          "expenses_base_minor": 263112,
+          "income_base_minor": 567860,
+          "month": "2024-07",
+          "net_base_minor": 304748
+        },
+        {
+          "expenses_base_minor": 239298,
+          "income_base_minor": 433685,
+          "month": "2024-08",
+          "net_base_minor": 194387
+        },
+        {
+          "expenses_base_minor": 251774,
+          "income_base_minor": 431267,
+          "month": "2024-09",
+          "net_base_minor": 179493
+        },
+        {
+          "expenses_base_minor": 209276,
+          "income_base_minor": 466305,
+          "month": "2024-10",
+          "net_base_minor": 257029
+        },
+        {
+          "expenses_base_minor": 252269,
+          "income_base_minor": 433685,
+          "month": "2024-11",
+          "net_base_minor": 181416
+        },
+        {
+          "expenses_base_minor": 289449,
+          "income_base_minor": 556697,
+          "month": "2024-12",
+          "net_base_minor": 267248
+        },
+        {
+          "expenses_base_minor": 265546,
+          "income_base_minor": 426900,
+          "month": "2025-01",
+          "net_base_minor": 161354
+        },
+        {
+          "expenses_base_minor": 206838,
+          "income_base_minor": 433685,
+          "month": "2025-02",
+          "net_base_minor": 226847
+        },
+        {
+          "expenses_base_minor": 282447,
+          "income_base_minor": 426900,
+          "month": "2025-03",
+          "net_base_minor": 144453
+        },
+        {
+          "expenses_base_minor": 283546,
+          "income_base_minor": 426900,
+          "month": "2025-04",
+          "net_base_minor": 143354
+        },
+        {
+          "expenses_base_minor": 626880,
+          "income_base_minor": 483313,
+          "month": "2025-05",
+          "net_base_minor": -143567
+        },
+        {
+          "expenses_base_minor": 318789,
+          "income_base_minor": 433772,
+          "month": "2025-06",
+          "net_base_minor": 114983
+        },
+        {
+          "expenses_base_minor": 212295,
+          "income_base_minor": 572343,
+          "month": "2025-07",
+          "net_base_minor": 360048
+        },
+        {
+          "expenses_base_minor": 408743,
+          "income_base_minor": 433685,
+          "month": "2025-08",
+          "net_base_minor": 24942
+        },
+        {
+          "expenses_base_minor": 339422,
+          "income_base_minor": 426900,
+          "month": "2025-09",
+          "net_base_minor": 87478
+        },
+        {
+          "expenses_base_minor": 297939,
+          "income_base_minor": 437019,
+          "month": "2025-10",
+          "net_base_minor": 139080
+        },
+        {
+          "expenses_base_minor": 262122,
+          "income_base_minor": 433685,
+          "month": "2025-11",
+          "net_base_minor": 171563
+        },
+        {
+          "expenses_base_minor": 278555,
+          "income_base_minor": 496827,
+          "month": "2025-12",
+          "net_base_minor": 218272
+        },
+        {
+          "expenses_base_minor": 299745,
+          "income_base_minor": 426900,
+          "month": "2026-01",
+          "net_base_minor": 127155
+        },
+        {
+          "expenses_base_minor": 268408,
+          "income_base_minor": 520602,
+          "month": "2026-02",
+          "net_base_minor": 252194
+        },
+        {
+          "expenses_base_minor": 312277,
+          "income_base_minor": 426900,
+          "month": "2026-03",
+          "net_base_minor": 114623
+        },
+        {
+          "expenses_base_minor": 260734,
+          "income_base_minor": 426900,
+          "month": "2026-04",
+          "net_base_minor": 166166
+        },
+        {
+          "expenses_base_minor": 213392,
+          "income_base_minor": 433685,
+          "month": "2026-05",
+          "net_base_minor": 220293
+        },
+        {
+          "expenses_base_minor": 291827,
+          "income_base_minor": 426900,
+          "month": "2026-06",
+          "net_base_minor": 135073
+        },
+        {
+          "expenses_base_minor": 223156,
+          "income_base_minor": 572984,
+          "month": "2026-07",
+          "net_base_minor": 349828
+        },
+        {
+          "expenses_base_minor": 238385,
+          "income_base_minor": 439975,
+          "month": "2026-08",
+          "net_base_minor": 201590
+        },
+        {
+          "expenses_base_minor": 316219,
+          "income_base_minor": 426900,
+          "month": "2026-09",
+          "net_base_minor": 110681
+        },
+        {
+          "expenses_base_minor": 249169,
+          "income_base_minor": 426900,
+          "month": "2026-10",
+          "net_base_minor": 177731
+        },
+        {
+          "expenses_base_minor": 255201,
+          "income_base_minor": 433685,
+          "month": "2026-11",
+          "net_base_minor": 178484
+        }
+      ],
+      "split": "train"
+    },
+    "P07": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 319535,
+          "income_base_minor": 446900,
+          "month": "2023-12",
+          "net_base_minor": 127365
+        },
+        {
+          "expenses_base_minor": 357244,
+          "income_base_minor": 533823,
+          "month": "2024-01",
+          "net_base_minor": 176579
+        },
+        {
+          "expenses_base_minor": 255418,
+          "income_base_minor": 461071,
+          "month": "2024-02",
+          "net_base_minor": 205653
+        },
+        {
+          "expenses_base_minor": 311282,
+          "income_base_minor": 553336,
+          "month": "2024-03",
+          "net_base_minor": 242054
+        },
+        {
+          "expenses_base_minor": 227257,
+          "income_base_minor": 446900,
+          "month": "2024-04",
+          "net_base_minor": 219643
+        },
+        {
+          "expenses_base_minor": 490862,
+          "income_base_minor": 564878,
+          "month": "2024-05",
+          "net_base_minor": 74016
+        },
+        {
+          "expenses_base_minor": 318674,
+          "income_base_minor": 446900,
+          "month": "2024-06",
+          "net_base_minor": 128226
+        },
+        {
+          "expenses_base_minor": 267854,
+          "income_base_minor": 446900,
+          "month": "2024-07",
+          "net_base_minor": 179046
+        },
+        {
+          "expenses_base_minor": 268337,
+          "income_base_minor": 606289,
+          "month": "2024-08",
+          "net_base_minor": 337952
+        },
+        {
+          "expenses_base_minor": 316598,
+          "income_base_minor": 456219,
+          "month": "2024-09",
+          "net_base_minor": 139621
+        },
+        {
+          "expenses_base_minor": 225696,
+          "income_base_minor": 446900,
+          "month": "2024-10",
+          "net_base_minor": 221204
+        },
+        {
+          "expenses_base_minor": 206304,
+          "income_base_minor": 452595,
+          "month": "2024-11",
+          "net_base_minor": 246291
+        },
+        {
+          "expenses_base_minor": 334097,
+          "income_base_minor": 446900,
+          "month": "2024-12",
+          "net_base_minor": 112803
+        },
+        {
+          "expenses_base_minor": 242854,
+          "income_base_minor": 446900,
+          "month": "2025-01",
+          "net_base_minor": 204046
+        },
+        {
+          "expenses_base_minor": 272835,
+          "income_base_minor": 452602,
+          "month": "2025-02",
+          "net_base_minor": 179767
+        },
+        {
+          "expenses_base_minor": 322399,
+          "income_base_minor": 446900,
+          "month": "2025-03",
+          "net_base_minor": 124501
+        },
+        {
+          "expenses_base_minor": 362655,
+          "income_base_minor": 446900,
+          "month": "2025-04",
+          "net_base_minor": 84245
+        },
+        {
+          "expenses_base_minor": 685951,
+          "income_base_minor": 452604,
+          "month": "2025-05",
+          "net_base_minor": -233347
+        },
+        {
+          "expenses_base_minor": 286224,
+          "income_base_minor": 451823,
+          "month": "2025-06",
+          "net_base_minor": 165599
+        },
+        {
+          "expenses_base_minor": 221948,
+          "income_base_minor": 446900,
+          "month": "2025-07",
+          "net_base_minor": 224952
+        },
+        {
+          "expenses_base_minor": 241500,
+          "income_base_minor": 452608,
+          "month": "2025-08",
+          "net_base_minor": 211108
+        },
+        {
+          "expenses_base_minor": 329393,
+          "income_base_minor": 446900,
+          "month": "2025-09",
+          "net_base_minor": 117507
+        },
+        {
+          "expenses_base_minor": 311811,
+          "income_base_minor": 446900,
+          "month": "2025-10",
+          "net_base_minor": 135089
+        },
+        {
+          "expenses_base_minor": 260948,
+          "income_base_minor": 586156,
+          "month": "2025-11",
+          "net_base_minor": 325208
+        },
+        {
+          "expenses_base_minor": 399872,
+          "income_base_minor": 446900,
+          "month": "2025-12",
+          "net_base_minor": 47028
+        },
+        {
+          "expenses_base_minor": 266807,
+          "income_base_minor": 446900,
+          "month": "2026-01",
+          "net_base_minor": 180093
+        },
+        {
+          "expenses_base_minor": 265050,
+          "income_base_minor": 462450,
+          "month": "2026-02",
+          "net_base_minor": 197400
+        },
+        {
+          "expenses_base_minor": 288540,
+          "income_base_minor": 446900,
+          "month": "2026-03",
+          "net_base_minor": 158360
+        },
+        {
+          "expenses_base_minor": 249058,
+          "income_base_minor": 446900,
+          "month": "2026-04",
+          "net_base_minor": 197842
+        },
+        {
+          "expenses_base_minor": 280057,
+          "income_base_minor": 452602,
+          "month": "2026-05",
+          "net_base_minor": 172545
+        },
+        {
+          "expenses_base_minor": 345841,
+          "income_base_minor": 446900,
+          "month": "2026-06",
+          "net_base_minor": 101059
+        },
+        {
+          "expenses_base_minor": 265105,
+          "income_base_minor": 446900,
+          "month": "2026-07",
+          "net_base_minor": 181795
+        },
+        {
+          "expenses_base_minor": 263727,
+          "income_base_minor": 452604,
+          "month": "2026-08",
+          "net_base_minor": 188877
+        },
+        {
+          "expenses_base_minor": 300219,
+          "income_base_minor": 446900,
+          "month": "2026-09",
+          "net_base_minor": 146681
+        },
+        {
+          "expenses_base_minor": 266890,
+          "income_base_minor": 446900,
+          "month": "2026-10",
+          "net_base_minor": 180010
+        },
+        {
+          "expenses_base_minor": 238204,
+          "income_base_minor": 452603,
+          "month": "2026-11",
+          "net_base_minor": 214399
+        }
+      ],
+      "split": "dev"
+    },
+    "P08": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2024-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 361375,
+          "income_base_minor": 470556,
+          "month": "2024-12",
+          "net_base_minor": 109181
+        },
+        {
+          "expenses_base_minor": 262112,
+          "income_base_minor": 391220,
+          "month": "2025-01",
+          "net_base_minor": 129108
+        },
+        {
+          "expenses_base_minor": 231340,
+          "income_base_minor": 397937,
+          "month": "2025-02",
+          "net_base_minor": 166597
+        },
+        {
+          "expenses_base_minor": 279907,
+          "income_base_minor": 391220,
+          "month": "2025-03",
+          "net_base_minor": 111313
+        },
+        {
+          "expenses_base_minor": 242780,
+          "income_base_minor": 391220,
+          "month": "2025-04",
+          "net_base_minor": 148440
+        },
+        {
+          "expenses_base_minor": 521673,
+          "income_base_minor": 407381,
+          "month": "2025-05",
+          "net_base_minor": -114292
+        },
+        {
+          "expenses_base_minor": 279759,
+          "income_base_minor": 391220,
+          "month": "2025-06",
+          "net_base_minor": 111461
+        },
+        {
+          "expenses_base_minor": 235834,
+          "income_base_minor": 391220,
+          "month": "2025-07",
+          "net_base_minor": 155386
+        },
+        {
+          "expenses_base_minor": 278341,
+          "income_base_minor": 397937,
+          "month": "2025-08",
+          "net_base_minor": 119596
+        },
+        {
+          "expenses_base_minor": 311813,
+          "income_base_minor": 391220,
+          "month": "2025-09",
+          "net_base_minor": 79407
+        },
+        {
+          "expenses_base_minor": 265289,
+          "income_base_minor": 391220,
+          "month": "2025-10",
+          "net_base_minor": 125931
+        },
+        {
+          "expenses_base_minor": 207754,
+          "income_base_minor": 520267,
+          "month": "2025-11",
+          "net_base_minor": 312513
+        },
+        {
+          "expenses_base_minor": 285328,
+          "income_base_minor": 471608,
+          "month": "2025-12",
+          "net_base_minor": 186280
+        },
+        {
+          "expenses_base_minor": 256396,
+          "income_base_minor": 391220,
+          "month": "2026-01",
+          "net_base_minor": 134824
+        },
+        {
+          "expenses_base_minor": 259372,
+          "income_base_minor": 397937,
+          "month": "2026-02",
+          "net_base_minor": 138565
+        },
+        {
+          "expenses_base_minor": 335826,
+          "income_base_minor": 531930,
+          "month": "2026-03",
+          "net_base_minor": 196104
+        },
+        {
+          "expenses_base_minor": 255946,
+          "income_base_minor": 391220,
+          "month": "2026-04",
+          "net_base_minor": 135274
+        },
+        {
+          "expenses_base_minor": 631103,
+          "income_base_minor": 397937,
+          "month": "2026-05",
+          "net_base_minor": -233166
+        },
+        {
+          "expenses_base_minor": 291688,
+          "income_base_minor": 391220,
+          "month": "2026-06",
+          "net_base_minor": 99532
+        },
+        {
+          "expenses_base_minor": 268914,
+          "income_base_minor": 548175,
+          "month": "2026-07",
+          "net_base_minor": 279261
+        },
+        {
+          "expenses_base_minor": 273809,
+          "income_base_minor": 397937,
+          "month": "2026-08",
+          "net_base_minor": 124128
+        },
+        {
+          "expenses_base_minor": 289040,
+          "income_base_minor": 403128,
+          "month": "2026-09",
+          "net_base_minor": 114088
+        },
+        {
+          "expenses_base_minor": 249280,
+          "income_base_minor": 391220,
+          "month": "2026-10",
+          "net_base_minor": 141940
+        },
+        {
+          "expenses_base_minor": 270878,
+          "income_base_minor": 397937,
+          "month": "2026-11",
+          "net_base_minor": 127059
+        }
+      ],
+      "split": "dev"
+    },
+    "P09": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 284377,
+          "income_base_minor": 479703,
+          "month": "2023-12",
+          "net_base_minor": 195326
+        },
+        {
+          "expenses_base_minor": 297374,
+          "income_base_minor": 476900,
+          "month": "2024-01",
+          "net_base_minor": 179526
+        },
+        {
+          "expenses_base_minor": 284761,
+          "income_base_minor": 485403,
+          "month": "2024-02",
+          "net_base_minor": 200642
+        },
+        {
+          "expenses_base_minor": 309062,
+          "income_base_minor": 546196,
+          "month": "2024-03",
+          "net_base_minor": 237134
+        },
+        {
+          "expenses_base_minor": 268902,
+          "income_base_minor": 476900,
+          "month": "2024-04",
+          "net_base_minor": 207998
+        },
+        {
+          "expenses_base_minor": 694670,
+          "income_base_minor": 581258,
+          "month": "2024-05",
+          "net_base_minor": -113412
+        },
+        {
+          "expenses_base_minor": 281929,
+          "income_base_minor": 481831,
+          "month": "2024-06",
+          "net_base_minor": 199902
+        },
+        {
+          "expenses_base_minor": 271010,
+          "income_base_minor": 476900,
+          "month": "2024-07",
+          "net_base_minor": 205890
+        },
+        {
+          "expenses_base_minor": 225824,
+          "income_base_minor": 485403,
+          "month": "2024-08",
+          "net_base_minor": 259579
+        },
+        {
+          "expenses_base_minor": 352780,
+          "income_base_minor": 476900,
+          "month": "2024-09",
+          "net_base_minor": 124120
+        },
+        {
+          "expenses_base_minor": 211642,
+          "income_base_minor": 476900,
+          "month": "2024-10",
+          "net_base_minor": 265258
+        },
+        {
+          "expenses_base_minor": 219778,
+          "income_base_minor": 485403,
+          "month": "2024-11",
+          "net_base_minor": 265625
+        },
+        {
+          "expenses_base_minor": 294322,
+          "income_base_minor": 476900,
+          "month": "2024-12",
+          "net_base_minor": 182578
+        },
+        {
+          "expenses_base_minor": 288684,
+          "income_base_minor": 476900,
+          "month": "2025-01",
+          "net_base_minor": 188216
+        },
+        {
+          "expenses_base_minor": 287467,
+          "income_base_minor": 485403,
+          "month": "2025-02",
+          "net_base_minor": 197936
+        },
+        {
+          "expenses_base_minor": 300110,
+          "income_base_minor": 479884,
+          "month": "2025-03",
+          "net_base_minor": 179774
+        },
+        {
+          "expenses_base_minor": 213654,
+          "income_base_minor": 529212,
+          "month": "2025-04",
+          "net_base_minor": 315558
+        },
+        {
+          "expenses_base_minor": 689260,
+          "income_base_minor": 485403,
+          "month": "2025-05",
+          "net_base_minor": -203857
+        },
+        {
+          "expenses_base_minor": 289515,
+          "income_base_minor": 476900,
+          "month": "2025-06",
+          "net_base_minor": 187385
+        },
+        {
+          "expenses_base_minor": 316433,
+          "income_base_minor": 580884,
+          "month": "2025-07",
+          "net_base_minor": 264451
+        },
+        {
+          "expenses_base_minor": 267132,
+          "income_base_minor": 485403,
+          "month": "2025-08",
+          "net_base_minor": 218271
+        },
+        {
+          "expenses_base_minor": 300126,
+          "income_base_minor": 476900,
+          "month": "2025-09",
+          "net_base_minor": 176774
+        },
+        {
+          "expenses_base_minor": 242726,
+          "income_base_minor": 486408,
+          "month": "2025-10",
+          "net_base_minor": 243682
+        },
+        {
+          "expenses_base_minor": 219368,
+          "income_base_minor": 485403,
+          "month": "2025-11",
+          "net_base_minor": 266035
+        },
+        {
+          "expenses_base_minor": 326557,
+          "income_base_minor": 476900,
+          "month": "2025-12",
+          "net_base_minor": 150343
+        },
+        {
+          "expenses_base_minor": 244346,
+          "income_base_minor": 476900,
+          "month": "2026-01",
+          "net_base_minor": 232554
+        },
+        {
+          "expenses_base_minor": 305832,
+          "income_base_minor": 612759,
+          "month": "2026-02",
+          "net_base_minor": 306927
+        },
+        {
+          "expenses_base_minor": 311197,
+          "income_base_minor": 476900,
+          "month": "2026-03",
+          "net_base_minor": 165703
+        },
+        {
+          "expenses_base_minor": 226545,
+          "income_base_minor": 574186,
+          "month": "2026-04",
+          "net_base_minor": 347641
+        },
+        {
+          "expenses_base_minor": 215207,
+          "income_base_minor": 609396,
+          "month": "2026-05",
+          "net_base_minor": 394189
+        },
+        {
+          "expenses_base_minor": 326997,
+          "income_base_minor": 476900,
+          "month": "2026-06",
+          "net_base_minor": 149903
+        },
+        {
+          "expenses_base_minor": 248867,
+          "income_base_minor": 476900,
+          "month": "2026-07",
+          "net_base_minor": 228033
+        },
+        {
+          "expenses_base_minor": 288255,
+          "income_base_minor": 485403,
+          "month": "2026-08",
+          "net_base_minor": 197148
+        },
+        {
+          "expenses_base_minor": 303087,
+          "income_base_minor": 476900,
+          "month": "2026-09",
+          "net_base_minor": 173813
+        },
+        {
+          "expenses_base_minor": 316018,
+          "income_base_minor": 486953,
+          "month": "2026-10",
+          "net_base_minor": 170935
+        },
+        {
+          "expenses_base_minor": 246317,
+          "income_base_minor": 485403,
+          "month": "2026-11",
+          "net_base_minor": 239086
+        }
+      ],
+      "split": "test"
+    },
+    "P10": {
+      "history_end_month": "2026-11",
+      "history_start_month": "2023-12",
+      "holdout_origins": [
+        {
+          "origin_month": "2026-06",
+          "target_months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "train_through": "2026-06"
+        },
+        {
+          "origin_month": "2026-07",
+          "target_months": [
+            "2026-08",
+            "2026-09",
+            "2026-10"
+          ],
+          "train_through": "2026-07"
+        },
+        {
+          "origin_month": "2026-08",
+          "target_months": [
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "train_through": "2026-08"
+        }
+      ],
+      "monthly": [
+        {
+          "expenses_base_minor": 302341,
+          "income_base_minor": 584444,
+          "month": "2023-12",
+          "net_base_minor": 282103
+        },
+        {
+          "expenses_base_minor": 236572,
+          "income_base_minor": 451900,
+          "month": "2024-01",
+          "net_base_minor": 215328
+        },
+        {
+          "expenses_base_minor": 256862,
+          "income_base_minor": 455326,
+          "month": "2024-02",
+          "net_base_minor": 198464
+        },
+        {
+          "expenses_base_minor": 288781,
+          "income_base_minor": 451900,
+          "month": "2024-03",
+          "net_base_minor": 163119
+        },
+        {
+          "expenses_base_minor": 249387,
+          "income_base_minor": 451900,
+          "month": "2024-04",
+          "net_base_minor": 202513
+        },
+        {
+          "expenses_base_minor": 550254,
+          "income_base_minor": 455322,
+          "month": "2024-05",
+          "net_base_minor": -94932
+        },
+        {
+          "expenses_base_minor": 336935,
+          "income_base_minor": 451900,
+          "month": "2024-06",
+          "net_base_minor": 114965
+        },
+        {
+          "expenses_base_minor": 260172,
+          "income_base_minor": 579343,
+          "month": "2024-07",
+          "net_base_minor": 319171
+        },
+        {
+          "expenses_base_minor": 259433,
+          "income_base_minor": 461975,
+          "month": "2024-08",
+          "net_base_minor": 202542
+        },
+        {
+          "expenses_base_minor": 306671,
+          "income_base_minor": 451900,
+          "month": "2024-09",
+          "net_base_minor": 145229
+        },
+        {
+          "expenses_base_minor": 247114,
+          "income_base_minor": 451900,
+          "month": "2024-10",
+          "net_base_minor": 204786
+        },
+        {
+          "expenses_base_minor": 219134,
+          "income_base_minor": 463703,
+          "month": "2024-11",
+          "net_base_minor": 244569
+        },
+        {
+          "expenses_base_minor": 272769,
+          "income_base_minor": 455439,
+          "month": "2024-12",
+          "net_base_minor": 182670
+        },
+        {
+          "expenses_base_minor": 181495,
+          "income_base_minor": 451900,
+          "month": "2025-01",
+          "net_base_minor": 270405
+        },
+        {
+          "expenses_base_minor": 270738,
+          "income_base_minor": 455324,
+          "month": "2025-02",
+          "net_base_minor": 184586
+        },
+        {
+          "expenses_base_minor": 270964,
+          "income_base_minor": 451900,
+          "month": "2025-03",
+          "net_base_minor": 180936
+        },
+        {
+          "expenses_base_minor": 258599,
+          "income_base_minor": 451900,
+          "month": "2025-04",
+          "net_base_minor": 193301
+        },
+        {
+          "expenses_base_minor": 678244,
+          "income_base_minor": 455329,
+          "month": "2025-05",
+          "net_base_minor": -222915
+        },
+        {
+          "expenses_base_minor": 293436,
+          "income_base_minor": 558611,
+          "month": "2025-06",
+          "net_base_minor": 265175
+        },
+        {
+          "expenses_base_minor": 274249,
+          "income_base_minor": 562085,
+          "month": "2025-07",
+          "net_base_minor": 287836
+        },
+        {
+          "expenses_base_minor": 222783,
+          "income_base_minor": 461780,
+          "month": "2025-08",
+          "net_base_minor": 238997
+        },
+        {
+          "expenses_base_minor": 270275,
+          "income_base_minor": 564366,
+          "month": "2025-09",
+          "net_base_minor": 294091
+        },
+        {
+          "expenses_base_minor": 275784,
+          "income_base_minor": 451900,
+          "month": "2025-10",
+          "net_base_minor": 176116
+        },
+        {
+          "expenses_base_minor": 216871,
+          "income_base_minor": 455322,
+          "month": "2025-11",
+          "net_base_minor": 238451
+        },
+        {
+          "expenses_base_minor": 313693,
+          "income_base_minor": 451900,
+          "month": "2025-12",
+          "net_base_minor": 138207
+        },
+        {
+          "expenses_base_minor": 270846,
+          "income_base_minor": 585804,
+          "month": "2026-01",
+          "net_base_minor": 314958
+        },
+        {
+          "expenses_base_minor": 250234,
+          "income_base_minor": 455324,
+          "month": "2026-02",
+          "net_base_minor": 205090
+        },
+        {
+          "expenses_base_minor": 290423,
+          "income_base_minor": 557694,
+          "month": "2026-03",
+          "net_base_minor": 267271
+        },
+        {
+          "expenses_base_minor": 193916,
+          "income_base_minor": 451900,
+          "month": "2026-04",
+          "net_base_minor": 257984
+        },
+        {
+          "expenses_base_minor": 232078,
+          "income_base_minor": 584254,
+          "month": "2026-05",
+          "net_base_minor": 352176
+        },
+        {
+          "expenses_base_minor": 323055,
+          "income_base_minor": 589794,
+          "month": "2026-06",
+          "net_base_minor": 266739
+        },
+        {
+          "expenses_base_minor": 198118,
+          "income_base_minor": 451900,
+          "month": "2026-07",
+          "net_base_minor": 253782
+        },
+        {
+          "expenses_base_minor": 264496,
+          "income_base_minor": 496066,
+          "month": "2026-08",
+          "net_base_minor": 231570
+        },
+        {
+          "expenses_base_minor": 299416,
+          "income_base_minor": 592126,
+          "month": "2026-09",
+          "net_base_minor": 292710
+        },
+        {
+          "expenses_base_minor": 251891,
+          "income_base_minor": 456434,
+          "month": "2026-10",
+          "net_base_minor": 204543
+        },
+        {
+          "expenses_base_minor": 271519,
+          "income_base_minor": 455317,
+          "month": "2026-11",
+          "net_base_minor": 183798
+        }
+      ],
+      "split": "test"
+    }
+  },
+  "schema_version": "1.0"
+}

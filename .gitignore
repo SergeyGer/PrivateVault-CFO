@@ -7,3 +7,43 @@ data/raw_statements/*
 data/masked_docs/*
 !data/masked_docs/.gitkeep
 .DS_Store
+
+# local runtime data and secrets
+data/*.db
+data/*.db-*
+data/uploads/
+data/derived/
+data/captures/
+data/audit_checkpoints/
+data/token_vault*
+data/inbox/
+.env.local
+.env.*.local
+
+# Python / tooling
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+junit*.xml
+*.log
+
+# Frontend
+apps/web/node_modules/
+apps/web/dist/
+apps/web/.vite/
+apps/web/test-results/
+apps/web/playwright-report/
+
+# OS / editors
+.idea/
+.vscode/
+*.swp
+
+# Node test tooling
+node_modules/
+tests/e2e/playwright-report/
+tests/e2e/test-results/

@@ -1,23 +1,87 @@
+# PrivateVault CFO - local-first Compose stack (default: local profile).
+#
+# Profile variants (see docs/deployment.md):
+#   local  : docker compose up -d --build
+#   hybrid : docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build
+#   demo   : docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+#   test   : docker compose -f docker-compose.yml -f docker-compose.test.yml up -d
+#
+# Network trust boundary:
+#   * pvcfo-net is an internal bridge: api/masking-api/privacy-gateway/n8n/
+#     qdrant/postgres have no route to the internet and no host port.
+#   * port-relay publishes UI/API ports on 127.0.0.1; it joins pvcfo-net and
+#     pvcfo-edge, a NAT-less (no masquerading) bridge, so it has no internet.
+#   * egress-net is non-internal and is attached ONLY to egress-proxy (which is
+#     enabled by the hybrid/test overrides). The gateway reaches the proxy over
+#     pvcfo-net; the proxy's hostname allowlist is the destination control.
+#
+# Secrets are read from .env (never baked into images). Deployment values that
+# are not secrets (ports, profile/prefix overrides) are documented in
+# docs/deployment.md and .env.example.
+
+x-common-env: &common-env
+  PVC_FO_PROFILE: ${PVC_FO_PROFILE:-local}
+  PVC_FO_MODE: ${PVC_FO_MODE:-local_only}
+  PVC_FO_HYBRID_ENABLED: ${PVC_FO_HYBRID_ENABLED:-false}
+  PVC_FO_DEMO_MODE: ${PVC_FO_DEMO_MODE:-false}
+  PVC_FO_AS_OF_DATE: ${PVC_FO_AS_OF_DATE:-}
+  PVC_FO_BASE_CURRENCY: ${PVC_FO_BASE_CURRENCY:-EUR}
+  PVC_FO_RISK_PROFILE: ${PVC_FO_RISK_PROFILE:-conservative}
+  PVC_FO_LOG_LEVEL: ${PVC_FO_LOG_LEVEL:-INFO}
+  PVC_FO_DATA_DIR: /app/data
+  PVC_FO_CLOUD_PROVIDER: ${PVC_FO_CLOUD_PROVIDER:-mock}
+  PVC_FO_CLOUD_BASE_URL: ${PVC_FO_CLOUD_BASE_URL:-https://api.deepseek.com}
+  PVC_FO_CLOUD_MODEL: ${PVC_FO_CLOUD_MODEL:-deepseek-chat}
+  PVC_FO_LIVE_CLOUD_ENABLED: ${PVC_FO_LIVE_CLOUD_ENABLED:-false}
+  PVC_FO_EMBEDDING_PROVIDER: ${PVC_FO_EMBEDDING_PROVIDER:-hashing}
+  PVC_FO_EMBEDDING_DIM: ${PVC_FO_EMBEDDING_DIM:-384}
+  PVC_FO_LOCAL_LLM_PROVIDER: ${PVC_FO_LOCAL_LLM_PROVIDER:-none}
+  PVC_FO_LOCAL_LLM_BASE_URL: ${PVC_FO_LOCAL_LLM_BASE_URL:-http://127.0.0.1:11434}
+  PVC_FO_MARKET_PROVIDER: ${PVC_FO_MARKET_PROVIDER:-fixture}
+
 services:
   n8n:
-    image: n8nio/n8n:latest
-    container_name: pvcfo-n8n
+    image: n8nio/n8n:3.7.4
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-n8n
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:5678:5678"
+    user: "node"
     environment:
-      - N8N_HOST=${N8N_HOST}
-      - N8N_PORT=5678
-      - N8N_PROTOCOL=http
-      - N8N_BASIC_AUTH_ACTIVE=${N8N_BASIC_AUTH_ACTIVE}
-      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER}
-      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
-      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
-      - GENERIC_TIMEZONE=Europe/Berlin
+      N8N_HOST: ${N8N_HOST:-127.0.0.1}
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_BASIC_AUTH_ACTIVE: ${N8N_BASIC_AUTH_ACTIVE:-false}
+      N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:-admin}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:-}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env}
+      GENERIC_TIMEZONE: Europe/Berlin
+      # Workflow API target + service token (consumed via $env in workflows).
+      PVC_FO_API_URL: http://api:8000
+      PVC_FO_SERVICE_TOKEN: ${PVC_FO_API_TOKEN:?set PVC_FO_API_TOKEN in .env}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      # Never persist execution payloads; prune execution metadata after 1 hour.
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "1"
+      EXECUTIONS_DATA_PRUNE_MAX_COUNT: "200"
+      EXECUTIONS_TIMEOUT: "360"
+      EXECUTIONS_TIMEOUT_MAX: "420"
+      # No n8n telemetry/version checks/templates (the container has no egress).
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_LOG_LEVEL: ${N8N_LOG_LEVEL:-info}
     volumes:
       - n8n_data:/home/node/.n8n
-      - ./workflows:/workflows
-      - ./data:/data
+      - ./workflows:/workflows:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
     deploy:
       resources:
         limits:
@@ -27,15 +91,22 @@ services:
       - pvcfo-net
 
   qdrant:
-    image: qdrant/qdrant:latest
-    container_name: pvcfo-qdrant
+    image: qdrant/qdrant:v1.21.0
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-qdrant
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:6333:6333"
     environment:
-      - QDRANT__SERVICE__API_KEY=${QDRANT_API_KEY}
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in .env}
+      QDRANT__TELEMETRY_DISABLED: "true"
     volumes:
       - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/6333'"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
     deploy:
       resources:
         limits:
@@ -44,10 +115,282 @@ services:
     networks:
       - pvcfo-net
 
+  postgres:
+    image: postgres:16-alpine
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pvcfo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-pvcfo}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-databases.sh:/docker-entrypoint-initdb.d/10-init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    networks:
+      - pvcfo-net
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: pvcfo-api:local
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      masking-api:
+        condition: service_healthy
+      privacy-gateway:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      PVC_FO_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pvcfo}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-pvcfo}
+      PVC_FO_QDRANT_URL: http://qdrant:6333
+      PVC_FO_QDRANT_API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in .env}
+      PVC_FO_QDRANT_COLLECTION: ${PVC_FO_QDRANT_COLLECTION:-pvcfo_chunks_v1}
+      PVC_FO_MASKING_URL: http://masking-api:8001
+      PVC_FO_GATEWAY_URL: http://privacy-gateway:8002
+      PVC_FO_UI_USERNAME: ${PVC_FO_UI_USERNAME:-admin}
+      PVC_FO_UI_PASSWORD: ${PVC_FO_UI_PASSWORD:?set PVC_FO_UI_PASSWORD in .env}
+      PVC_FO_SESSION_SECRET: ${PVC_FO_SESSION_SECRET:?set PVC_FO_SESSION_SECRET in .env}
+      PVC_FO_COOKIE_SECURE: ${PVC_FO_COOKIE_SECURE:-false}
+      PVC_FO_API_TOKEN: ${PVC_FO_API_TOKEN:?set PVC_FO_API_TOKEN in .env}
+      PVC_FO_CONSENT_SECRET: ${PVC_FO_CONSENT_SECRET:?set PVC_FO_CONSENT_SECRET in .env}
+      PVC_FO_GATEWAY_SERVICE_TOKEN: ${PVC_FO_GATEWAY_SERVICE_TOKEN:?set PVC_FO_GATEWAY_SERVICE_TOKEN in .env}
+      PVC_FO_MASKING_SALT: ${MASKING_SALT:?set MASKING_SALT in .env}
+      PVC_FO_DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      PVC_FO_WORKER_ENABLED: ${PVC_FO_WORKER_ENABLED:-true}
+      PVC_FO_WORKER_POLL_SECONDS: ${PVC_FO_WORKER_POLL_SECONDS:-1.0}
+      PVC_FO_IMPORT_AUTO_COMMIT: ${PVC_FO_IMPORT_AUTO_COMMIT:-true}
+      PVC_FO_IMPORT_MAX_MB: ${PVC_FO_IMPORT_MAX_MB:-20}
+      PVC_FO_IMPORT_MAX_PAGES: ${PVC_FO_IMPORT_MAX_PAGES:-100}
+      PVC_FO_REVIEW_CONFIDENCE_THRESHOLD: ${PVC_FO_REVIEW_CONFIDENCE_THRESHOLD:-0.85}
+      PVC_FO_OCR_ENABLED: ${PVC_FO_OCR_ENABLED:-true}
+      PVC_FO_OCR_LANGUAGE: ${PVC_FO_OCR_LANGUAGE:-eng+deu}
+      PVC_FO_SESSION_TTL_MINUTES: ${PVC_FO_SESSION_TTL_MINUTES:-480}
+      PVC_FO_CONSENT_TTL_SECONDS: ${PVC_FO_CONSENT_TTL_SECONDS:-600}
+      PVC_FO_REQUEST_MAX_BYTES: ${PVC_FO_REQUEST_MAX_BYTES:-65536}
+      PVC_FO_RATE_LIMIT_PER_MINUTE: ${PVC_FO_RATE_LIMIT_PER_MINUTE:-240}
+      PVC_FO_DEMO_RATE_LIMIT_PER_MINUTE: ${PVC_FO_DEMO_RATE_LIMIT_PER_MINUTE:-40}
+      PVC_FO_BENCHMARK_DIR: /app/data/benchmarks/results
+      PVC_FO_EVIDENCE_DIR: /app/data/evidence
+      PVC_FO_WEB_DIST_DIR: /app/apps/web/dist
+      PVC_FO_LOCAL_LLM_MODEL: ${PVC_FO_LOCAL_LLM_MODEL:-qwen2.5:1.5b-instruct}
+      PVC_FO_LOCAL_LLM_TIMEOUT_SECONDS: ${PVC_FO_LOCAL_LLM_TIMEOUT_SECONDS:-20.0}
+      PVC_FO_MARKET_SOURCE_URL: ${PVC_FO_MARKET_SOURCE_URL:-https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml}
+      PVC_FO_MARKET_STALE_HOURS: ${PVC_FO_MARKET_STALE_HOURS:-72}
+    volumes:
+      - api_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.5"
+    networks:
+      - pvcfo-net
+
+  masking-api:
+    build:
+      context: .
+      dockerfile: services/masking-api/Dockerfile
+    image: pvcfo-masking-api:local
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-masking-api
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PVC_FO_MASKING_HOST: 0.0.0.0
+      PVC_FO_MASKING_PORT: "8001"
+      PVC_FO_API_TOKEN: ${PVC_FO_API_TOKEN:?set PVC_FO_API_TOKEN in .env}
+      PVC_FO_MASKING_SALT: ${MASKING_SALT:?set MASKING_SALT in .env}
+      PVC_FO_ENCRYPTION_KEY: ${PVC_FO_ENCRYPTION_KEY:-}
+      PVC_FO_OCR_ENABLED: ${PVC_FO_OCR_ENABLED:-true}
+      PVC_FO_OCR_LANGUAGE: ${PVC_FO_OCR_LANGUAGE:-eng+deu}
+      PVC_FO_TOKEN_MAP_TTL_MINUTES: ${PVC_FO_TOKEN_MAP_TTL_MINUTES:-15}
+      PVC_FO_IMPORT_MAX_MB: ${PVC_FO_IMPORT_MAX_MB:-20}
+      PVC_FO_IMPORT_MAX_PAGES: ${PVC_FO_IMPORT_MAX_PAGES:-100}
+    volumes:
+      - masking_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
+    networks:
+      - pvcfo-net
+
+  privacy-gateway:
+    build:
+      context: .
+      dockerfile: services/privacy-gateway/Dockerfile
+    image: pvcfo-privacy-gateway:local
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-privacy-gateway
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      PVC_FO_GATEWAY_HOST: 0.0.0.0
+      PVC_FO_GATEWAY_PORT: "8002"
+      PVC_FO_GATEWAY_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pvcfo}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/pvcfo_gateway
+      PVC_FO_GATEWAY_SERVICE_TOKEN: ${PVC_FO_GATEWAY_SERVICE_TOKEN:?set PVC_FO_GATEWAY_SERVICE_TOKEN in .env}
+      PVC_FO_CONSENT_SECRET: ${PVC_FO_CONSENT_SECRET:?set PVC_FO_CONSENT_SECRET in .env}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      PVC_FO_CAPTURE_DIR: /app/data/captures
+      PVC_FO_CAPTURE_TTL_HOURS: ${PVC_FO_CAPTURE_TTL_HOURS:-24}
+      PVC_FO_MOCK_PROVIDER_MODE: ${PVC_FO_MOCK_PROVIDER_MODE:-valid}
+      PVC_FO_MOCK_PROVIDER_CAPTURE: ${PVC_FO_MOCK_PROVIDER_CAPTURE:-true}
+      PVC_FO_CLOUD_TIMEOUT_SECONDS: ${PVC_FO_CLOUD_TIMEOUT_SECONDS:-30.0}
+      PVC_FO_CLOUD_MAX_RETRIES: ${PVC_FO_CLOUD_MAX_RETRIES:-1}
+      PVC_FO_CLOUD_BACKOFF_SECONDS: ${PVC_FO_CLOUD_BACKOFF_SECONDS:-0.5}
+      PVC_FO_CIRCUIT_BREAKER_FAILURES: ${PVC_FO_CIRCUIT_BREAKER_FAILURES:-3}
+      PVC_FO_CIRCUIT_BREAKER_RESET_SECONDS: ${PVC_FO_CIRCUIT_BREAKER_RESET_SECONDS:-60.0}
+      PVC_FO_DISCLOSURE_BUDGET_MAX: ${PVC_FO_DISCLOSURE_BUDGET_MAX:-5}
+      PVC_FO_DISCLOSURE_WINDOW_HOURS: ${PVC_FO_DISCLOSURE_WINDOW_HOURS:-24}
+      PVC_FO_DISCLOSURE_MAX_REQUESTS: ${PVC_FO_DISCLOSURE_MAX_REQUESTS:-30}
+      PVC_FO_DTO_MAX_BYTES: ${PVC_FO_DTO_MAX_BYTES:-4096}
+      PVC_FO_REQUEST_TTL_SECONDS: ${PVC_FO_REQUEST_TTL_SECONDS:-300}
+      PVC_FO_REQUEST_MAX_BYTES: ${PVC_FO_REQUEST_MAX_BYTES:-65536}
+      PVC_FO_EGRESS_PROXY_URL: ${PVC_FO_EGRESS_PROXY_URL:-}
+      PVC_FO_PROVIDER_HTTP_PROXY: ${PVC_FO_PROVIDER_HTTP_PROXY:-}
+    volumes:
+      - gateway_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    networks:
+      - pvcfo-net
+
+  # Host-published UI/API ports (bound to 127.0.0.1 only).  Docker cannot
+  # publish ports from an internal-only network, so this tiny stdlib relay
+  # joins pvcfo-net (internal, reaches the services) and pvcfo-edge (NAT-less,
+  # no internet).  Backend containers therefore keep no direct internet route
+  # and no host port.  See docs/deployment.md.
+  port-relay:
+    build:
+      context: .
+      dockerfile: infra/port-relay/Dockerfile
+    image: pvcfo-port-relay:local
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-port-relay
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PVC_FO_API_PUBLISH_PORT:-8000}:8000"
+      - "127.0.0.1:${PVC_FO_MASKING_PUBLISH_PORT:-8001}:8001"
+      - "127.0.0.1:${PVC_FO_GATEWAY_PUBLISH_PORT:-8002}:8002"
+      - "127.0.0.1:${PVC_FO_N8N_PUBLISH_PORT:-5678}:5678"
+      - "127.0.0.1:${PVC_FO_QDRANT_PUBLISH_PORT:-6333}:6333"
+    environment:
+      PVC_FO_PORT_RELAY_BIND: 0.0.0.0
+      PVC_FO_PORT_RELAY_STATUS_PORT: "9900"
+      PVC_FO_PORT_RELAY_MAP: ${PVC_FO_PORT_RELAY_MAP:-8000=api:8000,8001=masking-api:8001,8002=privacy-gateway:8002,5678=n8n:5678,6333=qdrant:6333,8080=capture-sink:8080}
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+          cpus: "0.25"
+    networks:
+      - pvcfo-net
+      - pvcfo-edge
+
+  # Only started with the hybrid/test overrides (or --profile hybrid/test).
+  # It is the sole container on the non-internal egress-net.
+  egress-proxy:
+    build:
+      context: .
+      dockerfile: infra/egress-proxy/Dockerfile
+    image: pvcfo-egress-proxy:local
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-egress-proxy
+    profiles:
+      - hybrid
+      - test
+    restart: unless-stopped
+    environment:
+      PVC_FO_EGRESS_ALLOWLIST: ${PVC_FO_EGRESS_ALLOWLIST:-api.deepseek.com}
+      PVC_FO_EGRESS_BIND: 0.0.0.0
+      PVC_FO_EGRESS_PORT: "3128"
+      PVC_FO_EGRESS_LOG_LEVEL: ${PVC_FO_EGRESS_LOG_LEVEL:-INFO}
+    expose:
+      - "3128"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.5"
+    networks:
+      - pvcfo-net
+      - egress-net
+
 volumes:
   n8n_data:
   qdrant_data:
+  postgres_data:
+  api_data:
+  masking_data:
+  gateway_data:
 
 networks:
   pvcfo-net:
+    driver: bridge
+    internal: true
+  # Non-internal only so Docker can publish port-relay bindings.  IP
+  # masquerading is disabled: containers here get no NATed internet egress.
+  pvcfo-edge:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+  # The only network with real internet egress; attached only to egress-proxy.
+  egress-net:
     driver: bridge

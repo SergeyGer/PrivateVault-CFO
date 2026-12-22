@@ -1,0 +1,73 @@
+# Test profile override (mock provider + capture sink + egress proxy):
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d --build
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml down
+#
+# * Mock provider only (never live cloud), fixture market data, local-only mode.
+# * egress-proxy starts for allow/deny integration tests (profile cleared).
+# * capture-sink is a deterministic internal HTTP capture endpoint used by
+#   integration tests; it has no internet route (pvcfo-net is internal).
+# * The gateway's mock-provider capture files live in the gateway_data volume
+#   (/app/data/captures). Use a separate project name for isolated test data:
+#   `docker compose -p pvcfo-test -f docker-compose.yml -f docker-compose.test.yml ...`.
+
+services:
+  api:
+    environment:
+      PVC_FO_PROFILE: test
+      PVC_FO_DEMO_MODE: "false"
+      PVC_FO_MODE: local_only
+      PVC_FO_HYBRID_ENABLED: "false"
+      PVC_FO_LIVE_CLOUD_ENABLED: "false"
+      PVC_FO_CLOUD_PROVIDER: mock
+      PVC_FO_MARKET_PROVIDER: fixture
+      PVC_FO_IMPORT_AUTO_COMMIT: "false"
+      PVC_FO_MOCK_PROVIDER_MODE: valid
+      PVC_FO_MOCK_PROVIDER_CAPTURE: "true"
+
+  privacy-gateway:
+    environment:
+      PVC_FO_PROFILE: test
+      PVC_FO_LIVE_CLOUD_ENABLED: "false"
+      PVC_FO_CLOUD_PROVIDER: mock
+      PVC_FO_MOCK_PROVIDER_MODE: valid
+      PVC_FO_MOCK_PROVIDER_CAPTURE: "true"
+
+  egress-proxy:
+    profiles: !reset []
+
+  # Capture-sink has no host port of its own; the relay publishes it on
+  # 127.0.0.1:${PVC_FO_CAPTURE_SINK_PUBLISH_PORT:-18080} in the test profile.
+  port-relay:
+    ports:
+      - "127.0.0.1:${PVC_FO_CAPTURE_SINK_PUBLISH_PORT:-18080}:8080"
+
+  capture-sink:
+    build:
+      context: .
+      dockerfile: infra/capture-sink/Dockerfile
+    image: pvcfo-capture-sink:local
+    container_name: ${PVC_FO_CONTAINER_PREFIX:-pvcfo}-capture-sink
+    restart: unless-stopped
+    environment:
+      PVC_FO_CAPTURE_SINK_BIND: 0.0.0.0
+      PVC_FO_CAPTURE_SINK_PORT: "8080"
+      PVC_FO_CAPTURE_SINK_DIR: /data/captures
+    volumes:
+      - capture_data:/data/captures
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.5"
+    networks:
+      - pvcfo-net
+
+volumes:
+  capture_data:

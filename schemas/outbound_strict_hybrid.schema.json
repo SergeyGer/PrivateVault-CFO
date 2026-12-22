@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privatevault.local/schemas/outbound_strict_hybrid.schema.json",
+  "title": "PrivateVault CFO outbound typed feature DTO (strict_hybrid)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "intent"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "intent": {
+      "enum": [
+        "spending_summary",
+        "recurring_payments",
+        "liquidity_forecast",
+        "goal_feasibility",
+        "fx_exposure",
+        "portfolio_scenario"
+      ]
+    },
+    "horizon_months": {
+      "enum": [
+        3,
+        6,
+        12,
+        24
+      ]
+    },
+    "liquidity_runway_band": {
+      "enum": [
+        "lt_1_month",
+        "1_to_3_months",
+        "3_to_6_months",
+        "6_to_12_months",
+        "gt_12_months",
+        "non_positive",
+        "unknown"
+      ]
+    },
+    "goal_share_band": {
+      "enum": [
+        "lt_10_pct",
+        "10_to_25_pct",
+        "25_to_40_pct",
+        "40_to_50_pct",
+        "50_to_75_pct",
+        "75_to_100_pct",
+        "gte_100_pct",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "net_savings_band": {
+      "enum": [
+        "negative",
+        "near_zero",
+        "positive_low",
+        "positive_medium",
+        "positive_high",
+        "unknown"
+      ]
+    },
+    "risk_profile": {
+      "enum": [
+        "conservative",
+        "balanced",
+        "growth"
+      ]
+    },
+    "scenario_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "BASE",
+          "INCOME_SHOCK",
+          "EXPENSE_SHOCK",
+          "PLANNED_PURCHASE",
+          "FX_SHOCK",
+          "ASSET_DRAWDOWN",
+          "RATE_CHANGE",
+          "STRESS"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "market_context": {
+      "$ref": "#/$defs/market_context"
+    },
+    "dominant_category": {
+      "enum": [
+        "groceries",
+        "dining",
+        "transport",
+        "housing",
+        "utilities",
+        "insurance",
+        "subscriptions",
+        "health",
+        "shopping",
+        "travel",
+        "education",
+        "fees",
+        "taxes",
+        "other",
+        "none"
+      ]
+    },
+    "spending_pace_band": {
+      "enum": [
+        "well_below",
+        "below",
+        "in_line",
+        "above",
+        "well_above",
+        "unknown"
+      ]
+    },
+    "recurring_share_band": {
+      "enum": [
+        "lt_10_pct",
+        "10_to_25_pct",
+        "25_to_40_pct",
+        "40_to_60_pct",
+        "60_plus_pct",
+        "unknown"
+      ]
+    },
+    "fx_exposure_band": {
+      "enum": [
+        "none",
+        "lt_10_pct",
+        "10_to_25_pct",
+        "25_to_50_pct",
+        "50_to_75_pct",
+        "gte_75_pct",
+        "unknown"
+      ]
+    },
+    "concentration_band": {
+      "enum": [
+        "lt_20_pct",
+        "20_to_40_pct",
+        "40_to_60_pct",
+        "60_to_80_pct",
+        "gte_80_pct",
+        "unknown"
+      ]
+    },
+    "allocation_bands": {
+      "$ref": "#/$defs/allocation_bands"
+    },
+    "debt_service_band": {
+      "enum": [
+        "none",
+        "lt_10_pct",
+        "10_to_20_pct",
+        "20_to_35_pct",
+        "35_to_50_pct",
+        "gte_50_pct",
+        "unknown"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "spending_summary"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {},
+          "intent": {},
+          "horizon_months": {},
+          "net_savings_band": {},
+          "dominant_category": {},
+          "spending_pace_band": {}
+        },
+        "required": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "net_savings_band",
+          "dominant_category",
+          "spending_pace_band"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "recurring_payments"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {},
+          "intent": {},
+          "horizon_months": {},
+          "net_savings_band": {},
+          "recurring_share_band": {},
+          "spending_pace_band": {}
+        },
+        "required": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "net_savings_band",
+          "recurring_share_band",
+          "spending_pace_band"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "liquidity_forecast"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {},
+          "intent": {},
+          "horizon_months": {},
+          "liquidity_runway_band": {},
+          "net_savings_band": {},
+          "scenario_ids": {},
+          "market_context": {}
+        },
+        "required": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "liquidity_runway_band",
+          "net_savings_band",
+          "scenario_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "goal_feasibility"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {},
+          "intent": {},
+          "horizon_months": {},
+          "liquidity_runway_band": {},
+          "goal_share_band": {},
+          "net_savings_band": {},
+          "risk_profile": {},
+          "scenario_ids": {},
+          "market_context": {}
+        },
+        "required": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "liquidity_runway_band",
+          "goal_share_band",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "fx_exposure"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {},
+          "intent": {},
+          "horizon_months": {},
+          "fx_exposure_band": {},
+          "market_context": {}
+        },
+        "required": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "fx_exposure_band"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "portfolio_scenario"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {},
+          "intent": {},
+          "horizon_months": {},
+          "risk_profile": {},
+          "concentration_band": {},
+          "liquidity_runway_band": {},
+          "scenario_ids": {},
+          "market_context": {}
+        },
+        "required": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "risk_profile",
+          "concentration_band",
+          "liquidity_runway_band",
+          "scenario_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "$defs": {
+    "market_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rate_regime"
+      ],
+      "properties": {
+        "rate_regime": {
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ]
+        }
+      }
+    },
+    "allocation_bands": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "cash": {
+          "enum": [
+            "none",
+            "lt_10_pct",
+            "10_to_25_pct",
+            "25_to_40_pct",
+            "40_to_60_pct",
+            "60_to_80_pct",
+            "gte_80_pct"
+          ]
+        },
+        "equity": {
+          "enum": [
+            "none",
+            "lt_10_pct",
+            "10_to_25_pct",
+            "25_to_40_pct",
+            "40_to_60_pct",
+            "60_to_80_pct",
+            "gte_80_pct"
+          ]
+        },
+        "bonds": {
+          "enum": [
+            "none",
+            "lt_10_pct",
+            "10_to_25_pct",
+            "25_to_40_pct",
+            "40_to_60_pct",
+            "60_to_80_pct",
+            "gte_80_pct"
+          ]
+        },
+        "other": {
+          "enum": [
+            "none",
+            "lt_10_pct",
+            "10_to_25_pct",
+            "25_to_40_pct",
+            "40_to_60_pct",
+            "60_to_80_pct",
+            "gte_80_pct"
+          ]
+        }
+      }
+    }
+  }
+}

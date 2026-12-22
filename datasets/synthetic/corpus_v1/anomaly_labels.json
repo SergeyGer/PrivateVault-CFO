@@ -1,0 +1,229 @@
+{
+  "as_of": "2026-12-22",
+  "base_currency": "EUR",
+  "corpus_version": "corpus_v1",
+  "labels": [
+    {
+      "account_key": "P01-eur-checking",
+      "amount_base_minor": 165000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P01",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P01-000141"
+    },
+    {
+      "account_key": "P01-eur-checking",
+      "amount_base_minor": 245000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P01",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P01-000445"
+    },
+    {
+      "account_key": "P02-eur-checking",
+      "amount_base_minor": 180000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P02",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P02-000144"
+    },
+    {
+      "account_key": "P02-eur-checking",
+      "amount_base_minor": 270000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P02",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P02-000438"
+    },
+    {
+      "account_key": "P03-eur-checking",
+      "amount_base_minor": 195000,
+      "booking_date": "2024-11-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P03",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P03-000136"
+    },
+    {
+      "account_key": "P03-eur-checking",
+      "amount_base_minor": 295000,
+      "booking_date": "2025-11-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P03",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P03-000443"
+    },
+    {
+      "account_key": "P04-eur-checking",
+      "amount_base_minor": 210000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P04",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P04-000152"
+    },
+    {
+      "account_key": "P04-eur-checking",
+      "amount_base_minor": 320000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P04",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P04-000476"
+    },
+    {
+      "account_key": "P05-eur-checking",
+      "amount_base_minor": 225000,
+      "booking_date": "2024-11-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P05",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P05-000137"
+    },
+    {
+      "account_key": "P05-eur-checking",
+      "amount_base_minor": 345000,
+      "booking_date": "2025-11-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P05",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P05-000435"
+    },
+    {
+      "account_key": "P06-eur-checking",
+      "amount_base_minor": 240000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P06",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P06-000145"
+    },
+    {
+      "account_key": "P06-eur-checking",
+      "amount_base_minor": 370000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P06",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P06-000411"
+    },
+    {
+      "account_key": "P07-eur-checking",
+      "amount_base_minor": 255000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P07",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P07-000156"
+    },
+    {
+      "account_key": "P07-eur-checking",
+      "amount_base_minor": 395000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P07",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P07-000462"
+    },
+    {
+      "account_key": "P08-eur-checking",
+      "amount_base_minor": 270000,
+      "booking_date": "2025-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P08",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P08-000140"
+    },
+    {
+      "account_key": "P08-eur-checking",
+      "amount_base_minor": 420000,
+      "booking_date": "2026-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P08",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P08-000431"
+    },
+    {
+      "account_key": "P09-eur-checking",
+      "amount_base_minor": 285000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P09",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P09-000157"
+    },
+    {
+      "account_key": "P09-eur-checking",
+      "amount_base_minor": 445000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P09",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P09-000476"
+    },
+    {
+      "account_key": "P10-eur-checking",
+      "amount_base_minor": 300000,
+      "booking_date": "2024-05-19",
+      "category": "shopping",
+      "counterparty": "Elektro Punkt",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P10",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P10-000149"
+    },
+    {
+      "account_key": "P10-eur-checking",
+      "amount_base_minor": 470000,
+      "booking_date": "2025-05-11",
+      "category": "travel",
+      "counterparty": "Fernweh Reisen",
+      "label": "synthetic_injected_anomaly",
+      "profile_id": "P10",
+      "reason": "large_amount_outlier",
+      "tx_key": "tx-P10-000455"
+    }
+  ],
+  "method": "Two large purchases per profile (shopping and travel) are injected as ground-truth outliers; anomaly=true on exactly these rows.",
+  "schema_version": "1.0"
+}

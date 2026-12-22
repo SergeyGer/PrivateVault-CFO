@@ -1,0 +1,562 @@
+{
+  "name": "PVC_Workflow_C_Advice",
+  "description": "PrivateVault CFO workflow C: POST /webhook/pvcfo/advice -> preview -> run. Local-only by default; hybrid only with a caller-supplied consent_token. Calls only $env.PVC_FO_API_URL.",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pvcfo/advice",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c9f7e9b8-a967-593e-a021-669aaf40b92a",
+      "name": "Advice Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "49fdb780-ce99-5b03-97d7-0071369ea08a"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { intent: $json.body?.intent ?? null, question: $json.body?.question ?? null, params: ($json.body?.params && typeof $json.body.params === 'object' && !Array.isArray($json.body.params)) ? $json.body.params : {}, mode: $json.body?.mode ?? 'local_only', mode_valid: ($json.body?.mode === undefined || $json.body?.mode === null || $json.body.mode === 'local_only' || $json.body.mode === 'strict_hybrid' || $json.body.mode === 'controlled_hybrid'), consent_token: ($json.body?.consent_token && typeof $json.body.consent_token === 'string') ? $json.body.consent_token : null } }}",
+        "options": {}
+      },
+      "id": "909b4097-1f61-511a-80fa-0483b8f4491f",
+      "name": "Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Defaults to mode=local_only. Unknown modes are rejected; hybrid modes need a consent_token."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8d53b137-bfae-5b84-a1e0-845586ffb77a",
+              "leftValue": "={{ typeof $json.intent === 'string' ? $json.intent : '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "d4a14a23-b82f-530e-a95c-f0fd4c845770",
+              "leftValue": "={{ String($json.mode_valid) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f4fb2387-9773-5edb-ada6-dd5ca2ee0d98",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "381ad2a1-3c2f-5b10-8596-561d2028f756",
+              "leftValue": "={{ ($json.mode === 'local_only' || !!$json.consent_token) ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ce956e59-5267-5212-9e11-87fb1d9aeefb",
+      "name": "Hybrid Consent Present?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PVC_FO_API_URL }}/v1/advice/preview",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.PVC_FO_SERVICE_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { intent: $json.intent, question: $json.question ?? undefined, params: $json.params, mode: $json.mode, grant_consent: false } }}"
+      },
+      "id": "8c9d50ca-f7b4-5579-a0d4-71ea696cd334",
+      "name": "Preview Advice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        -80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "notes": "Preview is always local/offline for local_only and never mints a new consent (grant_consent=false); hybrid runs rely solely on the caller-supplied preview token."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f07f9cca-adc5-5ea2-8673-bc9f22330e56",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "11ed25cf-e98f-5b6c-87c8-6e13e447c76a",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2bb101f-70af-5701-bc3c-d8b840ef2997",
+      "name": "Preview OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1100,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { intent: $('Normalize Input').item.json.intent, question: $('Normalize Input').item.json.question ?? undefined, params: $('Normalize Input').item.json.params, mode: ($('Normalize Input').item.json.mode !== 'local_only' && !$json.body?.local_only_required) ? $('Normalize Input').item.json.mode : 'local_only', consent_token: ($('Normalize Input').item.json.mode !== 'local_only' && !$json.body?.local_only_required) ? $('Normalize Input').item.json.consent_token : undefined } }}",
+        "options": {}
+      },
+      "id": "52390c83-cdf6-5bf9-8dfa-406e702877d1",
+      "name": "Build Run Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1320,
+        -80
+      ],
+      "notes": "Hybrid runs require the caller-supplied consent_token; policy vetoes downgrade to local_only. The preview_id is intentionally omitted: the API requires it to match the preview_id inside the caller's consent token claims, which belongs to the caller's own preview (not this workflow's)."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PVC_FO_API_URL }}/v1/advice/runs",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.PVC_FO_SERVICE_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $execution.id || 'pvcfo-advice' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "d821d556-3d2a-58b0-a0e1-426bbfc172d1",
+      "name": "Create Advice Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        -80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "notes": "Creates the run. Bounded built-in retries (3); idempotency key derived from the execution id."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f07f9cca-adc5-5ea2-8673-bc9f22330e56",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "11ed25cf-e98f-5b6c-87c8-6e13e447c76a",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f8b75aa5-92e1-595c-88b4-6ec957cbe5ea",
+      "name": "Run OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1760,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { run_id: $json.body?.id ?? null, status: $json.body?.status ?? 'UNKNOWN', degraded: $json.body?.degraded ?? false, mode: $json.body?.mode ?? $('Normalize Input').item.json.mode, answer: $json.body?.answer ?? null, audit_url: $json.body?.audit_url ?? null, http_status: Number($json.statusCode) || 200 } }}",
+        "options": {}
+      },
+      "id": "bbaf706f-98c3-5f48-bb28-b4fa9f571eda",
+      "name": "Summarize Run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1980,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.http_status }}"
+        }
+      },
+      "id": "66580e52-f297-5a24-9312-35baad00e36a",
+      "name": "Respond Run Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2200,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { run_id: null, status: 'INVALID_REQUEST', degraded: false, mode: $('Normalize Input').item.json.mode, answer: null, audit_url: null, http_status: 400, error: 'intent must be a non-empty string and mode must be local_only, strict_hybrid or controlled_hybrid' } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "6b3df86b-64f7-501b-afe8-b652d942ac9d",
+      "name": "Respond Invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { run_id: null, status: 'CONSENT_REQUIRED', degraded: false, mode: $('Normalize Input').item.json.mode, answer: null, audit_url: null, http_status: 403, error: 'hybrid modes require a caller-supplied consent_token; use mode local_only for local answers' } }}",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "id": "f33bf496-2cda-58c7-bfe7-1de2a387837b",
+      "name": "Respond Consent Required",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { run_id: null, status: $json.body?.status ?? 'ERROR', degraded: false, mode: $('Normalize Input').item.json.mode, answer: $json.body?.local_answer ?? null, audit_url: null, http_status: ((Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502), error: ($json.body?.error?.code ? ($json.body.error.code + ': ' + ($json.body.error.message || 'API error')) : ($json.error?.message || $json.body?.message || 'API request failed')) } }}",
+        "options": {
+          "responseCode": "={{ (Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502 }}"
+        }
+      },
+      "id": "d0a16bdc-91df-55c5-82c2-8fbc9d7b2d8d",
+      "name": "Respond Preview Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1320,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { run_id: $json.body?.id ?? null, status: $json.body?.status ?? 'ERROR', degraded: false, mode: $('Normalize Input').item.json.mode, answer: $json.body?.answer ?? $json.body?.local_answer ?? null, audit_url: $json.body?.audit_url ?? null, http_status: ((Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502), error: ($json.body?.error?.code ? ($json.body.error.code + ': ' + ($json.body.error.message || 'API error')) : ($json.error?.message || $json.body?.message || 'API request failed')) } }}",
+        "options": {
+          "responseCode": "={{ (Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502 }}"
+        }
+      },
+      "id": "a4b80642-bbe9-52ae-a51f-0481f8003e2d",
+      "name": "Respond Run Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1980,
+        160
+      ]
+    }
+  ],
+  "connections": {
+    "Advice Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Hybrid Consent Present?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hybrid Consent Present?": {
+      "main": [
+        [
+          {
+            "node": "Preview Advice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Consent Required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview Advice": {
+      "main": [
+        [
+          {
+            "node": "Preview OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview OK?": {
+      "main": [
+        [
+          {
+            "node": "Build Run Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Preview Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Run Request": {
+      "main": [
+        [
+          {
+            "node": "Create Advice Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Advice Run": {
+      "main": [
+        [
+          {
+            "node": "Run OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run OK?": {
+      "main": [
+        [
+          {
+            "node": "Summarize Run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Run Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Run": {
+      "main": [
+        [
+          {
+            "node": "Respond Run Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 300,
+    "timezone": "Europe/Berlin",
+    "executionOrder": "v1",
+    "redactionPolicy": "all"
+  }
+}

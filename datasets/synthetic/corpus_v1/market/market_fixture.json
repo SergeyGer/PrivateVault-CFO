@@ -1,0 +1,117 @@
+{
+  "base_currency": "EUR",
+  "effective_date": "2026-12-22",
+  "policy_rate_percent": 2.15,
+  "provenance": "Deterministic synthetic fixture; no external market data.",
+  "provider": "fixture",
+  "rates": [
+    {
+      "as_of_date": "2026-12-22",
+      "base": "EUR",
+      "quote": "USD",
+      "rate": 1.0901,
+      "rate_micros": 109010000,
+      "source": "synthetic_fixture"
+    },
+    {
+      "as_of_date": "2026-12-22",
+      "base": "EUR",
+      "quote": "GBP",
+      "rate": 0.8701,
+      "rate_micros": 87010000,
+      "source": "synthetic_fixture"
+    },
+    {
+      "as_of_date": "2026-12-22",
+      "base": "EUR",
+      "quote": "CHF",
+      "rate": 0.9473,
+      "rate_micros": 94730000,
+      "source": "synthetic_fixture"
+    }
+  ],
+  "securities": [
+    {
+      "asset_class": "equity",
+      "currency": "EUR",
+      "name": "Synthetic Europe Equity ETF",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 8425,
+      "price_minor": 8425,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-EQ-EU"
+    },
+    {
+      "asset_class": "equity",
+      "currency": "USD",
+      "name": "Synthetic North America Equity ETF",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 12146,
+      "price_minor": 13240,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-EQ-US"
+    },
+    {
+      "asset_class": "equity",
+      "currency": "GBP",
+      "name": "Synthetic UK Equity Fund",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 5884,
+      "price_minor": 5120,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-EQ-UK"
+    },
+    {
+      "asset_class": "bond",
+      "currency": "EUR",
+      "name": "Synthetic Euro Government Bond ETF",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 9875,
+      "price_minor": 9875,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-BD-EU"
+    },
+    {
+      "asset_class": "bond",
+      "currency": "USD",
+      "name": "Synthetic US Treasury Bond ETF",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 9219,
+      "price_minor": 10050,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-BD-US"
+    },
+    {
+      "asset_class": "real_estate",
+      "currency": "EUR",
+      "name": "Synthetic European Property Fund",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 15420,
+      "price_minor": 15420,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-FUND-RE"
+    },
+    {
+      "asset_class": "fund",
+      "currency": "EUR",
+      "name": "Synthetic Balanced Multi Asset Fund",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 11230,
+      "price_minor": 11230,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-FUND-MIX"
+    },
+    {
+      "asset_class": "crypto",
+      "currency": "EUR",
+      "name": "Synthetic Digital Asset Basket",
+      "price_as_of": "2026-12-22",
+      "price_base_minor": 21500,
+      "price_minor": 21500,
+      "source": "synthetic_fixture",
+      "symbol": "SYN-CRYPTO"
+    }
+  ],
+  "snapshot_fetched_at": "2026-12-22T06:00:00Z",
+  "source_url": "https://synthetic.invalid/privatevault-cfo/corpus-v1/market"
+}

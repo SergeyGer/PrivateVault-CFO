@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privatevault.local/schemas/cloud_proposal.schema.json",
+  "title": "PrivateVault CFO cloud proposal contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_type",
+    "scenario_ids",
+    "candidate_actions",
+    "reason_codes",
+    "uncertainty"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "proposal_type": {
+      "enum": [
+        "compare_scenarios",
+        "allocation_plan"
+      ]
+    },
+    "scenario_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "BASE",
+          "INCOME_SHOCK",
+          "EXPENSE_SHOCK",
+          "PLANNED_PURCHASE",
+          "FX_SHOCK",
+          "ASSET_DRAWDOWN",
+          "RATE_CHANGE",
+          "STRESS"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "candidate_actions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "INCREASE_RESERVE",
+          "REDUCE_DISCRETIONARY",
+          "REVIEW_SUBSCRIPTIONS",
+          "REBALANCE_PORTFOLIO",
+          "DELAY_PURCHASE",
+          "HEDGE_FX",
+          "MAINTAIN_PLAN",
+          "SET_GOAL_CONTRIBUTION"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "LIQUIDITY_RISK",
+          "GOAL_OFF_TRACK",
+          "SPENDING_DRIFT",
+          "SUBSCRIPTION_DRIFT",
+          "FX_CONCENTRATION",
+          "PORTFOLIO_CONCENTRATION",
+          "RATE_SENSITIVITY",
+          "NO_ACTION_NEEDED",
+          "DATA_INSUFFICIENT"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "uncertainty": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "allocations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_class",
+          "pct"
+        ],
+        "properties": {
+          "asset_class": {
+            "enum": [
+              "CASH",
+              "BONDS",
+              "EQUITY",
+              "OTHER"
+            ]
+          },
+          "pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "proposal_type": {
+            "const": "allocation_plan"
+          }
+        },
+        "required": [
+          "proposal_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "allocations"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "allocations"
+          ]
+        }
+      }
+    }
+  ]
+}

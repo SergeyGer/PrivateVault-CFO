@@ -1,0 +1,30 @@
+{
+  "account_key": "P03-eur-checking",
+  "corpus_version": "corpus_v1",
+  "files": [
+    {
+      "doc_key": "csv-P03-eur-checking-2025-03",
+      "file": "P03-eur-checking-2025-03.csv",
+      "mapping_file": "documents/P03/csv/P03-eur-checking-2025-03.mapping.json"
+    },
+    {
+      "doc_key": "csv-P03-eur-checking-2026-05",
+      "file": "P03-eur-checking-2026-05.csv",
+      "mapping_file": "documents/P03/csv/P03-eur-checking-2026-05.mapping.json"
+    }
+  ],
+  "mapping_columns": {
+    "account_ref": "account_ref",
+    "amount": "amount",
+    "booking_date": "booking_date",
+    "closing_balance": "closing_balance",
+    "counterparty": "counterparty",
+    "currency": "currency",
+    "description": "description",
+    "opening_balance": "opening_balance",
+    "reference": "reference",
+    "value_date": "value_date"
+  },
+  "profile_id": "P03",
+  "schema_version": "1.0"
+}

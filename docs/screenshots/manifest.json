@@ -1,0 +1,25 @@
+{
+  "generated_from": "dev mock (apps/web/mock/mock-api.mjs) — synthetic fixtures, not evidence",
+  "base_url": "http://127.0.0.1:8010",
+  "files": [
+    "01-login-desktop.png",
+    "02-overview-desktop.png",
+    "03-documents-desktop.png",
+    "04-advisor-preview-desktop.png",
+    "05-advisor-result-desktop.png",
+    "06-scenario-desktop.png",
+    "07-privacy-decision-desktop.png",
+    "08-privacy-expired-desktop.png",
+    "09-benchmark-security-desktop.png",
+    "10-audit-trace-desktop.png",
+    "11-login-mobile.png",
+    "12-overview-mobile.png",
+    "13-documents-mobile.png",
+    "14-advisor-preview-mobile.png",
+    "15-advisor-result-mobile.png",
+    "16-scenario-mobile.png",
+    "17-privacy-decision-mobile.png",
+    "18-benchmark-security-mobile.png",
+    "19-audit-trace-mobile.png"
+  ]
+}

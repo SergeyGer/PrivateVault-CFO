@@ -1,0 +1,17 @@
+{
+  "name": "pvcfo-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Playwright E2E tests for the PrivateVault CFO React cockpit (FR-20). Run against a real backend at E2E_BASE_URL.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:mobile": "playwright test --grep @mobile",
+    "report": "playwright show-report playwright-report",
+    "screenshots": "node screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

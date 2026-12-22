@@ -1,0 +1,3 @@
+booking_date;value_date;counterparty;description;reference;amount;currency;opening_balance;closing_balance
+05.01.2026;05.01.2026;Rheinmarkt;Lastschrift;NB-2026-990001;-245,80;EUR;1.000,00;850,00
+12.01.2026;12.01.2026;Nordwerk GmbH;Gehalt;NB-2026-990002;3.450,00;EUR;1.000,00;850,00

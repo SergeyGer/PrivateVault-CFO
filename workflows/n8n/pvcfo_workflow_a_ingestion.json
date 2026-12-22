@@ -1,0 +1,646 @@
+{
+  "name": "PVC_Workflow_A_Ingestion",
+  "description": "PrivateVault CFO workflow A: POST /webhook/pvcfo/import -> local API import job -> bounded polling. Calls only $env.PVC_FO_API_URL with $env.PVC_FO_SERVICE_TOKEN; no payload persistence.",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pvcfo/import",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "d0071171-bf9d-5390-b8bd-0879c97a5915",
+      "name": "Import Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "81ead713-f372-5f91-8efe-6077a4001a37"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { filename: $json.body?.filename ?? null, content_base64: $json.body?.content_base64 ?? null, kind: $json.body?.kind ?? null, account_id: $json.body?.account_id ?? null, mapping: $json.body?.mapping ?? null, auto_commit: $json.body?.auto_commit ?? null } }}",
+        "options": {}
+      },
+      "id": "ba70df9b-32ee-5983-89f8-2547c01011c4",
+      "name": "Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Only the documented import fields are kept; headers and webhook metadata are dropped."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "748cd06e-ab8f-5fee-a8a7-281287e1ee7e",
+              "leftValue": "={{ typeof $json.filename === 'string' ? $json.filename : '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "0a2f5559-4a50-54eb-9f9d-46dbd23bba48",
+              "leftValue": "={{ typeof $json.content_base64 === 'string' ? $json.content_base64 : '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e0c2ee5e-9d90-5872-8543-ccc0e4ab5fc7",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PVC_FO_API_URL }}/v1/automation/imports",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.PVC_FO_SERVICE_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { filename: $json.filename, content_base64: $json.content_base64, kind: $json.kind ?? undefined, account_id: $json.account_id ?? undefined, mapping: $json.mapping ?? undefined, auto_commit: $json.auto_commit ?? undefined } }}"
+      },
+      "id": "26559ba7-7827-50fd-9800-9a6756243e0c",
+      "name": "Submit Import",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        -80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "notes": "Starts the import job. Bounded built-in retries (3) for transport failures only."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f07f9cca-adc5-5ea2-8673-bc9f22330e56",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "11ed25cf-e98f-5b6c-87c8-6e13e447c76a",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cb7a37cd-8ea3-54c3-b6ce-01dbfd59c126",
+      "name": "Submit OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { job_id: $json.body.job_id, document_id: $json.body.document_id ?? null, status: $json.body.status ?? 'RECEIVED', review_reasons: [], committed_transactions: [], poll_count: 0, last_api_status: Number($json.statusCode) || 202 } }}",
+        "options": {}
+      },
+      "id": "62e792c4-b560-5710-818a-eefb63023a3d",
+      "name": "Init Poll State",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1100,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 2,
+        "unit": "seconds",
+        "options": {}
+      },
+      "id": "be7683c7-2e5e-51dc-bdff-83a7ca8d7cd7",
+      "name": "Poll Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        1320,
+        -80
+      ],
+      "webhookId": "c2e9766a-45ae-5b21-ab21-8178af546d0d"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.PVC_FO_API_URL }}/v1/imports/{{ encodeURIComponent($('Init Poll State').item.json.job_id) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.PVC_FO_SERVICE_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "id": "336e93cb-9b29-56a9-bb5a-3efe6941e679",
+      "name": "Poll Import",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        -80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "notes": "Polls the import job. Bounded retries (3) plus the polling loop limit."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f07f9cca-adc5-5ea2-8673-bc9f22330e56",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "11ed25cf-e98f-5b6c-87c8-6e13e447c76a",
+              "leftValue": "={{ Number($json.statusCode || 0) }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "94498130-0681-52eb-97f6-8aa939fb6472",
+      "name": "Poll OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1760,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { job_id: $('Init Poll State').item.json.job_id, document_id: $json.body?.document_id ?? $('Init Poll State').item.json.document_id ?? null, status: $json.body?.status ?? 'UNKNOWN', review_reasons: $json.body?.review_reasons ?? [], committed_transactions: $json.body?.transactions_committed ?? $json.body?.result?.committed_transactions ?? [], poll_count: $runIndex + 1, last_api_status: Number($json.statusCode) || 200 } }}",
+        "options": {}
+      },
+      "id": "a7186106-93be-5200-a03e-a43b5a9df13f",
+      "name": "Update Poll State",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1980,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6212cdaa-a652-5761-a377-97948e45332d",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "COMMITTED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "28202fed-0a16-520a-baf6-4b559d7e66aa",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "REVIEW_REQUIRED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "55298729-4cb1-5ac4-b6b1-16b113f90287",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "REJECTED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "fc0d4cd3-6c66-5dd2-9b3f-9912c1c5e261",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "FAILED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "9a63b342-8d6c-57c7-ac4f-3039e533d58f",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "INDEX_PENDING",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "365ba5d4-12fc-5145-9637-b7ad36f39ecc",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "INDEXED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "5024f740-4017-5383-a2de-c38aca28032d",
+              "leftValue": "={{ Number($json.poll_count || 0) }}",
+              "rightValue": 30,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "72e5965c-f4ba-54eb-85ed-6669458f1259",
+      "name": "Terminal Or Exhausted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2200,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { job_id: $json.job_id, status: $json.status, document_id: $json.document_id, review_reasons: $json.review_reasons, committed_transactions: $json.committed_transactions, http_status: ($json.status === 'COMMITTED' || $json.status === 'REVIEW_REQUIRED' || $json.status === 'REJECTED' || $json.status === 'FAILED' || $json.status === 'INDEX_PENDING' || $json.status === 'INDEXED') ? 200 : 504 } }}",
+        "options": {}
+      },
+      "id": "1b36424c-7b4d-515f-ac68-6c42e949c46a",
+      "name": "Finalize Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2420,
+        -80
+      ],
+      "notes": "Bounded polling: at most 30 polls x 2s. Non-terminal exhaustion returns the last status with HTTP 504."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.http_status }}"
+        }
+      },
+      "id": "3d6aaaab-9cf9-5834-8e7c-110177541f89",
+      "name": "Respond Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2640,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { job_id: null, status: 'INVALID_REQUEST', document_id: null, review_reasons: [], committed_transactions: [], http_status: 400, error: 'filename and content_base64 are required' } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "c1e0a070-3ff8-536a-8f8e-9bc3baa8ce28",
+      "name": "Respond Invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { job_id: null, status: 'ERROR', document_id: null, review_reasons: [], committed_transactions: [], http_status: ((Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502), error: ($json.body?.error?.code ? ($json.body.error.code + ': ' + ($json.body.error.message || 'API error')) : ($json.error?.message || $json.body?.message || 'API request failed')) } }}",
+        "options": {
+          "responseCode": "={{ (Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502 }}"
+        }
+      },
+      "id": "ae6f5b86-bbb7-5e6e-b376-b09eebde3c9c",
+      "name": "Respond Submit Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1100,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { job_id: $('Init Poll State').item.json.job_id, status: 'ERROR', document_id: $('Init Poll State').item.json.document_id, review_reasons: [], committed_transactions: [], http_status: ((Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502), error: ($json.body?.error?.code ? ($json.body.error.code + ': ' + ($json.body.error.message || 'API error')) : ($json.error?.message || $json.body?.message || 'API request failed')) } }}",
+        "options": {
+          "responseCode": "={{ (Number($json.statusCode) >= 400 && Number($json.statusCode) <= 599) ? Number($json.statusCode) : 502 }}"
+        }
+      },
+      "id": "19594b64-df45-5309-8efe-16c6e586575a",
+      "name": "Respond Poll Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1980,
+        160
+      ]
+    }
+  ],
+  "connections": {
+    "Import Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Submit Import",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Import": {
+      "main": [
+        [
+          {
+            "node": "Submit OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit OK?": {
+      "main": [
+        [
+          {
+            "node": "Init Poll State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Submit Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Poll State": {
+      "main": [
+        [
+          {
+            "node": "Poll Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Wait": {
+      "main": [
+        [
+          {
+            "node": "Poll Import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Import": {
+      "main": [
+        [
+          {
+            "node": "Poll OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll OK?": {
+      "main": [
+        [
+          {
+            "node": "Update Poll State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Poll Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Poll State": {
+      "main": [
+        [
+          {
+            "node": "Terminal Or Exhausted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Terminal Or Exhausted?": {
+      "main": [
+        [
+          {
+            "node": "Finalize Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Poll Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Response": {
+      "main": [
+        [
+          {
+            "node": "Respond Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 300,
+    "timezone": "Europe/Berlin",
+    "executionOrder": "v1",
+    "redactionPolicy": "all"
+  }
+}

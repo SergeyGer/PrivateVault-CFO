@@ -1,0 +1,43 @@
+PrivateVault CFO
+Copyright 2026 PrivateVault CFO contributors
+
+This product includes original software and documentation developed by the
+PrivateVault CFO contributors, licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+Synthetic data
+--------------
+The generated synthetic financial corpus under datasets/synthetic/corpus_v1/
+is released under CC0 1.0 Universal (CC0-1.0). It contains fictitious persons,
+accounts and identifiers only; no scraped or real financial records are
+included. The generator source is part of the Apache-2.0 project. See
+datasets/synthetic/corpus_v1/README.md.
+
+n8n
+---
+This project interoperates with n8n, a separate self-hosted workflow tool. n8n
+is not included in this repository and is not licensed under the Apache
+License. n8n is distributed under the n8n Sustainable Use License, which is
+source-available but not OSI-approved open source and includes restrictions on
+hosting, resale and other uses. Review the terms at
+https://docs.n8n.io/sustainable-use-license/ for your use case. The project
+ships only its own sanitized workflow JSON exports under workflows/n8n/.
+The n8n container image used by the reference Compose stack is not pinned to a
+reviewed digest.
+
+Third-party dependencies and assets
+-----------------------------------
+Runtime and development dependencies (Python packages, Node packages, container
+base images, PostgreSQL, Qdrant, Tesseract, React, Vite, Playwright and
+optional local models/providers) remain under their respective licences. This
+NOTICE is a summary, not an exhaustive attribution file. No SBOM, lockfile or
+complete third-party notice bundle is committed at this release candidate.
+In particular, PyMuPDF is dual-licensed AGPL-3.0/commercial and requires legal
+review before redistributing images that include it; psycopg is LGPL-3.0.
+See docs/licensing.md for details and the release checklist.
+
+External services
+-----------------
+DeepSeek, Ollama and other providers/models are not bundled. Their API or model
+terms apply only if an operator enables them. The default configuration uses a
+deterministic local mock provider and local hashing embeddings.

@@ -1,0 +1,33 @@
+# Demo profile override (isolated synthetic demo; no uploads, no live cloud,
+# no egress proxy):
+#   docker compose -p pvcfo-demo -f docker-compose.yml -f docker-compose.demo.yml \
+#     up -d postgres qdrant api masking-api privacy-gateway
+# or simply `make demo-up` (also uses a separate project, volumes and ports).
+#
+# Enforced in the API by PVC_FO_DEMO_MODE=true: uploads/imports, arbitrary
+# imports, live cloud calls, benchmark/security run writes and market refresh
+# are blocked. The stack is mock-only; a separate Compose project (and named
+# volumes) keeps demo data isolated from the local profile.
+
+services:
+  api:
+    environment:
+      PVC_FO_PROFILE: demo
+      PVC_FO_DEMO_MODE: "true"
+      PVC_FO_MODE: local_only
+      PVC_FO_HYBRID_ENABLED: "false"
+      PVC_FO_LIVE_CLOUD_ENABLED: "false"
+      PVC_FO_CLOUD_PROVIDER: mock
+      PVC_FO_MARKET_PROVIDER: fixture
+      PVC_FO_IMPORT_AUTO_COMMIT: "false"
+      PVC_FO_WORKER_ENABLED: "true"
+
+  privacy-gateway:
+    environment:
+      PVC_FO_PROFILE: demo
+      PVC_FO_LIVE_CLOUD_ENABLED: "false"
+      PVC_FO_CLOUD_PROVIDER: mock
+
+  masking-api:
+    environment:
+      PVC_FO_PROFILE: demo

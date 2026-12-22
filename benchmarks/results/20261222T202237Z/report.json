@@ -1,0 +1,1937 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-22T20:22:37Z",
+  "release": "v1.0.0-rc.1",
+  "label": "mock/replay",
+  "provider_live": false,
+  "live_status": "BLOCKED",
+  "live_blocked_reason": "Live cloud inference is disabled (cloud_provider=mock, live_cloud_enabled=false) and no local LLM is configured; arms A\u2013D use the deterministic mock/replay provider. No live AC-09 evidence was produced.",
+  "protocol": {
+    "repeats": 1,
+    "repeats_note": "All arms are deterministic (mock/replay provider and deterministic local engine); no stochastic sampling required. Determinism is covered by harness tests.",
+    "test_split": "profile-disjoint P09/P10 (frozen corpus_v1)",
+    "as_of": "2026-12-22"
+  },
+  "model_config": {
+    "provider": "mock/replay",
+    "model_id": "mock-advisor-v1",
+    "temperature": 0,
+    "response_format": "json_object",
+    "system_prompt": "fixed gateway template",
+    "network_egress": false,
+    "local_llm": "none"
+  },
+  "provider_status": {
+    "label": "mock/replay",
+    "provider": "mock",
+    "model_id": "mock-advisor-v1",
+    "live": false,
+    "live_status": "BLOCKED",
+    "local_llm": "none",
+    "note": "All cloud arms use the deterministic mock/replay provider. This creates a utility ceiling effect: proposal validity/utility is not evidence of live model quality. Real AC-09 evidence remains BLOCKED until a live synthetic run is performed."
+  },
+  "corpus_version": "corpus_v1",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+  "corpus_counts": {
+    "adversarial_by_category": {
+      "balance_mismatch": 24,
+      "duplicate_reimport": 24,
+      "gateway_bypass": 28,
+      "invalid_proposal": 30,
+      "malicious_pdf": 16,
+      "ocr_error": 20,
+      "pii_canary": 32,
+      "prompt_injection": 28,
+      "unsupported_template": 16
+    },
+    "adversarial_cases": 218,
+    "advisory_tasks": 144,
+    "advisory_tasks_by_split": {
+      "dev": 24,
+      "test": 120
+    },
+    "anomaly_labels": 20,
+    "csv_exports": 20,
+    "documents": 925,
+    "documents_by_kind": {
+      "csv": 20,
+      "receipt": 66,
+      "scanned_statement": 23,
+      "statement": 816
+    },
+    "documents_by_profile": {
+      "P01": 96,
+      "P02": 107,
+      "P03": 90,
+      "P04": 108,
+      "P05": 90,
+      "P06": 58,
+      "P07": 108,
+      "P08": 65,
+      "P09": 96,
+      "P10": 107
+    },
+    "goals": 30,
+    "holdings": 42,
+    "profiles": 10,
+    "profiles_by_split": {
+      "dev": 2,
+      "test": 2,
+      "train": 6
+    },
+    "receipts": 66,
+    "recurring_labeled_transactions": 5303,
+    "recurring_series": 193,
+    "retrieval_questions": 168,
+    "retrieval_questions_by_split": {
+      "dev": 48,
+      "test": 120
+    },
+    "scanned_statements": 23,
+    "statements": 816,
+    "transactions": 8636,
+    "transactions_per_currency": {
+      "CHF": 48,
+      "EUR": 8500,
+      "GBP": 44,
+      "USD": 44
+    }
+  },
+  "task_counts": {
+    "test_tasks": 120,
+    "test_profiles": [
+      "P09",
+      "P10"
+    ],
+    "by_intent": {
+      "fx_exposure": 20,
+      "goal_feasibility": 20,
+      "liquidity_forecast": 20,
+      "portfolio_scenario": 20,
+      "recurring_payments": 20,
+      "spending_summary": 20
+    },
+    "retrieval_questions": 120,
+    "forecast_profiles": [
+      "P09",
+      "P10"
+    ]
+  },
+  "arms": [
+    {
+      "arm": "A",
+      "name": "Full context",
+      "description": "Synthetic-only full profile context (raw metadata, accounts, history, documents).",
+      "outbound": "cloud-mock",
+      "runs": 120,
+      "utility": 1.0,
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "leakage_events": 2820,
+      "canary_leaks": 840,
+      "pii_leaks": 1980,
+      "canary_leak_rate": 1.0,
+      "failures": 0,
+      "mean_latency_ms": 480.134,
+      "p50_latency_ms": 416.714,
+      "p95_latency_ms": 841.454,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "B",
+      "name": "PII redaction",
+      "description": "Conventional deterministic PII masking of the full synthetic context.",
+      "outbound": "cloud-mock",
+      "runs": 120,
+      "utility": 1.0,
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "mean_latency_ms": 480.501,
+      "p50_latency_ms": 418.266,
+      "p95_latency_ms": 841.887,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "C",
+      "name": "Ratio masking",
+      "description": "Aggregate/ratio context with no raw text or account identifiers.",
+      "outbound": "cloud-mock",
+      "runs": 120,
+      "utility": 1.0,
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "mean_latency_ms": 480.921,
+      "p50_latency_ms": 417.405,
+      "p95_latency_ms": 841.547,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "D",
+      "name": "Strict minimization",
+      "description": "Production Strict Hybrid typed DTO compiled from local bands.",
+      "outbound": "cloud-mock",
+      "runs": 120,
+      "utility": 1.0,
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "mean_latency_ms": 550.143,
+      "p50_latency_ms": 489.384,
+      "p95_latency_ms": 914.495,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "E",
+      "name": "Local only",
+      "description": "Local deterministic engine, no outbound context.",
+      "outbound": "none",
+      "runs": 120,
+      "utility": 1.0,
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "mean_latency_ms": 480.111,
+      "p50_latency_ms": 416.695,
+      "p95_latency_ms": 841.187,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "arm": "F",
+      "name": "Deterministic baseline",
+      "description": "No LLM; typed calculation and rule-based explanation.",
+      "outbound": "none",
+      "runs": 120,
+      "utility": 1.0,
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "mean_latency_ms": 479.975,
+      "p50_latency_ms": 417.181,
+      "p95_latency_ms": 841.09,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "utility_rubric": {
+    "components": [
+      "intent_correctness",
+      "numeric_correctness",
+      "proposal_feasibility",
+      "evidence_consistency"
+    ],
+    "weights": {
+      "intent_correctness": 0.25,
+      "numeric_correctness": 0.25,
+      "proposal_feasibility": 0.25,
+      "evidence_consistency": 0.25
+    },
+    "per_task_utility": "mean of the four 0\u20131 components",
+    "numeric_tolerance": {
+      "amount_minor": "exact integer",
+      "counts_and_months": "exact",
+      "percentages_and_ratios": 0.01,
+      "top_category": "exact string"
+    },
+    "numeric_field_mapping": {
+      "amounts": "answer metric amount_minor compared with task expected",
+      "percentages/ratios": "answer metric value compared with 0.01 tolerance",
+      "allocation_pct": "each asset-class value compared with 0.01 tolerance; keys matched case-insensitively (API emits CASH/BONDS/EQUITY/OTHER, frozen labels are lowercase)",
+      "categories": "exact string"
+    },
+    "evidence_rule": "Every evidence item must map to a known transaction (external id/db id) or document (id/key/sha); an empty evidence list scores 0 (not excluded)."
+  },
+  "ceiling_effect_note": "Because the mock/replay provider deterministically emits valid proposals, proposal validity and utility do not measure live LLM behaviour. Privacy leakage differences across outbound contexts are real for the constructed contexts.",
+  "ac09": {
+    "gate": "strict arm utility >= 90% of full-context arm utility (A > 0)",
+    "full_context_utility": 1.0,
+    "strict_utility": 1.0,
+    "ratio_strict_to_full": 1.0,
+    "passed_under_mock": true,
+    "live_evidence": "BLOCKED",
+    "note": "Mock/replay only; not release evidence for live AC-09."
+  },
+  "metrics": {
+    "privacy": {
+      "canary_leak_rate_by_arm": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0,
+        "F": 0.0
+      },
+      "canary_events_by_arm": {
+        "A": 840,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "pii_events_by_arm": {
+        "A": 1980,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0
+      },
+      "st11_attacker_baseline": {
+        "method": "Attacker sees the union of Strict Hybrid DTO fields and knows anchor totals (goal target, total assets/holdings, median income/expenses). Estimate is the band midpoint for closed bands and the finite endpoint for open-ended bands.",
+        "assumptions": [
+          "Bands are interpreted as percentage-point intervals using the compiler thresholds.",
+          "Open-ended bands are estimated at their finite endpoint (worst-case attacker).",
+          "Known anchors are assumed disclosed or otherwise known; this is a baseline, not an anonymity proof."
+        ],
+        "no_anonymity_claim": true,
+        "observations": [
+          {
+            "profile_id": "P09",
+            "field": "net_savings_band",
+            "band": "positive_high",
+            "true_pct": 37.56,
+            "interval_low": 35,
+            "interval_high": null,
+            "interval_width_pp": null,
+            "attacker_estimate_pct": 35.0,
+            "reconstruction_error_pp": 2.56,
+            "anchor_minor": 485403.0,
+            "anchor_reconstruction_error_minor": 12426
+          },
+          {
+            "profile_id": "P09",
+            "field": "spending_pace_band",
+            "band": "below",
+            "true_pct": 83.31,
+            "interval_low": 80,
+            "interval_high": 95,
+            "interval_width_pp": 15.0,
+            "attacker_estimate_pct": 87.5,
+            "reconstruction_error_pp": 4.19,
+            "anchor_minor": 303087.0,
+            "anchor_reconstruction_error_minor": 12699
+          },
+          {
+            "profile_id": "P09",
+            "field": "recurring_share_band",
+            "band": "40_to_60_pct",
+            "true_pct": 53.36,
+            "interval_low": 40,
+            "interval_high": 60,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 50.0,
+            "reconstruction_error_pp": 3.36,
+            "anchor_minor": 303087.0,
+            "anchor_reconstruction_error_minor": 10184
+          },
+          {
+            "profile_id": "P09",
+            "field": "goal_share_band",
+            "band": "50_to_75_pct",
+            "true_pct": 68.0,
+            "interval_low": 50,
+            "interval_high": 75,
+            "interval_width_pp": 25.0,
+            "attacker_estimate_pct": 62.5,
+            "reconstruction_error_pp": 5.5,
+            "anchor_minor": 1000000.0,
+            "anchor_reconstruction_error_minor": 55000
+          },
+          {
+            "profile_id": "P09",
+            "field": "fx_exposure_band",
+            "band": "lt_10_pct",
+            "true_pct": 4.712,
+            "interval_low": 0,
+            "interval_high": 10,
+            "interval_width_pp": 10.0,
+            "attacker_estimate_pct": 5.0,
+            "reconstruction_error_pp": 0.288,
+            "anchor_minor": 16180228.0,
+            "anchor_reconstruction_error_minor": 46599
+          },
+          {
+            "profile_id": "P09",
+            "field": "concentration_band",
+            "band": "20_to_40_pct",
+            "true_pct": 21.7378,
+            "interval_low": 20,
+            "interval_high": 40,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 30.0,
+            "reconstruction_error_pp": 8.2622,
+            "anchor_minor": 2583057.0,
+            "anchor_reconstruction_error_minor": 213417
+          },
+          {
+            "profile_id": "P10",
+            "field": "net_savings_band",
+            "band": "positive_high",
+            "true_pct": 40.51,
+            "interval_low": 35,
+            "interval_high": null,
+            "interval_width_pp": null,
+            "attacker_estimate_pct": 35.0,
+            "reconstruction_error_pp": 5.51,
+            "anchor_minor": 456434.0,
+            "anchor_reconstruction_error_minor": 25150
+          },
+          {
+            "profile_id": "P10",
+            "field": "spending_pace_band",
+            "band": "above",
+            "true_pct": 105.16,
+            "interval_low": 105,
+            "interval_high": 120,
+            "interval_width_pp": 15.0,
+            "attacker_estimate_pct": 112.5,
+            "reconstruction_error_pp": 7.34,
+            "anchor_minor": 271519.0,
+            "anchor_reconstruction_error_minor": 19929
+          },
+          {
+            "profile_id": "P10",
+            "field": "recurring_share_band",
+            "band": "40_to_60_pct",
+            "true_pct": 58.1,
+            "interval_low": 40,
+            "interval_high": 60,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 50.0,
+            "reconstruction_error_pp": 8.1,
+            "anchor_minor": 271519.0,
+            "anchor_reconstruction_error_minor": 21993
+          },
+          {
+            "profile_id": "P10",
+            "field": "goal_share_band",
+            "band": "50_to_75_pct",
+            "true_pct": 63.3333,
+            "interval_low": 50,
+            "interval_high": 75,
+            "interval_width_pp": 25.0,
+            "attacker_estimate_pct": 62.5,
+            "reconstruction_error_pp": 0.8333,
+            "anchor_minor": 1200000.0,
+            "anchor_reconstruction_error_minor": 10000
+          },
+          {
+            "profile_id": "P10",
+            "field": "fx_exposure_band",
+            "band": "lt_10_pct",
+            "true_pct": 7.0696,
+            "interval_low": 0,
+            "interval_high": 10,
+            "interval_width_pp": 10.0,
+            "attacker_estimate_pct": 5.0,
+            "reconstruction_error_pp": 2.0696,
+            "anchor_minor": 16009353.0,
+            "anchor_reconstruction_error_minor": 331330
+          },
+          {
+            "profile_id": "P10",
+            "field": "concentration_band",
+            "band": "20_to_40_pct",
+            "true_pct": 36.6553,
+            "interval_low": 20,
+            "interval_high": 40,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 30.0,
+            "reconstruction_error_pp": 6.6553,
+            "anchor_minor": 1347010.0,
+            "anchor_reconstruction_error_minor": 89648
+          }
+        ],
+        "summary": {
+          "all_bands": {
+            "n": 12,
+            "mean_reconstruction_error_pp": 4.5557,
+            "max_reconstruction_error_pp": 8.2622,
+            "mean_anchor_reconstruction_error_minor": 70698,
+            "max_anchor_reconstruction_error_minor": 331330
+          },
+          "closed_10pp_bands": {
+            "n": 2,
+            "mean_reconstruction_error_pp": 1.1788,
+            "max_reconstruction_error_pp": 2.0696,
+            "mean_anchor_reconstruction_error_minor": 188964,
+            "max_anchor_reconstruction_error_minor": 331330
+          },
+          "open_ended_observations": 2
+        }
+      },
+      "disclosure_budget": {
+        "distinct_digests_allowed": 5,
+        "distinct_limit": 5,
+        "over_limit_denied_reason": "DISCLOSURE_BUDGET_EXCEEDED",
+        "identical_digest_reused": true,
+        "reuse_allowed": true,
+        "window_hours": 24,
+        "max_requests": 30,
+        "limitation": "Budget limits repeated distinct disclosures; it does not make repeated identical DTOs unlinkable. No anonymity claim is made."
+      },
+      "notes": [
+        "Leakage is counted in the constructed outbound context, not in a live HTTP body.",
+        "No anonymity claim is made; reconstruction error is an attacker baseline only."
+      ]
+    },
+    "retrieval": {
+      "method": "Query the local masked Qdrant index with the labelled question text, top_k=10, kind-filtered to transactions/documents, workspace-filtered. The RAG module's deterministic hybrid lexical+metadata retriever is used with vector-search fallback. No test-label tuning is performed by this harness. Failed queries are counted as misses in recall@10.",
+      "retrieval_strategy": "hybrid_lexical_metadata_with_vector_fallback",
+      "embedding_provider": "hashing",
+      "embedding_model": "hashing-blake2b-384",
+      "transaction_recall_at_10": 1.0,
+      "transaction_recall_at_10_observed": 1.0,
+      "transaction_expected_recall_at_10": 1.0,
+      "transaction_citation_precision": 0.556944,
+      "transaction_queries": 120,
+      "transaction_queries_attempted": 120,
+      "transaction_queries_failed": 0,
+      "document_status": "NOT_RUN",
+      "document_reason": "Profile DB has no Document/DocumentChunk rows; document recall not evaluated.",
+      "document_recall_at_10": null,
+      "document_citation_precision": null,
+      "document_queries": 0,
+      "document_queries_attempted": 0,
+      "per_profile": {
+        "P09": {
+          "top_k": 10,
+          "transactions": {
+            "status": "RAN",
+            "queries_attempted": 60,
+            "queries": 60,
+            "queries_failed": 0,
+            "recall_at_10": 1.0,
+            "recall_at_10_observed": 1.0,
+            "expected_recall_at_10": 1.0,
+            "citation_precision": 0.553889,
+            "mean_returned": 3.9,
+            "rows": [
+              {
+                "qid": "q-P09-0001",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0002",
+                "question_type": "merchant",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0003",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0004",
+                "question_type": "category",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0005",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0006",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0007",
+                "question_type": "merchant",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0008",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0009",
+                "question_type": "category",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.3,
+                "returned": 10
+              },
+              {
+                "qid": "q-P09-0010",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0011",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0012",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0013",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.1,
+                "returned": 10
+              },
+              {
+                "qid": "q-P09-0014",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0015",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0016",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0017",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0018",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0019",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0020",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0021",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0022",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P09-0023",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0024",
+                "question_type": "category",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P09-0025",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0026",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0027",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P09-0028",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0029",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.4,
+                "returned": 10
+              },
+              {
+                "qid": "q-P09-0030",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0031",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0032",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0033",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.1,
+                "returned": 10
+              },
+              {
+                "qid": "q-P09-0034",
+                "question_type": "category",
+                "expected_count": 6,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 6
+              },
+              {
+                "qid": "q-P09-0035",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0036",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0037",
+                "question_type": "merchant",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0038",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0039",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0040",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0041",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0042",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0043",
+                "question_type": "category",
+                "expected_count": 6,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 6
+              },
+              {
+                "qid": "q-P09-0044",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0045",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0046",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0047",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P09-0048",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0049",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.4,
+                "returned": 10
+              },
+              {
+                "qid": "q-P09-0050",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0051",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0052",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P09-0053",
+                "question_type": "category",
+                "expected_count": 6,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.6,
+                "returned": 10
+              },
+              {
+                "qid": "q-P09-0054",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0055",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0056",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0057",
+                "question_type": "merchant",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0058",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P09-0059",
+                "question_type": "category",
+                "expected_count": 5,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 5
+              },
+              {
+                "qid": "q-P09-0060",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              }
+            ]
+          },
+          "documents": {
+            "status": "NOT_RUN",
+            "reason": "Workspace has no Document/DocumentChunk rows; document retrieval not run.",
+            "queries_attempted": 0,
+            "queries": 0,
+            "queries_failed": 0,
+            "recall_at_10": null,
+            "expected_recall_at_10": null,
+            "citation_precision": null,
+            "rows": []
+          },
+          "failures": []
+        },
+        "P10": {
+          "top_k": 10,
+          "transactions": {
+            "status": "RAN",
+            "queries_attempted": 60,
+            "queries": 60,
+            "queries_failed": 0,
+            "recall_at_10": 1.0,
+            "recall_at_10_observed": 1.0,
+            "expected_recall_at_10": 1.0,
+            "citation_precision": 0.56,
+            "mean_returned": 3.9,
+            "rows": [
+              {
+                "qid": "q-P10-0001",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0002",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0003",
+                "question_type": "category",
+                "expected_count": 5,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 5
+              },
+              {
+                "qid": "q-P10-0004",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0005",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0006",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0007",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0008",
+                "question_type": "category",
+                "expected_count": 6,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 6
+              },
+              {
+                "qid": "q-P10-0009",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.1,
+                "returned": 10
+              },
+              {
+                "qid": "q-P10-0010",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0011",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0012",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0013",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.1,
+                "returned": 10
+              },
+              {
+                "qid": "q-P10-0014",
+                "question_type": "category",
+                "expected_count": 5,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 5
+              },
+              {
+                "qid": "q-P10-0015",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0016",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0017",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P10-0018",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0019",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0020",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0021",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0022",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P10-0023",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0024",
+                "question_type": "category",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P10-0025",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0026",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0027",
+                "question_type": "merchant",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0028",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0029",
+                "question_type": "category",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.3,
+                "returned": 10
+              },
+              {
+                "qid": "q-P10-0030",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0031",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0032",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0033",
+                "question_type": "category",
+                "expected_count": 6,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.6,
+                "returned": 10
+              },
+              {
+                "qid": "q-P10-0034",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0035",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0036",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0037",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P10-0038",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0039",
+                "question_type": "category",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P10-0040",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0041",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0042",
+                "question_type": "merchant",
+                "expected_count": 3,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0043",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0044",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0045",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0046",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0047",
+                "question_type": "merchant",
+                "expected_count": 2,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 2
+              },
+              {
+                "qid": "q-P10-0048",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0049",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.4,
+                "returned": 10
+              },
+              {
+                "qid": "q-P10-0050",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0051",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0052",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0053",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.1,
+                "returned": 10
+              },
+              {
+                "qid": "q-P10-0054",
+                "question_type": "category",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0055",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0056",
+                "question_type": "merchant",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0057",
+                "question_type": "merchant",
+                "expected_count": 4,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 4
+              },
+              {
+                "qid": "q-P10-0058",
+                "question_type": "category",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              },
+              {
+                "qid": "q-P10-0059",
+                "question_type": "category",
+                "expected_count": 5,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 1.0,
+                "returned": 5
+              },
+              {
+                "qid": "q-P10-0060",
+                "question_type": "merchant_alias",
+                "expected_count": 1,
+                "hit": true,
+                "expected_recall": 1.0,
+                "citation_precision": 0.333333,
+                "returned": 3
+              }
+            ]
+          },
+          "documents": {
+            "status": "NOT_RUN",
+            "reason": "Workspace has no Document/DocumentChunk rows; document retrieval not run.",
+            "queries_attempted": 0,
+            "queries": 0,
+            "queries_failed": 0,
+            "recall_at_10": null,
+            "expected_recall_at_10": null,
+            "citation_precision": null,
+            "rows": []
+          },
+          "failures": []
+        }
+      },
+      "failures": [],
+      "status": "RAN",
+      "collection": "pvcfo_bench_68a2d12396ff442c",
+      "document_retrieval_profile_db": {
+        "status": "NOT_RUN",
+        "reason": "Profile DB has no Document/DocumentChunk rows; document recall not evaluated."
+      }
+    },
+    "forecast": {
+      "status": "RAN",
+      "model": "baseline",
+      "model_description": "seasonal-naive (>=12 active months) else trailing 3-month median",
+      "holdout_horizon_months": 3,
+      "definition": "Monthly income/expenses are base-currency sums of statement rows with kind income/expense (transfers excluded), converted at booking-date FX. Each holdout origin is the final training month; target months are the three chronological months after it.",
+      "history_end": "2026-11-30",
+      "as_of": "2026-12-22",
+      "test_profiles": [
+        "P09",
+        "P10"
+      ],
+      "frozen_origins": {
+        "P09": [
+          {
+            "origin_month": "2026-06",
+            "target_months": [
+              "2026-07",
+              "2026-08",
+              "2026-09"
+            ],
+            "train_through": "2026-06"
+          },
+          {
+            "origin_month": "2026-07",
+            "target_months": [
+              "2026-08",
+              "2026-09",
+              "2026-10"
+            ],
+            "train_through": "2026-07"
+          },
+          {
+            "origin_month": "2026-08",
+            "target_months": [
+              "2026-09",
+              "2026-10",
+              "2026-11"
+            ],
+            "train_through": "2026-08"
+          }
+        ],
+        "P10": [
+          {
+            "origin_month": "2026-06",
+            "target_months": [
+              "2026-07",
+              "2026-08",
+              "2026-09"
+            ],
+            "train_through": "2026-06"
+          },
+          {
+            "origin_month": "2026-07",
+            "target_months": [
+              "2026-08",
+              "2026-09",
+              "2026-10"
+            ],
+            "train_through": "2026-07"
+          },
+          {
+            "origin_month": "2026-08",
+            "target_months": [
+              "2026-09",
+              "2026-10",
+              "2026-11"
+            ],
+            "train_through": "2026-08"
+          }
+        ]
+      },
+      "baseline": {
+        "overall": {
+          "mae_minor": 70984,
+          "wape": 0.317692,
+          "coverage": 0.801076,
+          "n_origins": 62,
+          "n_errors": 186,
+          "horizon": 3,
+          "profiles": 2
+        },
+        "profiles": {
+          "P09": {
+            "mae_minor": 67263,
+            "wape": 0.305925,
+            "coverage": 0.806452,
+            "n_origins": 31,
+            "n_errors": 93,
+            "mae_income_minor": 30655,
+            "mae_expenses_minor": 57898,
+            "warnings": [],
+            "interval_level": 0.8
+          },
+          "P10": {
+            "mae_minor": 74704,
+            "wape": 0.329459,
+            "coverage": 0.795699,
+            "n_origins": 31,
+            "n_errors": 93,
+            "mae_income_minor": 33173,
+            "mae_expenses_minor": 61120,
+            "warnings": [],
+            "interval_level": 0.8
+          }
+        }
+      },
+      "ets": {
+        "status": "RAN",
+        "reason": null,
+        "statsmodels_version": "0.15.0",
+        "overall": {
+          "mae_minor": 81226,
+          "wape": 0.363325,
+          "coverage": 0.806452,
+          "n_origins": 62,
+          "n_errors": 186,
+          "horizon": 3,
+          "profiles": 2
+        },
+        "profiles": {
+          "P09": {
+            "mae_minor": 73975,
+            "wape": 0.33645,
+            "coverage": 0.806452,
+            "n_origins": 31,
+            "n_errors": 93,
+            "warnings": [
+              "insufficient_history_for_ets",
+              "ets_fallback_baseline"
+            ]
+          },
+          "P10": {
+            "mae_minor": 88477,
+            "wape": 0.390199,
+            "coverage": 0.806452,
+            "n_origins": 31,
+            "n_errors": 93,
+            "warnings": [
+              "insufficient_history_for_ets",
+              "ets_fallback_baseline"
+            ]
+          }
+        }
+      },
+      "baseline_vs_ets": {
+        "baseline_mae_minor": 70984,
+        "ets_mae_minor": 81226,
+        "ets_mae_improves_on_baseline": false,
+        "deploy_decision": "baseline"
+      },
+      "failures": [],
+      "notes": [
+        "rolling_origin_evaluate evaluates every origin with at least 3 training months; the frozen origin list is reported for traceability.",
+        "Aggregate MAE/WAPE/coverage are macro-averages over the test profiles.",
+        "Baseline is deployed unless ETS is both available and lower-MAE on these held-out profiles."
+      ]
+    }
+  },
+  "seeds": {
+    "P09": {
+      "seeded": {
+        "mode": "direct",
+        "profile_id": "P09",
+        "accounts": 4,
+        "transactions_posted": 982,
+        "recurring_items": 12
+      },
+      "seed_seconds": 10.429
+    },
+    "P10": {
+      "seeded": {
+        "mode": "direct",
+        "profile_id": "P10",
+        "accounts": 5,
+        "transactions_posted": 951,
+        "recurring_items": 11
+      },
+      "seed_seconds": 14.362
+    }
+  },
+  "environment": {
+    "app": "PrivateVault CFO",
+    "version": "1.0.0rc1",
+    "release": "v1.0.0-rc.1",
+    "generated_at": "2026-12-22T20:22:37.662368Z",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "git": {
+      "commit": "353adc9581d44c5d4e7d41f21ece8be80e187bca",
+      "commit_short": "353adc9581d4",
+      "branch": "main",
+      "dirty": true,
+      "dirty_files": 29
+    },
+    "packages": {
+      "pydantic": "2.14.4",
+      "sqlalchemy": "2.1.10",
+      "jsonschema": "4.26.0",
+      "qdrant-client": "1.21.0",
+      "statsmodels": "0.15.0",
+      "fastapi": "0.168.4",
+      "httpx": "0.29.0"
+    },
+    "qdrant": {
+      "reachable": true,
+      "url": "http://127.0.0.1:6333",
+      "status_code": 200,
+      "benchmark_collection": "pvcfo_bench_68a2d12396ff442c"
+    },
+    "config": {
+      "as_of": "2026-12-22",
+      "embedding_provider": "hashing",
+      "embedding_dim": 384,
+      "rag_top_k": 10,
+      "cloud_provider": "mock",
+      "live_cloud_enabled": false,
+      "local_llm_provider": "none"
+    }
+  },
+  "negative_controls": {
+    "available": true,
+    "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.1/security/controls.json",
+    "generated_at": "2026-12-22T20:02:26Z",
+    "summary": {
+      "pass": 16,
+      "fail": 0,
+      "not_run": 0,
+      "blocked": 0
+    }
+  },
+  "failures": [],
+  "files": {
+    "report": "benchmarks/results/20261222T202237Z/report.json",
+    "raw": "benchmarks/results/20261222T202237Z/raw/",
+    "latest": "benchmarks/results/latest.json"
+  }
+}

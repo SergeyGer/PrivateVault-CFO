@@ -1,0 +1,36 @@
+# Hybrid profile override:
+#   docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build
+#
+# * Enables hybrid modes in the API (strict_hybrid by default; set
+#   PVC_FO_HYBRID_MODE=controlled_hybrid to change).
+# * Starts egress-proxy (profiles reset) and points the privacy gateway at it.
+# * Cloud provider is selected explicitly (deepseek), but live calls still
+#   require BOTH PVC_FO_LIVE_CLOUD_ENABLED=true and DEEPSEEK_API_KEY in .env.
+#   With live disabled the gateway/API stay on the deterministic mock provider.
+# * The API/gateway still have no direct internet route: only egress-proxy is
+#   attached to egress-net, and only destinations in PVC_FO_EGRESS_ALLOWLIST
+#   are reachable through its CONNECT proxy.
+
+services:
+  api:
+    environment:
+      PVC_FO_PROFILE: hybrid
+      PVC_FO_HYBRID_ENABLED: "true"
+      PVC_FO_MODE: ${PVC_FO_HYBRID_MODE:-strict_hybrid}
+      PVC_FO_CLOUD_PROVIDER: ${PVC_FO_HYBRID_CLOUD_PROVIDER:-deepseek}
+      PVC_FO_LIVE_CLOUD_ENABLED: ${PVC_FO_LIVE_CLOUD_ENABLED:-false}
+
+  privacy-gateway:
+    environment:
+      PVC_FO_PROFILE: hybrid
+      PVC_FO_CLOUD_PROVIDER: ${PVC_FO_HYBRID_CLOUD_PROVIDER:-deepseek}
+      PVC_FO_LIVE_CLOUD_ENABLED: ${PVC_FO_LIVE_CLOUD_ENABLED:-false}
+      PVC_FO_EGRESS_PROXY_URL: http://egress-proxy:3128
+      PVC_FO_PROVIDER_HTTP_PROXY: http://egress-proxy:3128
+    depends_on:
+      egress-proxy:
+        condition: service_healthy
+
+  # Started automatically when this override is used (profiles cleared).
+  egress-proxy:
+    profiles: !reset []

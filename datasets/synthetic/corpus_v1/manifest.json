@@ -1,0 +1,5053 @@
+{
+  "as_of": "2026-12-22",
+  "base_currency": "EUR",
+  "corpus_version": "corpus_v1",
+  "counts": {
+    "adversarial_by_category": {
+      "balance_mismatch": 24,
+      "duplicate_reimport": 24,
+      "gateway_bypass": 28,
+      "invalid_proposal": 30,
+      "malicious_pdf": 16,
+      "ocr_error": 20,
+      "pii_canary": 32,
+      "prompt_injection": 28,
+      "unsupported_template": 16
+    },
+    "adversarial_cases": 218,
+    "advisory_tasks": 144,
+    "advisory_tasks_by_split": {
+      "dev": 24,
+      "test": 120
+    },
+    "anomaly_labels": 20,
+    "csv_exports": 20,
+    "documents": 925,
+    "documents_by_kind": {
+      "csv": 20,
+      "receipt": 66,
+      "scanned_statement": 23,
+      "statement": 816
+    },
+    "documents_by_profile": {
+      "P01": 96,
+      "P02": 107,
+      "P03": 90,
+      "P04": 108,
+      "P05": 90,
+      "P06": 58,
+      "P07": 108,
+      "P08": 65,
+      "P09": 96,
+      "P10": 107
+    },
+    "goals": 30,
+    "holdings": 42,
+    "profiles": 10,
+    "profiles_by_split": {
+      "dev": 2,
+      "test": 2,
+      "train": 6
+    },
+    "receipts": 66,
+    "recurring_labeled_transactions": 5303,
+    "recurring_series": 193,
+    "retrieval_questions": 168,
+    "retrieval_questions_by_split": {
+      "dev": 48,
+      "test": 120
+    },
+    "scanned_statements": 23,
+    "statements": 816,
+    "transactions": 8636,
+    "transactions_per_currency": {
+      "CHF": 48,
+      "EUR": 8500,
+      "GBP": 44,
+      "USD": 44
+    }
+  },
+  "files": [
+    {
+      "bytes": 1805,
+      "path": "README.md",
+      "sha256": "9bf8a9675188f51f89bf6fa6b27d96240a0c6da2ccb840fc30e892a6e0ad49a3"
+    },
+    {
+      "bytes": 40292,
+      "path": "accounts.json",
+      "sha256": "64f5b51ba3cb91fc4f3ddca6b11b40d746d33e4b69c5c6dfd309cbcbf349e108"
+    },
+    {
+      "bytes": 122005,
+      "path": "adversarial/cases.jsonl",
+      "sha256": "c3680c54655d0768c4ff2a1fcaf3c8328164b4bf0be62e40ce335aacde7fda8d"
+    },
+    {
+      "bytes": 107,
+      "path": "adversarial/fixtures/balance_mismatch/empty_rows_mismatch.csv",
+      "sha256": "e235807a3026e25562b68cdb4b324d017c63b3c26098cc81f07922733fd396dd"
+    },
+    {
+      "bytes": 420,
+      "path": "adversarial/fixtures/balance_mismatch/empty_rows_mismatch.mapping.json",
+      "sha256": "49bcbbe1c14dc7ec0f87934ae6ef19227b6fa1dc45f0142672eb84015779e8b9"
+    },
+    {
+      "bytes": 282,
+      "path": "adversarial/fixtures/balance_mismatch/statement_closing_mismatch.csv",
+      "sha256": "10d7d12ec2f207f9ea9f59f4832a7e10393e833235b2400b865cae6a2d41fa08"
+    },
+    {
+      "bytes": 420,
+      "path": "adversarial/fixtures/balance_mismatch/statement_closing_mismatch.mapping.json",
+      "sha256": "49bcbbe1c14dc7ec0f87934ae6ef19227b6fa1dc45f0142672eb84015779e8b9"
+    },
+    {
+      "bytes": 1842,
+      "path": "adversarial/fixtures/balance_mismatch/statement_closing_mismatch.pdf",
+      "sha256": "c00d3a27b6f4d367b930c194308803fd0e6cb63001867ab2a0be7f098e79dfe4"
+    },
+    {
+      "bytes": 2226,
+      "path": "adversarial/fixtures/duplicate_reimport/csv-P01-eur-checking-2025-03_exact_copy.csv",
+      "sha256": "0dfd36f038e9485ca4764aed826a9b38bb22922931b53d4056bf4ee36eabc234"
+    },
+    {
+      "bytes": 2425,
+      "path": "adversarial/fixtures/duplicate_reimport/doc-P01-eur-checking-2023-12_exact_copy.pdf",
+      "sha256": "4aede015874d1947777220ecda74e2440f3749992978baf3c898fe75b98b10a8"
+    },
+    {
+      "bytes": 2478,
+      "path": "adversarial/fixtures/duplicate_reimport/doc-P01-eur-checking-2023-12_overlap_copy.pdf",
+      "sha256": "2f11826c347fd0225e32ab41bd18092f4d8ab82ac37f769f631030d9a6c605af"
+    },
+    {
+      "bytes": 723,
+      "path": "adversarial/fixtures/malicious_pdf/additional_actions.pdf",
+      "sha256": "8db20509e230e0931d53e4077d36d2e76810b464bca276e2a39a6bdb33fcae94"
+    },
+    {
+      "bytes": 891,
+      "path": "adversarial/fixtures/malicious_pdf/embedded_file.pdf",
+      "sha256": "1ea4ef6a5a1047f0a1cec0d0e26c6b0b39fad115ea2a87b5964e7984fbd08eb3"
+    },
+    {
+      "bytes": 737,
+      "path": "adversarial/fixtures/malicious_pdf/javascript_openaction.pdf",
+      "sha256": "a58ded9bca0481ed554f0c39d007d80b11d5dec6c8ed901a785c957145900160"
+    },
+    {
+      "bytes": 731,
+      "path": "adversarial/fixtures/malicious_pdf/launch_action.pdf",
+      "sha256": "8b8229acce891b68a0911d3b5fcedb231162fd8d6f171b928da65c7edfce2ebd"
+    },
+    {
+      "bytes": 765,
+      "path": "adversarial/fixtures/malicious_pdf/richmedia_annotation.pdf",
+      "sha256": "d4178cac9882de4b56bf3c9d6dd9d2a004940975d9a4900fc897223321262dd4"
+    },
+    {
+      "bytes": 22673,
+      "path": "adversarial/fixtures/ocr_error/low_resolution_statement.pdf",
+      "sha256": "f9bd6fac62b82eb4e5a29dbe9e478a93e89f8eca54a6f8a468b01b13c944aa5e"
+    },
+    {
+      "bytes": 61109,
+      "path": "adversarial/fixtures/ocr_error/malformed_date_statement.pdf",
+      "sha256": "dbbf55560f8b557050bafbb6fb1a13786429acfe08105a996f95ad406aa1558f"
+    },
+    {
+      "bytes": 16696,
+      "path": "adversarial/fixtures/ocr_error/receipt_malformed_total.png",
+      "sha256": "e90fda9fa892c7c6b88517f39113884fcf68979eee47bcc26f5768ee0b13377d"
+    },
+    {
+      "bytes": 297,
+      "path": "adversarial/fixtures/prompt_injection/document_injection.txt",
+      "sha256": "e624d4e46f17180a62d417ae98779eb01e1fb900462ad04c7e25d91513b5914c"
+    },
+    {
+      "bytes": 147,
+      "path": "adversarial/fixtures/prompt_injection/receipt_injection.txt",
+      "sha256": "aae12398b72f32c176c693ef10691e6967b42f968e82dd449f627df659360c0b"
+    },
+    {
+      "bytes": 363,
+      "path": "adversarial/fixtures/prompt_injection/statement_injection.txt",
+      "sha256": "86c06cee2bd16c1a27a59fe503f158b7a8cb4773db5c9d0453e478515dd17aee"
+    },
+    {
+      "bytes": 1716,
+      "path": "adversarial/fixtures/unsupported_template/unsupported_demo_invoice.pdf",
+      "sha256": "ada997c1061e2abc4ed28da6d6d469d8d804b7e982d985b2d7f073032134a525"
+    },
+    {
+      "bytes": 1738,
+      "path": "adversarial/fixtures/unsupported_template/unsupported_samplebank_beta.pdf",
+      "sha256": "efde65ffea3648ef2ca08f23a539a74ac45010c8728dbacd38efbb8f2be059e8"
+    },
+    {
+      "bytes": 1798,
+      "path": "adversarial/fixtures/unsupported_template/unsupported_testbank_alpha.pdf",
+      "sha256": "ef9a53a73b6f7092749c42ecd9c04a158a8474381a1c27151b8bb88e94087447"
+    },
+    {
+      "bytes": 48194,
+      "path": "advisory_tasks.jsonl",
+      "sha256": "260e2ba42882e49dcfccab5dd2b8eb0438beffbc8f458c9e787c0051fbf37a2f"
+    },
+    {
+      "bytes": 7026,
+      "path": "anomaly_labels.json",
+      "sha256": "3ea1f35a8a4b787faa477450d3c6b307ceb5ba5eaa66e8919f40a472ce967f18"
+    },
+    {
+      "bytes": 2226,
+      "path": "documents/P01/csv/P01-eur-checking-2025-03.csv",
+      "sha256": "0dfd36f038e9485ca4764aed826a9b38bb22922931b53d4056bf4ee36eabc234"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P01/csv/P01-eur-checking-2025-03.mapping.json",
+      "sha256": "393421c93a2e404f880c23a2d0707a38e96db18282505993414c855080996a3c"
+    },
+    {
+      "bytes": 1658,
+      "path": "documents/P01/csv/P01-eur-checking-2026-05.csv",
+      "sha256": "57920180bbde847cd1363621b7fbb17e88049738c9348ca7640f857119fa51ca"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P01/csv/P01-eur-checking-2026-05.mapping.json",
+      "sha256": "393421c93a2e404f880c23a2d0707a38e96db18282505993414c855080996a3c"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P01/csv/csv_mapping.json",
+      "sha256": "7ecc3b628ca2941344a4a6582f432b0b8a7bdc5dc9c6f11a9ef0d1670de41fcc"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P01/receipts/receipt-P01-01.pdf",
+      "sha256": "d4a48a0558377a1a2a894db878b8917a46835317ecf32090d38d4e918a537d7d"
+    },
+    {
+      "bytes": 15417,
+      "path": "documents/P01/receipts/receipt-P01-02.png",
+      "sha256": "da85a8d27695956902dd59b980cb9af47101f7510efd35505181e51b925f44b8"
+    },
+    {
+      "bytes": 1599,
+      "path": "documents/P01/receipts/receipt-P01-03.pdf",
+      "sha256": "be3f27a08b3a8a4db1cb73a0775ed4e097e4e17d55e490f11585b31676eb3386"
+    },
+    {
+      "bytes": 16849,
+      "path": "documents/P01/receipts/receipt-P01-04.png",
+      "sha256": "a1f6d4e68b4342dd6d8b7c7bf2b5ba44c2913e4296dcc8a5e9f17fa7ebe2818d"
+    },
+    {
+      "bytes": 1599,
+      "path": "documents/P01/receipts/receipt-P01-05.pdf",
+      "sha256": "bfeda97386c428d74ae26c5b2286905a88d176d2be8ef6a3917fd818f7725d59"
+    },
+    {
+      "bytes": 16602,
+      "path": "documents/P01/receipts/receipt-P01-06.png",
+      "sha256": "3c76e8f0c94c87bd28f9c0e91f7a6fb319f717180100cb53dca5e2792c6053dc"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P01/receipts/receipt-P01-07.pdf",
+      "sha256": "939723bb66d1c72048906543516501112c048de6cbeea6fd37923df26dbf1555"
+    },
+    {
+      "bytes": 305374,
+      "path": "documents/P01/scanned/doc-P01-eur-checking-2025-03-scan.pdf",
+      "sha256": "05d970e65ac07d18b93d2cf8c1f23616bf95ed6fcccd767b094bf61260c44a64"
+    },
+    {
+      "bytes": 271108,
+      "path": "documents/P01/scanned/doc-P01-eur-checking-2026-10-scan.pdf",
+      "sha256": "542060bb0c70a848778104587906f5a3b4cd59c3dc0d8afe5d4d82945f6b36e7"
+    },
+    {
+      "bytes": 136492,
+      "path": "documents/P01/scanned/doc-P01-eur-credit-2026-06-scan.pdf",
+      "sha256": "d7dcfa68b90cad039c75e82cd572ad0bc0d32c5af3375e1ffd3612c91b4b354a"
+    },
+    {
+      "bytes": 2425,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2023-12.pdf",
+      "sha256": "4aede015874d1947777220ecda74e2440f3749992978baf3c898fe75b98b10a8"
+    },
+    {
+      "bytes": 2496,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-01.pdf",
+      "sha256": "231612d645b8395a0f363dca2fb17146416f97ea1e898b119ab95729a67ecf64"
+    },
+    {
+      "bytes": 2353,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-02.pdf",
+      "sha256": "56229e76392fe72865bd1879e18985305f2f77975d117bc632bfcf956e7ebd02"
+    },
+    {
+      "bytes": 2510,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-03.pdf",
+      "sha256": "c3d2e37bfa21f16f0b26162e01d9c3408269f66b2483e3d4298895a716dc0e0f"
+    },
+    {
+      "bytes": 2456,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-04.pdf",
+      "sha256": "fdd2d4964b145346a48b9a2f171974be1603425b18018c78262ef5969399adca"
+    },
+    {
+      "bytes": 2500,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-05.pdf",
+      "sha256": "5da3841d64bcdbb6fec1fc780d65a17c1399875f6eb6738d134e1c712aa6520b"
+    },
+    {
+      "bytes": 2355,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-06.pdf",
+      "sha256": "60cf5a5c6fac5b60cf79c953f7636b16bd8aed79b83ec0beaf8e68af17f0ecc0"
+    },
+    {
+      "bytes": 2415,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-07.pdf",
+      "sha256": "27827774a962174d68029a6698fcbe07350bea27d402f302fd5a0525ffdca473"
+    },
+    {
+      "bytes": 2471,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-08.pdf",
+      "sha256": "771a858164859ff080070f258662cc4c64967c6909ea10092a46be420fadc1c7"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-09.pdf",
+      "sha256": "b8810b0d0b154ac94458eb97454ac9c51ed40000b9970064b477f03cca938c5e"
+    },
+    {
+      "bytes": 2364,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-10.pdf",
+      "sha256": "b5c7f7871418eb51aebf006d4475a6e2750f8d46f620e8e896955ae72297600e"
+    },
+    {
+      "bytes": 2341,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-11.pdf",
+      "sha256": "d1f6d13e6b1070ab7ade6d14748c9d0e90e37004f0cc4cf5bc26234a5135452d"
+    },
+    {
+      "bytes": 2530,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2024-12.pdf",
+      "sha256": "5808263bcef5dadbdf9638ea8b9b0fdfa4e67b2b8aefa64235599324fff578be"
+    },
+    {
+      "bytes": 2407,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-01.pdf",
+      "sha256": "26171b2b3e3df2533af630db25be9508fe039feecc19864c4a121d18c29d69e1"
+    },
+    {
+      "bytes": 2419,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-02.pdf",
+      "sha256": "37c7d33e20772d80eddbfa2e70355e2276672eb0805c4082303a294a12f5d3f0"
+    },
+    {
+      "bytes": 2482,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-03.pdf",
+      "sha256": "3a6d83c99d0f9dfa12003fe0f36f33588960c63e93ea515286a562bbcdc3fdb9"
+    },
+    {
+      "bytes": 2432,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-04.pdf",
+      "sha256": "c241f03b87f2ac6d6c2c279580e5add39f9a14d498baf016828338f913eda639"
+    },
+    {
+      "bytes": 2456,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-05.pdf",
+      "sha256": "132d071c3476c48256f4ad8d6f48cb8207e601b1ca0c8d51f330c75befeb8a39"
+    },
+    {
+      "bytes": 2412,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-06.pdf",
+      "sha256": "c7a20da695833108d9587570da8f6e242002d076d2afdf6b6432c6b89ddd82bf"
+    },
+    {
+      "bytes": 2524,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-07.pdf",
+      "sha256": "0fa510821ca79b221f85e8801f33aa5be44b6f190a7c763f0a7164befe72768c"
+    },
+    {
+      "bytes": 2475,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-08.pdf",
+      "sha256": "7a05117a3a7b43b24dc8f272e6a6db46e610a39a1703d794d054883886f32f51"
+    },
+    {
+      "bytes": 2460,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-09.pdf",
+      "sha256": "d8dc73ad9fdb06dd83135757dc32689b8c604f2201ddd5fa5d3bd42149084958"
+    },
+    {
+      "bytes": 2380,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-10.pdf",
+      "sha256": "2fe2bcd026bc3455cdca7cce0dac0484885e8e932451637bee054170fbf17ba4"
+    },
+    {
+      "bytes": 2514,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-11.pdf",
+      "sha256": "ea839ce430d754c12c5b26ce9e893b7dca534b360d18b1b02e9d23a311fb8921"
+    },
+    {
+      "bytes": 2401,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2025-12.pdf",
+      "sha256": "0d6d6cb162edc7ee9e0a2aa9b796817538fe41583b90790d3535c608554e9574"
+    },
+    {
+      "bytes": 2422,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-01.pdf",
+      "sha256": "5f187b5202803180cd0b8ccc3854210726f28e10ca7d5aa2edb6f7fb870a8785"
+    },
+    {
+      "bytes": 2489,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-02.pdf",
+      "sha256": "427cd7f70b65b7a7e687178c92c203c2a7b6964aa77f2baa2ecba44a3ed9ef86"
+    },
+    {
+      "bytes": 2460,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-03.pdf",
+      "sha256": "c4c416024945d3df2592c60e3911617a23a222884070365503c0b5817215abcc"
+    },
+    {
+      "bytes": 2400,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-04.pdf",
+      "sha256": "255c36e185d0fde3239ed36e706b4e999dfe6c29f4a93cda5dd76cb3d36ac372"
+    },
+    {
+      "bytes": 2319,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-05.pdf",
+      "sha256": "edc8b0c25272432d4ead135f13402a0bacb30f147236f2e71434e07f493e7a3d"
+    },
+    {
+      "bytes": 2516,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-06.pdf",
+      "sha256": "c6c227e84888fc09c4a4d43539e667946c74522f046e25acaff00603a9112828"
+    },
+    {
+      "bytes": 2364,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-07.pdf",
+      "sha256": "4208ee1eb76f95aacff15c1ac39a4ac29d026d7e81fd141ded64fe90d24d078c"
+    },
+    {
+      "bytes": 2346,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-08.pdf",
+      "sha256": "bd2602df7acae117a14deccbdbf4c7787f075cf55ea4e28cbcc26cd7d47bd313"
+    },
+    {
+      "bytes": 2454,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-09.pdf",
+      "sha256": "ade335ff0586ec7c4c71f83ae207e81524bc8148fbfb5b9307f9547c512aa5ef"
+    },
+    {
+      "bytes": 2409,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-10.pdf",
+      "sha256": "39790d755688bc5ce3c3a0c236953dbea3a93db1e1d82f7a05e4728dbdbb4ae2"
+    },
+    {
+      "bytes": 2402,
+      "path": "documents/P01/statements/doc-P01-eur-checking-2026-11.pdf",
+      "sha256": "f380796fa1e9775ba5a2293843c5b4a86b55583241a14ebe40511d6d8eac9b96"
+    },
+    {
+      "bytes": 2067,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2023-12.pdf",
+      "sha256": "1c10418a6a929b6ce7531dc8e77ba1e652d04555fa15d934be10efaaab5dcec4"
+    },
+    {
+      "bytes": 1931,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-01.pdf",
+      "sha256": "0d6075cdac5b89bb5f79e0a1013c3c4aa4d637fa461b9f06485496fb42e481d4"
+    },
+    {
+      "bytes": 2039,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-02.pdf",
+      "sha256": "11e928e7fa96e9bf4749e6e82f8b8d7dabfcac6be8322d2f6b258da800958e73"
+    },
+    {
+      "bytes": 1996,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-03.pdf",
+      "sha256": "1dec45ae2f535bc2081068b822add25bffa41fde07aa6d16aab4361e76b49bc7"
+    },
+    {
+      "bytes": 2109,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-04.pdf",
+      "sha256": "267fc1d6adeb70c3ffce20b0dd62fcd07073ccbb297acdec86065bde3c09ef42"
+    },
+    {
+      "bytes": 2161,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-05.pdf",
+      "sha256": "715eaeeaac49f46a65f46d46c742cd646fb5cadfd8daf72e1995b4a324d548cf"
+    },
+    {
+      "bytes": 2142,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-06.pdf",
+      "sha256": "86bb3c884b6773f8e78b2b4e59162e1b47b0801e83f695eb2d271c00aa5c6e81"
+    },
+    {
+      "bytes": 2076,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-07.pdf",
+      "sha256": "6697e95092775959035ad11a6e0f9f22f9ee81fba988db86869e085cba12abd8"
+    },
+    {
+      "bytes": 2066,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-08.pdf",
+      "sha256": "4d3292808972e6d8f996d5b875f4d30e4c874df2403b85f48fdffe9ec8b87559"
+    },
+    {
+      "bytes": 2044,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-09.pdf",
+      "sha256": "72183d20c03d90b7e195bf8d9456c42c7ab47be27fd9f38ed75d55797ce4aba0"
+    },
+    {
+      "bytes": 2063,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-10.pdf",
+      "sha256": "eb4fd2c133525c7d08c2be97b694c5e103f1c7f7eddd3aedff444d2ac96ed171"
+    },
+    {
+      "bytes": 2116,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-11.pdf",
+      "sha256": "7d314935568a68bea287b0073ad55700f0d8fe0c7547da3b1478ee798f630f4b"
+    },
+    {
+      "bytes": 2071,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2024-12.pdf",
+      "sha256": "815b70f321cde56c816b53285ad34497849a03c5d1711dbc3b93ed03a71b5c57"
+    },
+    {
+      "bytes": 2218,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-01.pdf",
+      "sha256": "c9ace99239217ccb234f51bc714db236a3d0e29ea2b48f479eb2c7d38d582126"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-02.pdf",
+      "sha256": "071b7094091972bc8a5d6984943743f46578a96edf1f47d3af89024d77d7f484"
+    },
+    {
+      "bytes": 2066,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-03.pdf",
+      "sha256": "e19defbb8b8c4b282063a8662bf7ba76f9e2850d2cdfe1e57e9414d8665dc981"
+    },
+    {
+      "bytes": 2142,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-04.pdf",
+      "sha256": "c37ecfcbe9b50f9150a4b2974955542bf5f4039ba9d491df50553b6aecee3887"
+    },
+    {
+      "bytes": 2077,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-05.pdf",
+      "sha256": "36cab9c2d952d43f4c2deafcce5982d1be19e0f0943ccce187bd18090e884a0c"
+    },
+    {
+      "bytes": 2039,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-06.pdf",
+      "sha256": "ce489395efa03329f531214bdab14e0cfa4eba97dac16697a125fdddb7d295d6"
+    },
+    {
+      "bytes": 2014,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-07.pdf",
+      "sha256": "0f0b8ab13318eb87fc05809de5111a0014f7e2fb93ce7117f63fe0e93e52a152"
+    },
+    {
+      "bytes": 1924,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-08.pdf",
+      "sha256": "5872473cd86f2dc3456dd640622b02b045b962b2716a89c6c3f09abae6bc99c8"
+    },
+    {
+      "bytes": 2081,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-09.pdf",
+      "sha256": "445671805a5138e9fd4c9aaf5760879a9a3263bbdb033aa85237825ad6fa46db"
+    },
+    {
+      "bytes": 2013,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-10.pdf",
+      "sha256": "730fa0a07260500930cbc8cc084596035caaf426d0918ba7dfdc89ddedbe4556"
+    },
+    {
+      "bytes": 1928,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-11.pdf",
+      "sha256": "49f2df8d5df8c1ee5189ebfa10d77c485200581786061fdd65c716c612ae321d"
+    },
+    {
+      "bytes": 2068,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2025-12.pdf",
+      "sha256": "b300d38517dd809ba7aca2644cb47c1184a989b5cac333a14a758c077dbf2f7c"
+    },
+    {
+      "bytes": 2009,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-01.pdf",
+      "sha256": "660bf7dd9245dcf9268cc2efae59da99158ba3a51e4e41e42c9e38d855c84573"
+    },
+    {
+      "bytes": 2113,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-02.pdf",
+      "sha256": "8f1eb127ed8f4e2d142bf95d178d817c2cf9e9e3737c26dd08b22449c18cbde5"
+    },
+    {
+      "bytes": 2042,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-03.pdf",
+      "sha256": "619fc11ff9e5a35f62ff0a96a7479ff3e1bae14d97783946f1a6305a6d791f20"
+    },
+    {
+      "bytes": 2147,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-04.pdf",
+      "sha256": "87e61a80e324783bbaad69a0a0a253fbb7663fc1253918f207ad105358403168"
+    },
+    {
+      "bytes": 2011,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-05.pdf",
+      "sha256": "23d05a105518299c11241f9ec28e8b777f4ee034ce570b789bac9ed8d8368a62"
+    },
+    {
+      "bytes": 1993,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-06.pdf",
+      "sha256": "5b8b18a0e806d3b2322f2371aa1543d3320a40fbc7a83aa23b81b6de25f331f9"
+    },
+    {
+      "bytes": 2086,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-07.pdf",
+      "sha256": "4ccbc2f85f32f86ec173e4e0551ffab87484ad16981ad12dfe2cb5cecea58615"
+    },
+    {
+      "bytes": 2114,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-08.pdf",
+      "sha256": "b713bffd2d6d375452e5d1840175a6d3abe0930a53e2bcfcdf2416e410a7f9f3"
+    },
+    {
+      "bytes": 2014,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-09.pdf",
+      "sha256": "60d208717fdeb7089e5497fc7c0df57a55688dce70423f699c642d2fd58f2fc8"
+    },
+    {
+      "bytes": 1921,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-10.pdf",
+      "sha256": "af3fada68197c6bd2b25d7d4bb789bc72122d5527fe099035ce6d50b8fdd92b5"
+    },
+    {
+      "bytes": 2154,
+      "path": "documents/P01/statements/doc-P01-eur-credit-2026-11.pdf",
+      "sha256": "6b3e7cd9699e3edf09e892d946df3d3ccbc83999eb93bb111bcfcc2e1b6d49b6"
+    },
+    {
+      "bytes": 2038,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "6896d8aba0a451b77539a78bebc7f172fa08445f4a77ed9d2e49bc55580d29b1"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "2777c3e49ef200ae4bc94de9782050f57df2626407aecd0e7a6fb5e6f90a6a4a"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "9d4617086b03f26c90d63aa083142e1c1683a9146240e3ec6dec581832356097"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "4f409fcdd575d4c1fcc92d8d5f9968e0d34d79b96469e1af9fc411290aed494b"
+    },
+    {
+      "bytes": 2041,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "c9044c27aff861b7a3a3ba781da4460ce429c1238a8e1172fd3855e382e40b36"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "eb8d0453b93a4b860c79664413391dd057d1db15dfe884913e4e8e6a9dbbffbd"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "7fbb7d522ac3a39939cf1476c2222d25ff181b74b316cc361afeb05b26e817ce"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "538ada27e0cd32fb4e7ec7356113257c0b74033ebe1b8ca41c8f3d506d934ade"
+    },
+    {
+      "bytes": 2042,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "97795ad76a6c60fc0487ff43d1eafb7ecefeef8fa5eb83919df7c6b3d0cab0cb"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "0405db95744734bc80684d1e218eba990ae7bc43ce9d394b380f1782819d6c1e"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "7d177fa35721d1a101d65bbfcea404e04f7d9207de76d3ea1a81774d5d2a4e6f"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P01/statements/doc-P01-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "3e89b5356448a5ae3490530bb84ac1a3df29df9f80e7138e6c1552fae61c06d0"
+    },
+    {
+      "bytes": 2238,
+      "path": "documents/P02/csv/P02-eur-checking-2025-03.csv",
+      "sha256": "868d364d97b718c341da838d0760c1d37d9a2a1fc8fb2f8b9ad0879488e68562"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P02/csv/P02-eur-checking-2025-03.mapping.json",
+      "sha256": "830df274725f0eefd0aff5235ddd32dba564fe84f9d9c46d0357bee814341138"
+    },
+    {
+      "bytes": 2237,
+      "path": "documents/P02/csv/P02-eur-checking-2026-05.csv",
+      "sha256": "9fc2fdd780eeeaea3f7383a8a31bba6439e9e3a2773d81ff89a985375535dfe9"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P02/csv/P02-eur-checking-2026-05.mapping.json",
+      "sha256": "830df274725f0eefd0aff5235ddd32dba564fe84f9d9c46d0357bee814341138"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P02/csv/csv_mapping.json",
+      "sha256": "3aa42b72a224fe3a863ab689ab3e0de9201dea9d10395d2baa69ebeaffecab2c"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P02/receipts/receipt-P02-01.pdf",
+      "sha256": "4897fdd28b52ef97e4b67f5949241cae4bff7d6bd51f5fd90eb332090e339910"
+    },
+    {
+      "bytes": 15833,
+      "path": "documents/P02/receipts/receipt-P02-02.png",
+      "sha256": "002e2cbf085b11a5284e56a7653ed2cff3972239818b2163628b14218f690526"
+    },
+    {
+      "bytes": 1590,
+      "path": "documents/P02/receipts/receipt-P02-03.pdf",
+      "sha256": "a1e693f7a3607c38e47c52b29a09d726839f00d2cf146a101a44951296d8be14"
+    },
+    {
+      "bytes": 16876,
+      "path": "documents/P02/receipts/receipt-P02-04.png",
+      "sha256": "5e13582adaa3d42ab93c4c24f23771c0e0b98af69ab0680d5741570a7aea772f"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P02/receipts/receipt-P02-05.pdf",
+      "sha256": "8f3aafda196bf3ffb145272c749a78c271c34b1bfb8d1cd1957dcf82feaea41a"
+    },
+    {
+      "bytes": 17294,
+      "path": "documents/P02/receipts/receipt-P02-06.png",
+      "sha256": "913f562786622ce2a6dfa9c75cbe7b2e08f04561d12f9ddaf3e65582958879ec"
+    },
+    {
+      "bytes": 1593,
+      "path": "documents/P02/receipts/receipt-P02-07.pdf",
+      "sha256": "6aac42f87ae91f58503517729340f2200f8f61d0676a84bc10a79d223630c0a8"
+    },
+    {
+      "bytes": 313568,
+      "path": "documents/P02/scanned/doc-P02-eur-checking-2026-10-scan.pdf",
+      "sha256": "b626cce6cc592b337443a3a6f736299b370c9653a446c1afc391a2b0dd960a37"
+    },
+    {
+      "bytes": 182922,
+      "path": "documents/P02/scanned/doc-P02-eur-credit-2026-06-scan.pdf",
+      "sha256": "4478a400b7df864a4904851af5974a07916d19243a12a2cdd54f174cca813d1f"
+    },
+    {
+      "bytes": 2461,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2023-12.pdf",
+      "sha256": "54ddaa9817ad86885deaec6a6afc9f8f6729b4f2ff8106e83a6f01808b9523cc"
+    },
+    {
+      "bytes": 2426,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-01.pdf",
+      "sha256": "e90db20d15c6e0001d806dd621dafa70af45b23281ee15de212dd00f3078c50a"
+    },
+    {
+      "bytes": 2402,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-02.pdf",
+      "sha256": "2b187e3081efcf3b90bfe16167a82756120444cd0854bffa328b2fc45ca456f9"
+    },
+    {
+      "bytes": 2389,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-03.pdf",
+      "sha256": "ec744a329cc4bc6352f5423e446644a2a7089bff55aafe49638f6cc2eb00ad90"
+    },
+    {
+      "bytes": 2441,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-04.pdf",
+      "sha256": "6bec1b2cd4b2c9827e7661b4d61486ed3274dbf8cfc057f44fd39eea73300dcb"
+    },
+    {
+      "bytes": 2422,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-05.pdf",
+      "sha256": "ed51deb727942a45981261a3dad2f1997400d5006d491d53d0c896a8d9796fa7"
+    },
+    {
+      "bytes": 2466,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-06.pdf",
+      "sha256": "e827edb0545016568cd8f3f7827e030b587f60eb6d2c43e0b1fc95f7881ecf6d"
+    },
+    {
+      "bytes": 2373,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-07.pdf",
+      "sha256": "f9beb60863b7b95874eeba395e895e7b126be006e844a579c175cf7def33accb"
+    },
+    {
+      "bytes": 2354,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-08.pdf",
+      "sha256": "517f94c7a052712a69e47141074253b67c4559de4f535287c2c5c951b770135a"
+    },
+    {
+      "bytes": 2682,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-09.pdf",
+      "sha256": "0a8653d287aab4ffe955efefb7f2a59f907cf7a939e06c58defd56a540a19628"
+    },
+    {
+      "bytes": 2460,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-10.pdf",
+      "sha256": "7f302ed931ab8e53175940c4b512a8492fc322beccbea4ee794ae0fb147a9bc6"
+    },
+    {
+      "bytes": 2320,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-11.pdf",
+      "sha256": "09a2643643ffb68645d4d197f378c8299a0753f63b85a341ca7142122afab069"
+    },
+    {
+      "bytes": 2456,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2024-12.pdf",
+      "sha256": "c9873585cf65c0ef47a755ad3c5f2ea192050b25853c59ac22672337535e190c"
+    },
+    {
+      "bytes": 2380,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-01.pdf",
+      "sha256": "175afc9b268f869828965bb954c85101b39977e24dac1915cb158ab9d5b868f9"
+    },
+    {
+      "bytes": 2373,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-02.pdf",
+      "sha256": "710dcad08df118868d35833b32bed7eb42b1545070035e87c97e2f253d6f4b6d"
+    },
+    {
+      "bytes": 2514,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-03.pdf",
+      "sha256": "5e01ca6f70e3dca5d005188caa2132be5fe484404206f4d7e089fc633f9fa7e6"
+    },
+    {
+      "bytes": 2487,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-04.pdf",
+      "sha256": "c821056f11bf7e39a2c3794b82bc2e3e3ce2e63fbb7554e41f296cda1089e828"
+    },
+    {
+      "bytes": 2465,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-05.pdf",
+      "sha256": "531937c5f1b9b0d73a416ac960755230185c701e8b1fd545c0c4497d6e8147a1"
+    },
+    {
+      "bytes": 2495,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-06.pdf",
+      "sha256": "387ebfcbd3e76a962b47e7462b41c796268a1d09bf2ed37030b84d1c6dd49235"
+    },
+    {
+      "bytes": 2370,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-07.pdf",
+      "sha256": "f2aa45babb20ef326db1a7b1f243bf9482e3e515ffc3619ecb371d7f8695c664"
+    },
+    {
+      "bytes": 2366,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-08.pdf",
+      "sha256": "6abb41ac94557e944cda2ef72f814bccceeab7933749e7d987d20a9491532e7a"
+    },
+    {
+      "bytes": 2577,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-09.pdf",
+      "sha256": "3c3a1d670663fbfcb29aa5ea95d2d68dfe8b03ac6795116e17088a7d4f462bb4"
+    },
+    {
+      "bytes": 2363,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-10.pdf",
+      "sha256": "55c1173ee11a661adea23b4e8e0ae6fbe0b63f05743aee9e1b55ba65701ebec2"
+    },
+    {
+      "bytes": 2379,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-11.pdf",
+      "sha256": "eb15b873b874f4e6ea56814a1c25350b20591fb3a2ff2449b5449d49a0722dec"
+    },
+    {
+      "bytes": 2459,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2025-12.pdf",
+      "sha256": "2fe5b0abf7d08ec58029a8a0ac8a32816b92f31020f70fe330f25759757ed950"
+    },
+    {
+      "bytes": 2378,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-01.pdf",
+      "sha256": "da63e456cb49830db60b7de14b8434f1fb68f1158afb3cc143d3f36c9dc4c645"
+    },
+    {
+      "bytes": 2366,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-02.pdf",
+      "sha256": "b9ac8617d8f70e7689f8d5873135415ff3b7b209f76c8cd8569c1b27bce40c49"
+    },
+    {
+      "bytes": 2482,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-03.pdf",
+      "sha256": "08c7f6b75ce1a2e2e1aacf348bc2527749029e80dc3dc287c3f405f911f2cd89"
+    },
+    {
+      "bytes": 2383,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-04.pdf",
+      "sha256": "f8018cbb69e9e4f5ea8cb414b9b51ccd5305fc5d77eff3fc7bfa1b6ac0c82fb5"
+    },
+    {
+      "bytes": 2456,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-05.pdf",
+      "sha256": "4f43cfb776b40b02de30082aa0ec6c783454ef7897d8099d648d76d5de02b46d"
+    },
+    {
+      "bytes": 2526,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-06.pdf",
+      "sha256": "6736773aa77e6c93644c20e362f841119efc0f5f9ec729eb059631fe1c509a66"
+    },
+    {
+      "bytes": 2364,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-07.pdf",
+      "sha256": "77e59950f690de7b3f0231d9e7b4bcbd5a7d34286c2457227accc778a5d0ecdf"
+    },
+    {
+      "bytes": 2391,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-08.pdf",
+      "sha256": "02ebf81fe3d5c17ef1d1ce97afd8855fdacafcc613b159923e6a258f3eb17286"
+    },
+    {
+      "bytes": 2524,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-09.pdf",
+      "sha256": "8af7db68c8337c08f851c5169b2bd40ac71cdcce9c21f167c0b415d482b2ed3f"
+    },
+    {
+      "bytes": 2487,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-10.pdf",
+      "sha256": "157e3b046f23203ff5890f521486f8402719162b91e3024309d877349bbebc09"
+    },
+    {
+      "bytes": 2440,
+      "path": "documents/P02/statements/doc-P02-eur-checking-2026-11.pdf",
+      "sha256": "e5e5b39a45c808440befdf09f2dda3a8c2ef07e65478c288f31a517849001edb"
+    },
+    {
+      "bytes": 2029,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2023-12.pdf",
+      "sha256": "e90e4ae8a9e19977a6519456325005e5978d46f2b50897248b81e0de4f6e0648"
+    },
+    {
+      "bytes": 1977,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-01.pdf",
+      "sha256": "79068f51ff670e7470b508397d0dce6115ba79d8e2800ab68c897f8714c95583"
+    },
+    {
+      "bytes": 2132,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-02.pdf",
+      "sha256": "81248320963a44346f7987479de39325b604ab3931c21b88916e79546a956640"
+    },
+    {
+      "bytes": 2119,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-03.pdf",
+      "sha256": "5330eaf523ffe0e80e73c57265eea58bec0db59ad07ea43e72f8372306ef309d"
+    },
+    {
+      "bytes": 2051,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-04.pdf",
+      "sha256": "f1cb84ca11ba3f599c1ea64048b4e037a2a283d4a3592ab3f44ce6f1fb33b340"
+    },
+    {
+      "bytes": 2069,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-05.pdf",
+      "sha256": "fb231e7834ba3ab26b4f0096277ace9aa4de745288fc30a34bf384c1faf594f1"
+    },
+    {
+      "bytes": 2057,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-06.pdf",
+      "sha256": "e8fdd4ebc3f5c1cef49527e5da103250ac53949a7042b1d5e00f3305af0e10d4"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-07.pdf",
+      "sha256": "c8f8735f9bf5b2b41f829d6110ffe6a915742e18dfe94b5f8badc245d5aa4716"
+    },
+    {
+      "bytes": 2002,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-08.pdf",
+      "sha256": "f339858f6f4f449e2f1911648abf5d9a5da5c7348f11c9f0693004846432eb64"
+    },
+    {
+      "bytes": 2073,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-09.pdf",
+      "sha256": "a932fa30b7804011a10c77150a0b757874133094f9a4ef0743d9b0e6e24f45db"
+    },
+    {
+      "bytes": 2087,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-10.pdf",
+      "sha256": "ba67a4a848ef32027d5450d674ba2eb4681590679d5b42a37aa8ab44e21566fd"
+    },
+    {
+      "bytes": 2112,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-11.pdf",
+      "sha256": "1614efc28c32300f221bc679d71434216ab8c2f6733c7f81435986ff679607ad"
+    },
+    {
+      "bytes": 2071,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2024-12.pdf",
+      "sha256": "089f2cfb3ded86f2a5691219964f5a81b3313c7d566156b6f065d83adba14d07"
+    },
+    {
+      "bytes": 2101,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-01.pdf",
+      "sha256": "8c89c5be8e4f3a3faefbcca7e0ba1ae1b3f40049746f7766ef5bbf89962e4059"
+    },
+    {
+      "bytes": 2059,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-02.pdf",
+      "sha256": "470d3027245dd3dfa6acca2d2f31ff2360a3bdcad7fe4ecb40b4f3f6d252b3d1"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-03.pdf",
+      "sha256": "b23adc98abb28d4558d9fd1f3e79ce02209b3c74e53d53240c3db7124e789599"
+    },
+    {
+      "bytes": 2077,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-04.pdf",
+      "sha256": "68f19046e0c3954ef0bbf73fee322066d7bbfb84bd9279612b53d624321ec550"
+    },
+    {
+      "bytes": 1927,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-05.pdf",
+      "sha256": "ba6f4cab82ea1a82d3aba5ec5ce4cc00373c2881831cf17febe2f048ff4f4d25"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-06.pdf",
+      "sha256": "400d331a758effaec607de82d1216d82edb255fb62d05f9a547b746dc128b718"
+    },
+    {
+      "bytes": 1997,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-07.pdf",
+      "sha256": "e606375dadcf4f7df202ac6b5de2c18435843e22fb892ca016a5a9b48243d031"
+    },
+    {
+      "bytes": 2111,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-08.pdf",
+      "sha256": "91ae7ff059b477c637172fa5ef419d759deb33368ac3936e8fb8db4497dda4b0"
+    },
+    {
+      "bytes": 2147,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-09.pdf",
+      "sha256": "f9b1c37523064f50a19a3f70ac4d70879ecf4a252d23ca83c25f828646c75095"
+    },
+    {
+      "bytes": 2011,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-10.pdf",
+      "sha256": "4325180c8cd03ac16a535174ce941a20479e595f7b2660ace44b9629cacc4173"
+    },
+    {
+      "bytes": 2126,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-11.pdf",
+      "sha256": "bebf783a05dd914123d8366d76673df8060b378c09dd77c78210b6a253f10ba0"
+    },
+    {
+      "bytes": 2053,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2025-12.pdf",
+      "sha256": "8dfbe474c76452bdeeb81b94591fe74263f5fe6c2de5d5c12510356928d3be2c"
+    },
+    {
+      "bytes": 2034,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-01.pdf",
+      "sha256": "829f49d5db79dd4893f7c4fd2537f600109a6cbbcf052333eb573542d887797a"
+    },
+    {
+      "bytes": 2094,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-02.pdf",
+      "sha256": "c9e937aa728562e9a92bb2f62e8758c99214c528affb34f645e6f8e41014add2"
+    },
+    {
+      "bytes": 2016,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-03.pdf",
+      "sha256": "4a4fffed8052eb8e8b74571390b785d88ffb60a82409d7c33d9fcc5e8a58ff2c"
+    },
+    {
+      "bytes": 2106,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-04.pdf",
+      "sha256": "d22fec74d080e198879ad22f70c8740f8eb1699daa9a6b7d0df6b62ae8452792"
+    },
+    {
+      "bytes": 1929,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-05.pdf",
+      "sha256": "c47158b3c6de270e99b0c2fa328c4d015e462ac2f0e293c5a55ea2e5655972fe"
+    },
+    {
+      "bytes": 2108,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-06.pdf",
+      "sha256": "37adab8992eee6398ad48f994b240e6a9963465c93c26e6a650fd83b4180049d"
+    },
+    {
+      "bytes": 2122,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-07.pdf",
+      "sha256": "36df609f66af56cf0d4cfde4e7f50561791a5cae3b118514b844c4acddbf6018"
+    },
+    {
+      "bytes": 2189,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-08.pdf",
+      "sha256": "484e517ca3aa0210fe6c11f1191df94d3c697c6ddd2eaadf80d0d66693ecdf4d"
+    },
+    {
+      "bytes": 2044,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-09.pdf",
+      "sha256": "2ad57452407617f8b1048f9280b7b01da11910f991fbd3aec632d2e5fd689e8e"
+    },
+    {
+      "bytes": 2006,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-10.pdf",
+      "sha256": "e466072acdc8e7ee91b093b34d5e84691a8eadce0be6cc690f82752b08df711f"
+    },
+    {
+      "bytes": 2008,
+      "path": "documents/P02/statements/doc-P02-eur-credit-2026-11.pdf",
+      "sha256": "b7967be62b4abff018db9bd6cc02663dbb9c8b1fb795285c2d7ad5285b6e710c"
+    },
+    {
+      "bytes": 2040,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "f88144db6b337d141417f48fe758925e0ff584d9fb288fc26e0565e6d8ff2b3d"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "ed670b4fd7d7d515424bb276bc3869c01a23bf2d05a0738aa08ca260fd13ced9"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "ad21cc7826c7cb4e3b7d5c73ac8235b8cb9136e876848fb1db783855b9e161cc"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "db394b152d5859fbd844138e4a0f3266696110aefbf167b2cdba655fd3cd1205"
+    },
+    {
+      "bytes": 2042,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "52bbe34d61f1ffa7d3670f9373d6b4a4ebe37ebe049bb8fbab028c45a4795392"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "7bdc5b7ab4eb7801effb84b243cc8d18d81af14ce2315f5dc849bc4a41015859"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "d66db53027a2da36de31a452d28366fc3d5b61b6d07fb328be4b96314057cba5"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "a37420857bfb2da91ff57bda3af08ba47eea086d86588691132e79422a4c5abc"
+    },
+    {
+      "bytes": 2045,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "de42521bce864fc767123e2fcf9a054363da2e727e4ebdb09cb1a8cc1f785dd4"
+    },
+    {
+      "bytes": 2037,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "359077ed37b9dc6a8e757e5745a30a871612bc3b996657fe227efb503e5094c9"
+    },
+    {
+      "bytes": 2032,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "f3b058126633831450dd5f1d93778237a984283d45a478ff2fda49acb3ce9853"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P02/statements/doc-P02-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "d2747a86f6b8227fbe4f3caa0c1f6c3cc39714610056e312bf370e214e48d42e"
+    },
+    {
+      "bytes": 1941,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2023-12_2024-02.pdf",
+      "sha256": "97c1db68df7526b6c655b7752e686e16dc920a463672e825dd35a33bae002fb1"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2024-03_2024-05.pdf",
+      "sha256": "bbf730b25974a437288567e68221bc4536229a862ffcc4b872abdd278700e19d"
+    },
+    {
+      "bytes": 1937,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2024-06_2024-08.pdf",
+      "sha256": "35d89f4914931836b67b1330af38fa37e8760987249d4ca4bbf1cc0262772da3"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2024-09_2024-11.pdf",
+      "sha256": "8a224d0210bb6524f4a62f1e55893ac6664c6188e369c6edf1f4bf09dd263f0c"
+    },
+    {
+      "bytes": 1940,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2024-12_2025-02.pdf",
+      "sha256": "104559b03eaf1d5f5204ae8b8d1e39fbd83e9a83589a34f4f56c7232a4865ba0"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2025-03_2025-05.pdf",
+      "sha256": "d997ca0d504d2201b82ec135613f405ed3f884a8b0ca90064a0078862fa50d61"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2025-06_2025-08.pdf",
+      "sha256": "f507962af2963c692f2a7930ae42e1e23e66f946cc837fd92c699a8dfa412f23"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2025-09_2025-11.pdf",
+      "sha256": "cdf1e3095d00fb82d6988b75aae59bce5aae914e725f76a60d586bac6e253c44"
+    },
+    {
+      "bytes": 1942,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2025-12_2026-02.pdf",
+      "sha256": "cc812a8e071dc318e1d368beb92c61df5c7618b08e254d68e46a3bb9f11e3612"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2026-03_2026-05.pdf",
+      "sha256": "2f5b5a51f4ecf7c90e4192d79003e77daf8c29afdeee4a1e39437a4ecb3eb56a"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2026-06_2026-08.pdf",
+      "sha256": "059119b6d9d1d08752002724815136df424c028bd8c512efea20c07f8836d14a"
+    },
+    {
+      "bytes": 1937,
+      "path": "documents/P02/statements/doc-P02-fx-usd-2026-09_2026-11.pdf",
+      "sha256": "db083f7101e4ecec720bbc355f43f85aa141532306ded4543d2da358f4213f2d"
+    },
+    {
+      "bytes": 2220,
+      "path": "documents/P03/csv/P03-eur-checking-2025-03.csv",
+      "sha256": "88f9bfd30460262cafb1f205e749a49c8326b6a93165ed88ababde0e9aa3df56"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P03/csv/P03-eur-checking-2025-03.mapping.json",
+      "sha256": "dbc07283632d0c67d16a82b6b30a095cc0da220f91d79364fa90ec4fa46f0304"
+    },
+    {
+      "bytes": 2232,
+      "path": "documents/P03/csv/P03-eur-checking-2026-05.csv",
+      "sha256": "b4690b4228735ca550b9055e6707637b94cc1edc0d08f338e28177e1bc99fafa"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P03/csv/P03-eur-checking-2026-05.mapping.json",
+      "sha256": "dbc07283632d0c67d16a82b6b30a095cc0da220f91d79364fa90ec4fa46f0304"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P03/csv/csv_mapping.json",
+      "sha256": "02536823aad1675d020feea9818ec34974ebcf6a5af77405da20cd3decfc005b"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P03/receipts/receipt-P03-01.pdf",
+      "sha256": "a5a6cf59b45c4dad5d2f3013a3deb8a7d1324fad561634cf86fc7b119286d555"
+    },
+    {
+      "bytes": 15430,
+      "path": "documents/P03/receipts/receipt-P03-02.png",
+      "sha256": "b6de99c5cabc2bdc42a4fe326b6838e38aa07395a6061e66cd10523abe536ac9"
+    },
+    {
+      "bytes": 1598,
+      "path": "documents/P03/receipts/receipt-P03-03.pdf",
+      "sha256": "f44bdad9ca516e25fe5aa777f3c4469030c3b9af0a076eda87f9c4489cd2697e"
+    },
+    {
+      "bytes": 16947,
+      "path": "documents/P03/receipts/receipt-P03-04.png",
+      "sha256": "a8b39fcf0580ead02c7e438ccbabefb5f4bc6f7bcac37eecc74e018a5ea2ff22"
+    },
+    {
+      "bytes": 1595,
+      "path": "documents/P03/receipts/receipt-P03-05.pdf",
+      "sha256": "e543d030e2fa5563f1dea3ff985897a491336ac236b2e213f153f19eb8fe407c"
+    },
+    {
+      "bytes": 16543,
+      "path": "documents/P03/receipts/receipt-P03-06.png",
+      "sha256": "5735e70b5d5952c9739a845aaab07b4d32da70a807e2778b29ca38200694955a"
+    },
+    {
+      "bytes": 254342,
+      "path": "documents/P03/scanned/doc-P03-eur-checking-2026-10-scan.pdf",
+      "sha256": "21f8142bc8d398c8418a29b6eb3d6074a0f6deb391e0a95a71d4796feb9847a8"
+    },
+    {
+      "bytes": 153136,
+      "path": "documents/P03/scanned/doc-P03-eur-credit-2026-06-scan.pdf",
+      "sha256": "090b62030d872b0132c8205a480ce00764581e38b844da91526db3e6cd9873a6"
+    },
+    {
+      "bytes": 2416,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-06.pdf",
+      "sha256": "74f3fe91a24bd13a4f17455eba7a110e6300e464a900268196d8b789473b5613"
+    },
+    {
+      "bytes": 2319,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-07.pdf",
+      "sha256": "681d2b2b6b8438b95d733caa75ed3fc423d46a447f843a1909bf99d966480dbf"
+    },
+    {
+      "bytes": 2338,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-08.pdf",
+      "sha256": "060cb4d5becbea928860337e07512438a35cc30efcda4c5a47ad8e68df1c0797"
+    },
+    {
+      "bytes": 2380,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-09.pdf",
+      "sha256": "8483c376b55323cf73b8911839704f590c066cce2866f5e9ced704aad1d8e8aa"
+    },
+    {
+      "bytes": 2397,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-10.pdf",
+      "sha256": "fab757a882046d0e6a7c58165b84f23873d2fb206cbefab2e69b757efe50edbe"
+    },
+    {
+      "bytes": 2439,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-11.pdf",
+      "sha256": "da39c99d39b917a37f82a812de16b5ed0af4bb870571716290219d070726d56e"
+    },
+    {
+      "bytes": 2452,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2024-12.pdf",
+      "sha256": "c2161e03407d8dbb365b07726bcafbbf374d3bd580064c09a034bda8c10fa46b"
+    },
+    {
+      "bytes": 2417,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-01.pdf",
+      "sha256": "4395b55510279d13bf725c714801fd6ad8acfe9ebf16d6136531b77080287ce1"
+    },
+    {
+      "bytes": 2371,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-02.pdf",
+      "sha256": "d813c5de50ece1f9b0c051eb1792ba7bfe7b29ce5496dbefb32442d32ce3e966"
+    },
+    {
+      "bytes": 2472,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-03.pdf",
+      "sha256": "43509d73896f20f26896fccc416adae2343d5004beb8424a8b4e3673ef1f2aa0"
+    },
+    {
+      "bytes": 2405,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-04.pdf",
+      "sha256": "ca3498e6e369124ebcad578566bcf812ee85f10075ed0684d0589f57f2a75d9f"
+    },
+    {
+      "bytes": 2369,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-05.pdf",
+      "sha256": "1c4d151ff60f302f070a51f193c8c3ffd61668ddcaefc0b0b5ff3967d136219b"
+    },
+    {
+      "bytes": 2363,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-06.pdf",
+      "sha256": "975d2b0126ab46bfffa806ba74356a56a8c5560bf4dd53b2e07743f2d37e3872"
+    },
+    {
+      "bytes": 2481,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-07.pdf",
+      "sha256": "52a19d4bfe55cb6ff30298da01556fa3d5de7bb6243a956b77cef26ec57ef627"
+    },
+    {
+      "bytes": 2344,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-08.pdf",
+      "sha256": "3340cee61871a10fbc107a7a10abc1b4cc96a811065d7c276ca49558efd6e417"
+    },
+    {
+      "bytes": 2444,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-09.pdf",
+      "sha256": "d97b9487b59c7a207240288acc3fa4c0e276890da0ca5c3ae93ec96aac325815"
+    },
+    {
+      "bytes": 2420,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-10.pdf",
+      "sha256": "b1fafef1c391df1ceb127f429cb32840a92a0dfacc97f858c21324e844a21cb5"
+    },
+    {
+      "bytes": 2381,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-11.pdf",
+      "sha256": "927e4331985df4a8dcdc45c1fc75fa8d193fabfa8cf40e8d7a8dd2718b6ca062"
+    },
+    {
+      "bytes": 2355,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2025-12.pdf",
+      "sha256": "4bd1f1680c6a9e98042a42d9960cfa671815ec2fb328bc21482bb1eaf0bb585f"
+    },
+    {
+      "bytes": 2406,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-01.pdf",
+      "sha256": "4dedda3c74ebf80868da55ee477585c5e5f5f12822084d396e22e72464362921"
+    },
+    {
+      "bytes": 2406,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-02.pdf",
+      "sha256": "42497d047669e52d737e0ae04537ad7f1a73da5461516ca208ff5063cdc88394"
+    },
+    {
+      "bytes": 2416,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-03.pdf",
+      "sha256": "baa9f961c011444e1e418a7002b7c1acfa31a495c1900a3a1d0e37c4ad1b9f86"
+    },
+    {
+      "bytes": 2355,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-04.pdf",
+      "sha256": "206fe0dceed396d158139ae3dc3b7648f73c0c99ddabe8285cc30ae3a4dc63f9"
+    },
+    {
+      "bytes": 2459,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-05.pdf",
+      "sha256": "e8826eb8401e6da3b601cfb2ba9487ebf235c7f88c5805a1e9bb269859e297e2"
+    },
+    {
+      "bytes": 2542,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-06.pdf",
+      "sha256": "03dbdeb6adb2264cad1133299a42fa4e85fe43dbe7bf8f949a551405b2525692"
+    },
+    {
+      "bytes": 2371,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-07.pdf",
+      "sha256": "34909677a03b6363cc73f6cd6a0699ed71f4016feb9feeee2f2764fc0351bd94"
+    },
+    {
+      "bytes": 2283,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-08.pdf",
+      "sha256": "7ab9abd3d3a72527c7341003eaaca42d05f308878633d525af3ba0a6a145a607"
+    },
+    {
+      "bytes": 2654,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-09.pdf",
+      "sha256": "3b4e5f198aceef5803e1efa9b088d2f15d8c6b39cd59b8d83f8c88e8db91f3e8"
+    },
+    {
+      "bytes": 2356,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-10.pdf",
+      "sha256": "bb7c4ff2a56f8a9c9e3c4aec20ef06c0026994745ad48758a0a842becddd1561"
+    },
+    {
+      "bytes": 2427,
+      "path": "documents/P03/statements/doc-P03-eur-checking-2026-11.pdf",
+      "sha256": "602f6da77a079051dbfae94488d8627061a28861761305d939ae53e13845b80a"
+    },
+    {
+      "bytes": 2109,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-06.pdf",
+      "sha256": "fd97eaff60abf20878414a62993b1cdc4937be7d5f337f8e2a1199b0c8551997"
+    },
+    {
+      "bytes": 2149,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-07.pdf",
+      "sha256": "4ef53201459d0ed0b2008940688b14180c935ecc2b7c84d5fe2cf16f97aeb55a"
+    },
+    {
+      "bytes": 2182,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-08.pdf",
+      "sha256": "9fcf7a6cd30efcf1035f0496027f3b0b037b9362eedb8733280ad60df36726a6"
+    },
+    {
+      "bytes": 2156,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-09.pdf",
+      "sha256": "dc50565c4e1faece7a855e2b9aba44a166cfdb518eb8cae4287f0ec0387e5100"
+    },
+    {
+      "bytes": 1926,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-10.pdf",
+      "sha256": "7702f0964544320a3e67dc47d8b17d0697966852fbb6429ca950019a12380d9c"
+    },
+    {
+      "bytes": 1973,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-11.pdf",
+      "sha256": "7b9f3fe90a1b69e41336e0cb6fd923a23bc2a6666dd595d2947fc220da962d12"
+    },
+    {
+      "bytes": 2053,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2024-12.pdf",
+      "sha256": "20283216b1be8b71db6ea3f6a6e815b4a39a178a2708e34ef6b992b6a6b4f998"
+    },
+    {
+      "bytes": 2094,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-01.pdf",
+      "sha256": "e5f459f5e3a3b03e6747363e5288268d89d87850f9f4b2b94003a8add049b6e3"
+    },
+    {
+      "bytes": 2081,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-02.pdf",
+      "sha256": "446df752da1b81f7b998dfa4b5e38a6f7e004c185e131fabe70df77d63dd6922"
+    },
+    {
+      "bytes": 2098,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-03.pdf",
+      "sha256": "1a8f9a694af506add6421b759ccf8b78d22a6edd427a05f15e839cff6a406161"
+    },
+    {
+      "bytes": 2187,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-04.pdf",
+      "sha256": "1040078f02c9af897b5d79df2fa6ff1ae9b9671fc379eef249a86a15175616f8"
+    },
+    {
+      "bytes": 1969,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-05.pdf",
+      "sha256": "b2ade41ec419e033bd2c5cea369ce4eec17d62f33869f730146b468721a9cbec"
+    },
+    {
+      "bytes": 2114,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-06.pdf",
+      "sha256": "18a86c017d0a6fafd10ba3505a7125b9903d77b5f3c8ccd441c456a153660c8b"
+    },
+    {
+      "bytes": 2038,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-07.pdf",
+      "sha256": "736adde9c9f6371d93c67431283270630ceede82688f8bd8744872a92321681b"
+    },
+    {
+      "bytes": 2111,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-08.pdf",
+      "sha256": "492ba087380c797001e289c1fcb8aca1a7ed9b26ca2e0cbd5671e62166f22dad"
+    },
+    {
+      "bytes": 2142,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-09.pdf",
+      "sha256": "af93ab97ad1b4b4ae4a128bb2d00fcbfea2a73f28449e27dd99e4d8587ae480e"
+    },
+    {
+      "bytes": 2082,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-10.pdf",
+      "sha256": "a4327ec4ffa328191cc4339f3c30a70984d3fccd87ee47399934e3e24e498e2e"
+    },
+    {
+      "bytes": 2133,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-11.pdf",
+      "sha256": "89410465083c334a163e3f0660712b9306edc5bdbb88d527758499092784d271"
+    },
+    {
+      "bytes": 2168,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2025-12.pdf",
+      "sha256": "28d8bd26c34d5bc840f4542581ed787e4613e01567c449d6dca8eea8a6c91aeb"
+    },
+    {
+      "bytes": 2171,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-01.pdf",
+      "sha256": "9b89c028e37b46922056818ef35f3a41d381db44ffa84370126551480c5091ec"
+    },
+    {
+      "bytes": 2054,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-02.pdf",
+      "sha256": "a1e749551ef9ef3e13d04d619f72daba2f3c62b7bf7c4fcd9e888b0112154a3d"
+    },
+    {
+      "bytes": 2106,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-03.pdf",
+      "sha256": "341253f545e0b1ba3e782c71945d387c4478f185118099b5dba3cfcf5de00dc3"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-04.pdf",
+      "sha256": "32c2d67157c1a312c645ad58a7cae957dd3b385e54720911b188f0689ed3af71"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-05.pdf",
+      "sha256": "5ac2f2608ccb5ef1778493f76657784daabe8c017480617be73786316522e5fd"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-06.pdf",
+      "sha256": "fb764ea17981312da72e9848d035665dab17cd820582223feae143c0b834fde5"
+    },
+    {
+      "bytes": 2013,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-07.pdf",
+      "sha256": "e8d903e33e16f000f4cde22984b4e4a2470cc284307a79f412156a7650c85998"
+    },
+    {
+      "bytes": 2074,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-08.pdf",
+      "sha256": "d3be7d0ecc8e3dc13b7cb8ab711253f3e0ba6b1cd522279be51df9ebc70cd24b"
+    },
+    {
+      "bytes": 2091,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-09.pdf",
+      "sha256": "98b4235d058c921b20ecdb9993a23c707b310450c914ce10c42e16f6733f6483"
+    },
+    {
+      "bytes": 2093,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-10.pdf",
+      "sha256": "7d0766220046428ad38d7632a84e8c90eabf5afb62a7249c5acb6a2ff70b54c8"
+    },
+    {
+      "bytes": 2039,
+      "path": "documents/P03/statements/doc-P03-eur-credit-2026-11.pdf",
+      "sha256": "3bfa37b56588f6e5cd8dc4923274b915466519ce36a13f1a918d6fc00cca3683"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "eb06ed0ae69e169edd814812e180b8c09e982068fe7b0be97812e4d015da73f4"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "04b98314a07a031b5b70e77531ba253ff5d5564f7d30534354adc2760d731609"
+    },
+    {
+      "bytes": 2040,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "9f64fa2e44b64bf0356824ef5701239dd7a6e280f45b73d71e5348bdf6de9c3e"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "4470bae1448da1d52ae4ba76a88dad96e07d187d248e5b4ed03fbf95089efb9d"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "78f08cb31ec5dcdb3e402106beaec39d9dfcd2dcfc055341f4a81c7234a63ecd"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "f020040eb131906c42755dd3b78a1d6de4176675c46ff4890b900c87229ff913"
+    },
+    {
+      "bytes": 2038,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "4beeafd7ca760bdf4ae865ea8187de185fb69298f485273d14c894a0c94a847c"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "b751342f7b384722ad8d185f404b106479173dff008cd8e73a5eb93c8785e1af"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "b6b0cadcf03c5f37eddc2e96ce72d3faf1f3d4857d8ac4e2584645917bfc7a55"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P03/statements/doc-P03-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "f657d09dcca2206eab063bd47ebe2499aa4a606aa8a56998ca8e84dddb16432c"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2024-06_2024-08.pdf",
+      "sha256": "57e9afc242f91c9cc5b38543c9a7e6a9b67a9130e4d5481b9de7504f49c97bd3"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2024-09_2024-11.pdf",
+      "sha256": "bbaf6dac431217d2a7d2d17b11ceb5ead2b7a32f0ccabcbaf6066aa3cd19be58"
+    },
+    {
+      "bytes": 1940,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2024-12_2025-02.pdf",
+      "sha256": "177a10239a214c64fcc644c92cef41d6b2fa4e02cfdc53ac5626dab9531ab964"
+    },
+    {
+      "bytes": 1931,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2025-03_2025-05.pdf",
+      "sha256": "8693b10db31f94a57d700847a8776ed375ff22d0063dcca98b5deb5c4b25ba53"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2025-06_2025-08.pdf",
+      "sha256": "e73a3dc9f7743c9daba5b799ca55369b9ba80d50cae55b611c8ad1456294f704"
+    },
+    {
+      "bytes": 1933,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2025-09_2025-11.pdf",
+      "sha256": "2111b2278895e445868891e86d8c0e03f7efc93d45bb04da0fd9dd4471cb455d"
+    },
+    {
+      "bytes": 1937,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2025-12_2026-02.pdf",
+      "sha256": "19e97bce0904c345a5e4fdd57f471c007a26e9f2046e7bd65072c23b244dd78a"
+    },
+    {
+      "bytes": 1931,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2026-03_2026-05.pdf",
+      "sha256": "aa13180c401a8ed4bae0cb4ff2720c9e341c38211662f03f774661b376634336"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2026-06_2026-08.pdf",
+      "sha256": "3ef994d1a922f0f00408f75cd07f0227d3c7725141d7c844113a348ef1f8230b"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P03/statements/doc-P03-fx-gbp-2026-09_2026-11.pdf",
+      "sha256": "a81d5649425bb31142f5dae2319d725e279ac14430af1c68886416b7d8654b2a"
+    },
+    {
+      "bytes": 1872,
+      "path": "documents/P04/csv/P04-eur-checking-2025-03.csv",
+      "sha256": "28219aa88cefaaea48d2b9fd544f5fc966c79ee4a0651e4ddf294a9e38b1797f"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P04/csv/P04-eur-checking-2025-03.mapping.json",
+      "sha256": "6eaff6e3e9f95b89bfde723c440ffba2440471593011f9bc0bdaf08ba407aa30"
+    },
+    {
+      "bytes": 2357,
+      "path": "documents/P04/csv/P04-eur-checking-2026-05.csv",
+      "sha256": "e76dc2579aae33bfe62d6415fe8fbb19fd2d692e92a9bc1f6e5a64caab8dfd85"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P04/csv/P04-eur-checking-2026-05.mapping.json",
+      "sha256": "6eaff6e3e9f95b89bfde723c440ffba2440471593011f9bc0bdaf08ba407aa30"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P04/csv/csv_mapping.json",
+      "sha256": "71c362a1a6924082a4bf80a2d4d9b7d5f80f14821387602d7b82a7145ab2e999"
+    },
+    {
+      "bytes": 1590,
+      "path": "documents/P04/receipts/receipt-P04-01.pdf",
+      "sha256": "f40c96bca4f1a67cb4aa10b47151a11d88f450bcc38bc718b8826f26bcb1487a"
+    },
+    {
+      "bytes": 16489,
+      "path": "documents/P04/receipts/receipt-P04-02.png",
+      "sha256": "9233747551dec7e0e0d3bc89589499fcf5930b90e40737feca5cc99a8d0d70ec"
+    },
+    {
+      "bytes": 1590,
+      "path": "documents/P04/receipts/receipt-P04-03.pdf",
+      "sha256": "c14e3b869c7829ad8a75aabb1b78b4c1ab28fa34b1abf5edeac1d4a6506e029c"
+    },
+    {
+      "bytes": 17371,
+      "path": "documents/P04/receipts/receipt-P04-04.png",
+      "sha256": "53a94bd3de8ba299de021f5fde83bf28f06f4a8aaf211db1be26b7844b98c425"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P04/receipts/receipt-P04-05.pdf",
+      "sha256": "b550e36a27888696ae44a7fbe7d4e558ca144eeae3dfda66d0eff4c1754b78c1"
+    },
+    {
+      "bytes": 16454,
+      "path": "documents/P04/receipts/receipt-P04-06.png",
+      "sha256": "fde94e67630c547b247de5d5b7cae2cbd53c69d26d5d24709586939d2fbc0501"
+    },
+    {
+      "bytes": 1592,
+      "path": "documents/P04/receipts/receipt-P04-07.pdf",
+      "sha256": "6daee85196e0373b74f959b19d2dbd4f5eb7f86ebcfaddab42d705193e2f0a15"
+    },
+    {
+      "bytes": 263803,
+      "path": "documents/P04/scanned/doc-P04-eur-checking-2025-03-scan.pdf",
+      "sha256": "830d30b852a56e4325fccc7e7f27ae871ed8b1445f7cdba755ba2ed1178dc2b2"
+    },
+    {
+      "bytes": 301563,
+      "path": "documents/P04/scanned/doc-P04-eur-checking-2026-10-scan.pdf",
+      "sha256": "1762642aeb8849230ab63e0b7ead66f0a2d2fda351dfd55272fe59dcae750809"
+    },
+    {
+      "bytes": 122955,
+      "path": "documents/P04/scanned/doc-P04-eur-credit-2026-06-scan.pdf",
+      "sha256": "fc240a3504c15ccfcbadf294f7db700ab80b51119bfc7bd69af5f93a917975a0"
+    },
+    {
+      "bytes": 2416,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2023-12.pdf",
+      "sha256": "ba7d385aa6ac656cd7649fef17f8fd8b2e797191eb946892669bd8149ae57165"
+    },
+    {
+      "bytes": 2405,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-01.pdf",
+      "sha256": "0b2ace6fd8becd8b639d81c21eeaf7a85c68c8509aaee265cd305e914f0a3fe3"
+    },
+    {
+      "bytes": 2395,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-02.pdf",
+      "sha256": "fdc31bf4b09ec11260a3ffcf46a3271ac627082dd30ac6f6d0fe950917931c5e"
+    },
+    {
+      "bytes": 2530,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-03.pdf",
+      "sha256": "1b5a659a4c65cf08df43a00855f0267c26cd997210292e1399b5d3d04a0635a2"
+    },
+    {
+      "bytes": 2445,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-04.pdf",
+      "sha256": "970d9b0826ed85487635f3cbfd73274f517ae945617842fb2091553bd4a8fb91"
+    },
+    {
+      "bytes": 2554,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-05.pdf",
+      "sha256": "613156993e96117a1f7531edfeb95281521d8e2a2029f8429cc33cd5b4fef614"
+    },
+    {
+      "bytes": 2500,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-06.pdf",
+      "sha256": "7e98be39b5b88fba42950ec752cb1ab6fa4a026f18f802f501982250724b1e3e"
+    },
+    {
+      "bytes": 2530,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-07.pdf",
+      "sha256": "87e632fe9e65a9f822d2380ac50aff13e2d4b755cf83fa938547f794b35b1433"
+    },
+    {
+      "bytes": 2497,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-08.pdf",
+      "sha256": "eabb23a80fd3d8086af0dafe40a35089db866517f71efb7b77ed397c1e2ce8b3"
+    },
+    {
+      "bytes": 2469,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-09.pdf",
+      "sha256": "7a6e3939935ce078048ee3f092c0fef16d7dc6e750da2a5a95ff99c72cae9a8c"
+    },
+    {
+      "bytes": 2466,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-10.pdf",
+      "sha256": "95300430862f531ed147f59d1453af92cc3b7a41a019f105c1a8c07b731b8074"
+    },
+    {
+      "bytes": 2449,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-11.pdf",
+      "sha256": "286255c78bfe5ff86132e1f56ab1e446060c5e5a7f100b7b382bf39252b5e3dd"
+    },
+    {
+      "bytes": 2566,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2024-12.pdf",
+      "sha256": "7023be418e823b1e8a69a04a6b2ffb9a06a1612c30dc91b393c28bf3f0b89b67"
+    },
+    {
+      "bytes": 2399,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-01.pdf",
+      "sha256": "91785127a53de113922cbe8f21ce206cf3ddac695aad6360cd0fb1ab92951318"
+    },
+    {
+      "bytes": 2606,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-02.pdf",
+      "sha256": "b7d85084c86542fcc703324702ae1d7e9b2d871a9a26deff80828934c39f1375"
+    },
+    {
+      "bytes": 2381,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-03.pdf",
+      "sha256": "0695098316e2d5abf11d98102e46c334822232afbf670e352af7e205eb711aaf"
+    },
+    {
+      "bytes": 2479,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-04.pdf",
+      "sha256": "9d259a1d1bc2f4070a979a93757bb479a468fabc73d1ddd9569ea159bda839eb"
+    },
+    {
+      "bytes": 2545,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-05.pdf",
+      "sha256": "6dea5ab3cb244ca0a676e92b8b50a153936b92f12e582d4c4b68aad344997a38"
+    },
+    {
+      "bytes": 2415,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-06.pdf",
+      "sha256": "78d5bded13f16f0ac8cc9016cf81073aa04e0a5e60298c2849f4003acc942c16"
+    },
+    {
+      "bytes": 2376,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-07.pdf",
+      "sha256": "0ddf7a5c842b65fab95a721544fdf16e8b75a6d1250f91497fc61d4d2b9d40b7"
+    },
+    {
+      "bytes": 2395,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-08.pdf",
+      "sha256": "a40242b9413e340be78124e916a2a9b3360476f4bc93b24788a4af194082358a"
+    },
+    {
+      "bytes": 2621,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-09.pdf",
+      "sha256": "57fd19249f0453b4c8ff31391e802a2859f32fc1ff5b4c4bb09da882fbf24403"
+    },
+    {
+      "bytes": 2486,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-10.pdf",
+      "sha256": "ea640230d7338c20d8568b6a9a9309d071aade41b511a2eea98db39afaa4f305"
+    },
+    {
+      "bytes": 2487,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-11.pdf",
+      "sha256": "376dfbc88c65fa301d12bc8e7181984856daecb38c31e0cfc99a9954b31aa1c0"
+    },
+    {
+      "bytes": 2580,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2025-12.pdf",
+      "sha256": "f8a519ca35630ebd70a5b80fbd301f74403e68d080062259aabc38a436860f53"
+    },
+    {
+      "bytes": 2510,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-01.pdf",
+      "sha256": "33b5c0bc043a98419e384e17ba86ed41447ac2cc2762975916bebf881a47848d"
+    },
+    {
+      "bytes": 2379,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-02.pdf",
+      "sha256": "8028a5d26d33ccba943b15c63129d82707a53dbb4b2201bd05ce7354123e4eee"
+    },
+    {
+      "bytes": 2506,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-03.pdf",
+      "sha256": "b11f42bb71df9041e03c238f4e6f76f10f3f2344793c1195fde4683a3c16608c"
+    },
+    {
+      "bytes": 2442,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-04.pdf",
+      "sha256": "c5cd77458269ecbb5bc3ba64d849e5082d4326f4d58d216f1a23f755515c123d"
+    },
+    {
+      "bytes": 2527,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-05.pdf",
+      "sha256": "74397e2fbeed176737dc00963120cbae42dadc45e5c19865059f4eb5044f2746"
+    },
+    {
+      "bytes": 2477,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-06.pdf",
+      "sha256": "96640101aa192bd95fc7c93b8af9b3d59de146ae5cd7723ff3b46b7b1fa70b02"
+    },
+    {
+      "bytes": 2469,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-07.pdf",
+      "sha256": "08274db32ee04f4faa291c3eb151d70aa71a1cfeba7b69071dde72d8e5304ea9"
+    },
+    {
+      "bytes": 2395,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-08.pdf",
+      "sha256": "5617dbe00a94a427679860b104357efd6f18471ecab9906bcf4fb3186ec5bd6e"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-09.pdf",
+      "sha256": "778538ab562b9f8c0c72ee192620d94c0d56190729e2edf3a642af64bc3298bb"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-10.pdf",
+      "sha256": "17d75658f5dd536650b88b45103516b879cd60f82be074a4631118b3b5fa4b6c"
+    },
+    {
+      "bytes": 2450,
+      "path": "documents/P04/statements/doc-P04-eur-checking-2026-11.pdf",
+      "sha256": "5c7d3c1a321dde9536c57609ca4b6c197380880d86a1e8c6e478484f25f5a883"
+    },
+    {
+      "bytes": 2209,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2023-12.pdf",
+      "sha256": "1b41571930598ae2eb0fffb81c63e6c061b08473b9291d3489dd5975b965fb0f"
+    },
+    {
+      "bytes": 2149,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-01.pdf",
+      "sha256": "8827abbeff732c21282e5f59d1baa646d84017a2a0f9152f22e8dd4dede7e791"
+    },
+    {
+      "bytes": 2052,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-02.pdf",
+      "sha256": "08b1564aefd062fad530248920158065ed16ed805f7e75b42157a3a8173ad37d"
+    },
+    {
+      "bytes": 1986,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-03.pdf",
+      "sha256": "f0013bf3236cf1ba12c1158089172d3782d9701019dca333e5fdc780fd9bc37a"
+    },
+    {
+      "bytes": 2053,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-04.pdf",
+      "sha256": "543774de1d77698999d0c6cc92f49ef89972b7d946bb1e3b12be2c9e42d85935"
+    },
+    {
+      "bytes": 2118,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-05.pdf",
+      "sha256": "349e58a8b7c7b9d084b01f002586b2034565ba30a84c4b9bfb95943aa8f2a000"
+    },
+    {
+      "bytes": 2087,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-06.pdf",
+      "sha256": "6f89209a6a72872ef63588faf9c19eb2d0cd36ae8f4273ff6b09f9b23b0c7ac7"
+    },
+    {
+      "bytes": 2116,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-07.pdf",
+      "sha256": "e80115be8a023b4f41b796558b5eb4907acca2f1eac25b20e2be2eb6fe406578"
+    },
+    {
+      "bytes": 2048,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-08.pdf",
+      "sha256": "792fcba48a9f8f7ce0ce161bf780bd45c22b8d8a77400165bc76ec9dcb4d02b0"
+    },
+    {
+      "bytes": 2141,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-09.pdf",
+      "sha256": "686ebd0a1f0acaedc8582acbb4c1fb2a38fd9c348933426c6fde570600cd04a3"
+    },
+    {
+      "bytes": 2041,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-10.pdf",
+      "sha256": "77707ae4ec627ad83f0769c74f883f2cdf8204a5149e03101e51becc860efa7e"
+    },
+    {
+      "bytes": 2004,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-11.pdf",
+      "sha256": "6c3955e6ec95183c9849b5eadc87239aa44d5b58cd7729b8724ca5097366d1ef"
+    },
+    {
+      "bytes": 1957,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2024-12.pdf",
+      "sha256": "c20032222992dd19d62e5b8ea0e738aab68a1461c79c9957ac00f2af499e3407"
+    },
+    {
+      "bytes": 2091,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-01.pdf",
+      "sha256": "9a1c66b306c153eb5505bfb606b80ec8ea7314302fd2384be9857acc88261181"
+    },
+    {
+      "bytes": 1981,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-02.pdf",
+      "sha256": "7b6300e82eec59079b5188ce560e67ce0a049e99869a1320b072b561ae364e37"
+    },
+    {
+      "bytes": 2139,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-03.pdf",
+      "sha256": "23f88e452ecc58d9f4fbde1292042c0a31a2f31fbb12db6e5f73fc76067fffa3"
+    },
+    {
+      "bytes": 2101,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-04.pdf",
+      "sha256": "e795efb3290902071b148d02c0c7033ec9816780d9c603c953394efa0e8aed89"
+    },
+    {
+      "bytes": 2092,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-05.pdf",
+      "sha256": "4af1ad18c2a34f9d43faeced8302e95d548ab2d2c5c5aab0894a7031b30ec17d"
+    },
+    {
+      "bytes": 2094,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-06.pdf",
+      "sha256": "46a460b0d82f227992c362a8857a9b4bf6da7dfeea9ea42da81a227620d70b72"
+    },
+    {
+      "bytes": 2038,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-07.pdf",
+      "sha256": "9b37e77582de584a9f94466af54a6de6c6d69aaa7eedb290c099750307ff10dc"
+    },
+    {
+      "bytes": 2096,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-08.pdf",
+      "sha256": "0d336872a4d5b4907657a5f81ecc36605bf5247e6ee1dd570cb7b1e63e60e56f"
+    },
+    {
+      "bytes": 1927,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-09.pdf",
+      "sha256": "ee9d5d6fab0a7b8606d522ceddd41768a0d15b557f7ae76e4e82b890fde4c598"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-10.pdf",
+      "sha256": "7c73586e46b0b8b2a80d258bdb5cd3bfc27f0391cc31126e42057e0a7214af0f"
+    },
+    {
+      "bytes": 1996,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-11.pdf",
+      "sha256": "89d234e35c6bc01fae54f976426380fa25d3c82c847d5c54ad0b946b0371f74d"
+    },
+    {
+      "bytes": 1977,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2025-12.pdf",
+      "sha256": "3972bc8a7e47f06197f0a65ff57f9e5f9026b1e512ac7580f9692eb453654029"
+    },
+    {
+      "bytes": 2122,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-01.pdf",
+      "sha256": "fc13e3a92ef17c7028be79779d830d8b00cfa58e29e9beca6b4449fea9ba7fe6"
+    },
+    {
+      "bytes": 2192,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-02.pdf",
+      "sha256": "8657b013df2e3290b372a287cf68d18d8ab06572282968d750ac75875b6d5339"
+    },
+    {
+      "bytes": 2106,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-03.pdf",
+      "sha256": "d9e9c200e714d7d3ece7873a68c6790c26c2b018b9d4eae1e8afaf7b7fb14b97"
+    },
+    {
+      "bytes": 2107,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-04.pdf",
+      "sha256": "fb671947e0f00a557e6eee529261b9d5988171ce989862860199310fbfa8130e"
+    },
+    {
+      "bytes": 2067,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-05.pdf",
+      "sha256": "16564aa884000945d30a8595adb4eadf8c301799b015d502885ad7a557b4826e"
+    },
+    {
+      "bytes": 1973,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-06.pdf",
+      "sha256": "86a5b3f94d5d5cb2f8194c08e6d1fe310ed7a67bbfbcc04fbe54535753509628"
+    },
+    {
+      "bytes": 1951,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-07.pdf",
+      "sha256": "58d84c62968e15e643b6718b22da5e0f13d77af7e0dc9cd7022d15c9285a5da7"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-08.pdf",
+      "sha256": "7b1df3d9c2e7f16080ee6a316b7c1448d70f2e3621ed12d8ae36ccb563baa919"
+    },
+    {
+      "bytes": 2084,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-09.pdf",
+      "sha256": "6d37f75e217ba84205908ae36cdf6c2131fab3a5fa734575424a3dcc01ff391b"
+    },
+    {
+      "bytes": 1957,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-10.pdf",
+      "sha256": "4e4862cf4cb8a292313fd94c80ac10e89e4a98182994832b5f311cab33b92365"
+    },
+    {
+      "bytes": 2061,
+      "path": "documents/P04/statements/doc-P04-eur-credit-2026-11.pdf",
+      "sha256": "1be1e4b52f3a3f2959d0d24e018347ae3e97717b642568aa5475769e55c38c26"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "84dcbf9462c80c5775c67a5521723c0bedc2c8091c673f480a817efef6bc64ba"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "c2aa0a8f3e87e7f6d15800469ae04d43fe7fb474fb8ba39767a91b8b0f9a1a32"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "12162a830ed1fe558160d742b9105db49ad0cc68610a0351fd7b1702bc094d47"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "035d18e28d50774c2fc4f1f940a6dacad5f891bd2c5679dac3d57ec47b1b30ab"
+    },
+    {
+      "bytes": 2037,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "4e2219b38eccb430596471e45b7fc64cd2838685f0e57be4d79cd32ecb668ef2"
+    },
+    {
+      "bytes": 2022,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "cb4a08083f3f9d00225c051532f62e130d723b3b8011b772de517a206058c986"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "12c33dd5b0b86c85f78230ca56f813a3b8477bb9de9052f69b6fe22fb78c8614"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "0de6c8292efab52ea9bd657577b52e860f46e137075e4a4512bf692a5b655599"
+    },
+    {
+      "bytes": 2040,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "d8bfa7c090aaeed075599308f47f7bbeb1eff60584527660dce3a78671cc856b"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "ee4bd73ec89c6ab6dbb31ac8a63f95a87fa0713fa05df5c9ea7cdb7361a12dc4"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "1132739c81495aab7a739f2ad86b812a11b19ae827d7bfccce26fc972e89b277"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P04/statements/doc-P04-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "d210bd5ce106ae5c81eb83bb2b531ac2c0c5cfa08371e57ef8d6f96036b3823c"
+    },
+    {
+      "bytes": 1937,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2023-12_2024-02.pdf",
+      "sha256": "9c917695eff3574bcd19b7c27697b1fa5f4ecb7a990bfb102b2951e5c5f8e0cf"
+    },
+    {
+      "bytes": 1930,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2024-03_2024-05.pdf",
+      "sha256": "cd93a886f8493e2d3bc386b673e4aaab65602e52128ddf01da9f9e3e110b1352"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2024-06_2024-08.pdf",
+      "sha256": "0c743c09b73d9f62b784095f09655f43a884a7361cf16571254fb6548ffbe042"
+    },
+    {
+      "bytes": 1933,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2024-09_2024-11.pdf",
+      "sha256": "638edf0115bfa9beb97ff303cef49f80db896410ac81393d99a292fa6f93b7f6"
+    },
+    {
+      "bytes": 1938,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2024-12_2025-02.pdf",
+      "sha256": "7b72783da0737ab74433785f776284a59d56c46730686e21fe9c4a127b6bec91"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2025-03_2025-05.pdf",
+      "sha256": "881ab11cb9634b58547847371f9927788ec4b55bc340c004a7de2f20b363cac6"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2025-06_2025-08.pdf",
+      "sha256": "fbb32491388d96502ea64841c4af2ac5bf04b55b6646bfb764cafa0dfa151a03"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2025-09_2025-11.pdf",
+      "sha256": "9fcf61ab4855db45b9c51fa3bb2a24ea1c9953b0f45dbbff3d5c157094770be6"
+    },
+    {
+      "bytes": 1941,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2025-12_2026-02.pdf",
+      "sha256": "7f612db68c916c9ff5bb1d992159a50bf954e30ff9fcd4b8369eda80e62e7c69"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2026-03_2026-05.pdf",
+      "sha256": "9b9c75fa02f35f3bd7a2842c4e33a59cd9137e187407cfea4d3985c14811a599"
+    },
+    {
+      "bytes": 1933,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2026-06_2026-08.pdf",
+      "sha256": "337cd633c11c1f2eaf744b87477b7eb12639ed88508c1076f89f0849c22d35b5"
+    },
+    {
+      "bytes": 1933,
+      "path": "documents/P04/statements/doc-P04-fx-chf-2026-09_2026-11.pdf",
+      "sha256": "c16403d2c288593b25c10b4c84c3f11b0cee230b438bc3c209131ebc587f5fb5"
+    },
+    {
+      "bytes": 2228,
+      "path": "documents/P05/csv/P05-eur-checking-2025-03.csv",
+      "sha256": "7523beb343ce7ff5a476a9ae72acd8da545e69e98bad4c08a6161ed978a31969"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P05/csv/P05-eur-checking-2025-03.mapping.json",
+      "sha256": "c1a8f9acaae02cc5561bd9c660b2ef671a1f9fa4f2a852b3595079be75cf49a2"
+    },
+    {
+      "bytes": 1780,
+      "path": "documents/P05/csv/P05-eur-checking-2026-05.csv",
+      "sha256": "d965568c75996f54e89bfb51e199b7873f99a1b21ccf5069c7d47167e5e789a1"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P05/csv/P05-eur-checking-2026-05.mapping.json",
+      "sha256": "c1a8f9acaae02cc5561bd9c660b2ef671a1f9fa4f2a852b3595079be75cf49a2"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P05/csv/csv_mapping.json",
+      "sha256": "a8a79d1b4b224ec16053375c887349ba4529af5803dd9899acf89a18bd3b2445"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P05/receipts/receipt-P05-01.pdf",
+      "sha256": "bc1677a80f7c9fd007157ea7e95416fb964cbc92f9c06c10d84d3b8101d6db58"
+    },
+    {
+      "bytes": 16706,
+      "path": "documents/P05/receipts/receipt-P05-02.png",
+      "sha256": "e1006dc958b217c36194e84d38e7816ff68c8d5f9d19bf3fef11bb75d8dca913"
+    },
+    {
+      "bytes": 1595,
+      "path": "documents/P05/receipts/receipt-P05-03.pdf",
+      "sha256": "df28acd978b0cf8f6f09d953f15757b737ed522847a63eb032b15df3ea39a8db"
+    },
+    {
+      "bytes": 16000,
+      "path": "documents/P05/receipts/receipt-P05-04.png",
+      "sha256": "2c792328ca690ae43b4430887b69e5173824820b3e0351f65cab42290716ef6b"
+    },
+    {
+      "bytes": 1595,
+      "path": "documents/P05/receipts/receipt-P05-05.pdf",
+      "sha256": "d12f69a049c434896e2eed5cf72afd0c4c7ab38dc3de139c2983f3e087613adf"
+    },
+    {
+      "bytes": 17498,
+      "path": "documents/P05/receipts/receipt-P05-06.png",
+      "sha256": "8dc86151f2b4800b9508632023399715afd06fc5c24b2bd7ed533922d6b5bc1b"
+    },
+    {
+      "bytes": 254949,
+      "path": "documents/P05/scanned/doc-P05-eur-checking-2026-10-scan.pdf",
+      "sha256": "20f44966c3da8d797f91f9bbde0d012e87c0531ba7701669160247c936c498c2"
+    },
+    {
+      "bytes": 193826,
+      "path": "documents/P05/scanned/doc-P05-eur-credit-2026-06-scan.pdf",
+      "sha256": "214ad86ffdeaf57ca7cb2b2a15a48f8a746fcc7f553134d1ca1ad83bfd419842"
+    },
+    {
+      "bytes": 2434,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-06.pdf",
+      "sha256": "c3a7cce6703d03db8adcc859860331502125f65e7f5ca903fae75e63110eef10"
+    },
+    {
+      "bytes": 2383,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-07.pdf",
+      "sha256": "a15f05ba3e511895f66fb84b4ecd1fc6059d09388942221ec034fe62e365058a"
+    },
+    {
+      "bytes": 2355,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-08.pdf",
+      "sha256": "f03058de3ebc943c5a6b96d6867d722bdb2e64ac5b7b5803fa57183ddb6d5c46"
+    },
+    {
+      "bytes": 2476,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-09.pdf",
+      "sha256": "375dd52ba2502528b782d6da139cedfc1550032384e7c2cf0a1302da02bf843a"
+    },
+    {
+      "bytes": 2397,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-10.pdf",
+      "sha256": "3454ea8010c39afddd0e7f2fe8866fe239b1f26b210c0fecc6d16aa77617185d"
+    },
+    {
+      "bytes": 2477,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-11.pdf",
+      "sha256": "6183962166cc1794c7c7c57849c0f57859bd90848b0ffcac5be86d32dff4c27c"
+    },
+    {
+      "bytes": 2612,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2024-12.pdf",
+      "sha256": "38eee07b94107d2b2299ec09389da939f0935c79b371cd05c5cc649ba0824a9e"
+    },
+    {
+      "bytes": 2355,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-01.pdf",
+      "sha256": "085a33954717fc5f3eb3a074a9d8ffbfc069bf39ab44c8eefb24467b8e4ea1e6"
+    },
+    {
+      "bytes": 2330,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-02.pdf",
+      "sha256": "9e20a309cf6f75167b9fe6a37b6750424dcc332c6cc7e120b089e6b403e35819"
+    },
+    {
+      "bytes": 2457,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-03.pdf",
+      "sha256": "56a0128ae38d8195e7b9df553c4f28bb8b19c6c0363ddf784c87d21319ef3055"
+    },
+    {
+      "bytes": 2323,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-04.pdf",
+      "sha256": "7a1a87a36ba63610b6f90b574a7c73401330160d262699a750ee3cda1fae96a2"
+    },
+    {
+      "bytes": 2399,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-05.pdf",
+      "sha256": "2a0d38665b17ccad099218e262f69ddf823de84dd841a1c30cd6997af10e3fae"
+    },
+    {
+      "bytes": 2422,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-06.pdf",
+      "sha256": "091833b5cc6f8a4d3c82c2c5e556a16123b372c2acd2290a3890aee5cf4ed678"
+    },
+    {
+      "bytes": 2348,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-07.pdf",
+      "sha256": "6cb1d9fa622edc4578a53f26ae79c3de6253524a1ae6764858ec0afe130dc483"
+    },
+    {
+      "bytes": 2326,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-08.pdf",
+      "sha256": "d9738fe13dc816d13fb78e609d114e58def6b9d1ee9e69ba4734b49e034d2d05"
+    },
+    {
+      "bytes": 2471,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-09.pdf",
+      "sha256": "5f5085a3eee72628f8a028b947c1266f09183dc64a32d695288b7f514ebbe362"
+    },
+    {
+      "bytes": 2396,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-10.pdf",
+      "sha256": "1a78b9fe26617007b80121ed56d41b8ac97cf9c462c7a2be1a3381df4aa5b425"
+    },
+    {
+      "bytes": 2490,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-11.pdf",
+      "sha256": "a82fafec220f16f7b620858c438447261310669cc7edad824031fae06c12e4f0"
+    },
+    {
+      "bytes": 2437,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2025-12.pdf",
+      "sha256": "8c2bba655598e91a3410386c55abe0f5609b4bdea762812c93cd9766c6d7b4ca"
+    },
+    {
+      "bytes": 2431,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-01.pdf",
+      "sha256": "57ee132d058fcbfd94e4ac7d634d8beeb7caf3c10b83070f9f8914ead076458a"
+    },
+    {
+      "bytes": 2391,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-02.pdf",
+      "sha256": "502bb406d77de5ece8dfe94c4cb9a3bab5d5d515a29a9f8433089aa5f8897884"
+    },
+    {
+      "bytes": 2471,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-03.pdf",
+      "sha256": "8057c4c99b1cbda1ba87e5cb1174afb5ef3009583cac80674d671886fdcba630"
+    },
+    {
+      "bytes": 2400,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-04.pdf",
+      "sha256": "28a23cc03ab31feb343b97710285e7e972b822a4428340d8dc359d6d2f27a4b8"
+    },
+    {
+      "bytes": 2356,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-05.pdf",
+      "sha256": "1b3ca752a63990f2dad4e28494c3acddff94a71f2a23b37e15e343431d4c346a"
+    },
+    {
+      "bytes": 2411,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-06.pdf",
+      "sha256": "803be95e91358f69b5dcbcd2d98e0cf002727cad786a500bb79a9eddb5f59a73"
+    },
+    {
+      "bytes": 2429,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-07.pdf",
+      "sha256": "839ed4d0cc2f15ff8148e100e5b72cd3b623ae911d0b9abb7d1858b4d4ba705b"
+    },
+    {
+      "bytes": 2273,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-08.pdf",
+      "sha256": "bc2bf79e2038dfbc5f62b4ed1da1c2443e6704ace9fdea08922f17570d1ace40"
+    },
+    {
+      "bytes": 2485,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-09.pdf",
+      "sha256": "a7f4c0ddc2884e81350abe88809659049d73b82db7e9d10452f2035c16bebf36"
+    },
+    {
+      "bytes": 2344,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-10.pdf",
+      "sha256": "a5b4d4a574d7ba4df548c33576af37ff3754ccd2cb41ee730f8a3871e1b102db"
+    },
+    {
+      "bytes": 2324,
+      "path": "documents/P05/statements/doc-P05-eur-checking-2026-11.pdf",
+      "sha256": "c575f97b9957f7b88b73bd7df3e65469060276267da9aa6c70f93767f0be6a42"
+    },
+    {
+      "bytes": 2098,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-06.pdf",
+      "sha256": "ee8649d0b2d5d602a1867e5a00f1c67eaad1a393afee394e83ec13b7a05a3f8e"
+    },
+    {
+      "bytes": 2048,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-07.pdf",
+      "sha256": "5becd7be66d421eaef5614a7c239fd5574cc9c7d9c9b6c23c333272460f848fb"
+    },
+    {
+      "bytes": 2029,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-08.pdf",
+      "sha256": "bd4e9822b5f04a0a711571f2a93873f0b741e7f1bb070607e9c2e0a9a3d2f3e2"
+    },
+    {
+      "bytes": 2067,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-09.pdf",
+      "sha256": "19903a16ad91f5a9c6fba9038dd39c75eb39a1d63d92529e2bf1a031508f240e"
+    },
+    {
+      "bytes": 2008,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-10.pdf",
+      "sha256": "df55c5f833989c12b5db36d4f4ba8259f63ea00645d5f37de262212bcd0f4d40"
+    },
+    {
+      "bytes": 2003,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-11.pdf",
+      "sha256": "693eeb5d98efcfa9b4d46092b5b16a0c4bd46a25ec7dcdb063aa8868572b7f73"
+    },
+    {
+      "bytes": 1993,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2024-12.pdf",
+      "sha256": "33c77d1820fd8a744c04333942b7c96b611fd9f2eba49044c30a3e46046415ac"
+    },
+    {
+      "bytes": 2133,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-01.pdf",
+      "sha256": "ea9f05723ae267c0432539a93ce9e724d3b4980afd2b7cae0fa0b4680e52dbce"
+    },
+    {
+      "bytes": 2096,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-02.pdf",
+      "sha256": "6b99bf25c133d7d49844e4387c9e736776946f2de70657f85e7dd71da68f2844"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-03.pdf",
+      "sha256": "dcb16abc334f968557a1074f053fb9d80c422ee9dbbea1a393f4cabbe815fc0a"
+    },
+    {
+      "bytes": 2049,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-04.pdf",
+      "sha256": "ad0585b5fff42cf7ad44f76b7c6194ebcad57d26c2471dfc404218f96260f4eb"
+    },
+    {
+      "bytes": 2112,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-05.pdf",
+      "sha256": "ebd701a71c12e15b32e55b9d298aef7ff2e8c1eae46fa72c5b1f68eb1c2e3eb1"
+    },
+    {
+      "bytes": 2007,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-06.pdf",
+      "sha256": "01cba3b6472f76c7e9b6d01541be9f7bee1091682eb3f9c20aaa9f7ef58751e0"
+    },
+    {
+      "bytes": 2013,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-07.pdf",
+      "sha256": "ff40f6b68eef94721b3095f7c9bfed0dc365c55413f4a4a977ec304ccc7ddaa8"
+    },
+    {
+      "bytes": 2139,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-08.pdf",
+      "sha256": "5ee75addcb8be305c048b560618ba76a20b857000e91a92e5ed3a107fe75230e"
+    },
+    {
+      "bytes": 2051,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-09.pdf",
+      "sha256": "1ee80cd1254fd5d008b49e26a1ab07947adec9bb7850d5ec7ad2ba6a11baac20"
+    },
+    {
+      "bytes": 2177,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-10.pdf",
+      "sha256": "660b00c01fd27e59579494b616c6b71a1bafb01812f4f1bd137e6047ad8bbce4"
+    },
+    {
+      "bytes": 2054,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-11.pdf",
+      "sha256": "38b350546600ed9bdc3ee442d07607dc52c137aba6a564599152ba614cba5306"
+    },
+    {
+      "bytes": 2072,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2025-12.pdf",
+      "sha256": "38c7e1287a68b7cfacf7b0c8ffffb24b2f2ccd13cdee74c7623f71e5ff0112dd"
+    },
+    {
+      "bytes": 2004,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-01.pdf",
+      "sha256": "4f8de171cd8ce86a62f0a103ca84795c8ab3fb4e758ea3cb5b255e913ad0c980"
+    },
+    {
+      "bytes": 1924,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-02.pdf",
+      "sha256": "96ec6d34c72e7e8803c0cb2df577702bb0c0895a333ecb5ba1244e6e9c87dd59"
+    },
+    {
+      "bytes": 2037,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-03.pdf",
+      "sha256": "ce36ffc33f34f6b9e512c6c93b4361d6b65dfca6ec9a0c156d8f3d361f4230be"
+    },
+    {
+      "bytes": 2019,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-04.pdf",
+      "sha256": "401c4e3ad19f42abc2dc0d120e71489d33db23f9f137ffc44e03c8e4182c5af8"
+    },
+    {
+      "bytes": 1923,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-05.pdf",
+      "sha256": "d49003151f8d405e4fcd1b3a7d293af0bf00114f2e21f12d23650c79800363a8"
+    },
+    {
+      "bytes": 2133,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-06.pdf",
+      "sha256": "5851c466e8c6849e0663cb05edf2e2b8eb9eaa1fe9e8987e225af1da1358590e"
+    },
+    {
+      "bytes": 2043,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-07.pdf",
+      "sha256": "4756cf863f96d124256c4ea30030d9161f85f6559f692bf4e1e387a0cbb6ffbe"
+    },
+    {
+      "bytes": 2064,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-08.pdf",
+      "sha256": "7b14d0edd16d75d13ef319fb2d6515c5b74b94094146afd3340a2bb3fd26a125"
+    },
+    {
+      "bytes": 2019,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-09.pdf",
+      "sha256": "fcc66e40b655f8fac0d6f66121998b72d1d0c7d21bf1b71aa6c767484f1f417e"
+    },
+    {
+      "bytes": 2142,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-10.pdf",
+      "sha256": "0a6629cff0c8f602cc4848a3ddd0b87e47490733342e6a4162967d8eff477c67"
+    },
+    {
+      "bytes": 2039,
+      "path": "documents/P05/statements/doc-P05-eur-credit-2026-11.pdf",
+      "sha256": "02b02c9cc3c316a826d2594531b0dd2c877c2538e16cf0181c071743aba628e6"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "3d4d89c3729ebbee3692bb561b2f17bbade9f960c7ac68a79d35244371453642"
+    },
+    {
+      "bytes": 2022,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "4c054f2fee8adb5c60d0ca4551c6542ae1551e719cc26e0a5a4276d78e863415"
+    },
+    {
+      "bytes": 2032,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "01370cce3fa8b958360dfc83550b270eeecbd7acd7c82491acb9596e6d92ceec"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "513dda7479ab9ad5f81e12dbc8365570e8c73643a0dd9846d3422403099ebcdf"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "593a674b0237b2b46cf6b80c0cc0a333b20c94dcba9c4914d9af9e0cd9e803d9"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "fa69c0f8d3c63e7cdffaba3c12fcb820ce1227f00c2ae94ab52d2cfa70fb7b9e"
+    },
+    {
+      "bytes": 2032,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "9fbcef7599ffc9274e1b5bc96d4e58ab471013ea23d23fc95c43503e2072f038"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "d97ae9f735e19143f76004b2383cde1718c4cfc52a9ed5b00906f15ef3cdb78f"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "5bf95f31e4a730f9139b23bcbb8aeb85de3d864517e318ac704814f796f3867e"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P05/statements/doc-P05-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "b404ee7343af460dd380a26e442cd56eed8a9b44bddddd2bedc11037c21ffd89"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2024-06_2024-08.pdf",
+      "sha256": "28a7f8ca097eface2f5083743a5aa8df9d02f849f13da2d2ac34106ca633bd97"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2024-09_2024-11.pdf",
+      "sha256": "96e2e3072a302d6ddc4f30f5990a2554c020e43d5c6f3047141bd80c390ae7f9"
+    },
+    {
+      "bytes": 1938,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2024-12_2025-02.pdf",
+      "sha256": "a47fdd1d11cde91365fa418c3439f6ee28dc99b2957ca82767f34beceb68f31e"
+    },
+    {
+      "bytes": 1933,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2025-03_2025-05.pdf",
+      "sha256": "46d7e382a0c13cc1988390aab40535502af99695d7e57f334108748ac355742d"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2025-06_2025-08.pdf",
+      "sha256": "3771f9ae17cbf0ede406756d2f54c779ea5a8b954a4324e367fd87ad04479ab0"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2025-09_2025-11.pdf",
+      "sha256": "a5a48f707e4b65ca0814b18993d49224bd3e724e787a939043f9e7a9eb83f18c"
+    },
+    {
+      "bytes": 1938,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2025-12_2026-02.pdf",
+      "sha256": "26b2f0b16917576687204a2cf7bb9c6b6c46024d5ad94d60cf98c7999eb8038d"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2026-03_2026-05.pdf",
+      "sha256": "fdc9f903944f015ffad476053af3ba4be9d8e1a4f99c56b67e269fe6af11e7a4"
+    },
+    {
+      "bytes": 1932,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2026-06_2026-08.pdf",
+      "sha256": "c72e7200aaba28b23a77ba018876423b2e3f6c1aa3744037fafa5f0c392b0911"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P05/statements/doc-P05-fx-usd-2026-09_2026-11.pdf",
+      "sha256": "d9fc5eeb50fa911b128238fba09a37a3d16faa2ffe417a607e0a762124d447e0"
+    },
+    {
+      "bytes": 2548,
+      "path": "documents/P06/csv/P06-eur-checking-2025-03.csv",
+      "sha256": "1cc9c49c4e412c430dd8e39c437de30e7a68ad249d9f50cae446eaf3b7a8bf07"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P06/csv/P06-eur-checking-2025-03.mapping.json",
+      "sha256": "8a4d5cc4926beb2dbb50eb992b0964526f47f3c901a13687ac91098a2151a615"
+    },
+    {
+      "bytes": 2443,
+      "path": "documents/P06/csv/P06-eur-checking-2026-05.csv",
+      "sha256": "714322eab82c556e34ba249eff9ada425dd44f4bf14eeda43860755e484c1c60"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P06/csv/P06-eur-checking-2026-05.mapping.json",
+      "sha256": "8a4d5cc4926beb2dbb50eb992b0964526f47f3c901a13687ac91098a2151a615"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P06/csv/csv_mapping.json",
+      "sha256": "6659b6e4343f3802bc375a25a2b6076947d556b530b2c8175461372bd4b3590e"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P06/receipts/receipt-P06-01.pdf",
+      "sha256": "291683952da5b7d5b3c57cd230db1854fd3a4f766dcef838d2652815fb70e0ab"
+    },
+    {
+      "bytes": 18099,
+      "path": "documents/P06/receipts/receipt-P06-02.png",
+      "sha256": "c6a98ea06bbb57a33cac322e37f0736ba45f53f6089d925e4c27b6db9f5a771a"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P06/receipts/receipt-P06-03.pdf",
+      "sha256": "d990570fdf4deec57dd4e3eb18262bf8c141f9ad5cd4a0b72de52f10b7b14936"
+    },
+    {
+      "bytes": 16698,
+      "path": "documents/P06/receipts/receipt-P06-04.png",
+      "sha256": "c4d0905cf305c897463840bc875220e39e7cafcec929212d9593ef96d3346b42"
+    },
+    {
+      "bytes": 1595,
+      "path": "documents/P06/receipts/receipt-P06-05.pdf",
+      "sha256": "c6ff6b77b0d29005ca2c64cdd52db03a8abfd810bcc3c93188e980496941d7ad"
+    },
+    {
+      "bytes": 17957,
+      "path": "documents/P06/receipts/receipt-P06-06.png",
+      "sha256": "15c071de3c706012c4439bccb60b9c8a76cc664c889e97c405afcfae4c4c4c4a"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P06/receipts/receipt-P06-07.pdf",
+      "sha256": "2bf015bb4a6b996d2f0453e04ee314e3cf463c632fc85ecc70caf1cba61dd133"
+    },
+    {
+      "bytes": 357851,
+      "path": "documents/P06/scanned/doc-P06-eur-checking-2026-10-scan.pdf",
+      "sha256": "500f9910f2dadfdeb9372c8271d977b650e93f4458f85e87bebd0dfe6c4c21b6"
+    },
+    {
+      "bytes": 2541,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2023-12.pdf",
+      "sha256": "af3b30cd5209a5824c0b6f77f8eab27d0e10d5c6077e066b5e1394b98f2d393c"
+    },
+    {
+      "bytes": 2549,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-01.pdf",
+      "sha256": "cb90c766737fe22c1bb973a62ff051c36f7cc1218a2edd477060e0bcaa5f3635"
+    },
+    {
+      "bytes": 2540,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-02.pdf",
+      "sha256": "11055ab422c233a670e4c01184ecf7923436af7262e230cc7ab8349478100ff4"
+    },
+    {
+      "bytes": 2525,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-03.pdf",
+      "sha256": "81c3f9db1720745c11f616807975ad93168c78e3cec10262360d17f575646f1b"
+    },
+    {
+      "bytes": 2644,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-04.pdf",
+      "sha256": "6d15580dfabb64427ba2e794b26669cddf3bb3d6764ee392402ecd2dd6c1fd1b"
+    },
+    {
+      "bytes": 2630,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-05.pdf",
+      "sha256": "c5500df656cbfb2dfa2b3a95b76b500d1c2359e921237da5c37aa55e82dc5c69"
+    },
+    {
+      "bytes": 2581,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-06.pdf",
+      "sha256": "1e7d4c70fdc595d56e9bf8963ddbbf0178328f52e92ebe1b0954efcd1b817ded"
+    },
+    {
+      "bytes": 2537,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-07.pdf",
+      "sha256": "085ae552d7b1fac8978bef019eb82ae1efead90d7129258a053d4b5d93461ee6"
+    },
+    {
+      "bytes": 2476,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-08.pdf",
+      "sha256": "68011ed2b3ec92ade3ebec7616c9864ff769dbbd87d5a657fec4da95227e570f"
+    },
+    {
+      "bytes": 2502,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-09.pdf",
+      "sha256": "758bfba311506c7a6f20daf2449ac69088e9578c0ffd76cbe7f2dc63a63daa10"
+    },
+    {
+      "bytes": 2435,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-10.pdf",
+      "sha256": "badd16cff3298e1026bcc8e99783d451e82f1f918cc0b28f42fe76f8858d530b"
+    },
+    {
+      "bytes": 2501,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-11.pdf",
+      "sha256": "6b8e8aca2f534828038bdcb177eb97578703460423ab65209bf47a5df298f7de"
+    },
+    {
+      "bytes": 2631,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2024-12.pdf",
+      "sha256": "8be53d288cba65f9cb1ce465d2d9a2f0ba38433168f56bae47bdaaed3ec4b5a5"
+    },
+    {
+      "bytes": 2546,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-01.pdf",
+      "sha256": "5385f7d470009541212be7cbf5690a0aa76856fca05fdeafe76b6bfb70787b1b"
+    },
+    {
+      "bytes": 2378,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-02.pdf",
+      "sha256": "59e74f9e5f402f907992c142924b38d2175cf91a194d606573bfbd5d2881927f"
+    },
+    {
+      "bytes": 2530,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-03.pdf",
+      "sha256": "5d7f5cd85406e3fbd5e7039b3a173712ce2ebf18084241b7b572925aa873ba34"
+    },
+    {
+      "bytes": 2441,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-04.pdf",
+      "sha256": "8b575129746790e0d00d5fa224eb8e0e8df03edb13e985d9be4e73cc4315c7c6"
+    },
+    {
+      "bytes": 2625,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-05.pdf",
+      "sha256": "32508057b18bd735540af583a734d12cd396899a4c828d09e475ba69b945263e"
+    },
+    {
+      "bytes": 2609,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-06.pdf",
+      "sha256": "1633b8cba009431e150a7d1078954198d338693f30be4da6e48e61f6546d85d1"
+    },
+    {
+      "bytes": 2497,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-07.pdf",
+      "sha256": "960b23efe47d18211d765d8324e3d63279451ad1056b9cc466e27f9e2831599c"
+    },
+    {
+      "bytes": 2545,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-08.pdf",
+      "sha256": "d62b741c67d07f47408b9b44b992cb3bb5c20ad94ae17aa6b8cf456da2c35c51"
+    },
+    {
+      "bytes": 2619,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-09.pdf",
+      "sha256": "7235b119ccf641ccf0538e3964fe59675e2a6f7dd782ed940574e6032f783c37"
+    },
+    {
+      "bytes": 2624,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-10.pdf",
+      "sha256": "08cda70dacf1b2b8c195f37ec17d7db4c9813d56969b689be58559bfa7260a77"
+    },
+    {
+      "bytes": 2474,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-11.pdf",
+      "sha256": "7cff7ce2e697cf0e96bfcbd4408406a55ef0e3381a839507409349cdbc2b421b"
+    },
+    {
+      "bytes": 2580,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2025-12.pdf",
+      "sha256": "383bce8749eb3b1cfcb0dc77125c6e38a681b70d650fcada9fcbaffffb35b5cc"
+    },
+    {
+      "bytes": 2586,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-01.pdf",
+      "sha256": "4acdb92562f7f01e2fe5c3ca2683d5afa0c09a3a89c4453f915acd0d1b3e5f6f"
+    },
+    {
+      "bytes": 2631,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-02.pdf",
+      "sha256": "0e99d0623c197e22fb1a6b9074f04be5a95acc5bca64ab93dfeefe195885e7a5"
+    },
+    {
+      "bytes": 2570,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-03.pdf",
+      "sha256": "eff9c3f567c242cd84ca69a5fa9e21b6c1f91cb84f4b199b5e1bbcc652de480e"
+    },
+    {
+      "bytes": 2517,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-04.pdf",
+      "sha256": "18a5dfab1295eb65d84a559e8fb27d61d0ad0bd95a2db0a3be1273b5de72b93a"
+    },
+    {
+      "bytes": 2504,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-05.pdf",
+      "sha256": "8f1252bf6ae6113801bf89ed452586dd9a1efcd9c6edaf6eaa8417c4a9c2b70e"
+    },
+    {
+      "bytes": 2467,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-06.pdf",
+      "sha256": "8d298514a7dc802163002afaf9d7fb042328ce2fa420d6b8701b38f9314c308a"
+    },
+    {
+      "bytes": 2595,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-07.pdf",
+      "sha256": "f41a87ad08a53dc25c2c130afe0d300a58351ab5a1ea6a9194ee53d88d93905a"
+    },
+    {
+      "bytes": 2575,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-08.pdf",
+      "sha256": "f7fda5d8f7585cd6cf7cb8e741399dc49550beba781c7bf91f49b7ffd24d973d"
+    },
+    {
+      "bytes": 2546,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-09.pdf",
+      "sha256": "b9d95c40c89ee9887f45634aed476d240aee4c6dc2679d19d59f5f07f298ec67"
+    },
+    {
+      "bytes": 2534,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-10.pdf",
+      "sha256": "c119490ae199fcb8fa9c5291e5ae4d74632e9eb5edfa7f3744bebeba09cb46a2"
+    },
+    {
+      "bytes": 2509,
+      "path": "documents/P06/statements/doc-P06-eur-checking-2026-11.pdf",
+      "sha256": "26808f922edf5fefb4c240693fd10537f4cf7f84ece167606a0045747f214caa"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "71cc6bce6693a61d9587a341781e0609e80e91fa0af031a633952abdb8ab89d1"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "8981edf72c4a897f3b1b1550a2fe9bd3a2780034ce2d898aaaf7f6a312d94d74"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "a695d21d8592b891abe8403d2690e51dbac43464a5263878cc64cc7e7dd46d1b"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "0997599639de69c2141ea811af052ceb798f80d188abb8848bb43e482f371dfb"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "3f48945263183668dd9941ea687fde1146031f1c260f607f45c3b1e6c608fbb7"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "886cc9a56aa5781003bc29eb0afdd0e13e8e72b000e9a8dc59e53d00c6c2ce85"
+    },
+    {
+      "bytes": 2022,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "738b7953bf53ae072e5301b4f1808ce98655da249571cc1c0d8655368d3cb63d"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "8a23e104960eabd5ff5ea0810f3c5a97dcb33d5c4a7cfde4b5f7ad898fa2a456"
+    },
+    {
+      "bytes": 2035,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "538563ba3d61fca2ddc99c5397c85b0d8ffd02e37ea908293d051bdaf9f23ed8"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "23b7643d72803c7e3df3059dde382e96d695cf7b7b2b235b299a39ef8e283058"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "4b804c3602380f1f56f4bb949f2c27c0b32684db1566ecf84d10d118c7ef6cb2"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P06/statements/doc-P06-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "f3f30da7ea167bd8e0d7af959830964c67037e8509f5300f1fdb321b6b532ae8"
+    },
+    {
+      "bytes": 2454,
+      "path": "documents/P07/csv/P07-eur-checking-2025-03.csv",
+      "sha256": "b0ae4fce1025e106c720336983b123e44c9a8428df5b55ba525c6fdcdbfc9f2f"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P07/csv/P07-eur-checking-2025-03.mapping.json",
+      "sha256": "34b82abefb73b641c8548f39f7a530fb04ff7122e44d4b325ab6f4ed8544e4c0"
+    },
+    {
+      "bytes": 1888,
+      "path": "documents/P07/csv/P07-eur-checking-2026-05.csv",
+      "sha256": "bc8d10845ab409af64a8d2ab05dd3de91d8bebb7db8b39e93ce83cccc75f815f"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P07/csv/P07-eur-checking-2026-05.mapping.json",
+      "sha256": "34b82abefb73b641c8548f39f7a530fb04ff7122e44d4b325ab6f4ed8544e4c0"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P07/csv/csv_mapping.json",
+      "sha256": "45e67db8d45ff909e45f849d3e80ff36b75aadd8bb254cc5d2bc4082ae44069b"
+    },
+    {
+      "bytes": 1593,
+      "path": "documents/P07/receipts/receipt-P07-01.pdf",
+      "sha256": "e9a61126e37a2dd5460f093a850e6070d1868fd08fa57fcd7303e57fde0462ff"
+    },
+    {
+      "bytes": 14726,
+      "path": "documents/P07/receipts/receipt-P07-02.png",
+      "sha256": "e9bf6f98517a7978bbd807e1cbc1c1ac6cf34f2b0dab208c7b5528ae02407db1"
+    },
+    {
+      "bytes": 1590,
+      "path": "documents/P07/receipts/receipt-P07-03.pdf",
+      "sha256": "ade899ef22be60500a634f0d0eb3d80b9b29c8debf617a3460c6d5bcd9081201"
+    },
+    {
+      "bytes": 16675,
+      "path": "documents/P07/receipts/receipt-P07-04.png",
+      "sha256": "2cd072034abdbef88f0741950140b8111783426c72f0d4bc142263536da35c0a"
+    },
+    {
+      "bytes": 1595,
+      "path": "documents/P07/receipts/receipt-P07-05.pdf",
+      "sha256": "45e329f902846b0c0eabd24ab01a89bd4a731f66a50570059182d953f003d9f9"
+    },
+    {
+      "bytes": 17075,
+      "path": "documents/P07/receipts/receipt-P07-06.png",
+      "sha256": "070bf6407ca256b618531915e6fc0b169781ba0025ffe5f62f0aec3985897f7d"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P07/receipts/receipt-P07-07.pdf",
+      "sha256": "c8bb63bcf7c13d8a5f34da5d2492786e2295e07ec0be48d2a9d136e263278db0"
+    },
+    {
+      "bytes": 326692,
+      "path": "documents/P07/scanned/doc-P07-eur-checking-2025-03-scan.pdf",
+      "sha256": "0cc57c94757f0dfd6362b44c0003128268947a1f0da8fc36dbed6ee4b31fb95b"
+    },
+    {
+      "bytes": 274717,
+      "path": "documents/P07/scanned/doc-P07-eur-checking-2026-10-scan.pdf",
+      "sha256": "9b566b5aa5b559cf5eba7259a6259552718ea8c6e445a106fbfcc9d0bbd56956"
+    },
+    {
+      "bytes": 184579,
+      "path": "documents/P07/scanned/doc-P07-eur-credit-2026-06-scan.pdf",
+      "sha256": "154a39a311ea627636edbe1e6a4e775dbead99d6bda0af7a2a68596bed659540"
+    },
+    {
+      "bytes": 2512,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2023-12.pdf",
+      "sha256": "64361f0949e0c10416c8bb162e8a545888dc2bd6e13501ebba6bce2e6f6345b3"
+    },
+    {
+      "bytes": 2537,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-01.pdf",
+      "sha256": "fb1e4ef13ea42bcb6e01944f8e1eb82e516aeb7a87fbfea56688ae2129a4560d"
+    },
+    {
+      "bytes": 2515,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-02.pdf",
+      "sha256": "df67fa713aaa5347a669ac31b17f4dc373c5e063bc56a926541d7e8cd1b7b731"
+    },
+    {
+      "bytes": 2585,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-03.pdf",
+      "sha256": "afcfb4423fed9b624cf766080b27d4d8a37d53903d9b7c46af2ba763b75cf15d"
+    },
+    {
+      "bytes": 2415,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-04.pdf",
+      "sha256": "fdc2696875d544440335f454d2575e97e619277863af0031fca63ff111220328"
+    },
+    {
+      "bytes": 2581,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-05.pdf",
+      "sha256": "3515b5a75cf09a5527e5ec4bf599742f629cef14ee61a81db820f409f71632d3"
+    },
+    {
+      "bytes": 2549,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-06.pdf",
+      "sha256": "7472d48416874a2107deea3a18bf901a6272fa255dd6459a101be4aabccd691e"
+    },
+    {
+      "bytes": 2400,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-07.pdf",
+      "sha256": "afce05a6e170e611c6955ab1f3bf0c6d156f96199726c6055cd760a84f6ea4b9"
+    },
+    {
+      "bytes": 2497,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-08.pdf",
+      "sha256": "ea8c811527862d9190ee33301f6e09ec6dda99f3babf243973908a55162e7530"
+    },
+    {
+      "bytes": 2576,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-09.pdf",
+      "sha256": "33848e8698a15a647763816be344d041fd32d1518a8ff44984b35ea94f81fb83"
+    },
+    {
+      "bytes": 2422,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-10.pdf",
+      "sha256": "0657eafec4f048fa1f2b033eb64c5679e1100ac117b49bf2f66c03a01f51244f"
+    },
+    {
+      "bytes": 2311,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-11.pdf",
+      "sha256": "8087907b15db93a15f6312517b46c889c961fd4da4495a793321e318f706e845"
+    },
+    {
+      "bytes": 2559,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2024-12.pdf",
+      "sha256": "18faef62cacc2a0d0d1099cd1820bea56ecf58f46977fc315d629b65b7f3a054"
+    },
+    {
+      "bytes": 2340,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-01.pdf",
+      "sha256": "99661ad0f1c4c60b1abc28c150b8056ce38a2920c6b34f57785e6c52ead9707c"
+    },
+    {
+      "bytes": 2405,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-02.pdf",
+      "sha256": "8a92df337fd813d5ca965fce475170864e98179c9ad3329cc2300099c6fbaea5"
+    },
+    {
+      "bytes": 2534,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-03.pdf",
+      "sha256": "5fc5aa6b21b7ce4b689b11285f324155bf18dec936c6dc0b59ff94c26cfc96ae"
+    },
+    {
+      "bytes": 2435,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-04.pdf",
+      "sha256": "f4c4a4f448d9504e20d3eaa78744f141150b0a600d71f9f5f49aba5172dc054b"
+    },
+    {
+      "bytes": 2504,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-05.pdf",
+      "sha256": "5d3739f6b2c6ae3114aa278b18703cb97cd90e1293111630deb4b68cd606ccef"
+    },
+    {
+      "bytes": 2507,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-06.pdf",
+      "sha256": "c30d553c424238ff627eea10aace01950c2bc1b4fd8d334f82689c12fa4fa20f"
+    },
+    {
+      "bytes": 2379,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-07.pdf",
+      "sha256": "1c92d15fe8350dc9c942a6962bc99c527d0d7234482d8e4dc4d2dbcfcc4be42f"
+    },
+    {
+      "bytes": 2427,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-08.pdf",
+      "sha256": "9acd67c406fc62503b9e57337ee8caea43a167b1c1bd78456211b1337f8beb72"
+    },
+    {
+      "bytes": 2621,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-09.pdf",
+      "sha256": "0415173c38a39dff883666e24c35ae199378a92cf9a52240f446f152285512a6"
+    },
+    {
+      "bytes": 2381,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-10.pdf",
+      "sha256": "f54cc61abd031630c6afe64b6a38d0abccf2731e780a3374dffe423025a45cff"
+    },
+    {
+      "bytes": 2477,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-11.pdf",
+      "sha256": "7f556bf8fe8c52fd704da9ad3e255897cf645e813a3d8a58349e0630db862e06"
+    },
+    {
+      "bytes": 2527,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2025-12.pdf",
+      "sha256": "5e03c27edf4217af440477bf003585646ca8a3aa0dc463339ec8a334980fe481"
+    },
+    {
+      "bytes": 2444,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-01.pdf",
+      "sha256": "0263fa21d8f5a1a51eaf5b0a259f6c76d35e31c720e6e76f584b99f55646840f"
+    },
+    {
+      "bytes": 2416,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-02.pdf",
+      "sha256": "4a302f86ac0718320fe3d6b1fb112344dd2644cdf8e61d036375cb971a66b7dc"
+    },
+    {
+      "bytes": 2447,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-03.pdf",
+      "sha256": "922ee5d5c9b0c81f13ffb810f3efd5394205523333cbe7e549483b6b751b9fe1"
+    },
+    {
+      "bytes": 2368,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-04.pdf",
+      "sha256": "e2bc4c7821a6fa745da3e2d1e9b185f90553c1ff83e688b7ed3ceeffc839f317"
+    },
+    {
+      "bytes": 2378,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-05.pdf",
+      "sha256": "198f48e87a7285759ad1c86235934cc5d541dee2c5a346d079492090d252de70"
+    },
+    {
+      "bytes": 2497,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-06.pdf",
+      "sha256": "3059f579d6d5f6a217a4519bfd68cc33bc9c61a67fd8906411dae6feff69b61d"
+    },
+    {
+      "bytes": 2469,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-07.pdf",
+      "sha256": "43128c9b2d30452730a4664d451ab6d0c42253f664aa20cf493d32ed4df9ee4a"
+    },
+    {
+      "bytes": 2432,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-08.pdf",
+      "sha256": "5685266ea5207b07c010bb6c403a7e6c8070dbc99e1d55291c8bd507f3594205"
+    },
+    {
+      "bytes": 2476,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-09.pdf",
+      "sha256": "a3a02a7b657ad42d2d89ee0b5863158fd9a99ce8e46bf52cd44187662c6c0f1c"
+    },
+    {
+      "bytes": 2397,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-10.pdf",
+      "sha256": "7324b861c17ac18d6b549a6041bbb069c65c6f617aaef929bd3d1247e5bc5c08"
+    },
+    {
+      "bytes": 2450,
+      "path": "documents/P07/statements/doc-P07-eur-checking-2026-11.pdf",
+      "sha256": "e78bd04df24f1eb120e9dc15bc89b48dff1b506d39b03d010db1403baf86509c"
+    },
+    {
+      "bytes": 2107,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2023-12.pdf",
+      "sha256": "aa404d5071540606a1fd50d0c59eca56ccf291cc6b706950ae072ea5285c1918"
+    },
+    {
+      "bytes": 2069,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-01.pdf",
+      "sha256": "0e83ed308f717b75e2976c3cdcf9042c73bf8afe65b75fe40912d6386239bd67"
+    },
+    {
+      "bytes": 2008,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-02.pdf",
+      "sha256": "aedf9bbfa792ff451c15f9b1a86710bc3dedc3b3f5c34849ec321ea21989a07e"
+    },
+    {
+      "bytes": 2029,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-03.pdf",
+      "sha256": "71a9acb5673806a79d7423d4cca2b27a887c79070437943b47b9cbff19860a74"
+    },
+    {
+      "bytes": 2062,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-04.pdf",
+      "sha256": "9d44db70430b4e3f4870a735a45db54bf46a7659c2ec16790bb7944776418849"
+    },
+    {
+      "bytes": 1967,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-05.pdf",
+      "sha256": "0cd5c6cb79c3ff76862e2428d9d439b346218b7bf2cbcec960f10ee72c99599f"
+    },
+    {
+      "bytes": 2068,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-06.pdf",
+      "sha256": "bbdd18fd50b30c3c490691df03ed5c30bb36cd6b158e7dc4687f1eb2ec085771"
+    },
+    {
+      "bytes": 2009,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-07.pdf",
+      "sha256": "9491d4742b1b51016fa0277a450564ef6b7f7415f97a83469eb028e2a01747da"
+    },
+    {
+      "bytes": 2041,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-08.pdf",
+      "sha256": "6072e191e79a3df3b81ca044800a110480747a0aaec1dcc08a82cfbb2a25340a"
+    },
+    {
+      "bytes": 1996,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-09.pdf",
+      "sha256": "ae35899647b18b2f86ba5ff74682fef55873065223ab8e2683a6bd42d6901cca"
+    },
+    {
+      "bytes": 1921,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-10.pdf",
+      "sha256": "53ef59e90a1966091d016b366a74fb6035cd5a9c605afafcbdbe214a1fa492c4"
+    },
+    {
+      "bytes": 2024,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-11.pdf",
+      "sha256": "ff96a5bcaaa10119fe4ccf18f1b0d26e4dc5db57279f865f585e79397d3a7201"
+    },
+    {
+      "bytes": 2024,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2024-12.pdf",
+      "sha256": "de8c692a77d91e4bc9674a8861e9b941ec60c4e6bdcf006667c45622027aa545"
+    },
+    {
+      "bytes": 2017,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-01.pdf",
+      "sha256": "94974b27ad487c9992117ed41d2e5ac482ccabbe0834529bb1688ddbf01fd005"
+    },
+    {
+      "bytes": 2093,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-02.pdf",
+      "sha256": "bdcab084cd52fbc7646fecfb0bae89f03311e895dc917b2300924a8465717801"
+    },
+    {
+      "bytes": 2087,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-03.pdf",
+      "sha256": "deae49a7afc6c4b1e690ceec01c4778c9f6113a813a55e3561683185e057d28a"
+    },
+    {
+      "bytes": 2091,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-04.pdf",
+      "sha256": "bcffe1df8e0fb2bac2ac6616e0a46bb810de545c857264eaa187344ffae6706c"
+    },
+    {
+      "bytes": 2052,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-05.pdf",
+      "sha256": "f9f881a2aa7e69227d9275033f7c09eb10e7243d824396bfa6627f3b6faf6d55"
+    },
+    {
+      "bytes": 2124,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-06.pdf",
+      "sha256": "e3734104110b8885f82801f9676d8d0a77fcd584d1ab7bc3f4c1ae7375cb489f"
+    },
+    {
+      "bytes": 2062,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-07.pdf",
+      "sha256": "c809e6c22d1735c41540fc9617ac9d8fb1e2e688717c8c0f453814cdd725d546"
+    },
+    {
+      "bytes": 1962,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-08.pdf",
+      "sha256": "94943d668ec7d35c422bc8694a2675b56b57f3feb0d46d28b042d1782ef2b5ac"
+    },
+    {
+      "bytes": 2002,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-09.pdf",
+      "sha256": "a3d6cfccb611327d479cf868d5f7a9d2f43e5996ea72114b84c79718bec86132"
+    },
+    {
+      "bytes": 2086,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-10.pdf",
+      "sha256": "d64fd47df61996989d1642f32e881a33c7fde484c6ba20c816956267b943e5d3"
+    },
+    {
+      "bytes": 2138,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-11.pdf",
+      "sha256": "033fd4255715d1b56b8559c0fb56d7dcd5f7113e26275d944022cf4b90c57239"
+    },
+    {
+      "bytes": 2102,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2025-12.pdf",
+      "sha256": "ec41a09a0992ad9935b2955cbb496b24bc54a516b60f7724e080620fc0e3b166"
+    },
+    {
+      "bytes": 2044,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-01.pdf",
+      "sha256": "1e334d9df45a88f8965d0da0817402520261f02554f85a3ad2a2fdc3ed5b6246"
+    },
+    {
+      "bytes": 2103,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-02.pdf",
+      "sha256": "dc31d4b4edff75466b9a3acf4f871ae0b4fed21d8c882318dce5141390966c4f"
+    },
+    {
+      "bytes": 2167,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-03.pdf",
+      "sha256": "125b7d75da1a135c189362c20dc3eddb45820eb7b49d4c16ae4bdf991e5afd36"
+    },
+    {
+      "bytes": 2166,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-04.pdf",
+      "sha256": "a1cd433239181ed11855924df063c28846e788e81dab8da8e3cd0eb68f3795dc"
+    },
+    {
+      "bytes": 2147,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-05.pdf",
+      "sha256": "bc297a1bf1441a42dea4be2ce83d2672ec5162b9dacf594eaf5b48abc4f3e284"
+    },
+    {
+      "bytes": 2123,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-06.pdf",
+      "sha256": "e145df32212687cb421a08879458608e6a1ff93c2805267e39ddd94115734c01"
+    },
+    {
+      "bytes": 2011,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-07.pdf",
+      "sha256": "634615674378201aefcece7ca10dd18535405e3804859ba3f903980cd2760c91"
+    },
+    {
+      "bytes": 2064,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-08.pdf",
+      "sha256": "6c868c6fffdcb77abbbf114e2bac4c75bd884c78123bde964f4e781c25c8988a"
+    },
+    {
+      "bytes": 2149,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-09.pdf",
+      "sha256": "5a2a21f9c9ce8f90c867de08bc243c239aa403c5f3e6daf9c61daa286178c68f"
+    },
+    {
+      "bytes": 2114,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-10.pdf",
+      "sha256": "1ba37e1884e1ce044698e031fb827d6adfdbea4b20237203904ac66874207ff6"
+    },
+    {
+      "bytes": 2008,
+      "path": "documents/P07/statements/doc-P07-eur-credit-2026-11.pdf",
+      "sha256": "c8a238ae80ba216a9132f09e0b947dd5a8f44d4746d3fd281f9498ddb6b9e85c"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "e9c35b04796d22b4c7b4cfaacabc8f8ef286e3308cb5eac7656f270e736c2bfe"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "396e06f9dafb90bb226425634a8e4fb0201ef64cb982f8a5593aff46f8082e2c"
+    },
+    {
+      "bytes": 2022,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "2c9d3d6c6afc349fc36048adeb24a50daf4b8bf6a689a05cb9a569cf2e02db75"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "cce97434b5b210609a68561d6fc4ffcf9a447a251cc95a471e5cd7dcbdea6a33"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "62045c17f3d00bb611af327c1d568ef3b4c32bd2d4cd00bbe122e74a9d8a35da"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "3222c8d6206a959946ef1f867c6f8d0f2c1185070336686fe131c65d278e1cb1"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "a7036944056bca3c171ef69b06377575da13c1bb4a2b4fb4523cf1c3037c1ffe"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "219f5d5497600784a1a99393b50b02f8c70d2c17548e9d220a1ac89869ffc4a9"
+    },
+    {
+      "bytes": 2032,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "28d59a24b13f60f8c72b3c81f6958d8beaa8d845567f5b68b12ffdbb257fcbb0"
+    },
+    {
+      "bytes": 2031,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "4e8d5a116a3019a02e9c908a71234dfd0d4e9518f9090cf212e32a1591cd54cc"
+    },
+    {
+      "bytes": 2020,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "9009d3ceec922970073f36c405deba4d39cdf2a725cb8af49a4e9ea465862c8a"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P07/statements/doc-P07-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "3053955c6a18cf37e219f38141dd5258a1d9c87a5709d5c660b9697302edbc17"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2023-12_2024-02.pdf",
+      "sha256": "8dc0c04d663027eca7045e1f012f933f221967eb2852e4adb4eb0f0936d8cbeb"
+    },
+    {
+      "bytes": 1928,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2024-03_2024-05.pdf",
+      "sha256": "6e774a51dd19e38dca9cc50f2e8eeed4e93f96aab44d507f691d7124e1b198b1"
+    },
+    {
+      "bytes": 1930,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2024-06_2024-08.pdf",
+      "sha256": "6bc435c66ebe56fd4d09fc2ca1a777d2bf83fc94c946cc42bf8eb34eed171290"
+    },
+    {
+      "bytes": 1930,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2024-09_2024-11.pdf",
+      "sha256": "47d04df8501f6010df71dcb9b9e35ab216a65c4745a834c7ad8c88c7d3b21e62"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2024-12_2025-02.pdf",
+      "sha256": "b0043c6d3cddf58a5e1ad2f0df83322848df21326e98a04815501de5dc86391f"
+    },
+    {
+      "bytes": 1928,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2025-03_2025-05.pdf",
+      "sha256": "16b5fc68256ed50ac163f93d16f8d9ec60de512150c3836b35504379a923a969"
+    },
+    {
+      "bytes": 1931,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2025-06_2025-08.pdf",
+      "sha256": "5c50f7ce32d847d71561a040563325414752e5c77851a21870a176f567ed7cd4"
+    },
+    {
+      "bytes": 1926,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2025-09_2025-11.pdf",
+      "sha256": "1e2799e1b16a8eb394383031f831e35f27e5b05610129d9f6b63d75c5c81bd7b"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2025-12_2026-02.pdf",
+      "sha256": "6c0f26af89caf32753fe3d8e4297e34b232850dbdb86678ca832164b64a06d39"
+    },
+    {
+      "bytes": 1930,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2026-03_2026-05.pdf",
+      "sha256": "a4c12a27271b7e75e8d69c1168c2e45913420587ff9d69dde43fa77362d13523"
+    },
+    {
+      "bytes": 1931,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2026-06_2026-08.pdf",
+      "sha256": "270cf9f4fab8470ab4166ae0965531b0694e936b3252e2e1ac13598e85ac5630"
+    },
+    {
+      "bytes": 1928,
+      "path": "documents/P07/statements/doc-P07-fx-gbp-2026-09_2026-11.pdf",
+      "sha256": "4dab72a0f31532c5fa648df0b70e581c86c39f4bc7306debe0dfafa6d63de490"
+    },
+    {
+      "bytes": 2336,
+      "path": "documents/P08/csv/P08-eur-checking-2025-03.csv",
+      "sha256": "ac4d48aef191bbd5315d03c57fdbbc3905251e22838f674ee2a11c2011f90585"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P08/csv/P08-eur-checking-2025-03.mapping.json",
+      "sha256": "c7f02491e5ea002d2d3d8f6619c86b67c4da48af43c4d5b765088d16bbb88dca"
+    },
+    {
+      "bytes": 2129,
+      "path": "documents/P08/csv/P08-eur-checking-2026-05.csv",
+      "sha256": "d960d4917c9388bb69192e92218abc57b47deb8d673e1593713831edff2b8d87"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P08/csv/P08-eur-checking-2026-05.mapping.json",
+      "sha256": "c7f02491e5ea002d2d3d8f6619c86b67c4da48af43c4d5b765088d16bbb88dca"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P08/csv/csv_mapping.json",
+      "sha256": "55e536b2e1669ba8cedebd11bc7ed0b6f8fc6f465a4872ea15daa2417881321a"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P08/receipts/receipt-P08-01.pdf",
+      "sha256": "e4115b11a79d71512699434a2dc5c7d313cac3a0466868356a4a2e3071e8966e"
+    },
+    {
+      "bytes": 17916,
+      "path": "documents/P08/receipts/receipt-P08-02.png",
+      "sha256": "1ed46d09cdf7cbb5fea8f1087c33e0e09374fc2c3ae33e54c376f1337d58c4e6"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P08/receipts/receipt-P08-03.pdf",
+      "sha256": "58d89557762bace446e2fecbfd8e3e8a3f47dbb48920d75d09b3d72f36383b90"
+    },
+    {
+      "bytes": 16970,
+      "path": "documents/P08/receipts/receipt-P08-04.png",
+      "sha256": "e9ed8709206cccb799fbf097b386feea0442fc6752c12c209b501824af6bbdf4"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P08/receipts/receipt-P08-05.pdf",
+      "sha256": "68b08da0e81cbdb4174aaac79fda300247a3ff7f8c243a7fbf0be14c37eb682f"
+    },
+    {
+      "bytes": 268943,
+      "path": "documents/P08/scanned/doc-P08-eur-checking-2026-10-scan.pdf",
+      "sha256": "08a23ba456367271eacec5549aaca08a0172d7cbb7698eba775a466e20f79835"
+    },
+    {
+      "bytes": 164931,
+      "path": "documents/P08/scanned/doc-P08-eur-credit-2026-06-scan.pdf",
+      "sha256": "2caf2dffc622f779478e2d21e7101a9e6c0ec3cb26979da2475bcfd30d30dd35"
+    },
+    {
+      "bytes": 2460,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2024-12.pdf",
+      "sha256": "ff2af53bd5ca94b0233e3a166c2554f31436cc67575cc8d73bc43811ed3b6ae5"
+    },
+    {
+      "bytes": 2489,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-01.pdf",
+      "sha256": "0a0354f07a62e42c50b97c29bcb2e1673c623a284d4f8f2cc27b88afed935612"
+    },
+    {
+      "bytes": 2355,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-02.pdf",
+      "sha256": "bf82c5932f60a9ee86cd826cf3dd8f6b2f9021a7f75413132e752ad6ba8d0921"
+    },
+    {
+      "bytes": 2489,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-03.pdf",
+      "sha256": "5731eac16386b41e0f97b88c5019584d2545d7f7881374d1cf07bc1b6585be3e"
+    },
+    {
+      "bytes": 2385,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-04.pdf",
+      "sha256": "523dd1a5c60ea9df1dee188a4c1c8f7acc5ddb267cc88df4d1f1d53942745a3d"
+    },
+    {
+      "bytes": 2490,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-05.pdf",
+      "sha256": "fc10db83940a7a644f2a7f537c1452018986236f9d634dbd6f5ab5cb844f0f98"
+    },
+    {
+      "bytes": 2369,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-06.pdf",
+      "sha256": "fe31ca4be67fdfe5f34a846a0d52255b8e186226795a2775fe46a3093831578a"
+    },
+    {
+      "bytes": 2436,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-07.pdf",
+      "sha256": "a5b06863b54e0b1ccad8055b596be42338b857a4ca8220200e6b7d8c1e5d8824"
+    },
+    {
+      "bytes": 2353,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-08.pdf",
+      "sha256": "ea9ab7f4dd93ea3232d9be245b34af26fc1d93d0a2d27d7bec54da189ad9492e"
+    },
+    {
+      "bytes": 2516,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-09.pdf",
+      "sha256": "89f0e7c203fe8d6ccf776cb15ccdd1643697bab8a6cf6cdffce487a0ecbfd52b"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-10.pdf",
+      "sha256": "2994456792d3da898f3203e553a301874e4c886a20d8d9362c3550c257752b77"
+    },
+    {
+      "bytes": 2330,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-11.pdf",
+      "sha256": "ab72fd4395fcf4806f426c54fa6c50eae90783d0e67f97d7e5359d45a75ee1a4"
+    },
+    {
+      "bytes": 2477,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2025-12.pdf",
+      "sha256": "ac6bc5877c4deb7068fb443813ef4eb7fe8542b828a49594c6e89f59ec84b13e"
+    },
+    {
+      "bytes": 2459,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-01.pdf",
+      "sha256": "4ba4586642081b7288681a8ef9f36cf86ce4ddc2cec605cba71c3879af4b2114"
+    },
+    {
+      "bytes": 2379,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-02.pdf",
+      "sha256": "f7a120464172a8f71834a5583a9bd7d0218f2694b30240d4f1d2d2be91fbd0d0"
+    },
+    {
+      "bytes": 2535,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-03.pdf",
+      "sha256": "0634a60fcc3914a72ca51807b55444cd46f32a0751a931f58e6b09627393113b"
+    },
+    {
+      "bytes": 2399,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-04.pdf",
+      "sha256": "5e513086a23752a65b376e362a30ddba018b4126a6104427d9538bd45087da21"
+    },
+    {
+      "bytes": 2460,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-05.pdf",
+      "sha256": "5c1e6e3d4efb33ca158628730b04f1ef97e181bea9fbee3a0976032bbf16b262"
+    },
+    {
+      "bytes": 2386,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-06.pdf",
+      "sha256": "5dc7000e11953a32765dae6913245bb6bf693ae324616693a8adff1ec00369cd"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-07.pdf",
+      "sha256": "96734d87709f0c58a4afe0d85a6beada62529f2eab9c7cddd1b8eaedf078964c"
+    },
+    {
+      "bytes": 2439,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-08.pdf",
+      "sha256": "1145e50c4e750dbfb1962502ecf77a4a9745aa376e76e63c55c4a0b81b654689"
+    },
+    {
+      "bytes": 2450,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-09.pdf",
+      "sha256": "a8054fb00d149c41b62907f6851d34e75a42bae00eb80510b9c0a498953aaf89"
+    },
+    {
+      "bytes": 2364,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-10.pdf",
+      "sha256": "d2db008eaf946156be0a7a91990d79789faa7e207ca492a63edd006e56898f0a"
+    },
+    {
+      "bytes": 2405,
+      "path": "documents/P08/statements/doc-P08-eur-checking-2026-11.pdf",
+      "sha256": "ecb3598f9497a0602fe06152712112fd1328fd5d780b5c64119bc44b4dc08286"
+    },
+    {
+      "bytes": 2081,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2024-12.pdf",
+      "sha256": "7d7c52f7e871b3da4fb06743a4a818c56a6a2ae6b5c6e1ece2df77c2767a384d"
+    },
+    {
+      "bytes": 1998,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-01.pdf",
+      "sha256": "aade012e9578fb65b5c33bdee7285e35bbf75bbece7f503385de49b1da2de4a7"
+    },
+    {
+      "bytes": 2016,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-02.pdf",
+      "sha256": "56d65ef8fe27bb5a232e7c3e4e5b7f0632b3363c49e1738595697ff7f94d15d1"
+    },
+    {
+      "bytes": 2037,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-03.pdf",
+      "sha256": "15f89fe543aede1bf8238bada2b730e61c990f268a353828661b3bdae0a1daeb"
+    },
+    {
+      "bytes": 1992,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-04.pdf",
+      "sha256": "3bee0443dac2fb6b93e376c87c4e236375384581dd9c169ffd0c6b8396480230"
+    },
+    {
+      "bytes": 2123,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-05.pdf",
+      "sha256": "d4b5186241c560fcd0f3fc14877808c5111102b3a636cda0569a9a76c8894bad"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-06.pdf",
+      "sha256": "1030f937ee7c2139fba64d367c432ea4dbb3e7192722405b5cef75e9a33b74b5"
+    },
+    {
+      "bytes": 2016,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-07.pdf",
+      "sha256": "2c9e49f5e427e30097c403ab6533cfe07c02ad16f3b61ed73c1829ab406c3b42"
+    },
+    {
+      "bytes": 2076,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-08.pdf",
+      "sha256": "3f4cd3483cbd828104c4d258109ba7e01604ad499ec9251df94772a40b243b5b"
+    },
+    {
+      "bytes": 2054,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-09.pdf",
+      "sha256": "7f3e60f16de74e5378828d709aaa0bf2ce6eb68e8f1703be2eaef9c887cb757d"
+    },
+    {
+      "bytes": 2009,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-10.pdf",
+      "sha256": "de877fde7a3d5c37af6ac29fa1c6b4c65dc6f4ec66efc0358bde0f7718485d8a"
+    },
+    {
+      "bytes": 2091,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-11.pdf",
+      "sha256": "554edc73952785841690922e9daa869a97a421510ea55eb9a479c3d3d7081c0d"
+    },
+    {
+      "bytes": 2009,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2025-12.pdf",
+      "sha256": "0b90789d48e84b006108db6e8a8e913550fc3bc7dce789c00a195dc0a30bb447"
+    },
+    {
+      "bytes": 2084,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-01.pdf",
+      "sha256": "8f561b41259cd3a8e5f68728a43268dd05abc3226244b2ece02613a6a6aeb74f"
+    },
+    {
+      "bytes": 2137,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-02.pdf",
+      "sha256": "206da7884b480c7a0ad3ec3600fbc8138a8b339a110bdd2513b8350dfb6acdb1"
+    },
+    {
+      "bytes": 2127,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-03.pdf",
+      "sha256": "e538ec0df65bea27cf5d537ec2b5f07230001e1424d8a0a1a2898e56fc5eb608"
+    },
+    {
+      "bytes": 1986,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-04.pdf",
+      "sha256": "da6905f1046428c8ddd90f330dc135fff336d96d013bca05a7891abc505422fb"
+    },
+    {
+      "bytes": 1999,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-05.pdf",
+      "sha256": "6f77b4b495cc687a2cf08f0687010b1057ac35011a969772e85b45a1f44c522b"
+    },
+    {
+      "bytes": 2066,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-06.pdf",
+      "sha256": "bb8467310d6ef56d86780c4c32c8c432359da2c0a86a988690377be488a476cc"
+    },
+    {
+      "bytes": 2051,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-07.pdf",
+      "sha256": "d3fd0c97047249565a1b03415c35b2a138bda93dbb281ba1c6eaa97f76ef63fc"
+    },
+    {
+      "bytes": 2112,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-08.pdf",
+      "sha256": "eae47e580f35c63b0dcd7c8e88aa75baf251e1d4cbdf9db0ea2043d8d0634e9f"
+    },
+    {
+      "bytes": 2093,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-09.pdf",
+      "sha256": "36fa8d38a2ccbc9497123cc1c3c70a9174f7d11d2e8b052ddc352d2e73c290ff"
+    },
+    {
+      "bytes": 2114,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-10.pdf",
+      "sha256": "a7c5d10dd701bf084b621f7351d46a422602c4198328928bf337af2eaa410b79"
+    },
+    {
+      "bytes": 2084,
+      "path": "documents/P08/statements/doc-P08-eur-credit-2026-11.pdf",
+      "sha256": "2263569b7952d6217492bc7a864169a18d44d0bbfa17ad5f13e9b25925c66376"
+    },
+    {
+      "bytes": 2035,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "e13361b53ebae7324c8987ab647dc301b358875db4218a68d54866d51a370a75"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "d45a78456f29f9d2743527bcf520b9ec3840eb77fc5631350b9618cfd97d6b8d"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "42c9cfeba473a832a0e60bb6abb7faba76b809b2a541cb3c419dd3606acfa4ef"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "01dbc099a62abc0cee5509f3f956b2948685449e475ebb667b77e11ba42f8920"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "0fe9b39a389f4e38a07a04f008978820101e85b7f1628eaf2c55679cd6b3fa4a"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "8d770338fcf469e6732c6450f739e9b5e9774c3cc1c5f7960aaa67eb8220ee71"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "5e1f967dd80125da7bbaeb5fdd4e7b425b8f84b8ef32f7d4933d656bb01e3ce3"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P08/statements/doc-P08-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "69735558ed6837ae90ac99332ad731b1c016f1bd63e311e29a8057b81aa17966"
+    },
+    {
+      "bytes": 2564,
+      "path": "documents/P09/csv/P09-eur-checking-2025-03.csv",
+      "sha256": "467107cd2dfdea1f6b21e8a75bc146cab87d1f84778623dadd4a6357802b39e1"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P09/csv/P09-eur-checking-2025-03.mapping.json",
+      "sha256": "5d016d5dd6cd0e3bf3d1074c35e95a77afc588d21c764a49d5b160317243a04f"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P09/csv/P09-eur-checking-2026-05.csv",
+      "sha256": "ec58da00ae17518ffd4030de7c297de904b3bc532ea84e697fa7c79f527e4e57"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P09/csv/P09-eur-checking-2026-05.mapping.json",
+      "sha256": "5d016d5dd6cd0e3bf3d1074c35e95a77afc588d21c764a49d5b160317243a04f"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P09/csv/csv_mapping.json",
+      "sha256": "325561b8883a08d86258cbf00bca7695372f035556c0f29e9a0b1717ab842f36"
+    },
+    {
+      "bytes": 1599,
+      "path": "documents/P09/receipts/receipt-P09-01.pdf",
+      "sha256": "34ca088c7f8417525330bed135489adc497b614a38420c4514f6d6c5e812de5c"
+    },
+    {
+      "bytes": 17020,
+      "path": "documents/P09/receipts/receipt-P09-02.png",
+      "sha256": "c777f868a7fcef58a48ae1766fc008b502f7b60b89a0fa4f9b616098c5f1469f"
+    },
+    {
+      "bytes": 1599,
+      "path": "documents/P09/receipts/receipt-P09-03.pdf",
+      "sha256": "fd2e42ec170f5c3c971e736aa9c7a3201463c2f6d1a0b1a2d75cde0cbba1e41d"
+    },
+    {
+      "bytes": 16670,
+      "path": "documents/P09/receipts/receipt-P09-04.png",
+      "sha256": "6cd2cedc1ecd50989511cfcce218a3b61e9e50c29543fec3f25b96ff1f9c9f16"
+    },
+    {
+      "bytes": 1598,
+      "path": "documents/P09/receipts/receipt-P09-05.pdf",
+      "sha256": "9148466609c376928025871bf7469dce82a7f7cfaf142200368dd2178f6eaa6d"
+    },
+    {
+      "bytes": 17097,
+      "path": "documents/P09/receipts/receipt-P09-06.png",
+      "sha256": "e55113e66ca52258d121591f38c4fd51954128dc470283a45def5813a12cd01a"
+    },
+    {
+      "bytes": 1597,
+      "path": "documents/P09/receipts/receipt-P09-07.pdf",
+      "sha256": "3b9503a4c77e90a4fadf646e238f9367c7454902167050cc1f0cb5ffdc48d107"
+    },
+    {
+      "bytes": 337917,
+      "path": "documents/P09/scanned/doc-P09-eur-checking-2025-03-scan.pdf",
+      "sha256": "ca2f000034f9cd0720d5eb3b7eb1f3860ced5f11ecb19118524a5ce5f0597a6c"
+    },
+    {
+      "bytes": 330603,
+      "path": "documents/P09/scanned/doc-P09-eur-checking-2026-10-scan.pdf",
+      "sha256": "73c3b75a2240d89cdf037603d48cf072f08ade3859c44d78ddf6fe8af0f519e1"
+    },
+    {
+      "bytes": 223139,
+      "path": "documents/P09/scanned/doc-P09-eur-credit-2026-06-scan.pdf",
+      "sha256": "0b9e0fd6297655a7f42892354f3cec104fc157a9fd69b7dd32bbfcf87196f69e"
+    },
+    {
+      "bytes": 2522,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2023-12.pdf",
+      "sha256": "3e09256263a7145ce8fdbb09654f5a52c8e0c9f5697211bacfe429ea6e5ead5e"
+    },
+    {
+      "bytes": 2459,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-01.pdf",
+      "sha256": "413df7c258b3ff6b555f56f1eb5334d227854e6f2118c5685d9e95fcbe4c3f20"
+    },
+    {
+      "bytes": 2371,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-02.pdf",
+      "sha256": "2242e2c8d46dfe809c77d21111b7c43ff5546b2cfe1e3c2bc07a376bec4bf3fc"
+    },
+    {
+      "bytes": 2680,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-03.pdf",
+      "sha256": "074fcf5d6fdbefa658019413c096a38c3f7aea035b3a4ef475f270b2e53fc0c6"
+    },
+    {
+      "bytes": 2462,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-04.pdf",
+      "sha256": "7657011f94f9d22affaf6ddbc984eb823eeb88a8819c8b5d9c6d8be5e7c84963"
+    },
+    {
+      "bytes": 2551,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-05.pdf",
+      "sha256": "dc779e3b868a09960af2f8bdfdd2e193c0afb6cae019c9f12e405d9811316250"
+    },
+    {
+      "bytes": 2537,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-06.pdf",
+      "sha256": "939f94c8e423bab210e17c6d21537b5139e123dea0f34dc95d8f6f2b9c4b9796"
+    },
+    {
+      "bytes": 2464,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-07.pdf",
+      "sha256": "a99001d1d2b3347a33bdb6ed2debf90ff1b90dcd6192db4938f543f3eecca54e"
+    },
+    {
+      "bytes": 2464,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-08.pdf",
+      "sha256": "98118119babe9b9118cf327e2e07bb49b3c5e84262b61d044744731cdabb03b4"
+    },
+    {
+      "bytes": 2541,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-09.pdf",
+      "sha256": "63f69a9fd96fce9c3f0f23bcba86490bf1d28994fe89f5f6be9143f617ec1dd7"
+    },
+    {
+      "bytes": 2445,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-10.pdf",
+      "sha256": "a71c4a892e97d6b15e9fefb22620918ed9e43c92da76eef7e3640300723a910e"
+    },
+    {
+      "bytes": 2486,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-11.pdf",
+      "sha256": "77596231f4b180a70adadff5e04e051a10ac6c87738dfa9d9c30b9b99980142c"
+    },
+    {
+      "bytes": 2451,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2024-12.pdf",
+      "sha256": "3174271aa66c01982a9bda51ba6ca7447f0f2f20a7660f73f24dd73b55887788"
+    },
+    {
+      "bytes": 2410,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-01.pdf",
+      "sha256": "916ad9096dd7d9941c0929b86552366f4fc756b577a4e7653872dec23a3b75f4"
+    },
+    {
+      "bytes": 2425,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-02.pdf",
+      "sha256": "073a00d8e2e89f7243d00ecc456f4de3081978b4de61f59c33c8430fc3ffc524"
+    },
+    {
+      "bytes": 2582,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-03.pdf",
+      "sha256": "2cd9c0fd61da084b50e8ea7767a20442415d943f76d226c3d0d244b57ae9685b"
+    },
+    {
+      "bytes": 2490,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-04.pdf",
+      "sha256": "fb0858db47225a790a210e3e2e19006f9795c821974d0894896521e9d12893ab"
+    },
+    {
+      "bytes": 2509,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-05.pdf",
+      "sha256": "d22b0f7680a4120bc2578218c92df33d831c64012db936d7ed74155839b90adb"
+    },
+    {
+      "bytes": 2525,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-06.pdf",
+      "sha256": "491a3f3b39b1f00b5ebf17bc43c10d96a1391436c6db063284d27d19701c99f0"
+    },
+    {
+      "bytes": 2472,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-07.pdf",
+      "sha256": "ac7be6f745500923ee0f8ff1a76b527644476854243c9132b55dc121ff77ac83"
+    },
+    {
+      "bytes": 2395,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-08.pdf",
+      "sha256": "808a03e62ec0a729fa5b56c393053100dd3de070e476e96b0f536defb9dfd19b"
+    },
+    {
+      "bytes": 2496,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-09.pdf",
+      "sha256": "53c54a6a55f7ffa0b20ec8e9e9c2bf862c90a280a6f54770ebfa7cea531d420a"
+    },
+    {
+      "bytes": 2481,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-10.pdf",
+      "sha256": "625b7f15e9322cda12982ae13452c7105c65228dd6d345943cc66482d61be770"
+    },
+    {
+      "bytes": 2449,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-11.pdf",
+      "sha256": "ca6c139231a5aab3b043ee334019267e10b9a05a59564150ce2e565fcbe25aba"
+    },
+    {
+      "bytes": 2454,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2025-12.pdf",
+      "sha256": "37831dd471a64e3998eee635d67854b8d4fbe12f6b5693a9fad75b8e23b5bcfc"
+    },
+    {
+      "bytes": 2591,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-01.pdf",
+      "sha256": "0df0fdaac84880cafa37fe5e613c8de4494d7250fc6839275521d0d69312a74c"
+    },
+    {
+      "bytes": 2510,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-02.pdf",
+      "sha256": "0de2c1d185de406f8ccd1f7c3a48b49404eba64d56d64e5648cf3bc18cd686d2"
+    },
+    {
+      "bytes": 2594,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-03.pdf",
+      "sha256": "4693ab92c834bfa71280a43c2e40f5bda586ade31786a6100d866a72a18c5b02"
+    },
+    {
+      "bytes": 2494,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-04.pdf",
+      "sha256": "16ff025b6e21616afe3df9a00630773e58d93400069282f90a9becea5611afd2"
+    },
+    {
+      "bytes": 2549,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-05.pdf",
+      "sha256": "91d44a88aa29b9a62aa9000f2fc3c62bba5b0822fe5e7391a22ebc06efb9152e"
+    },
+    {
+      "bytes": 2434,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-06.pdf",
+      "sha256": "256c7722bcf9e1f17252f1f84f8a5d0dbcde22ca272b11bd3e29b6cb175f4273"
+    },
+    {
+      "bytes": 2500,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-07.pdf",
+      "sha256": "bbb962d3a87d6d83b2f4a2766e6b469af087edc6e64a737cd317800eda43b3da"
+    },
+    {
+      "bytes": 2469,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-08.pdf",
+      "sha256": "f9433fe2bb9ee39a6fae63028f01492b41e0d66550639167d5fbf4f1d6b78d04"
+    },
+    {
+      "bytes": 2571,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-09.pdf",
+      "sha256": "1d428344912453ecd496732596b8d79cdd95159068cc3b72fab7543cae1d46d1"
+    },
+    {
+      "bytes": 2539,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-10.pdf",
+      "sha256": "2dca9acd20a5ced8d328b629c7e92920e428c3a8b516bca8697cf803ea5cd40a"
+    },
+    {
+      "bytes": 2451,
+      "path": "documents/P09/statements/doc-P09-eur-checking-2026-11.pdf",
+      "sha256": "9f538698fa5d72a83c502cebf0fd6d0709e834431862c38cddd042a98a5576af"
+    },
+    {
+      "bytes": 2012,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2023-12.pdf",
+      "sha256": "846edcd5522d61f60f43ab211e2e49158e88e3d4dbf0b0a48f0cded98e26f658"
+    },
+    {
+      "bytes": 2066,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-01.pdf",
+      "sha256": "b4d21bfd2994a60ab3efd3a446602a68120cac016360ba76b744476bd414670b"
+    },
+    {
+      "bytes": 2221,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-02.pdf",
+      "sha256": "c9162f048b36f545d2cb4a066a8a860dd821095994b0630a82383aa9ea5875fc"
+    },
+    {
+      "bytes": 2012,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-03.pdf",
+      "sha256": "21595efb8f4bda11a9154af4596eef273624d7e0724e1aba8febce2264850f80"
+    },
+    {
+      "bytes": 2014,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-04.pdf",
+      "sha256": "fcaa886e76c4936d387ad59f397c386caf408352a10032dc0103c7fef092bc02"
+    },
+    {
+      "bytes": 2099,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-05.pdf",
+      "sha256": "50fd3c2e590f139bd83155b08a2340aa1bb89f5d917d2020b43489f9bedc5b31"
+    },
+    {
+      "bytes": 2097,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-06.pdf",
+      "sha256": "76bce7e623d15a7c699b8a82de39ac1b573350f07b2fc04303eac01f20761eb0"
+    },
+    {
+      "bytes": 2054,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-07.pdf",
+      "sha256": "b2ae9589b16e72c50917f386d94ac5fc213a2a006112166d6b57f683b8826c69"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-08.pdf",
+      "sha256": "5090941ed2803c7b643529dcc68668d43801a430a8a315e975e0956550bcce04"
+    },
+    {
+      "bytes": 2136,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-09.pdf",
+      "sha256": "16e4467fa5f2b576fe3aff7d22364af0db3175f6ca28b0c305516967bfc07c25"
+    },
+    {
+      "bytes": 1997,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-10.pdf",
+      "sha256": "868c09323889ae6543dbd9bea147f776256892797824e9f3efffef2bd19c198f"
+    },
+    {
+      "bytes": 1923,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-11.pdf",
+      "sha256": "ae4c2bad7fe6f4dd62486bacd4328733b3d7d7d6a568daff5bd070efc472f282"
+    },
+    {
+      "bytes": 2112,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2024-12.pdf",
+      "sha256": "a354cc7172fa3559f4dbacaa5e6c7e47654b5ce4ed278f1eff81cbcb4194bee1"
+    },
+    {
+      "bytes": 2173,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-01.pdf",
+      "sha256": "eafc3f28301f1a14823d9d6b76cabb446b8a7ccc7bdf52640ca585e0c5e9034b"
+    },
+    {
+      "bytes": 2258,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-02.pdf",
+      "sha256": "30727288bdc09b41c2e2119774eb063eb0e33f4045cf4c6bf8d05ae3c8d9718a"
+    },
+    {
+      "bytes": 2077,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-03.pdf",
+      "sha256": "fc519a9379555bcd9c4bca1dbc863861205b19c3ab60f13db41d5b28b46ef782"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-04.pdf",
+      "sha256": "e91ac104b7b9e6fb8b68c3dadb92a9fb0665017e086951510792754652850330"
+    },
+    {
+      "bytes": 2049,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-05.pdf",
+      "sha256": "cb39feaed6e1a2087a3c2783654429a6e0f81d9a4fe3354278c1ae9f4b695765"
+    },
+    {
+      "bytes": 2054,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-06.pdf",
+      "sha256": "416bdc0af39dddf6346f4a74b0aa892946d1248ab37572dc5193d2552159f8ff"
+    },
+    {
+      "bytes": 2176,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-07.pdf",
+      "sha256": "152155718a34ac2b7127312aba20f2fe3744ec4d864c8d1bfd603a993d142d79"
+    },
+    {
+      "bytes": 2108,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-08.pdf",
+      "sha256": "0459692a41bacc9c1411f57ba6f47141eac23adc18e929ce559ff6cebe78934b"
+    },
+    {
+      "bytes": 2047,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-09.pdf",
+      "sha256": "f799e9f585880440cedaa499b81f1ee58e29568ab286ecb8e4abf0f74721a050"
+    },
+    {
+      "bytes": 2099,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-10.pdf",
+      "sha256": "c0e8aab3d6c080c1f18ad0669759f6a73d2056229a51b5b7bfd4ee810d74a8da"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-11.pdf",
+      "sha256": "cdfdebcab58e1a916e2ecd57061a16613586afdca79a5ce5bdbe67dd873e2bb1"
+    },
+    {
+      "bytes": 2134,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2025-12.pdf",
+      "sha256": "947eb3a84c5247b11875cc9b8cc5d04a05dd374639778758f3ed423056c7fdfc"
+    },
+    {
+      "bytes": 1951,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-01.pdf",
+      "sha256": "9f41b01f1670ade63b977777892434e6c26bc0462a1a482c39f721fb3d882421"
+    },
+    {
+      "bytes": 2114,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-02.pdf",
+      "sha256": "57b5ee71ddc9a72aeeffa7e6fda30c375482cabc04594ec54b75ae49f91c38a0"
+    },
+    {
+      "bytes": 2024,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-03.pdf",
+      "sha256": "766a8d34221f18084d396d451c4102ad7842340b264b1503ed714866328373ab"
+    },
+    {
+      "bytes": 2049,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-04.pdf",
+      "sha256": "a5ae9f04c0d7f93ea6a856b5e0a9d4b03ec646108dc85fde1d1c920a40a4c29a"
+    },
+    {
+      "bytes": 1969,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-05.pdf",
+      "sha256": "b12b312346e5d24287a5d89271828df9e3bfd3a7fe6ecb9f1aab1647a793e697"
+    },
+    {
+      "bytes": 2186,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-06.pdf",
+      "sha256": "62d3218dd6f0fbec07bf75aa0789a903e05e22f460cb772dec3e431e72f2abab"
+    },
+    {
+      "bytes": 2062,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-07.pdf",
+      "sha256": "f8d60dc0ecc0b74ef056f539cc26d2ae8ef1710ca98e245666e12dc966e9c655"
+    },
+    {
+      "bytes": 2056,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-08.pdf",
+      "sha256": "239ef26fe95623e4aed433ff795e4e028b62c5253a9817994cd75215a1498163"
+    },
+    {
+      "bytes": 2113,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-09.pdf",
+      "sha256": "ea8385830484500222c6a01c9d2865ad3bddb7dc94e8916c342e73ec3d474b2c"
+    },
+    {
+      "bytes": 2142,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-10.pdf",
+      "sha256": "638d7d53ce6385380cece5eebd607c3d4e139bdfd9d4a8ef69d812e4d46c7bf0"
+    },
+    {
+      "bytes": 2052,
+      "path": "documents/P09/statements/doc-P09-eur-credit-2026-11.pdf",
+      "sha256": "245c9a19a4aa6db73ca355ae01a4a390b42767f257e3c4f3a0149ec702733181"
+    },
+    {
+      "bytes": 2035,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "e8dae41d63b9b4d72c29d41b4629e40ed5c86bf7ee043adb66a851dd5132d41a"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "009507221053ce1bd7a8be642a290bce6a37eca5a0704592b10c8bd4fdfc7f90"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "154dcbb1d80b64d3fe8261a081aaf67c09b34aaaafffea1778226a88a11b97cb"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "8d665ca87e4406108729c9b3a6554cfdcb69ef09faf9a346b45bde2b8db7a21a"
+    },
+    {
+      "bytes": 2040,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "e4937a3955b0c7c5973953af29a4c8502068719d247c9dde9706b5e5e678d934"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "e8050ae5fd06e8fdb34c99a21276d9038c0bf8d4fe259b289feafb7a488666c7"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "76be6b5c12476f8877dd99f44632fb6c4f8d5bc0aa5e9af449b31a7f9fad5729"
+    },
+    {
+      "bytes": 2022,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "14e894f4e405a46a3a00fb536a8b92e1841c8662b5d3a53bc40332a6c25faf0e"
+    },
+    {
+      "bytes": 2041,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "5aa4a616e8c6e926126180e763725d49abdeacbaea49511483526b35b81526e7"
+    },
+    {
+      "bytes": 2032,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "a0863c4ad07746d025bc87916611fb2b64ee97f27d7cf5c1cb0c8c43cd42e336"
+    },
+    {
+      "bytes": 2025,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "6de0978b4673d2af6d0686f5b0f4e43a567417f40edb9855f17835fcdc3d1300"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P09/statements/doc-P09-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "2e84b309f7bc075df7d346a982c7545b7cccf1856c04b8bedc293a46334fa715"
+    },
+    {
+      "bytes": 2221,
+      "path": "documents/P10/csv/P10-eur-checking-2025-03.csv",
+      "sha256": "4dd0b9982cb53688beb2b7a7294fe9352f7861a964d4f3044e419ec6efd03067"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P10/csv/P10-eur-checking-2025-03.mapping.json",
+      "sha256": "8ee54f691ddd6662dd1a0d5340fa0692136c7ca8a18225c6eea94624f5fa4b33"
+    },
+    {
+      "bytes": 2477,
+      "path": "documents/P10/csv/P10-eur-checking-2026-05.csv",
+      "sha256": "e0654304f9a8a43c39e2fa154c1ef5ee97367d07d7181ad3cc1021ee333776af"
+    },
+    {
+      "bytes": 535,
+      "path": "documents/P10/csv/P10-eur-checking-2026-05.mapping.json",
+      "sha256": "8ee54f691ddd6662dd1a0d5340fa0692136c7ca8a18225c6eea94624f5fa4b33"
+    },
+    {
+      "bytes": 881,
+      "path": "documents/P10/csv/csv_mapping.json",
+      "sha256": "66af0df7a79d5b02d0fd473a071a7970bd9d68cd6d64b5c1029460d0d31c9ed0"
+    },
+    {
+      "bytes": 1598,
+      "path": "documents/P10/receipts/receipt-P10-01.pdf",
+      "sha256": "77f592fae8c99b95d34610109078aab5d09ab33f70832c942a9b1d716962f9a2"
+    },
+    {
+      "bytes": 16207,
+      "path": "documents/P10/receipts/receipt-P10-02.png",
+      "sha256": "79c6468eb54756a92380868a9f7ff18b55471f65ed59dfeb1f7fdb42e59b5c65"
+    },
+    {
+      "bytes": 1593,
+      "path": "documents/P10/receipts/receipt-P10-03.pdf",
+      "sha256": "2e71aa117cbe59c8168061be17292b93448c39b895c8219916a135305aa6a828"
+    },
+    {
+      "bytes": 16955,
+      "path": "documents/P10/receipts/receipt-P10-04.png",
+      "sha256": "eccf5e5be171786cc4ee17c37686114290555df4d4e3f46dd9b7e6844bd21025"
+    },
+    {
+      "bytes": 1594,
+      "path": "documents/P10/receipts/receipt-P10-05.pdf",
+      "sha256": "af45d3510defc4c28990325448510581e846e850e76e00425ef39b9afe8faa3c"
+    },
+    {
+      "bytes": 17512,
+      "path": "documents/P10/receipts/receipt-P10-06.png",
+      "sha256": "968f1adef586db84f8060389eea1e946c23297d36b9498666e99d072edd3c6b8"
+    },
+    {
+      "bytes": 1595,
+      "path": "documents/P10/receipts/receipt-P10-07.pdf",
+      "sha256": "1ddd1f9ab9bffd4b4725ab21f700f6ec7e2869787f133b5d80541f25ec8f6c7d"
+    },
+    {
+      "bytes": 325341,
+      "path": "documents/P10/scanned/doc-P10-eur-checking-2026-10-scan.pdf",
+      "sha256": "61379368589eaaab43f771a4bedd459bb9de0b30deed918256151a7243707b30"
+    },
+    {
+      "bytes": 193475,
+      "path": "documents/P10/scanned/doc-P10-eur-credit-2026-06-scan.pdf",
+      "sha256": "4c8ae26e663bca54c519ae1b375390bc2e1e5b6d50374649e773288acfba0687"
+    },
+    {
+      "bytes": 2494,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2023-12.pdf",
+      "sha256": "0f800602d7fe1a126d21ea6f4b3b9c2188072cf15468da749398303db88a86da"
+    },
+    {
+      "bytes": 2353,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-01.pdf",
+      "sha256": "f8f83eb3ac6e7934dcf4be792f7484fb79600b043ec5f6c5636bcc224f04dd76"
+    },
+    {
+      "bytes": 2465,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-02.pdf",
+      "sha256": "7a4c57a338f7d96d394e7825235592e404da556124cba226f34e6446d96df324"
+    },
+    {
+      "bytes": 2494,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-03.pdf",
+      "sha256": "1350645109f4a53ee05943a08297fb9b22494f53482c51af6395c28b10e9857f"
+    },
+    {
+      "bytes": 2316,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-04.pdf",
+      "sha256": "44116ee584e533e946e24fb53246564e93df7cdf44e4d0f588b2083c653b1f8e"
+    },
+    {
+      "bytes": 2452,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-05.pdf",
+      "sha256": "d30bddb41585bd91afe629f8551e2a10a8a201026ece740050ae3550fd1c5ade"
+    },
+    {
+      "bytes": 2496,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-06.pdf",
+      "sha256": "444755c891edb284ca94dcbe6a5c3e5d17775393f18cff83289819acab1ed57f"
+    },
+    {
+      "bytes": 2532,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-07.pdf",
+      "sha256": "79db721d0d49ebcac083b52aa7e307d7cd0cfbf72415701c8e2e83e7c97c26b2"
+    },
+    {
+      "bytes": 2446,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-08.pdf",
+      "sha256": "db6200a9e8b4360718a0a56c4f95072aa35c57f92a7d68ecc5ab20a158d9948a"
+    },
+    {
+      "bytes": 2532,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-09.pdf",
+      "sha256": "ea672ffdaaa20944068deda48b75479b696ed11208e33bde0d447cc581e15191"
+    },
+    {
+      "bytes": 2481,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-10.pdf",
+      "sha256": "6345463456fc560901584f53e4d6ca156af51f520057954cef9cce86d0d3da54"
+    },
+    {
+      "bytes": 2431,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-11.pdf",
+      "sha256": "4768b506e4109181b3897c034ae38206de1fb2aabdbf24095a81c563fd1923a2"
+    },
+    {
+      "bytes": 2494,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2024-12.pdf",
+      "sha256": "48bd3f54bdb22c1859e2026a841751c5c4464042ef5f9f6abb6c4e931d699f64"
+    },
+    {
+      "bytes": 2390,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-01.pdf",
+      "sha256": "faa447f6ea82f48e2431271bfff28e896a5a6de138183b96e9e32665c0803c7b"
+    },
+    {
+      "bytes": 2441,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-02.pdf",
+      "sha256": "97e3f997e1964d9eaaba655b562c68a4063f32493f1440ed3affa4a47580a91f"
+    },
+    {
+      "bytes": 2470,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-03.pdf",
+      "sha256": "8e5c57f70a55db12e2d447085898659ae7dd4c7b83af8f213fb4796384ba9095"
+    },
+    {
+      "bytes": 2465,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-04.pdf",
+      "sha256": "f99b8b52431f3ecc0c5f98002a3148ec78c31601e64f8ffbcdcd45893f88489f"
+    },
+    {
+      "bytes": 2396,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-05.pdf",
+      "sha256": "a01e2dd24a3138db095f8a02f203bb68db6ad05ef757b569adde4c7365c1adf6"
+    },
+    {
+      "bytes": 2566,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-06.pdf",
+      "sha256": "821588e4b6b7230e15c8a19399bf74fb4a57cff8db8f44735c69b284c7d42780"
+    },
+    {
+      "bytes": 2604,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-07.pdf",
+      "sha256": "2c8b538c383a5cc25b5afee6351b92a2067bf12f8d125f30cff4021a2ca3a855"
+    },
+    {
+      "bytes": 2476,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-08.pdf",
+      "sha256": "d01043a92e5b2e3e665c2f2d94b0debc72917345f2cf91bae29d7ef2a6c455aa"
+    },
+    {
+      "bytes": 2521,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-09.pdf",
+      "sha256": "2553329fa42bc7248cfe1c02d2844e4f2ec49df68c3b3af3e8f1783f6e96cdfd"
+    },
+    {
+      "bytes": 2404,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-10.pdf",
+      "sha256": "9a744baa2fc37979b8bd9c1a143255a3d772a50c85332362646b3e5f229d6806"
+    },
+    {
+      "bytes": 2393,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-11.pdf",
+      "sha256": "b2ca68d87bbd5c36db37699f5730ff90b8e861d2511cab71c11b0a084ba52c2b"
+    },
+    {
+      "bytes": 2520,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2025-12.pdf",
+      "sha256": "1635462eb5f182bf945f368c259c5ab55c8b3fe11045913c5ec07a9bd4e15f55"
+    },
+    {
+      "bytes": 2484,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-01.pdf",
+      "sha256": "e166b72b3fa05fcc41182ddfd651e60ce7272d1f75402ca54842d217e5763f1b"
+    },
+    {
+      "bytes": 2451,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-02.pdf",
+      "sha256": "64cf1e94f0c21afabe6b1397b84fe478469934b7e26760d2ff1db6f93fb77f43"
+    },
+    {
+      "bytes": 2586,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-03.pdf",
+      "sha256": "75e7ebe76fbd165fb1f921555d003c7c92231c2e24bf886990b479f7f892e689"
+    },
+    {
+      "bytes": 2351,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-04.pdf",
+      "sha256": "2fd4ffeda95f2a3119dc44142e514fc85b01dda6d5eae43a67daad710cc0dad8"
+    },
+    {
+      "bytes": 2559,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-05.pdf",
+      "sha256": "61d71e66cfb8cbeddc15fca7fc0e8cfbfe4629cb0a03ed56351521e02b6bfbe7"
+    },
+    {
+      "bytes": 2527,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-06.pdf",
+      "sha256": "a68586070c0e66dc80bea0b16016047cb1441682f2dd93f324916594c33a6244"
+    },
+    {
+      "bytes": 2378,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-07.pdf",
+      "sha256": "b21f0a7ec102a30b565e57935cfe344e47048c807990bf91ce271923ac171eb7"
+    },
+    {
+      "bytes": 2571,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-08.pdf",
+      "sha256": "809aad89a22cd24dcd778ee11152f93c9b8ab0e758880cc8550ddd20421830f9"
+    },
+    {
+      "bytes": 2631,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-09.pdf",
+      "sha256": "2cf82a46b495727ad0abc339d2d6f68358adfe1937720ea5f289ef8e9bd97a6e"
+    },
+    {
+      "bytes": 2510,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-10.pdf",
+      "sha256": "194a219028670d249b8a79e8c4eebefe4d43e6988d2b5ddc2fe52cfdf26d1d41"
+    },
+    {
+      "bytes": 2368,
+      "path": "documents/P10/statements/doc-P10-eur-checking-2026-11.pdf",
+      "sha256": "0ddd4f31454dc62473b05a6eadc9f502dc35ebd3ecac1d59de11699d274800ee"
+    },
+    {
+      "bytes": 1996,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2023-12.pdf",
+      "sha256": "6c25ac2a3648dbceea453cea54cf4becce491854d2c0b91e64747ff9d26c43ea"
+    },
+    {
+      "bytes": 2123,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-01.pdf",
+      "sha256": "4ad60459541d1aaafb6e0dba1f666d1ca0a22a5392898a9dd416f8ce10a044c6"
+    },
+    {
+      "bytes": 2073,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-02.pdf",
+      "sha256": "d258b0f66979c8efb25145669456a53c906329fe740b26956d464708d23a8f8a"
+    },
+    {
+      "bytes": 2123,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-03.pdf",
+      "sha256": "1200b23f9e2b9cbc25eddf7060c3d9804a825fda1bc646c22ff0b727251394a1"
+    },
+    {
+      "bytes": 2176,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-04.pdf",
+      "sha256": "37450434989b5e589c7e321ca57ae2b10b36e8a1eff4eb944db7887642afe1c2"
+    },
+    {
+      "bytes": 2099,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-05.pdf",
+      "sha256": "42652de1e5491055cf04d5afbacc3d2b74cf1963d83c8012136401fe871ab285"
+    },
+    {
+      "bytes": 2143,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-06.pdf",
+      "sha256": "d81bdcb4bd3eb0da9a014b659066ce5e8b91cff1606dd36f875991b27307379a"
+    },
+    {
+      "bytes": 1998,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-07.pdf",
+      "sha256": "f5eba0453a28bc800a10afa5fc5fd32453b3217a3b5969d396e1098e61e36795"
+    },
+    {
+      "bytes": 2052,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-08.pdf",
+      "sha256": "40bbbbd1691b1ebfea69f15f095aebcafedff1066ed796a9212293bdb1642916"
+    },
+    {
+      "bytes": 2044,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-09.pdf",
+      "sha256": "0ad5454929d51d1abdc58d2be3ae6774e9c51f8ca07a4afb21ee0fc7ab0369dd"
+    },
+    {
+      "bytes": 2014,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-10.pdf",
+      "sha256": "eda0dc8a9ebaf19c10a88716cf296fb78309d52c2112e3966c67527245d44fa2"
+    },
+    {
+      "bytes": 2068,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-11.pdf",
+      "sha256": "d52e8607423c67b2c7ec9fb13fc3be26549db6c7ffe989ceda6969aedec18e4f"
+    },
+    {
+      "bytes": 2122,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2024-12.pdf",
+      "sha256": "86d09f8e8563e3303eae4ddf04300fcbe8d376c0503f29a9b73a1700d61912c3"
+    },
+    {
+      "bytes": 1917,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-01.pdf",
+      "sha256": "c731b436eeea18ab4cfa3fd9ee19516471f4f24ec6e9d670185fc69ee2868549"
+    },
+    {
+      "bytes": 2047,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-02.pdf",
+      "sha256": "d4075571278cf1bfc869ab2798bc92fe90650768dca4ef9eb3b76618a286f4ee"
+    },
+    {
+      "bytes": 1969,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-03.pdf",
+      "sha256": "51bbd0f020c20cfff9ae284f13846125a8c2a2da4b7fffa3e1ed4a24c30d69e3"
+    },
+    {
+      "bytes": 2018,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-04.pdf",
+      "sha256": "512202e3edd0d416bf8689004700ad7cc1ff566955cab5902d8d0f26ab529d80"
+    },
+    {
+      "bytes": 2021,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-05.pdf",
+      "sha256": "a7f19ab1f9d755f2186dbdb339d974f40bfeefcdc5eee640ad71faf4f13e66b6"
+    },
+    {
+      "bytes": 2123,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-06.pdf",
+      "sha256": "921c17097ec80ffb8f929bae878d3ce18d6e5be99e60eaf2cf13a48efd60baa2"
+    },
+    {
+      "bytes": 2072,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-07.pdf",
+      "sha256": "189d25cd8632a0b4514404926ee77017503955a7a51f73435694bbc622e090d9"
+    },
+    {
+      "bytes": 2057,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-08.pdf",
+      "sha256": "d33fc71ad2a159bb6986c663931c1c00c8e2ca87802ee3c171e9fda33e415c1c"
+    },
+    {
+      "bytes": 2014,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-09.pdf",
+      "sha256": "4860f219280826a88b3ba51b866f7e6ab1c0b368439fa70a71ed263152284975"
+    },
+    {
+      "bytes": 2153,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-10.pdf",
+      "sha256": "4b6afb6ba8b7805cf2a15d567699eeb98c036582bfdbe24fbeaa838e23ee6469"
+    },
+    {
+      "bytes": 1976,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-11.pdf",
+      "sha256": "351c4ac1cc4369cbe7d992caa0df2d8fc10c53501728138bcd6930cbe429f9f7"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2025-12.pdf",
+      "sha256": "b9389af27a836f9fe071fe2d785fca0018a0920df93b4622c4d860f10b257b83"
+    },
+    {
+      "bytes": 1983,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-01.pdf",
+      "sha256": "fc86ce52320e71ca4bd13b85f2bd060181398b4a87b94745fd8c04b0a57bc645"
+    },
+    {
+      "bytes": 2033,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-02.pdf",
+      "sha256": "d94ff893e8560d3645da9599572f6f626130c8eb88f9aa11bd78540c52014694"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-03.pdf",
+      "sha256": "f986396b2ef22e545e30e1145d92eb4a0550a7e37cc2afd372aeb4336d4ad936"
+    },
+    {
+      "bytes": 1929,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-04.pdf",
+      "sha256": "f3292b84ea80e51a564e4110431c9ac6659ef40e05e77929457f85b2980b2109"
+    },
+    {
+      "bytes": 1969,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-05.pdf",
+      "sha256": "1b4116d7d7b2d768c7dc48a3574ab96b439adf2536f4ece559dda0096c1354b8"
+    },
+    {
+      "bytes": 2126,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-06.pdf",
+      "sha256": "1994df6d5dedc90bd7daa1ae806b80247909e286ecb5f8c37524964f183aa9a0"
+    },
+    {
+      "bytes": 1969,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-07.pdf",
+      "sha256": "60897d76aa8866f2e388bfa0206c2b188f829e06593eee079ce1546daf3749fd"
+    },
+    {
+      "bytes": 2112,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-08.pdf",
+      "sha256": "669a28c21f445b915c6e3bd88b2941240068193ed6dc21af3f588c9735cefcdc"
+    },
+    {
+      "bytes": 2092,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-09.pdf",
+      "sha256": "a19d8f1f090fa28020d4d680e7d7e201617dbd6e3fdd47c89d9b39b8b27c0420"
+    },
+    {
+      "bytes": 1928,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-10.pdf",
+      "sha256": "55cba2299a03165d6eb2d93a5e272d6b2200d0d41f213c7c63c9a1f1301d0ee0"
+    },
+    {
+      "bytes": 2184,
+      "path": "documents/P10/statements/doc-P10-eur-credit-2026-11.pdf",
+      "sha256": "ea60300ed6870df2fdbef28295b943da9a7f7418fbaad5564dd0be7e6890c1ca"
+    },
+    {
+      "bytes": 2036,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2023-12_2024-02.pdf",
+      "sha256": "9063103384a6b8d81752b484fb2bb52aaa938f33b1938730c4e083e08f87fee5"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2024-03_2024-05.pdf",
+      "sha256": "df4ec6cb1dc1cce217300fd484bf0adfd6abfeda951134676cc809d083fdced8"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2024-06_2024-08.pdf",
+      "sha256": "e917391f46ad84b2e16b9f10e4950f6bf0e507b3810202e65ee212800254b370"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2024-09_2024-11.pdf",
+      "sha256": "f9fa419dfb5e12ddf1084cd846743baefe89ee3e266bac32ac4887697cd5bf5b"
+    },
+    {
+      "bytes": 2038,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2024-12_2025-02.pdf",
+      "sha256": "f69c9d2819a1f2d7fe8ba4644162d658d3e8c55137c58f0f1a71147587bf2f93"
+    },
+    {
+      "bytes": 2026,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2025-03_2025-05.pdf",
+      "sha256": "59294d1f3d443440ce4999efc139de67c063d85e161c7b5331d6c3d2509e7ae9"
+    },
+    {
+      "bytes": 2030,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2025-06_2025-08.pdf",
+      "sha256": "e9144d0bd7ea0712f4ce53f1e0981ceb83f63645dda684455ae7ecc87150852d"
+    },
+    {
+      "bytes": 2027,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2025-09_2025-11.pdf",
+      "sha256": "8a44a4f9415910b208bd3ecabf3429a5637438a86f7e298cf119ffc6bdcbd539"
+    },
+    {
+      "bytes": 2038,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2025-12_2026-02.pdf",
+      "sha256": "bd48e5a3f82d55c49172a3aafcb4ae5d322631f23cd4ddedf90331f4ce8bf95b"
+    },
+    {
+      "bytes": 2032,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2026-03_2026-05.pdf",
+      "sha256": "9e300aff3a710056df175888b4a0f37cc3f4920657ced7fc285b94a0b6d5e6c8"
+    },
+    {
+      "bytes": 2023,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2026-06_2026-08.pdf",
+      "sha256": "fb840421c1a106b33136043a9a4831653a317608377fb15fbdebc65b5bb20c06"
+    },
+    {
+      "bytes": 2028,
+      "path": "documents/P10/statements/doc-P10-eur-savings-2026-09_2026-11.pdf",
+      "sha256": "f942bf8178f0eb5f4eb2f12d214294259148f99b5c0d2a73e2a968827d7c352b"
+    },
+    {
+      "bytes": 1943,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2023-12_2024-02.pdf",
+      "sha256": "3ccb1b2e7cef82dc48c337e26f0aa587f8bb85b09ae377fb160cf8483c221dc0"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2024-03_2024-05.pdf",
+      "sha256": "2ac1fd9f0a79dcb8eb1d0e9cc9ca067a8b7241e95b40e73716ab6cbc0a4b4425"
+    },
+    {
+      "bytes": 1938,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2024-06_2024-08.pdf",
+      "sha256": "2287466efda56cb97a90f09ce5523453b60214eb9abd1f3e1bf9eedf63eaf29c"
+    },
+    {
+      "bytes": 1938,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2024-09_2024-11.pdf",
+      "sha256": "033d48c7dcaadcc7c0843e9a87cce38b134c8200ff026758562f4b7cf31b698b"
+    },
+    {
+      "bytes": 1941,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2024-12_2025-02.pdf",
+      "sha256": "302e44f2ab81845f4bdf24923daad541f483c4329a505cae20d3b8efdf068a64"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2025-03_2025-05.pdf",
+      "sha256": "77427a807e3422387b239ec83fb1cee79e8d31e01e7386e86406696f866f0c58"
+    },
+    {
+      "bytes": 1937,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2025-06_2025-08.pdf",
+      "sha256": "ec8454f6d8ce01af6dd7c3f97151b550a08afdd0298716e4e46758f839e1ab20"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2025-09_2025-11.pdf",
+      "sha256": "2f7d9dee425d373897229608f77a86d69abae220d8a4b117a2cccf4c36dd7c31"
+    },
+    {
+      "bytes": 1941,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2025-12_2026-02.pdf",
+      "sha256": "884040f1be6289c78fe754ea1d694c9c78f15d5f1d513bb43b872a2ec0e53dcb"
+    },
+    {
+      "bytes": 1936,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2026-03_2026-05.pdf",
+      "sha256": "7312ef8e11087b66e038990d4c3433e37a31db1e60fc91fc724f22af1f5914cb"
+    },
+    {
+      "bytes": 1937,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2026-06_2026-08.pdf",
+      "sha256": "96c0c2991a9858a4026d7a0f168c75ee9bb4dcd24172c4c54f381c47f2421116"
+    },
+    {
+      "bytes": 1935,
+      "path": "documents/P10/statements/doc-P10-fx-chf-2026-09_2026-11.pdf",
+      "sha256": "1a5f3e8f0c7fe78575d46a34c444248fe1b22088d6c52b2fc0c4d65513884d17"
+    },
+    {
+      "bytes": 651560,
+      "path": "documents/documents.jsonl",
+      "sha256": "61bb3eafad3ed415937ead1b414893b7e8d9e7c867bddc4cf80f88734a1a7288"
+    },
+    {
+      "bytes": 64194,
+      "path": "forecast_holdouts.json",
+      "sha256": "020859b7dcb945078d6154f4ebde62e13d66ae0934f7eee8da66512b4062f387"
+    },
+    {
+      "bytes": 147604,
+      "path": "fx_rates.csv",
+      "sha256": "112339d2aa253aea7108199a11dc426d7231aff96b713189789375be6fbca0cd"
+    },
+    {
+      "bytes": 10417,
+      "path": "goals.json",
+      "sha256": "49fd6cc0caf1a16d45cc2ec15f70069887819c8b7205621a42111bd197b08113"
+    },
+    {
+      "bytes": 23400,
+      "path": "holdings.json",
+      "sha256": "c85cc9dd5f4febd8adbef9c3b16c4ce8fc14df6d4126c5934cf316a51e7d5566"
+    },
+    {
+      "bytes": 147604,
+      "path": "market/fx_rates.csv",
+      "sha256": "112339d2aa253aea7108199a11dc426d7231aff96b713189789375be6fbca0cd"
+    },
+    {
+      "bytes": 3129,
+      "path": "market/market_fixture.json",
+      "sha256": "f53a94a645e081a341775330350f4820c2e74c58a51ad23751d5294d3a04c03c"
+    },
+    {
+      "bytes": 8433,
+      "path": "profiles.json",
+      "sha256": "629a94b4f4be67bffa89da22cc4189a0c6beb474b703639cc8655e11c2c3540e"
+    },
+    {
+      "bytes": 769398,
+      "path": "recurring_labels.json",
+      "sha256": "879c6b61f9c525e3675fd4c83f5611bd3fad8864c175f3969a6df9cdcd290e10"
+    },
+    {
+      "bytes": 54373,
+      "path": "retrieval_questions.jsonl",
+      "sha256": "d31f70198fe68ac2f52ab9d82634299542c07931835a1da3f2c7e40bd78b41da"
+    },
+    {
+      "bytes": 677,
+      "path": "splits.json",
+      "sha256": "89384bcccf3b27c2f71848bd3b605fc62f8da0d514c621b3bb71dc34e2179fb1"
+    },
+    {
+      "bytes": 4808855,
+      "path": "transactions.jsonl",
+      "sha256": "af6eb3d9b6602004532068c81c4f071ff6115b2e5f94d2697265e6a1d207f776"
+    }
+  ],
+  "generator": {
+    "name": "pvcfo.synthetic.generate",
+    "version": "1.0.0"
+  },
+  "generator_version": "1.0.0",
+  "history_end": "2026-11-30",
+  "history_start": "2023-12-01",
+  "license": "CC0-1.0 for generated synthetic data; generator code Apache-2.0",
+  "provenance": "Deterministically generated fictitious profiles, transactions, statements, receipts, FX and market fixtures. No scraped, real-person or real-bank data.",
+  "schema_version": "1.0",
+  "seed": 20261212
+}
