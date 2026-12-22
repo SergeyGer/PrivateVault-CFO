@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+data/raw_statements/*
+!data/raw_statements/.gitkeep
+data/masked_docs/*
+!data/masked_docs/.gitkeep
+.DS_Store
