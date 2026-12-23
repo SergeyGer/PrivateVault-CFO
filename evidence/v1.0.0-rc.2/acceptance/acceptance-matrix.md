@@ -4,10 +4,10 @@ Generated independently from the recorded evidence by `scripts/acceptance_matrix
 
 ## Snapshot and authority
 
-- Assessment generated: `2026-12-23T10:34:58+00:00`; primary release `v1.0.0-rc.2`; fallback release `v1.0.0-rc.1`.
+- Assessment generated: `2026-12-23T10:45:15+00:00`; primary release `v1.0.0-rc.2`; fallback release `v1.0.0-rc.1`.
 - Suite evidence sources: `benchmark` ← `v1.0.0-rc.2`, `e2e` ← `v1.0.0-rc.2`, `integration` ← `v1.0.0-rc.2`, `lint` ← `v1.0.0-rc.2`, `security` ← `v1.0.0-rc.2`, `static` ← `v1.0.0-rc.2`, `unit` ← `v1.0.0-rc.2`
 - Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `a0231008855a6607bfe855ce78865632b9dd4d5aee380ab70e776a420c9d1331`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
-- Code snapshot: commit `270e7a7834034beb2b19f6315103cb95eb058463` on `main` (dirty=True).
+- Code snapshot: commit `bc80e770722a179d59cffaf8469627c19c8d4ccd` on `main` (dirty=True).
 - Frozen corpus `corpus_v1`, manifest sha256 `b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2`, 994/994 fixture files verified.
 - Benchmark report (mock/replay baseline): release `v1.0.0-rc.1`, generated `2026-12-23T10:33:05Z`, label `mock/replay`, live `BLOCKED`.
 - Live benchmark report: release `v1.0.0-rc.2`, label `live`, live `RAN`, report `benchmarks/results/live-20261223T085808Z/report.json`.
@@ -497,23 +497,25 @@ Skipped tests:
 
 ### Primary: `v1.0.0-rc.2` — warn (consistent=True, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=547, skipped_tests=3, aggregate_manifest=True, aggregate_checksums_verified=90; checks passed 89/95 (failures=0, warnings=6).
-- Fixture files 994/994; current git `270e7a7834034beb2b19f6315103cb95eb058463`; recorded commits `['270e7a7834034beb2b19f6315103cb95eb058463']`.
+- Suites 7/7 (missing=[]), tests=547, skipped_tests=3, aggregate_manifest=True, aggregate_checksums_verified=93; checks passed 88/95 (failures=0, warnings=7).
+- Fixture files 994/994; current git `bc80e770722a179d59cffaf8469627c19c8d4ccd`; recorded commits `['270e7a7834034beb2b19f6315103cb95eb058463']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 2 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 3 file(s) not listed in suite checksums: controls.json, controls.junit.xml, summary.md
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
+- [warn] `git_provenance`: current HEAD bc80e770722a179d59cffaf8469627c19c8d4ccd is not among recorded commits ['270e7a7834034beb2b19f6315103cb95eb058463']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
 ### Fallback: `v1.0.0-rc.1` — fail (consistent=False, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=476, skipped_tests=1, aggregate_manifest=True, aggregate_checksums_verified=36; checks passed 88/94 (failures=1, warnings=5).
-- Fixture files 994/994; current git `270e7a7834034beb2b19f6315103cb95eb058463`; recorded commits `['270e7a7834034beb2b19f6315103cb95eb058463']`.
+- Suites 7/7 (missing=[]), tests=476, skipped_tests=1, aggregate_manifest=True, aggregate_checksums_verified=36; checks passed 87/94 (failures=1, warnings=6).
+- Fixture files 994/994; current git `bc80e770722a179d59cffaf8469627c19c8d4ccd`; recorded commits `['270e7a7834034beb2b19f6315103cb95eb058463']`.
 - [warn] `suite:integration:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 3 file(s) not listed in suite checksums: controls.json, controls.junit.xml, summary.md
 - [fail] `aggregate_checksums`: aggregate checksum problems: {"mismatches": ["security/controls.json", "security/controls.junit.xml", "security/summary.md"], "missing": [], "parse_errors": []}
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
+- [warn] `git_provenance`: current HEAD bc80e770722a179d59cffaf8469627c19c8d4ccd is not among recorded commits ['270e7a7834034beb2b19f6315103cb95eb058463']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 

@@ -41,9 +41,23 @@ RSS. `free -b` at the snapshot reported 35,979,871,304 bytes available.
 
 ## Offline validation
 
-See `offline-validation.json` (written after the retrieval evaluation), which
-records local RAG/embedding/chat calls with the external proxy pointed at a
-dead local port, `PVC_FO_LIVE_CLOUD_ENABLED=false`, mock cloud provider and
-empty cloud API keys. The existing egress evidence under
+`offline-validation.json` records a local RAG/embedding/chat run with cloud API
+keys cleared, `PVC_FO_LIVE_CLOUD_ENABLED=false`, `PVC_FO_CLOUD_PROVIDER=mock`,
+`local_llm_provider=ollama`, and `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` pointed
+at the closed local port `127.0.0.1:9` (`NO_PROXY` keeps localhost reachable).
+The dead-proxy probe was refused, while local bge-m3 returned a 1024-d vector
+(norm 1.0, 1.799 s), `search_hybrid_reranked` returned one transaction and one
+document for the smoke query, and local qwen2.5 `/api/chat` returned HTTP 200
+`Ready`. Result: `all_local_ok=true`. The existing egress evidence under
 `evidence/v1.0.0-rc.2/egress/` independently confirms that the running
 containers cannot reach external networks directly.
+
+## Retrieval evaluation
+
+The full P09/P10 bge-m3 retrieval-only evaluation is recorded in
+`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json`: transaction
+Recall@10 1.0 / citation precision 1.0; document Recall@10 1.0 / citation
+precision 1.0 (document expected-set recall 0.9417 because scanned/receipt OCR
+documents were skipped); zero cross-profile violations. The collection
+`pvcfo_chunks_bge_v1` has 2361 points (1024-d) and the hashing collection
+`pvcfo_chunks_v1` was left untouched.

@@ -318,11 +318,16 @@ separate Qdrant collection:
 
 The reference VPS is CPU-only (12 vCPU AMD EPYC, 47 GiB RAM, no GPU, AVX2). An
 Ollama 0.40.25 systemd service listens on `127.0.0.1:11434` with
-`qwen2.5:7b-instruct-q4_K_M`, `bge-m3:latest` and 4B candidates, but measured
-CPU inference was too slow for the benchmark (three-text bge-m3 batch 292.8 s
-including load; qwen7B ~0.04 tok/s; 7B load >3 min; 4B loads often >300 s). The
-Ollama provider code/tests are retained; no Ollama container is part of
-Compose. An ASUS NUC is an optional secondary reference platform, not required.
+`qwen2.5:7b-instruct-q4_K_M`, `bge-m3:latest` and 4B candidates. On the shared
+service, CPU inference was too slow for direct benchmark use (three-text bge-m3
+batch 292.8 s including load; qwen7B ~0.04 tok/s; 7B load >3 min; 4B loads often
+>300 s). A dedicated local Ollama instance with reduced `num_thread`/`num_ctx`/
+`num_batch` and a resumable server pool completed the real bge-m3 retrieval
+evaluation (tx/doc recall@10 1.0, citation precision 1.0, expected doc recall
+0.9417, 0 cross-profile violations); local 7B chat remained ~0.785 tok/s, so
+benchmark arm E is blocked. The Ollama provider code/tests are retained; no
+Ollama container is part of Compose. An ASUS NUC is an optional secondary
+reference platform, not required.
 
 ### Demo
 

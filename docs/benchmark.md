@@ -211,8 +211,10 @@ with local Ollama `bge-m3` (F16, 1024-d) and the reranked hybrid strategy
 
 The run used local Ollama CPU options `num_thread=2`, `num_ctx=1024`,
 `num_batch=384` because the default 12-thread runner was pathologically slow on
-this CPU-only VPS; the report freezes those options, the collection, embedding
-model/dimension, rerank weights and `corpus_manifest_sha256`.
+this CPU-only VPS; a local pool of dedicated Ollama endpoints and a resumable
+embedding cache kept the run practical. The report freezes those options, the
+local pool URLs, the collection, embedding model/dimension, rerank weights and
+`corpus_manifest_sha256`.
 
 | Metric | P09 | P10 | Overall |
 |---|---:|---:|---:|

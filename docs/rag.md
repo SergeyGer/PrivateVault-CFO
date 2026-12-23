@@ -5,9 +5,10 @@ hybrid retrieval with deterministic reranking and metadata filtering, plus a rea
 local ONNX embedding path via `fastembed`
 (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions).
 The deterministic hashing embedder remains the default/offline fallback. An
-Ollama embed provider (`bge-m3`, 1024 dimensions) is retained in code and tests,
-but CPU-only Ollama inference measured during PV-1104 was too slow to use for
-the benchmark. Qdrant integration tests run against the local service configured
+Ollama embed provider (`bge-m3`, 1024 dimensions) is retained in code and tests;
+the default shared CPU runner was pathologically slow, while a dedicated local
+Ollama run with `num_thread=2` completed the bge-m3 retrieval evaluation
+(reported in §6). Qdrant integration tests run against the local service configured
 by settings; the local runtime measurements are recorded under
 `evidence/v1.0.0-rc.2/local-ai/`, and the retrieval evaluation under
 `evidence/v1.0.0-rc.2/retrieval/` (see §9 for the current status).
@@ -97,13 +98,14 @@ provides an optional deterministic re-ranking hook on top of it.
   provider. Switching embedding spaces would make an existing collection
   meaningless; an operator must rebuild/recreate explicitly.
 
-**Selected rc.2 local model.** The real semantic path used for the rc.2
-retrieval evaluation is `fastembed` with
+**Selected rc.2 local model.** The selected reproducible semantic path for the
+rc.2 retrieval evaluation is `fastembed` with
 `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dimensional,
 multilingual, local ONNX). It runs on the CPU-only VPS with no GPU and keeps the
-same 384-dimensional collection shape as hashing. The hashing provider stays as
-the deterministic offline fallback; the Ollama embed provider code and tests are
-retained.
+same 384-dimensional collection shape as hashing. A second real local run with
+Ollama `bge-m3` (1024-d, CPU-tuned) also completed and is reported in §6. The
+hashing provider stays as the deterministic offline fallback; the Ollama embed
+provider code and tests are retained.
 
 `embedding_info(embedder)` returns `{provider, dim, model}` for diagnostics.
 
@@ -426,11 +428,17 @@ checked against profile maps.
 | Embedding | Queries (tx / doc) | Tx Recall@10 | Tx citation precision | Doc Recall@10 | Doc citation precision | Cross-profile violations |
 |---|---:|---:|---:|---:|---:|---:|
 | fastembed multilingual MiniLM (384-d) | 120 / 120 | 1.0 | 1.0 | 1.0 | 1.0 | 0 |
+| local Ollama `bge-m3` (1024-d, CPU-tuned `num_thread=2`) | 120 / 120 | 1.0 | 1.0 | 1.0 | 1.0 | 0 |
 | hashing baseline (`hashing-blake2b-384`) | 120 / 120 | 1.0 | 1.0 | 1.0 | 1.0 | 0 |
 
 Evidence:
-`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json`
-and `retrieval_eval_hashing_baseline.json`. This supersedes the rc.1
+`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json`,
+`retrieval_eval_bge_m3.json` (collection `pvcfo_chunks_bge_v1`, frozen config
+includes the dedicated local Ollama endpoints and `num_thread=2`,
+`num_ctx=1024`, `num_batch=384`) and
+`retrieval_eval_hashing_baseline.json`. The bge-m3 document expected-set recall
+was 0.9417 because the same scanned/receipt OCR documents were skipped; its
+per-profile rows are in the JSON. This supersedes the rc.1
 benchmark's transaction-only retrieval/citation figures for the rc.2 release
 narrative, but the frozen mock/replay benchmark remains a separate report.
 Retrieval targets are met on this benchmark for text statements; the skipped
@@ -525,8 +533,10 @@ StagingTransaction-like objects or mappings (fields `counterparty` /
   `qwen2.5:7b-instruct-q4_K_M` generated about **0.04 tok/s**, 7B load exceeded
   3 minutes, and 4B candidates (`qwen3-4b-instruct-2507`, `gemma3:4b`) often
   needed more than 300 s to load. The Ollama embed provider code/tests are kept,
-  but the supported rc.2 semantic path is fastembed MiniLM; the real local LLM
-  benchmark arm remains **blocked**. An ASUS NUC is retained only as an optional
+  and a CPU-tuned dedicated local Ollama bge-m3 run completed the retrieval
+  evaluation (§6); the selected rc.2 semantic path remains fastembed MiniLM for
+  reproducible CPU cost, and the real local LLM benchmark arm remains
+  **blocked**. An ASUS NUC is retained only as an optional
   secondary reference platform.
 * **Document retrieval coverage gap.** The rc.2 retrieval evaluation seeded text
   statements and CSV exports only (P09 86 + P10 98 documents). The 5 scanned
@@ -535,7 +545,9 @@ StagingTransaction-like objects or mappings (fields `counterparty` /
   / `--skip-receipts` flags are documented in §3; no figures are claimed for the
   skipped documents.
 * Unit tests mock the Ollama endpoints and exercise fastembed failure/dimension
-  handling. Real local-LLM and full-document-corpus performance remain unproven.
+  handling. Local chat/embedding smoke and the text-statement retrieval
+  evaluation ran; full-document-corpus (OCR) and benchmark-arm local-LLM
+  performance remain unproven.
 * Transaction payloads have no page unless the caller supplies one
   (`transaction_payload(page=...)` / `upsert_transaction(page=...)`); document
   chunks use `DocumentChunk.page`.
@@ -576,3 +588,9 @@ Run the focused suite with the project virtualenv:
   unreachable/unauthorised. Each test uses a unique
   `pvcfo_test_rag_<uuid>` collection (via settings override), cleans it up in a
   fixture, and never writes the production collection.
+* `tests/integration/test_rag_ollama.py` is marked `integration` and probes the
+  local Ollama `/api/tags`; it skips when the configured embedding model is not
+  installed. It exercises a real `OllamaEmbedder` (`bge-m3` by default, with
+  CPU-safe request options), `process_outbox`, a unique Qdrant test collection,
+  `verify_index` and `search_hybrid_reranked` for transactions and documents.
+  It never calls a cloud endpoint.

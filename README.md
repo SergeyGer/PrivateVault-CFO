@@ -78,7 +78,7 @@ Data model and accounting rules: [docs/data-model.md](docs/data-model.md).
 |---|---|
 | Document intelligence & ingestion | MIME-by-magic validation, SHA-256 content addressing, size/page limits, encrypted/malicious PDF rejection, text PDF + image-only scanned PDF OCR, image receipts, CSV mapping, two bank-style templates (DE checking, EN checking, EN credit card), extraction evidence (page/span/confidence), review/corrections with revision history, duplicate/overlap handling, atomic commit + outbox, outbox retries. |
 | Canonical ledger | Double-entry postings balanced per currency; assets/liabilities/income/expense/clearing/equity system accounts; opening balances; FX with direction, rounding, explicit stale flag and no 1:1 fallback; balance snapshots per statement; reconciled statement arithmetic; multi-currency EUR/USD/GBP/CHF; holdings/prices; immutable posted amounts with metadata-only corrections. |
-| Local AI & RAG | Deterministic offline hashing embeddings (384-dim) retained as fallback; optional fastembed ONNX path (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384-d) and an Ollama embed provider. Qdrant index with workspace filters and UUID5 idempotent points, masked text only, outbox indexing + retries, rebuild/verify manifest, semantic+lexical reranked retrieval, deterministic merchant classification (+ optional local Ollama), recurring and anomaly detection. On the rc.2 P09/P10 retrieval evaluation both fastembed MiniLM and hashing achieved Recall@10 1.0 / citation precision 1.0 with 0 cross-profile violations (120 transaction and 120 document questions; scanned statements and receipts not seeded). Real local Ollama embeddings/LLM remain too slow on this CPU-only host. |
+| Local AI & RAG | Deterministic offline hashing embeddings (384-dim) retained as fallback; optional fastembed ONNX path (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384-d) and an Ollama embed provider. Qdrant index with workspace filters and UUID5 idempotent points, masked text only, outbox indexing + retries, rebuild/verify manifest, semantic+lexical reranked retrieval, deterministic merchant classification (+ optional local Ollama), recurring and anomaly detection. On the rc.2 P09/P10 retrieval evaluation fastembed MiniLM, hashing and a dedicated tuned local Ollama `bge-m3` run each achieved transaction and document Recall@10 1.0 / citation precision 1.0 with 0 cross-profile violations (120 transaction and 120 document questions; scanned statements and receipts not seeded; bge expected-set document recall 0.9417). Local 7B chat is still too slow for the benchmark (0.785 tok/s tuned), so arm E remains blocked. |
 | Financial engine | 1/3/6/12-month forecast (seasonal-naive/trailing-median baseline; optional ETS when statsmodels is available), rolling-origin evaluation, deterministic Scenario Lab (income/expense shocks, planned purchase, FX shock, asset drawdown, rate change, combined STRESS; optional seeded Monte Carlo), portfolio allocation/FX exposure/concentration, goal feasibility, recurring and anomaly evaluation. Golden scenario oracle matches: baseline 12m EUR 50,400; stress m3 21,600 / m6 11,700 / m12 21,900. |
 | Local-first routing (PV-1106) | Deterministic routes `sql`/`ledger_query`, `engine`, `local_rag`; cloud only for `liquidity_forecast`, `goal_feasibility` and `portfolio_scenario` under explicit hybrid+consent, and never in `local_only`. Routes appear in preview/run/audit; `GET /v1/advisor/routing` and `POST /v1/advisor/route`; routing eval 144/144 (test 120/120) and 120/120 advisory numeric oracle agreement. |
 | Hybrid advisory | Typed intents (`spending_summary`, `recurring_payments`, `liquidity_forecast`, `goal_feasibility`, `fx_exposure`, `portfolio_scenario`), deterministic local answers with evidence and assumptions, `strict_hybrid` and `controlled_hybrid` DTO policies, band coarsening/rare-bucket suppression, digest-bound consent, preview/consent/run flow, fail-closed gateway with disclosure budget (5 distinct DTOs/24h, 30 requests), provider timeout/retry/circuit breaker, mock provider modes, typed proposal schema, deterministic validator (allocation sum 100 ±0.1, non-negative, reserve floor, concentration limit, target amounts recalculated locally), local fallback on denial/degradation/rejection. |
@@ -171,11 +171,18 @@ PVC_FO_QDRANT_COLLECTION=pvcfo_chunks_fastembed_minilm_v1 \
 
 Use a separate collection per embedding space; the index will not silently mix
 models. Ollama `0.40.25` (bge-m3 embeddings, qwen2.5:7b chat) is deployed on the
-reference VPS at `127.0.0.1:11434`, but measured CPU performance is far below what
-the benchmark arm needs: a three-text bge-m3 batch took **292.8 s** including load
-(~76 s/text), qwen7B generated about **0.04 tok/s**, 7B load exceeded 3 minutes and
-4B candidates often needed >300 s to load. The Ollama provider code and tests are
-retained; no live local-LLM benchmark result is claimed.
+reference VPS at `127.0.0.1:11434`. On the shared service, CPU performance was far
+below what the benchmark arm needs: a three-text bge-m3 batch took **292.8 s**
+including load (~76 s/text), qwen7B generated about **0.04 tok/s**, 7B load
+exceeded 3 minutes and 4B candidates often needed >300 s to load. A dedicated
+local Ollama instance with reduced threads/context/batch (`num_thread=2`,
+`num_ctx=1024`, `num_batch=384`, resumable 4-server pool) did complete the real
+`bge-m3` P09/P10 retrieval evaluation: transaction and document Recall@10 1.0 /
+citation precision 1.0, expected-set document recall 0.9417, 0 cross-profile
+violations, 2361 points. Local 7B chat reached ~0.785 tok/s with tuned options;
+that remains too slow for a 120-task benchmark arm, so E is **blocked** and no
+local-LLM benchmark utility is claimed. See
+[`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json`](evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json).
 
 ### Egress and market data
 
@@ -371,9 +378,11 @@ applied.
   so use the latest generated matrix rather than stale PASS/FAIL counts.
 * **Reference infrastructure:** a shared CPU-only VPS (12 vCPU AMD EPYC, 47 GiB
   RAM / 48 GB nominal, no GPU, AVX2) ran the live OpenRouter benchmark and Ollama measurements.
-  Ollama CPU inference is pathologically slow, so fastembed ONNX multilingual
-  MiniLM is the supported real local embedding path; an ASUS NUC is retained only
-  as an optional secondary reference platform. See [docs/local AI notes](docs/rag.md#9-limitations-and-test-status).
+  Default shared-service Ollama CPU inference is slow; a dedicated tuned local
+  Ollama instance completed the real bge-m3 retrieval evaluation, while 7B chat
+  remains too slow for benchmark arm E. Fastembed ONNX multilingual MiniLM and
+  hashing are also supported local paths; an ASUS NUC is retained only as an
+  optional secondary reference platform. See [docs/local AI notes](docs/rag.md#9-limitations-and-test-status).
 * **Security hygiene:** `MASKING_SALT` was transiently visible in one tool output
   during this cycle (not in evidence). Rotate it before any public release.
 * **Scope:** single-user, read-only. No payment initiation, trading, custody, tax

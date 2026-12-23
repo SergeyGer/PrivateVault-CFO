@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-23T10:41:23.396654+00:00",
+  "method": "local RAG/embedding/chat with cloud keys cleared, live_cloud_enabled=false, mock provider, and HTTP(S)_PROXY/ALL_PROXY pointed at a dead local port; NO_PROXY keeps localhost reachable.",
+  "cloud_settings": {
+    "live_cloud_enabled": false,
+    "cloud_provider": "mock",
+    "local_llm_provider": "ollama",
+    "deepseek_api_key_empty": true,
+    "openrouter_api_key_empty": true
+  },
+  "proxy_probe": {
+    "proxy": "127.0.0.1:9",
+    "reachable": false,
+    "error": "ConnectionRefusedError"
+  },
+  "local_embedding": {
+    "provider": "ollama",
+    "model": "bge-m3",
+    "dim": 1024,
+    "norm": 1.0,
+    "seconds": 1.799
+  },
+  "local_rag": {
+    "strategy": "hybrid_semantic_lexical_reranked",
+    "collection": "pvcfo_chunks_bge_v1",
+    "query": "Which December 2025 transactions were with Wohnbau AG?",
+    "transaction_results": 1,
+    "top_transaction_external_id": "tx-P09-000649",
+    "document_results": 1,
+    "top_document_id": "eba00b18-d3d6-5a6c-b1d1-29e309e5a847",
+    "seconds": 6.297
+  },
+  "local_chat": {
+    "base_url": "http://127.0.0.1:11444",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "status": 200,
+    "response": "Ready",
+    "seconds": 116.784
+  },
+  "all_local_ok": true
+}

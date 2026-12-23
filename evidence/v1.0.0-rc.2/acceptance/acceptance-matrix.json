@@ -97,7 +97,7 @@
       "fallback_release": "v1.0.0-rc.1",
       "git": {
         "branch": "main",
-        "commit": "270e7a7834034beb2b19f6315103cb95eb058463",
+        "commit": "bc80e770722a179d59cffaf8469627c19c8d4ccd",
         "dirty": true
       },
       "live_benchmark": {
@@ -123,7 +123,7 @@
     "spec": {
       "authority": "/tmp/spec.md",
       "engineering_contracts_sha256": "924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c",
-      "readme_sha256": "eb780551479a3d44b573741e17bc1087085d7666270ad6332ce49bc2a5c1a564",
+      "readme_sha256": "9bc74e900343c7ec1679068bf0dab39b87e39ef5a6c47e0901e010b1ded1f73e",
       "spec_available": true,
       "spec_path": "/tmp/spec.md",
       "spec_sha256": "b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114",
@@ -2721,7 +2721,7 @@
     ],
     "git": {
       "branch": "main",
-      "commit": "270e7a7834034beb2b19f6315103cb95eb058463",
+      "commit": "bc80e770722a179d59cffaf8469627c19c8d4ccd",
       "dirty": true
     },
     "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
@@ -3212,9 +3212,9 @@
           "status": "pass"
         },
         {
-          "detail": "current HEAD 270e7a7834034beb2b19f6315103cb95eb058463 is recorded in evidence",
+          "detail": "current HEAD bc80e770722a179d59cffaf8469627c19c8d4ccd is not among recorded commits ['270e7a7834034beb2b19f6315103cb95eb058463']",
           "id": "git_provenance",
-          "status": "pass"
+          "status": "warn"
         },
         {
           "detail": "release manifests do not record configuration; benchmark report records: {\"as_of\": \"2026-12-22\", \"cloud_provider\": \"mock\", \"embedding_dim\": 384, \"embedding_provider\": \"hashing\", \"live_cloud_enabled\": false, \"local_llm_provider\": \"none\", \"rag_top_k\": 10}",
@@ -3230,7 +3230,7 @@
       "consistent": false,
       "current_git": {
         "branch": "main",
-        "commit": "270e7a7834034beb2b19f6315103cb95eb058463",
+        "commit": "bc80e770722a179d59cffaf8469627c19c8d4ccd",
         "dirty": true
       },
       "fixture": {
@@ -3323,7 +3323,7 @@
         "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "path": "datasets/synthetic/corpus_v1/manifest.json"
       },
-      "generated_at": "2026-12-23T10:34:57+00:00",
+      "generated_at": "2026-12-23T10:45:13+00:00",
       "path": "evidence/v1.0.0-rc.1",
       "provenance_complete": false,
       "recorded_commits": [
@@ -3618,7 +3618,7 @@
         "aggregate_checksums": true,
         "aggregate_checksums_verified": 36,
         "aggregate_manifest": true,
-        "checks_passed": 88,
+        "checks_passed": 87,
         "checks_total": 94,
         "failures": 1,
         "fixture_files_listed": 994,
@@ -3627,7 +3627,7 @@
         "fixture_version": "corpus_v1",
         "git": {
           "branch": "main",
-          "commit": "270e7a7834034beb2b19f6315103cb95eb058463",
+          "commit": "bc80e770722a179d59cffaf8469627c19c8d4ccd",
           "dirty": true
         },
         "recorded_commits": [
@@ -3657,18 +3657,18 @@
         "suites_skipped": 0,
         "tests_skipped": 1,
         "tests_total": 476,
-        "warnings": 5
+        "warnings": 6
       }
     },
     "primary": {
       "aggregate_checksums": {
         "exists": true,
-        "lines": 90,
+        "lines": 93,
         "mismatches": [],
         "missing": [],
         "parse_errors": [],
         "unlisted_files": [],
-        "verified": 90
+        "verified": 93
       },
       "checks": [
         {
@@ -4112,7 +4112,7 @@
           "status": "pass"
         },
         {
-          "detail": "90 aggregate checksum(s) verified",
+          "detail": "93 aggregate checksum(s) verified",
           "id": "aggregate_checksums",
           "status": "pass"
         },
@@ -4132,9 +4132,9 @@
           "status": "pass"
         },
         {
-          "detail": "current HEAD 270e7a7834034beb2b19f6315103cb95eb058463 is recorded in evidence",
+          "detail": "current HEAD bc80e770722a179d59cffaf8469627c19c8d4ccd is not among recorded commits ['270e7a7834034beb2b19f6315103cb95eb058463']",
           "id": "git_provenance",
-          "status": "pass"
+          "status": "warn"
         },
         {
           "detail": "release manifests do not record configuration; benchmark report records: {\"as_of\": \"2026-12-22\", \"cloud_provider\": \"mock\", \"embedding_dim\": 384, \"embedding_provider\": \"hashing\", \"live_cloud_enabled\": false, \"local_llm_provider\": \"none\", \"rag_top_k\": 10}",
@@ -4150,7 +4150,7 @@
       "consistent": true,
       "current_git": {
         "branch": "main",
-        "commit": "270e7a7834034beb2b19f6315103cb95eb058463",
+        "commit": "bc80e770722a179d59cffaf8469627c19c8d4ccd",
         "dirty": true
       },
       "fixture": {
@@ -4243,7 +4243,7 @@
         "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "path": "datasets/synthetic/corpus_v1/manifest.json"
       },
-      "generated_at": "2026-12-23T10:34:57+00:00",
+      "generated_at": "2026-12-23T10:45:13+00:00",
       "path": "evidence/v1.0.0-rc.2",
       "provenance_complete": false,
       "recorded_commits": [
@@ -4547,9 +4547,9 @@
       },
       "summary": {
         "aggregate_checksums": true,
-        "aggregate_checksums_verified": 90,
+        "aggregate_checksums_verified": 93,
         "aggregate_manifest": true,
-        "checks_passed": 89,
+        "checks_passed": 88,
         "checks_total": 95,
         "failures": 0,
         "fixture_files_listed": 994,
@@ -4558,7 +4558,7 @@
         "fixture_version": "corpus_v1",
         "git": {
           "branch": "main",
-          "commit": "270e7a7834034beb2b19f6315103cb95eb058463",
+          "commit": "bc80e770722a179d59cffaf8469627c19c8d4ccd",
           "dirty": true
         },
         "recorded_commits": [
@@ -4600,12 +4600,12 @@
         "suites_skipped": 0,
         "tests_skipped": 3,
         "tests_total": 547,
-        "warnings": 6
+        "warnings": 7
       }
     }
   },
   "fallback_release": "v1.0.0-rc.1",
-  "generated_at": "2026-12-23T10:34:58+00:00",
+  "generated_at": "2026-12-23T10:45:15+00:00",
   "metrics": {
     "active_egress_evidence": [
       {
