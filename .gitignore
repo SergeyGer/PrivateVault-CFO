@@ -47,3 +47,4 @@ apps/web/playwright-report/
 node_modules/
 tests/e2e/playwright-report/
 tests/e2e/test-results/
+.git-token
