@@ -14,8 +14,8 @@ API / advisor ──(service token, signed consent token)──▶ FPG (FastAPI)
              ┌──────────────────────────────────────────────┼─────────────────────────────┐
              ▼                                              ▼                             ▼
   gateway DB (own engine)                     capture_path/<run_id>.json       provider adapter
-  consents, decisions, disclosure budget,     exact body + redacted headers     mock (offline) or
-  hash-chained policy events, audit head                                        DeepSeek (live)
+  consents, decisions, disclosure budget,     exact body + redacted headers     mock (offline),
+  hash-chained policy events, audit head                                        DeepSeek or OpenRouter (live)
 ```
 
 Code layout:
@@ -26,7 +26,7 @@ Code layout:
 | `pvcfo/gateway/service.py` | Fail-closed pre-send pipeline, decision persistence, response shapes |
 | `pvcfo/gateway/store.py` | Separate SQLAlchemy metadata/engine, gateway tables, audit chain, session helpers |
 | `pvcfo/gateway/validation.py` | Strict JSON parsing, DTO/policy validation, PII scan, fixed provider template, proposal validation |
-| `pvcfo/gateway/provider.py` | `MockProvider`, `DeepSeekProvider`, retry and circuit breaker |
+| `pvcfo/gateway/provider.py` | `MockProvider`, `DeepSeekProvider`, `OpenRouterProvider`, retry and circuit breaker |
 | `pvcfo/gateway/capture.py` | Capture write/read/TTL cleanup, digest and header redaction |
 | `pvcfo/gateway/clock.py` | Injectable clock and UTC ISO helpers |
 | `services/privacy-gateway/main.py` | Thin process entry (`app` / `create_app`) |
@@ -49,11 +49,22 @@ Relevant environment variables (all prefixed `PVC_FO_`):
 * Budget/TTL: `DISCLOSURE_BUDGET_MAX`, `DISCLOSURE_WINDOW_HOURS`,
   `DISCLOSURE_MAX_REQUESTS`, `REQUEST_TTL_SECONDS`. Policy limits are
   authoritative; gateway configuration may only tighten them.
-* Provider: `CLOUD_PROVIDER` (`mock`|`deepseek`), `LIVE_CLOUD_ENABLED`,
+* Provider: `CLOUD_PROVIDER` (`mock`|`deepseek`|`openrouter`), `LIVE_CLOUD_ENABLED`,
   `DEEPSEEK_API_KEY`, `CLOUD_BASE_URL`, `CLOUD_MODEL`,
   `CLOUD_TIMEOUT_SECONDS`, `CLOUD_MAX_RETRIES` (capped at 1),
   `CLOUD_BACKOFF_SECONDS` (0.5), `CIRCUIT_BREAKER_FAILURES` (3),
   `CIRCUIT_BREAKER_RESET_SECONDS` (60), `EGRESS_PROXY_URL`.
+* OpenRouter (gateway process only): `OPENROUTER_API_KEY`,
+  `OPENROUTER_BASE_URL` (default `https://openrouter.ai/api/v1`),
+  `OPENROUTER_MODEL_ALLOWLIST` (comma-separated, default
+  `openai/gpt-4.1-mini`), `OPENROUTER_PROVIDER_ALLOWLIST` (default `azure`),
+  `OPENROUTER_ZDR` (default true), `OPENROUTER_DATA_COLLECTION` (default
+  `deny`), `OPENROUTER_PROMPT_LOGGING` (default false),
+  `OPENROUTER_SAFETY_RETENTION` (must remain false),
+  `OPENROUTER_STRUCTURED_OUTPUTS` (default true), and optional
+  `OPENROUTER_PRICING` JSON (`{"model": {"prompt": USD/1M, "completion": USD/1M}}`)
+  for cost audit when `usage.cost` is absent. `OPENROUTER_API_KEY` must be
+  injected only into `privacy-gateway`, never API/masking.
 * Test switch: `MOCK_PROVIDER_MODE` (`valid`, `invalid_allocation`,
   `invalid_schema`, `invalid_ids`, `invalid_response`, `timeout`,
   `unavailable`, `rate_limit`, `bad_json`).
@@ -271,6 +282,48 @@ returned as 4xx envelope errors, not decisions.
   `live_cloud_enabled=true` and `deepseek_api_key` is set; otherwise the active
   provider falls back to mock and deepseek requests are denied as
   `DESTINATION_NOT_CONFIGURED`.
+* `OpenRouterProvider`: OpenAI-compatible Chat Completions at
+  `https://openrouter.ai/api/v1/chat/completions`. It is selected when
+  `cloud_provider=openrouter` and `live_cloud_enabled=true`; provider selection
+  deliberately does not require the key so the API/advisor process can route to
+  the OpenRouter destination without ever receiving
+  `OPENROUTER_API_KEY`. The gateway fails closed before any egress if the key
+  is missing. Before any egress the gateway resolves and validates the OpenRouter
+  configuration: `cloud_model` must be in `openrouter_model_allowlist`, every
+  provider slug must be known and in `openrouter_provider_allowlist`,
+  `openrouter_safety_retention` must be false, `openrouter_zdr` must be true and
+  `openrouter_data_collection` must be `deny`. Empty/invalid allowlists,
+  unknown models, unknown providers and Safety Retention providers (including
+  Google/Google Vertex/Vertex slugs) fail closed (no HTTP) as
+  `PROVIDER_CONFIG_INVALID`; a model outside the destination policy is denied.
+  When native structured outputs are enabled, the configured model must be in
+  the verified structured-output allowlist (the default
+  `openai/gpt-4.1-mini` is) and the body carries
+  `response_format={type:"json_schema", json_schema:{name, strict:true, schema}}`
+  using a strict-mode projection (all properties required, provider-unsupported
+  constraints removed) of the fixed cloud-proposal contract schema; local
+  validation still runs against the full contract including min/max/uniqueness
+  and allocation semantics. Otherwise the request falls back to
+  `json_object`; DeepSeek keeps `json_object`.
+  The outbound body is the fixed system prompt plus canonical DTO only and
+  always includes
+  `provider: {only:[allowlisted slugs], zdr:true, data_collection:"deny",
+  allow_fallbacks:false, require_parameters:true}`. No `models` fallback list,
+  no `provider.order`/auto-routing, no run id, workspace, profile key, user
+  metadata or prompt-logging field is sent. `OpenRouter` account/guardrail
+  privacy settings must be set to **ZDR only** with Safety Retention excluded:
+  request-level `zdr=true` follows the account/guardrail choice, so the
+  runtime provider allowlist is the fail-closed backstop. `openrouter_prompt_logging`
+  defaults to false and is recorded in the decision/audit model configuration;
+  prompt logging, if ever enabled, is an account-level setting, not a request
+  field. The gateway prefers OpenRouter's `usage.cost` and can also compute cost
+  from optional `openrouter_pricing`; provider-, model-, usage- and cost-audit
+  details are stored in the gateway decision (`detail.provider_audit`) and the
+  hash-chained audit event. `openrouter_preflight(settings)` is an optional
+  operator-invoked helper that queries OpenRouter's public per-model endpoint
+  metadata to verify allowlisted providers and structured-output support; the
+  import path and request pipeline never call it, so importing the gateway
+  performs no network call.
 * Retry/circuit: at most one retry for timeout/unavailable/429/5xx with a 0.5s
   backoff (settings may reduce retries); no retry for policy, consent, schema or
   malformed 2xx responses. Three consecutive transport-level failures open the
@@ -351,8 +404,9 @@ container/Dockerfile management belongs to infrastructure.
   and head; checkpoints are optional and no external anchoring/WORM storage is
   provided. Protect the gateway DB and capture directory with OS permissions.
 * The mock provider is a deterministic replay/test double, not a model. Live
-  DeepSeek output remains untrusted and must still pass the advisor proposal
-  validator (numeric/semantic checks) before being shown as a recommendation.
+  DeepSeek and OpenRouter output remains untrusted and must still pass the
+  gateway schema and advisor proposal validator (numeric/semantic checks) before
+  being shown as a recommendation.
 * Gateway DB and capture files are not encrypted at rest by the service;
   captures contain the approved coarse DTO and fixed prompt for the TTL window.
   Encrypted storage/backups are an infrastructure responsibility.

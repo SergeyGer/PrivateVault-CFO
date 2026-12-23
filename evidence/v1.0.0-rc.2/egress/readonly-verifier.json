@@ -1,0 +1,90 @@
+{
+  "results": [
+    {
+      "check": "container.n8n",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.qdrant",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.postgres",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.api",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.masking-api",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.privacy-gateway",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "proxy.topology",
+      "status": "PASS",
+      "detail": "networks=['privatevault-cfo_egress-net', 'privatevault-cfo_pvcfo-net'], egress=privatevault-cfo_egress-net"
+    },
+    {
+      "check": "egress_network.members",
+      "status": "PASS",
+      "detail": "privatevault-cfo_egress-net contains only pvcfo-egress-proxy"
+    },
+    {
+      "check": "port_relay.topology",
+      "status": "PASS",
+      "detail": "networks=['privatevault-cfo_pvcfo-edge', 'privatevault-cfo_pvcfo-net']; host ports published via NAT-less privatevault-cfo_pvcfo-edge"
+    },
+    {
+      "check": "gateway.isolation",
+      "status": "PASS",
+      "detail": "privacy-gateway networks=['privatevault-cfo_pvcfo-net']"
+    },
+    {
+      "check": "proxy.allowlist.allow",
+      "status": "PASS",
+      "detail": "api.deepseek.com:443 allowed"
+    },
+    {
+      "check": "proxy.allowlist.allow",
+      "status": "PASS",
+      "detail": "openrouter.ai:443 allowed"
+    },
+    {
+      "check": "proxy.allowlist.allow",
+      "status": "PASS",
+      "detail": "www.ecb.europa.eu:443 allowed"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "example.com:443 denied"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "1.1.1.1:443 denied"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "[2606:4700:4700::1111]:443 denied"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "127.0.0.1:443 denied"
+    }
+  ],
+  "failures": 0
+}

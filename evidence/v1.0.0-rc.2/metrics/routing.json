@@ -1,0 +1,78 @@
+{
+  "advisory_tasks": {
+    "by_intent": {
+      "fx_exposure": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      },
+      "goal_feasibility": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      },
+      "liquidity_forecast": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      },
+      "portfolio_scenario": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      },
+      "recurring_payments": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      },
+      "spending_summary": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      }
+    },
+    "by_split": {
+      "dev": {
+        "exact_match_accuracy": 1.0,
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 24
+      },
+      "test": {
+        "exact_match_accuracy": 1.0,
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 120
+      }
+    },
+    "exact_match_accuracy": 1.0,
+    "intent_accuracy": 1.0,
+    "mismatches": [],
+    "route_accuracy": 1.0,
+    "total": 144
+  },
+  "corpus_version": "corpus_v1",
+  "definition": "Question-only deterministic classification. Expected route is derived from the corpus task intent (sql for spending/recurring, engine for forecast/goal/fx/portfolio); retrieval questions are expected to route to local_rag/evidence_retrieval.",
+  "deterministic": true,
+  "evidence_queries": {
+    "by_split": {
+      "dev": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 48
+      },
+      "test": {
+        "intent_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "total": 120
+      }
+    },
+    "intent_accuracy": 1.0,
+    "mismatches": [],
+    "route_accuracy": 1.0,
+    "total": 168
+  },
+  "generated_at": "2026-12-23T08:09:13Z",
+  "schema_version": "1.0"
+}

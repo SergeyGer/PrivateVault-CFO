@@ -1,10 +1,11 @@
 # Synthetic demo
 
-Status: an isolated, authenticated demo profile exists in code and Compose; it
-has **not** been deployed publicly and has not passed the public acceptance
-run (`AC-11`, `FR-21`). All data in this demo is synthetic. The screenshots in
-[docs/screenshots/](screenshots/) were captured against the UI **dev mock**,
-not this demo stack, and are not evidence.
+Status (`v1.0.0-rc.2`): an isolated, authenticated demo profile exists in code
+and Compose; it has **not** been deployed publicly and has not passed the
+public acceptance run (`AC-11`, `FR-21`). No rc.2 real-stack screenshots or
+public-demo browser run exist. All data in this demo is synthetic. The
+screenshots in [docs/screenshots/](screenshots/) were captured against the UI
+**dev mock**, not this demo stack, and are not evidence.
 
 ## 1. What the demo is
 

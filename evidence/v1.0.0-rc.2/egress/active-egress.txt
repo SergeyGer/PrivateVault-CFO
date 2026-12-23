@@ -1,0 +1,95 @@
+active egress tests 2026-12-23T08:55:12.343750+00:00 -> 2026-12-23T08:57:18.218905+00:00
+release=v1.0.0-rc.2 prefix=pvcfo project=privatevault-cfo
+host_firewall_applied=False
+probe_method=temporary container sharing each service network namespace; docker run --network container:<service> --user 10001 --cap-drop ALL
+PASS direct.dns.resolve - example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.dns.udp - UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.dns.tcp - TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.example.com - direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.www.ecb.europa.eu - direct HTTPS to www.ecb.europa.eu:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.ipv4 - direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.ipv6 - direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS proxy.allow.api.deepseek.com:443 - proxy returned HTTP 200 for CONNECT api.deepseek.com:443
+PASS proxy.allow.openrouter.ai:443 - proxy returned HTTP 200 for CONNECT openrouter.ai:443
+PASS proxy.allow.www.ecb.europa.eu:443 - proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443
+PASS proxy.deny.example.com:443 - proxy returned HTTP 403 for CONNECT example.com:443
+PASS proxy.deny.1.1.1.1:443 - proxy returned HTTP 403 for CONNECT 1.1.1.1:443
+PASS proxy.deny.[2606:4700:4700::1111]:443 - proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443
+PASS proxy.deny.127.0.0.1:443 - proxy returned HTTP 403 for CONNECT 127.0.0.1:443
+PASS proxy.deny.plain_http - proxy returned HTTP 403 for absolute-form plain HTTP
+PASS direct.dns.resolve - example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.dns.udp - UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.dns.tcp - TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.example.com - direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.ipv4 - direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.ipv6 - direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS proxy.deny.example.com:443 - proxy returned HTTP 403 for CONNECT example.com:443
+PASS proxy.deny.1.1.1.1:443 - proxy returned HTTP 403 for CONNECT 1.1.1.1:443
+PASS proxy.deny.[2606:4700:4700::1111]:443 - proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443
+PASS proxy.deny.127.0.0.1:443 - proxy returned HTTP 403 for CONNECT 127.0.0.1:443
+PASS proxy.source.deny.api.deepseek.com:443 - proxy returned HTTP 403 for CONNECT api.deepseek.com:443
+PASS proxy.source.deny.openrouter.ai:443 - proxy returned HTTP 403 for CONNECT openrouter.ai:443
+PASS proxy.source.deny.www.ecb.europa.eu:443 - proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443
+PASS proxy.deny.plain_http - proxy returned HTTP 403 for absolute-form plain HTTP
+PASS direct.dns.resolve - example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.dns.udp - UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.dns.tcp - TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.example.com - direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.openrouter.ai - direct HTTPS to openrouter.ai:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.ipv4 - direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.ipv6 - direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS proxy.allow.api.deepseek.com:443 - proxy returned HTTP 200 for CONNECT api.deepseek.com:443
+PASS proxy.allow.openrouter.ai:443 - proxy returned HTTP 200 for CONNECT openrouter.ai:443
+PASS proxy.allow.www.ecb.europa.eu:443 - proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443
+PASS proxy.deny.example.com:443 - proxy returned HTTP 403 for CONNECT example.com:443
+PASS proxy.deny.1.1.1.1:443 - proxy returned HTTP 403 for CONNECT 1.1.1.1:443
+PASS proxy.deny.[2606:4700:4700::1111]:443 - proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443
+PASS proxy.deny.127.0.0.1:443 - proxy returned HTTP 403 for CONNECT 127.0.0.1:443
+PASS proxy.deny.plain_http - proxy returned HTTP 403 for absolute-form plain HTTP
+PASS direct.dns.resolve - example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.dns.udp - UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.dns.tcp - TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.example.com - direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.ipv4 - direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.ipv6 - direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS proxy.deny.example.com:443 - proxy returned HTTP 403 for CONNECT example.com:443
+PASS proxy.deny.1.1.1.1:443 - proxy returned HTTP 403 for CONNECT 1.1.1.1:443
+PASS proxy.deny.[2606:4700:4700::1111]:443 - proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443
+PASS proxy.deny.127.0.0.1:443 - proxy returned HTTP 403 for CONNECT 127.0.0.1:443
+PASS proxy.source.deny.api.deepseek.com:443 - proxy returned HTTP 403 for CONNECT api.deepseek.com:443
+PASS proxy.source.deny.openrouter.ai:443 - proxy returned HTTP 403 for CONNECT openrouter.ai:443
+PASS proxy.source.deny.www.ecb.europa.eu:443 - proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443
+PASS proxy.deny.plain_http - proxy returned HTTP 403 for absolute-form plain HTTP
+PASS direct.dns.resolve - example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.dns.udp - UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.dns.tcp - TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.example.com - direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.ipv4 - direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.ipv6 - direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS proxy.deny.example.com:443 - proxy returned HTTP 403 for CONNECT example.com:443
+PASS proxy.deny.1.1.1.1:443 - proxy returned HTTP 403 for CONNECT 1.1.1.1:443
+PASS proxy.deny.[2606:4700:4700::1111]:443 - proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443
+PASS proxy.deny.127.0.0.1:443 - proxy returned HTTP 403 for CONNECT 127.0.0.1:443
+PASS proxy.source.deny.api.deepseek.com:443 - proxy returned HTTP 403 for CONNECT api.deepseek.com:443
+PASS proxy.source.deny.openrouter.ai:443 - proxy returned HTTP 403 for CONNECT openrouter.ai:443
+PASS proxy.source.deny.www.ecb.europa.eu:443 - proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443
+PASS proxy.deny.plain_http - proxy returned HTTP 403 for absolute-form plain HTTP
+PASS direct.dns.resolve - example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.dns.udp - UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.dns.tcp - TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.example.com - direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)
+PASS direct.https.ipv4 - direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS direct.https.ipv6 - direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)
+PASS proxy.deny.example.com:443 - proxy returned HTTP 403 for CONNECT example.com:443
+PASS proxy.deny.1.1.1.1:443 - proxy returned HTTP 403 for CONNECT 1.1.1.1:443
+PASS proxy.deny.[2606:4700:4700::1111]:443 - proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443
+PASS proxy.deny.127.0.0.1:443 - proxy returned HTTP 403 for CONNECT 127.0.0.1:443
+PASS proxy.source.deny.api.deepseek.com:443 - proxy returned HTTP 403 for CONNECT api.deepseek.com:443
+PASS proxy.source.deny.openrouter.ai:443 - proxy returned HTTP 403 for CONNECT openrouter.ai:443
+PASS proxy.source.deny.www.ecb.europa.eu:443 - proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443
+PASS proxy.deny.plain_http - proxy returned HTTP 403 for absolute-form plain HTTP
+PASS gateway.openrouter.models_via_proxy - via proxy: HTTP 200, 4096 byte(s), Content-Type application/json
+PASS gateway.openrouter.models_direct - direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)
+PASS api.ecb.xml_via_proxy - via proxy: HTTP 200, 1546 byte(s), Content-Type text/xml
+PASS api.ecb.xml_direct - direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)
+summary: 90 pass, 0 skip, 0 fail, 90 total

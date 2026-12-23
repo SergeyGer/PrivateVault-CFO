@@ -1,0 +1,40 @@
+{
+  "artifacts": [
+    {
+      "bytes": 219,
+      "path": "junit.xml",
+      "sha256": "b73068d07b868b800186b06c08e5ceb2bd440cb6e3122cd599097f94bbe66404"
+    },
+    {
+      "bytes": 455,
+      "path": "metrics.json",
+      "sha256": "d03e9266a5ef864fd6b23f0069ec213b46a95745ccfcbbc87b5c92633df0864c"
+    },
+    {
+      "bytes": 5967,
+      "path": "logs/stdout.log",
+      "sha256": "304514e6b9de2fc2283fd8fcd734de7d9ffb143a4b8ebb1353536bb10fb4350a"
+    },
+    {
+      "bytes": 495,
+      "path": "logs/stderr.log",
+      "sha256": "fbce8b92b5c2d8d604599a8580f9699980d6210b6fad0f9e49afd3c206fe00e0"
+    }
+  ],
+  "command": [
+    [
+      "npm",
+      "--prefix",
+      "tests/e2e",
+      "test"
+    ]
+  ],
+  "duration_seconds": 309.583,
+  "exit_code": 0,
+  "finished_at": "2026-12-23T10:21:01+00:00",
+  "release": "v1.0.0-rc.2",
+  "skip_reason": null,
+  "started_at": "2026-12-23T10:15:51+00:00",
+  "status": "passed",
+  "suite": "e2e"
+}

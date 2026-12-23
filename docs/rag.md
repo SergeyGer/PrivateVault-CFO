@@ -1,8 +1,16 @@
 # Local RAG, Retrieval and Transaction Classification
 
-Status: implemented in `pvcfo/rag/` (owner: RAG). Qdrant integration tests run
-against the local service configured by settings; Ollama/fastembed live checks
-are optional and were **NOT RUN** in this environment.
+Status: implemented in `pvcfo/rag/` (owner: RAG). PV-1104 adds semantic+lexical
+hybrid retrieval with deterministic reranking and metadata filtering, plus a real
+local ONNX embedding path via `fastembed`
+(`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions).
+The deterministic hashing embedder remains the default/offline fallback. An
+Ollama embed provider (`bge-m3`, 1024 dimensions) is retained in code and tests,
+but CPU-only Ollama inference measured during PV-1104 was too slow to use for
+the benchmark. Qdrant integration tests run against the local service configured
+by settings; the local runtime measurements are recorded under
+`evidence/v1.0.0-rc.2/local-ai/`, and the retrieval evaluation under
+`evidence/v1.0.0-rc.2/retrieval/` (see §9 for the current status).
 
 ## 1. Architecture
 
@@ -30,7 +38,8 @@ Modules:
 | `pvcfo/rag/embeddings.py` | `Embedder`, `HashingEmbedder`, `OllamaEmbedder`, `FastEmbedEmbedder`, `get_embedder`, masking helper (`mask_text_for_index`, fallback `local_mask_text`). |
 | `pvcfo/rag/index.py` | Qdrant wrapper `RagIndex`, payload builders, point IDs, manifests, `rebuild_index`, `verify_index`, `index_transaction`, `index_document`, `ensure_collection`. |
 | `pvcfo/rag/outbox.py` | `process_outbox` / `process_pending_outbox` / `process_pending_events`, `rebuild_index_for_workspace`. |
-| `pvcfo/rag/retrieval.py` | `search` / `search_local`, optional `search_with_lexical_boost`, API-shaped `search_response`. |
+| `pvcfo/rag/retrieval.py` | `search` / `search_local`, lexical+metadata `search_hybrid`, semantic+lexical reranked `search_hybrid_reranked` (PV-1104), API-shaped wrappers and metadata filters. |
+| `pvcfo/rag/rerank.py` | Deterministic local reranker (`score_candidate`, metadata/date/category/merchant/document-type features); no model or external call. |
 | `pvcfo/rag/classify.py` | Deterministic `classify_transaction`, `classify_rows`, optional local `OllamaClient`. |
 | `pvcfo/rag/errors.py` | Typed `RagError` family (`RagUnavailableError`, `RagCollectionMismatchError`, `RagIndexVerificationError`, ...). |
 
@@ -82,12 +91,61 @@ provides an optional deterministic re-ranking hook on top of it.
   mismatch is `RagConfigError`.
 * `fastembed`: `FastEmbedEmbedder` imports `fastembed` lazily, loads
   `embedding_model` as a local ONNX model, and validates dimensions. If the
-  optional package/model is unavailable it raises `RagConfigError`.
+  optional package/model is unavailable it raises `RagConfigError`. Install it
+  with `pip install -e ".[embeddings]"`.
 * `get_embedder` selects the provider and never silently falls back to another
   provider. Switching embedding spaces would make an existing collection
   meaningless; an operator must rebuild/recreate explicitly.
 
+**Selected rc.2 local model.** The real semantic path used for the rc.2
+retrieval evaluation is `fastembed` with
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dimensional,
+multilingual, local ONNX). It runs on the CPU-only VPS with no GPU and keeps the
+same 384-dimensional collection shape as hashing. The hashing provider stays as
+the deterministic offline fallback; the Ollama embed provider code and tests are
+retained.
+
 `embedding_info(embedder)` returns `{provider, dim, model}` for diagnostics.
+
+rc.2 retrieval evaluation configuration (environment overrides; no file change
+required). Use the selected semantic provider:
+
+```bash
+PVC_FO_EMBEDDING_PROVIDER=fastembed \
+PVC_FO_EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
+PVC_FO_EMBEDDING_DIM=384 \
+PVC_FO_QDRANT_COLLECTION=pvcfo_bench_fastembed_minilm_v1 \
+PVC_FO_RAG_RERANK_ENABLED=true \
+PVC_FO_RAG_RERANK_CANDIDATES=40 \
+PVC_FO_RAG_EMBEDDING_BATCH_SIZE=16 \
+.venv/bin/python scripts/run_retrieval_eval.py \
+  --collection pvcfo_bench_fastembed_minilm_v1 \
+  --skip-scanned --skip-receipts \
+  --output evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json
+```
+
+The Ollama embed provider is still available (`embedding_provider=ollama`,
+for example `bge-m3`, 1024 dimensions, separate collection) and uses
+`POST /api/embeddings` for single-query embedding and `POST /api/embed` with an
+`input` list for indexing batches (falling back to the legacy per-text endpoint
+only when the server returns 400/404/405/501). `RagIndex._embed_texts` slices
+batches using `rag_embedding_batch_size` so a large rebuild never sends an
+unbounded request. Returned vectors are validated against `embedding_dim` and
+L2-normalised. `OllamaEmbedder(..., options={...})` accepts optional
+`num_thread`, `num_ctx` and `num_batch` request options and the evaluation
+script exposes matching flags, but the measured Ollama CPU path was not viable
+for the benchmark.
+
+**Measured reason for selecting fastembed.** On the reference VPS
+(`evidence/v1.0.0-rc.2/local-ai/environment.json`: 12 vCPU AMD EPYC, 47 GiB
+RAM, no GPU, AVX2; Ollama 0.40.25 on `127.0.0.1:11434`), a three-text `bge-m3`
+embedding batch took **292.8 s** including model load (~76 s/text), and chat
+generation with `qwen2.5:7b-instruct-q4_K_M` was about **0.04 tok/s**; the 7B
+model load exceeded 3 minutes and 4B candidates (`qwen3-4b-instruct-2507`,
+`gemma3:4b`) often needed more than 300 s to load. Downloaded models included
+`qwen2.5:7b-instruct-q4_K_M` (4.68 GB, Q4_K_M), `bge-m3:latest` (1.16 GB) and
+the 4B candidates. This is why the CPU path uses fastembed ONNX MiniLM for
+embeddings; the real local LLM benchmark arm remains blocked.
 
 ### Masking before indexing
 
@@ -120,6 +178,44 @@ raises `RagCollectionMismatchError`; it is only deleted/recreated when
 `rebuild_index(..., recreate_collection=True)` is requested. `recreate=True`
 deletes the whole collection, including other workspaces, and is an admin-only
 operation. Named/multi-vector layouts and non-cosine collections are refused.
+
+### Dedicated collection for semantic embeddings (PV-1104)
+
+Never point a non-hashing embedder at the default 384-d `pvcfo_chunks_v1`
+collection. Use a separate collection whose vector size matches the provider.
+The rc.2 semantic run used `pvcfo_bench_fastembed_minilm_v1` (384-d, Cosine);
+the hashing baseline used `pvcfo_bench_hashing_eval_v1`.
+
+```bash
+# Retrieval-only reproduction (seeds P09/P10, rebuilds the collection):
+PVC_FO_EMBEDDING_PROVIDER=fastembed \
+PVC_FO_EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
+PVC_FO_EMBEDDING_DIM=384 \
+PVC_FO_QDRANT_COLLECTION=pvcfo_bench_fastembed_minilm_v1 \
+.venv/bin/python scripts/run_retrieval_eval.py \
+  --collection pvcfo_bench_fastembed_minilm_v1 \
+  --skip-scanned --skip-receipts \
+  --output evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json
+```
+
+The retrieval harness seeds faithful `Document`/`DocumentChunk` rows from the
+frozen corpus files as well as transactions, so repository questions can be
+scored against real chunk text. In the rc.2 run, `--skip-scanned --skip-receipts`
+was used: the seeded set was **P09 86** (84 statement + 2 CSV) and **P10 98**
+(96 statement + 2 CSV) documents. The **5 scanned statements and 14 receipts**
+in P09/P10 were therefore not part of retrieval seeding. The collection, model,
+dimension, rerank weights, `top_k=10` and corpus manifest digest are recorded in
+the JSON reports. The hashing collection (`pvcfo_chunks_v1`, 384-d) is not
+modified.
+
+The hashing benchmark collection (`pvcfo_chunks_v1`, 384-d) is left untouched;
+the separate collection is rebuilt explicitly by the evaluation script or by
+`RagIndex.ensure_collection(recreate=True)` / `rebuild_index(..., recreate_collection=True)`.
+The embedding model, dimension, collection and weight settings are recorded in
+the JSON report so a run can be reproduced exactly. Benchmark profile settings
+preserve the caller's `embedding_provider`/model/dimension (the base default is
+still hashing), so an evaluation cannot silently downgrade a semantic run to
+hashing.
 
 ### Payload schema
 
@@ -279,6 +375,31 @@ failing local embedder raises `RagUnavailableError`; an invalid kind raises
 
 Retrieval-evaluation hooks:
 
+* `search_hybrid(query, *, workspace_id, top_k=None, kind=None, ...)` is the
+  backward-compatible deterministic lexical+metadata baseline
+  (`strategy = "hybrid_lexical_metadata"`). It applies hard month/period,
+  category and merchant signals and never calls an embedding endpoint.
+* `search_hybrid_reranked(query, *, workspace_id, top_k=None, kind=None,
+  month=None, category=None, merchant=None, ...)` is the PV-1104 strategy
+  (`strategy = "hybrid_semantic_lexical_reranked"`). It:
+  1. embeds the query locally and retrieves semantic candidates from Qdrant;
+  2. builds a constrained lexical/metadata candidate pool (month/period,
+     category, merchant, query targets);
+  3. hard-filters candidates on workspace (profile), kind, month, category for
+     transactions and explicit merchant text;
+  4. reranks with `score_candidate` in `pvcfo/rag/rerank.py`:
+     `rag_hybrid_semantic_weight * cosine_similarity` plus
+     `rag_hybrid_lexical_weight * target/query overlap` plus date/category/
+     merchant metadata bonuses and a document-type prior;
+  5. deduplicates document chunks by `document_id` so one statement cannot
+     consume the whole top-k.
+  If the local embedder is unavailable it degrades to the lexical pool; it
+  never fabricates semantic candidates.
+* `search_hybrid_reranked_response(...)` returns the same API-shaped projection
+  plus `{"strategy": "hybrid_semantic_lexical_reranked", "embedding": {...}}`.
+* Month filters accept `YYYY-MM` (or the month named in the query in English,
+  German, French, Spanish, Italian or Dutch). Category filters accept the
+  taxonomy id or label. `merchant` matches the masked phrase in the chunk.
 * `search_with_lexical_boost(..., lexical_weight=0.25)` retrieves a wider
   vector candidate set and re-ranks by
   `score + lexical_weight * (fraction of distinct query tokens present in the
@@ -293,6 +414,27 @@ Retrieval-evaluation hooks:
   `search` + ground-truth entity labels give recall/precision at `top_k`.
   Benchmark/eval service code should call these local functions directly and
   must not send query text to any cloud provider.
+
+### rc.2 retrieval evaluation (P09/P10, 120 frozen questions)
+
+Transactions and documents were evaluated **independently**, each with the 120
+frozen retrieval questions, on a temporary masked Qdrant collection. Documents
+were seeded from frozen text statements/CSV exports only; scanned statements and
+receipts were intentionally skipped (coverage gap). Every returned row was
+checked against profile maps.
+
+| Embedding | Queries (tx / doc) | Tx Recall@10 | Tx citation precision | Doc Recall@10 | Doc citation precision | Cross-profile violations |
+|---|---:|---:|---:|---:|---:|---:|
+| fastembed multilingual MiniLM (384-d) | 120 / 120 | 1.0 | 1.0 | 1.0 | 1.0 | 0 |
+| hashing baseline (`hashing-blake2b-384`) | 120 / 120 | 1.0 | 1.0 | 1.0 | 1.0 | 0 |
+
+Evidence:
+`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json`
+and `retrieval_eval_hashing_baseline.json`. This supersedes the rc.1
+benchmark's transaction-only retrieval/citation figures for the rc.2 release
+narrative, but the frozen mock/replay benchmark remains a separate report.
+Retrieval targets are met on this benchmark for text statements; the skipped
+scanned/receipt documents and the local-LLM arm remain open (see §9).
 
 ## 7. Classification and taxonomy
 
@@ -371,13 +513,29 @@ StagingTransaction-like objects or mappings (fields `counterparty` /
 ## 9. Limitations and test status
 
 * Hashing embeddings are lexical, not semantic. Paraphrases without shared
-  words/character fragments may be missed; use `search_with_lexical_boost` or
-  configure an optional local model for better recall.
+  words/character fragments may be missed; the rc.2 fastembed multilingual MiniLM
+  path adds a real local semantic option, and hashing remains the offline
+  fallback.
 * `embedding_dim` must match the chosen model's output dimension. Changing
-  provider/dimension requires a deliberate collection rebuild/recreate.
-* The optional `fastembed` and Ollama live paths were **NOT RUN** here: the
-  `fastembed` package is not installed and no local Ollama inference service is
-  assumed. Their code paths are unit-tested via monkeypatched clients/HTTP.
+  provider/dimension requires a deliberate collection rebuild/recreate; the
+  processor never mixes embedding spaces.
+* **Local LLM/embedding CPU limit.** Ollama 0.40.25 runs on the reference VPS
+  (12 vCPU, 47 GiB RAM, no GPU, AVX2). Measured CPU inference was pathologically
+  slow: a three-text `bge-m3` batch took **292.8 s** including load (~76 s/text),
+  `qwen2.5:7b-instruct-q4_K_M` generated about **0.04 tok/s**, 7B load exceeded
+  3 minutes, and 4B candidates (`qwen3-4b-instruct-2507`, `gemma3:4b`) often
+  needed more than 300 s to load. The Ollama embed provider code/tests are kept,
+  but the supported rc.2 semantic path is fastembed MiniLM; the real local LLM
+  benchmark arm remains **blocked**. An ASUS NUC is retained only as an optional
+  secondary reference platform.
+* **Document retrieval coverage gap.** The rc.2 retrieval evaluation seeded text
+  statements and CSV exports only (P09 86 + P10 98 documents). The 5 scanned
+  statements and 14 receipts in P09/P10 were skipped, so their retrieval quality
+  and OCR-derived chunks are not measured here. The benchmark's `--skip-scanned`
+  / `--skip-receipts` flags are documented in §3; no figures are claimed for the
+  skipped documents.
+* Unit tests mock the Ollama endpoints and exercise fastembed failure/dimension
+  handling. Real local-LLM and full-document-corpus performance remain unproven.
 * Transaction payloads have no page unless the caller supplies one
   (`transaction_payload(page=...)` / `upsert_transaction(page=...)`); document
   chunks use `DocumentChunk.page`.
@@ -402,10 +560,17 @@ Run the focused suite with the project virtualenv:
   tests/integration/test_rag_qdrant.py
 ```
 
-* Unit tests cover deterministic embeddings/normalisation, masking of index
-  text, payload schema, point IDs/manifests, outbox processing against a
-  temporary SQLite DB (rows created directly via ORM), retry/backoff and
-  classification rules plus monkeypatched Ollama clients.
+* Unit tests cover deterministic embeddings/normalisation, Ollama `/api/embed`
+  batching and legacy fallback, masking of index text, payload schema, point
+  IDs/manifests, outbox processing against a temporary SQLite DB (rows created
+  directly via ORM), retry/backoff, deterministic reranking/metadata filters
+  (`tests/unit/test_rag_retrieval.py`), and classification rules plus
+  monkeypatched Ollama clients.
+* `tests/benchmark/test_benchmark_documents.py` verifies faithful
+  `Document`/`DocumentChunk` seeding (real corpus SHA-256, masking, chunk
+  hashes, no fabrication on extraction failure, idempotency).
+* `tests/benchmark/test_benchmark_retrieval.py` verifies cross-profile
+  violation detection.
 * `tests/integration/test_rag_qdrant.py` is marked `integration`. It probes
   `{qdrant_url}/collections` and skips with an explicit reason when Qdrant is
   unreachable/unauthorised. Each test uses a unique

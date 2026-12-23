@@ -1,0 +1,2198 @@
+{
+  "collection": "pvcfo_bench_hashing_eval_v1",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "elapsed_seconds": 439.44,
+  "embedding": {
+    "dim": 384,
+    "model": "hashing-blake2b-384",
+    "provider": "hashing"
+  },
+  "generated_at": "2026-12-23T09:21:29.220438+00:00",
+  "result": {
+    "collection": "pvcfo_bench_hashing_eval_v1",
+    "config": {
+      "collection": "pvcfo_bench_hashing_eval_v1",
+      "corpus_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+      "embedding_batch_size": 16,
+      "embedding_dim": 384,
+      "embedding_model": "hashing-blake2b-384",
+      "embedding_provider": "hashing",
+      "hybrid_lexical_weight": 0.45,
+      "hybrid_semantic_weight": 0.55,
+      "rerank_candidates": 40,
+      "rerank_enabled": true,
+      "retrieval_strategy": "hybrid_semantic_lexical_reranked",
+      "top_k": 10
+    },
+    "cross_profile_isolation_ok": true,
+    "cross_profile_violation_details": [],
+    "cross_profile_violations": 0,
+    "document_citation_precision": 1.0,
+    "document_queries": 120,
+    "document_queries_attempted": 120,
+    "document_reason": null,
+    "document_recall_at_10": 1.0,
+    "document_status": "RAN",
+    "embedding_dim": 384,
+    "embedding_model": "hashing-blake2b-384",
+    "embedding_provider": "hashing",
+    "failures": [],
+    "method": "Query the local masked Qdrant index with the labelled question text, top_k, kind-filtered to transactions/documents, workspace-filtered. The configured retrieval strategy is applied (hybrid_semantic_lexical_reranked); the legacy lexical+metadata strategy remains available. Every returned row is checked against corpus profile maps; any cross-profile item is counted as a violation. No test-label tuning is performed by this harness. Failed queries are counted as misses in recall@10.",
+    "per_profile": {
+      "P09": {
+        "cross_profile_violations": [],
+        "documents": {
+          "citation_precision": 1.0,
+          "expected_recall_at_10": 0.930556,
+          "mean_returned": 1.417,
+          "queries": 60,
+          "queries_attempted": 60,
+          "queries_failed": 0,
+          "reason": null,
+          "recall_at_10": 1.0,
+          "recall_at_10_observed": 1.0,
+          "rows": [
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0001",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0002",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0003",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0004",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0005",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0006",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0007",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0008",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0009",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0010",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0011",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0012",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0013",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0014",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0015",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0016",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0017",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0018",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0019",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0020",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0021",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0022",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0023",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0024",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0025",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0026",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0027",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0028",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0029",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0030",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0031",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0032",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0033",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0034",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0035",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0036",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0037",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0038",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0039",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0040",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0041",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0042",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0043",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0044",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0045",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0046",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0047",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0048",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0049",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0050",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 0.5,
+              "hit": true,
+              "qid": "q-P09-0051",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0052",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P09-0053",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 0.5,
+              "hit": true,
+              "qid": "q-P09-0054",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 0.5,
+              "hit": true,
+              "qid": "q-P09-0055",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0056",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0057",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0058",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0059",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0060",
+              "returned": 1
+            }
+          ],
+          "status": "RAN"
+        },
+        "failures": [],
+        "top_k": 10,
+        "transactions": {
+          "citation_precision": 1.0,
+          "expected_recall_at_10": 1.0,
+          "mean_returned": 2.083,
+          "queries": 60,
+          "queries_attempted": 60,
+          "queries_failed": 0,
+          "recall_at_10": 1.0,
+          "recall_at_10_observed": 1.0,
+          "rows": [
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0001",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0002",
+              "question_type": "merchant",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0003",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0004",
+              "question_type": "category",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0005",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0006",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0007",
+              "question_type": "merchant",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0008",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0009",
+              "question_type": "category",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0010",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0011",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0012",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0013",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0014",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0015",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0016",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0017",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0018",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0019",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0020",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0021",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0022",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0023",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0024",
+              "question_type": "category",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0025",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0026",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0027",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0028",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0029",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0030",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0031",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0032",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0033",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 6,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0034",
+              "question_type": "category",
+              "returned": 6
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0035",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0036",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0037",
+              "question_type": "merchant",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0038",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0039",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0040",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0041",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0042",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 6,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0043",
+              "question_type": "category",
+              "returned": 6
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0044",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0045",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0046",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0047",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0048",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0049",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0050",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0051",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0052",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 6,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0053",
+              "question_type": "category",
+              "returned": 6
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0054",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0055",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0056",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0057",
+              "question_type": "merchant",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0058",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 5,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0059",
+              "question_type": "category",
+              "returned": 5
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P09-0060",
+              "question_type": "merchant_alias",
+              "returned": 1
+            }
+          ],
+          "status": "RAN"
+        }
+      },
+      "P10": {
+        "cross_profile_violations": [],
+        "documents": {
+          "citation_precision": 1.0,
+          "expected_recall_at_10": 0.952778,
+          "mean_returned": 1.433,
+          "queries": 60,
+          "queries_attempted": 60,
+          "queries_failed": 0,
+          "reason": null,
+          "recall_at_10": 1.0,
+          "recall_at_10_observed": 1.0,
+          "rows": [
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0001",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0002",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0003",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0004",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0005",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0006",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0007",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0008",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0009",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0010",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0011",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0012",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0013",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0014",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0015",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0016",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0017",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0018",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0019",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0020",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0021",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0022",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0023",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0024",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0025",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0026",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0027",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0028",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0029",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0030",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0031",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P10-0032",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P10-0033",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0034",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0035",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0036",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0037",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0038",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0039",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0040",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0041",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0042",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0043",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0044",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0045",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0046",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0047",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0048",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0049",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0050",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 0.5,
+              "hit": true,
+              "qid": "q-P10-0051",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P10-0052",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 0.5,
+              "hit": true,
+              "qid": "q-P10-0053",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 0.666667,
+              "hit": true,
+              "qid": "q-P10-0054",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 0.5,
+              "hit": true,
+              "qid": "q-P10-0055",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0056",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0057",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0058",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0059",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0060",
+              "returned": 1
+            }
+          ],
+          "status": "RAN"
+        },
+        "failures": [],
+        "top_k": 10,
+        "transactions": {
+          "citation_precision": 1.0,
+          "expected_recall_at_10": 1.0,
+          "mean_returned": 2.067,
+          "queries": 60,
+          "queries_attempted": 60,
+          "queries_failed": 0,
+          "recall_at_10": 1.0,
+          "recall_at_10_observed": 1.0,
+          "rows": [
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0001",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0002",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 5,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0003",
+              "question_type": "category",
+              "returned": 5
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0004",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0005",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0006",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0007",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 6,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0008",
+              "question_type": "category",
+              "returned": 6
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0009",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0010",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0011",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0012",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0013",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 5,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0014",
+              "question_type": "category",
+              "returned": 5
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0015",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0016",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0017",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0018",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0019",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0020",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0021",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0022",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0023",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0024",
+              "question_type": "category",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0025",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0026",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0027",
+              "question_type": "merchant",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0028",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0029",
+              "question_type": "category",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0030",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0031",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0032",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 6,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0033",
+              "question_type": "category",
+              "returned": 6
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0034",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0035",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0036",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0037",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0038",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0039",
+              "question_type": "category",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0040",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0041",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 3,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0042",
+              "question_type": "merchant",
+              "returned": 3
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0043",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0044",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0045",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0046",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 2,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0047",
+              "question_type": "merchant",
+              "returned": 2
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0048",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0049",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0050",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0051",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0052",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0053",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0054",
+              "question_type": "category",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0055",
+              "question_type": "merchant_alias",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0056",
+              "question_type": "merchant",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 4,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0057",
+              "question_type": "merchant",
+              "returned": 4
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0058",
+              "question_type": "category",
+              "returned": 1
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 5,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0059",
+              "question_type": "category",
+              "returned": 5
+            },
+            {
+              "citation_precision": 1.0,
+              "expected_count": 1,
+              "expected_recall": 1.0,
+              "hit": true,
+              "qid": "q-P10-0060",
+              "question_type": "merchant_alias",
+              "returned": 1
+            }
+          ],
+          "status": "RAN"
+        }
+      }
+    },
+    "retrieval_strategy": "hybrid_semantic_lexical_reranked",
+    "seed_extraction_failures": {
+      "P09": [],
+      "P10": []
+    },
+    "seeded_documents": {
+      "P09": {
+        "by_kind": {
+          "csv": 2,
+          "statement": 84
+        },
+        "chunks_seeded": 208,
+        "documents_seeded": 86,
+        "documents_skipped": 0,
+        "documents_total": 86,
+        "profile_id": "P09"
+      },
+      "P10": {
+        "by_kind": {
+          "csv": 2,
+          "statement": 96
+        },
+        "chunks_seeded": 213,
+        "documents_seeded": 98,
+        "documents_skipped": 0,
+        "documents_total": 98,
+        "profile_id": "P10"
+      }
+    },
+    "status": "RAN",
+    "transaction_citation_precision": 1.0,
+    "transaction_expected_recall_at_10": 1.0,
+    "transaction_queries": 120,
+    "transaction_queries_attempted": 120,
+    "transaction_queries_failed": 0,
+    "transaction_recall_at_10": 1.0,
+    "transaction_recall_at_10_observed": 1.0
+  },
+  "settings": {
+    "embedding_batch_size": 16,
+    "embedding_dim": 384,
+    "embedding_model": "nomic-embed-text",
+    "embedding_provider": "hashing",
+    "qdrant_collection": "pvcfo_bench_hashing_eval_v1",
+    "rag_hybrid_lexical_weight": 0.45,
+    "rag_hybrid_semantic_weight": 0.55,
+    "rag_rerank_candidates": 40,
+    "rag_rerank_enabled": true,
+    "strategy": "hybrid_semantic_lexical_reranked",
+    "top_k": 10
+  }
+}

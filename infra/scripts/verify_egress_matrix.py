@@ -20,6 +20,7 @@ import os
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 DEFAULT_PREFIX = "pvcfo"
 BACKEND_SERVICES = (
@@ -32,9 +33,20 @@ BACKEND_SERVICES = (
 )
 PROXY_SERVICE = "egress-proxy"
 PORT_RELAY_SERVICE = "port-relay"
-ALLOWED_TARGET = "api.deepseek.com:443"
-DENIED_TARGETS = ("example.com:443", "1.1.1.1:443", "127.0.0.1:443")
+ALLOWED_TARGETS = (
+    "api.deepseek.com:443",
+    "openrouter.ai:443",
+    "www.ecb.europa.eu:443",
+)
+DENIED_TARGETS = (
+    "example.com:443",
+    "1.1.1.1:443",
+    "[2606:4700:4700::1111]:443",
+    "127.0.0.1:443",
+)
 DOCKER_SOCKET = "/var/run/docker.sock"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ACTIVE_RUNNER = REPO_ROOT / "scripts" / "active_egress_tests.py"
 
 
 @dataclass
@@ -206,86 +218,78 @@ class MatrixVerifier:
         if proxy is None:
             self.add("proxy.allowlist", "SKIP", f"{proxy_name} is not running")
             return
-        allowed = _run(
-            ["docker", "exec", proxy_name, "python", "/app/proxy.py", "--check", ALLOWED_TARGET]
-        )
-        if allowed.returncode == 0:
-            self.add("proxy.allowlist.allow", "PASS", f"{ALLOWED_TARGET} allowed")
-        else:
+        targets = list(ALLOWED_TARGETS) + list(DENIED_TARGETS)
+        command = ["docker", "exec", proxy_name, "python", "/app/proxy.py"]
+        for target in targets:
+            command.extend(["--check", target])
+        proc = _run(command, timeout=30.0)
+        lines = [line for line in proc.stdout.splitlines() if line.strip()]
+        if len(lines) != len(targets):
             self.add(
-                "proxy.allowlist.allow",
+                "proxy.allowlist",
                 "FAIL",
-                f"{ALLOWED_TARGET} not allowed (rc={allowed.returncode}) {allowed.stderr.strip()[:200]}",
+                f"expected {len(targets)} decisions, got {len(lines)} (rc={proc.returncode}) "
+                f"{proc.stderr.strip()[:200]}",
             )
-        for target in DENIED_TARGETS:
-            denied = _run(
-                ["docker", "exec", proxy_name, "python", "/app/proxy.py", "--check", target]
-            )
-            if denied.returncode == 3:
-                self.add("proxy.allowlist.deny", "PASS", f"{target} denied")
+            return
+        for index, target in enumerate(targets):
+            try:
+                decision = json.loads(lines[index])
+            except json.JSONDecodeError:
+                self.add("proxy.allowlist", "FAIL", f"unparseable decision for {target}")
+                continue
+            allowed = bool(decision.get("allowed"))
+            expected_allowed = index < len(ALLOWED_TARGETS)
+            if expected_allowed:
+                self.add(
+                    "proxy.allowlist.allow",
+                    "PASS" if allowed else "FAIL",
+                    f"{target} {'allowed' if allowed else 'not allowed'}",
+                )
             else:
                 self.add(
                     "proxy.allowlist.deny",
-                    "FAIL",
-                    f"{target} was not denied (rc={denied.returncode}) {denied.stdout.strip()[:200]}",
+                    "PASS" if not allowed else "FAIL",
+                    f"{target} {'denied' if not allowed else 'was not denied'}",
                 )
-
-    def _probe_command(self, service: str) -> list[str] | None:
-        target = "1.1.1.1"
-        port = 443
-        if service == "n8n":
-            script = (
-                "const net=require('net');const s=net.connect({host:'1.1.1.1',port:443});"
-                "s.setTimeout(2500);let done=false;"
-                "const ok=()=>{if(done)return;done=true;console.log('REACHABLE');process.exit(10)};"
-                "const blocked=()=>{if(done)return;done=true;console.log('BLOCKED');process.exit(0)};"
-                "s.on('connect',ok);s.on('timeout',blocked);s.on('error',blocked);"
-            )
-            return [
-                "docker",
-                "exec",
-                self.container(service),
-                "node",
-                "-e",
-                script,
-            ]
-        if service in {"api", "masking-api", "privacy-gateway"}:
-            script = (
-                "import socket,sys\n"
-                f"s=socket.socket();s.settimeout(2.5)\n"
-                "try:\n"
-                f"    s.connect(('{target}',{port}))\n"
-                "    print('REACHABLE');sys.exit(10)\n"
-                "except Exception as exc:\n"
-                "    print('BLOCKED:',type(exc).__name__);sys.exit(0)\n"
-            )
-            return ["docker", "exec", self.container(service), "python", "-c", script]
-        return None
 
     def check_active(self) -> None:
         if not self.active:
             return
-        for service in BACKEND_SERVICES:
-            name = self.container(service)
-            if _inspect("container", name) is None:
-                self.add(f"active.{service}", "SKIP", f"{name} is not running")
-                continue
-            command = self._probe_command(service)
-            if command is None:
-                self.add(f"active.{service}", "SKIP", "no probe interpreter in image")
-                continue
-            proc = _run(command, timeout=15)
-            if proc.returncode == 0:
-                self.add(f"active.{service}", "PASS", "direct TCP 1.1.1.1:443 blocked")
-            elif proc.returncode == 10:
-                self.add(f"active.{service}", "FAIL", "direct TCP 1.1.1.1:443 succeeded")
-            else:
-                # A diagnostic failure (missing interpreter etc.) is not proof of egress.
-                self.add(
-                    f"active.{service}",
-                    "SKIP",
-                    f"probe could not run (rc={proc.returncode}) {proc.stderr.strip()[:160]}",
-                )
+        if not ACTIVE_RUNNER.is_file():
+            self.add("active.runner", "FAIL", f"{ACTIVE_RUNNER} is missing")
+            return
+        try:
+            proc = _run(
+                [
+                    sys.executable,
+                    str(ACTIVE_RUNNER),
+                    "--prefix",
+                    self.prefix,
+                    "--project",
+                    self.project,
+                    "--json",
+                ],
+                timeout=300.0,
+            )
+            payload = json.loads(proc.stdout or "{}")
+        except Exception as exc:  # noqa: BLE001
+            self.add("active.runner", "FAIL", f"active egress runner failed: {type(exc).__name__}")
+            return
+        checks = payload.get("checks") or []
+        if not checks:
+            self.add(
+                "active.runner",
+                "FAIL",
+                f"active egress runner produced no checks (rc={proc.returncode})",
+            )
+            return
+        for item in checks:
+            self.add(
+                str(item.get("id", "active")),
+                str(item.get("status", "FAIL")),
+                str(item.get("detail", "")),
+            )
 
     def run(self) -> list[Result]:
         self.check_backends()
@@ -304,7 +308,11 @@ def main(argv: list[str] | None = None) -> int:
         "--project",
         default=os.environ.get("COMPOSE_PROJECT_NAME", "privatevault-cfo"),
     )
-    parser.add_argument("--active", action="store_true", help="also probe direct container egress")
+    parser.add_argument(
+        "--active",
+        action="store_true",
+        help="run the active egress suite (direct egress, DNS, IPv6, proxy allow/deny)",
+    )
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 

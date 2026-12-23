@@ -1,0 +1,63 @@
+{
+  "failed": 0,
+  "finished_at": "2026-12-23T10:33:48+00:00",
+  "git": {},
+  "note": "Aggregated from per-suite manifests by scripts/assemble_evidence.py; suites were recorded in separate verify_release invocations.",
+  "passed": 7,
+  "release": "v1.0.0-rc.2",
+  "skipped": 0,
+  "started_at": "2026-12-23T10:07:48+00:00",
+  "status": "passed",
+  "strict": false,
+  "suites": [
+    {
+      "duration_seconds": 1.905,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "lint"
+    },
+    {
+      "duration_seconds": 2.257,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "static"
+    },
+    {
+      "duration_seconds": 1064.026,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "unit"
+    },
+    {
+      "duration_seconds": 123.82,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "integration"
+    },
+    {
+      "duration_seconds": 116.296,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "security"
+    },
+    {
+      "duration_seconds": 309.583,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "e2e"
+    },
+    {
+      "duration_seconds": 278.443,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "benchmark"
+    }
+  ]
+}

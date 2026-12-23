@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from typing import Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 import httpx
 import numpy as np
@@ -166,6 +166,7 @@ class OllamaEmbedder:
         model: str,
         dim: int = 384,
         timeout: float = 20.0,
+        options: dict[str, Any] | None = None,
     ) -> None:
         self.base_url = (base_url or "").rstrip("/")
         if not self.base_url:
@@ -175,12 +176,22 @@ class OllamaEmbedder:
         self.model = model
         self.dim = _validate_dim(dim)
         self.timeout = float(timeout)
+        # Optional Ollama request options (for example num_thread, num_ctx and
+        # num_batch).  They are sent with every embedding request so a CPU-only
+        # deployment can avoid thread oversubscription; callers must set only
+        # options supported by their Ollama version.
+        self.options = {
+            str(key): value for key, value in (options or {}).items() if value is not None
+        }
 
-    def _post(self, text: str) -> list[float]:
+    def _request(self, endpoint: str, payload: dict, *, text: str | None = None) -> dict:
+        request_payload = dict(payload)
+        if self.options:
+            request_payload["options"] = dict(self.options)
         try:
             response = httpx.post(
-                f"{self.base_url}/api/embeddings",
-                json={"model": self.model, "prompt": text},
+                f"{self.base_url}{endpoint}",
+                json=request_payload,
                 timeout=self.timeout,
             )
         except Exception as exc:
@@ -191,13 +202,37 @@ class OllamaEmbedder:
         if response.status_code >= 400:
             raise RagUnavailableError(
                 "Local Ollama embedding request failed",
-                details={"provider": "ollama", "status": response.status_code},
+                details={
+                    "provider": "ollama",
+                    "endpoint": endpoint,
+                    "status": response.status_code,
+                    "text_length": len(text) if text is not None else None,
+                },
             )
         try:
-            payload = response.json()
-            vector = payload.get("embedding") if isinstance(payload, dict) else None
+            data = response.json()
         except ValueError as exc:
-            raise RagUnavailableError("Local Ollama embedding response was not valid JSON") from exc
+            raise RagUnavailableError(
+                "Local Ollama embedding response was not valid JSON"
+            ) from exc
+        if not isinstance(data, dict):
+            raise RagUnavailableError("Local Ollama embedding response was not a JSON object")
+        return data
+
+    def _post(self, text: str) -> list[float]:
+        """Single-text request using the legacy ``/api/embeddings`` endpoint.
+
+        Kept as the single-string path for compatibility with older Ollama
+        releases and existing integrations.  Batch indexing uses
+        :meth:`embed_batch`, which prefers the current ``/api/embed`` endpoint.
+        """
+
+        payload = self._request(
+            "/api/embeddings",
+            {"model": self.model, "prompt": text},
+            text=text,
+        )
+        vector = payload.get("embedding")
         if not isinstance(vector, list) or not vector:
             raise RagUnavailableError("Local Ollama embedding response did not include an embedding")
         if len(vector) != self.dim:
@@ -208,13 +243,53 @@ class OllamaEmbedder:
             )
         return vector
 
+    def _post_batch(self, texts: list[str]) -> list[list[float]]:
+        """Batch request using ``POST /api/embed`` (``input`` accepts a list)."""
+
+        payload = self._request(
+            "/api/embed",
+            {"model": self.model, "input": list(texts)},
+            text="\n".join(texts),
+        )
+        vectors = payload.get("embeddings")
+        if vectors is None:
+            # Some Ollama versions returned ``embedding`` even for /api/embed.
+            single = payload.get("embedding")
+            vectors = [single] if isinstance(single, list) else None
+        if not isinstance(vectors, list) or len(vectors) != len(texts):
+            raise RagUnavailableError(
+                "Local Ollama batch embedding response did not include one embedding per input",
+                details={"provider": "ollama", "model": self.model},
+            )
+        for vector in vectors:
+            if not isinstance(vector, list) or not vector:
+                raise RagUnavailableError(
+                    "Local Ollama batch embedding response contained an empty embedding"
+                )
+            if len(vector) != self.dim:
+                raise RagConfigError(
+                    "Ollama embedding dimension does not match embedding_dim "
+                    f"({len(vector)} != {self.dim})",
+                    details={"provider": "ollama", "model": self.model},
+                )
+        return vectors
+
     def embed(self, text: str) -> np.ndarray:
         return _normalise(np.asarray(self._post(text), dtype=np.float32))
 
     def embed_batch(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, self.dim), dtype=np.float32)
-        return np.vstack([self.embed(text) for text in texts]).astype(np.float32, copy=False)
+        try:
+            vectors = self._post_batch(texts)
+        except RagUnavailableError as exc:
+            if exc.details.get("status") not in {400, 404, 405, 501}:
+                raise
+            # Older Ollama releases do not expose /api/embed.  Fall back to the
+            # legacy per-text endpoint rather than silently changing provider.
+            vectors = [self._post(text) for text in texts]
+        rows = [_normalise(np.asarray(vector, dtype=np.float32)) for vector in vectors]
+        return np.vstack(rows).astype(np.float32, copy=False)
 
 
 class FastEmbedEmbedder:

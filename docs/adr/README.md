@@ -1,6 +1,8 @@
 # Architecture decision records
 
-ADRs capture decisions that shape the `v1.0.0-rc.1` implementation baseline.
+ADRs capture decisions that shape the implementation baseline. rc.1 established
+the architecture; rc.2 adds ADR-006 (OpenRouter/key isolation/ZDR) and ADR-007
+(CPU-only local runtime: fastembed, Ollama measurements, optional ASUS NUC).
 Each record states context, the decision, consequences, alternatives,
 requirement IDs and implementation files. Status "Accepted" here means it
 describes the current implementation baseline; it does not mean the associated
@@ -13,6 +15,8 @@ release evidence has been executed.
 | [ADR-003](ADR-003-ui-ocr-model-choices.md) | React UI, Tesseract/PyMuPDF, hashing embeddings default, optional local models, mock provider default | Accepted |
 | [ADR-004](ADR-004-retention-disclosure-budget-thresholds-licence.md) | Disclosure budgets, thresholds, retention targets and licensing | Accepted provisionally; calibration/legal review pending |
 | [ADR-005](ADR-005-synthetic-demo-replay-live-evidence.md) | Synthetic demo/replay default, live evidence separate | Accepted; public deployment and AC-11/12 pending |
+| [ADR-006](ADR-006-openrouter-provider-key-isolation-zdr.md) | OpenRouter provider with gateway-only key, explicit allowlists, ZDR/data-collection routing; DeepSeek direct preserved; live evidence separate | Accepted for rc.2; AC-10 blocked by arm E |
+| [ADR-007](ADR-007-local-runtime-fastembed-ollama-vps.md) | Local embeddings via fastembed ONNX MiniLM; hashing fallback; Ollama measured/retained; ASUS NUC optional | Accepted for rc.2; real local-LLM arm blocked |
 
 ## How to add an ADR
 

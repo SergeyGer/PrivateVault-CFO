@@ -4,11 +4,23 @@ This document records the methodology and the frozen run for **FR-19** (A–F
 privacy–utility benchmark, AC-09/AC-10, ST-11 privacy baseline), the **FR-08**
 retrieval evaluation and the **AC-07** forecast evaluation.
 
-> **Status:** the frozen run below is **`mock/replay`** only. Live cloud
-> inference is not configured (`live_cloud_enabled=false`, mock provider) and
-> no local LLM is installed; therefore **AC-09 live evidence is BLOCKED**.
-> The deterministic mock provider creates a utility ceiling effect and its
-> proposal-validity numbers must not be reported as live model quality.
+> **Status:** the frozen run below is **`mock/replay`** only (rc.1 baseline,
+> retained as the canonical deterministic FR-19 artifact). The deterministic
+> mock provider creates a utility ceiling effect and its proposal-validity
+> numbers must not be reported as live model quality.
+>
+> **rc.2 live supplement (PV-1105):** a separate real-model run using OpenRouter
+> `openai/gpt-4.1-nano` (provider `azure`, ZDR/data-collection restriction) and
+> an attempted local Ollama arm is documented in
+> [`docs/benchmark-live.md`](benchmark-live.md) and
+> [`evidence/v1.0.0-rc.2/benchmark-live/`](../evidence/v1.0.0-rc.2/benchmark-live/README.md).
+> It is labelled **live**. A–D and F completed 120/120 tasks; arm E (real local
+> LLM) is 0/120 and blocked by a local-model availability timeout (a prior E
+> attempt is preserved). Actual spend was **$1.400420 of
+> $5.00**. **AC-09 PASSES live** (D utility 1.0 vs A 0.9896; ratio 1.0105);
+> **AC-10 remains BLOCKED** by incomplete arm E. This live run does not replace
+> or alter the frozen mock/replay report below; the two evidence sets must not
+> be conflated.
 
 ## 1. Frozen artifacts and splits
 
@@ -22,8 +34,8 @@ retrieval evaluation and the **AC-07** forecast evaluation.
 | Frozen retrieval test questions | 120 |
 | Forecast holdouts | `forecast_holdouts.json`, test profiles `P09`, `P10`, 3-month horizon |
 | Corpus counts | 10 profiles, 8,636 transactions, 925 documents, 218 adversarial cases |
-| Frozen run generated | `2026-12-22T20:22:37Z` |
-| Report | `benchmarks/results/20261222T202237Z/report.json` (`latest.json` pointer/copy) |
+| Frozen run generated | `2026-12-23T10:33:05Z` |
+| Report | `benchmarks/results/20261223T103305Z/report.json` (`latest.json` pointer/copy) |
 | Environment | Python 3.12, hashing embedder (384-d), Qdrant reachable (`127.0.0.1:6333`), statsmodels 0.15.0 |
 | Git | commit `353adc9581d4` on `main` (working tree dirty; uncommitted files) |
 
@@ -81,7 +93,7 @@ For each arm outbound context the harness counts:
 Raw A/B/C contexts are deliberately **not** persisted in `raw/` (they contain
 synthetic canaries/PII-shaped fixtures); raw per-task outputs contain context
 SHA-256/byte length plus leakage counts. The complete raw per-task synthetic
-outputs are `benchmarks/results/20261222T202237Z/raw/arm_{A..F}.jsonl` and
+outputs are `benchmarks/results/20261223T103305Z/raw/arm_{A..F}.jsonl` and
 `raw/provenance.json`.
 
 ## 3. Utility rubric and scoring mappings
@@ -132,7 +144,10 @@ No task failures (`failures=[]`).
 
 **AC-09 interpretation.** Strict arm D utility / full-context arm A utility =
 1.0 (gate ≥0.90 numerically met **under mock**), but this is not live release
-evidence: `live_status=BLOCKED`, `live_evidence=BLOCKED`. The utility ceiling
+evidence; in this frozen report `live_status=BLOCKED`, `live_evidence=BLOCKED`.
+The separate rc.2 live benchmark later recorded AC-09 PASS on live OpenRouter
+responses (`evidence/v1.0.0-rc.2/benchmark-live/`); the mock ceiling below remains
+non-evidence for live model quality. The utility ceiling
 (1.0 for every arm) comes from the mock provider returning valid typed
 proposals and the shared deterministic local engine; it does not demonstrate
 that a live cloud model matches local calculations. Privacy differences are
@@ -163,42 +178,88 @@ unlinkable. See gateway tests for additional budget/window cases.
 
 ## 4. Retrieval evaluation (FR-08)
 
-Method: local masked Qdrant index built from the seeded P09/P10 transactions in
-a unique throwaway collection (`pvcfo_bench_*`, deleted after the run), queried
-with the labelled question text, `top_k=10`, workspace filter and
-`kind=transaction`. The current RAG module provides deterministic hybrid
-lexical+metadata retrieval with vector-search fallback; the harness imports
-that path (and the hashing embedder remains the configured 384-d embedder).
-No test-label tuning is performed by the benchmark harness. Expected `tx_key`
-maps to `external_tx_id` via `transactions.jsonl`; expected document keys map
-to SHA-256 via `documents/documents.jsonl`.
+PV-1104 updates the retrieval evaluation to measure transaction and document
+retrieval independently, with cross-profile isolation checks. The frozen
+labelled questions and expected entity maps are unchanged; no expected hit is
+synthesised.
+
+**Index and method.** P09 and P10 are seeded from the frozen ledger (transaction
+rows) plus faithful `Document`/`DocumentChunk` rows built from the real corpus
+files by `pvcfo.benchmark.corpus.seed_profile_documents`: each file's SHA-256 is
+verified against `documents/documents.jsonl`, text is extracted and masked with
+the same local path as ingestion, and chunks are created from that text. No
+expected document is invented. The retrieval-only PV-1104 run indexed the
+text-bearing statement and CSV corpus (P09: 86 documents/208 chunks; P10: 98
+documents/213 chunks). Scanned statements and receipt images were skipped for
+that run via `--skip-scanned --skip-receipts`; hence the document expected-set
+recall is slightly below 1.0 even though Recall@10 (any expected document in the
+top 10) is 1.0. The full benchmark's default faithful seeding includes every
+document kind.
+
+The frozen collection is `pvcfo_chunks_bge_v1` (Cosine, 1024 dimensions), built
+with local Ollama `bge-m3` (F16, 1024-d) and the reranked hybrid strategy
+`hybrid_semantic_lexical_reranked`:
+
+* semantic candidates from local bge-m3 embeddings;
+* lexical/metadata candidates with hard month/period, category, merchant,
+  kind and workspace filters;
+* deterministic local rerank: `rag_hybrid_semantic_weight=0.55` semantic +
+  `rag_hybrid_lexical_weight=0.45` lexical overlap, date/category/merchant
+  metadata bonuses and a document-type prior;
+* `rag_rerank_enabled=true`, `rag_rerank_candidates=40`,
+  `rag_embedding_batch_size=64`, `top_k=10`, and no test-label tuning.
+
+The run used local Ollama CPU options `num_thread=2`, `num_ctx=1024`,
+`num_batch=384` because the default 12-thread runner was pathologically slow on
+this CPU-only VPS; the report freezes those options, the collection, embedding
+model/dimension, rerank weights and `corpus_manifest_sha256`.
 
 | Metric | P09 | P10 | Overall |
 |---|---:|---:|---:|
-| Questions | 60 | 60 | 120 |
-| Recall@10 (any expected tx in top 10) | 1.00 | 1.00 | **1.0000** |
-| Expected-set recall@10 | 1.00 | 1.00 | **1.0000** |
-| Citation precision@10 | 0.5539 | 0.5600 | **0.5569** |
-| Failed queries | 0 | 0 | 0 |
+| Test questions per track | 60 | 60 | 120 |
+| Transaction Recall@10 (any expected tx in top 10) | 1.00 | 1.00 | **1.0000** |
+| Transaction expected-set recall@10 | 1.00 | 1.00 | **1.0000** |
+| Transaction citation precision@10 | 1.00 | 1.00 | **1.0000** |
+| Document Recall@10 (any expected document in top 10) | 1.00 | 1.00 | **1.0000** |
+| Document expected-set recall@10 | 0.9306 | 0.9528 | **0.9417** |
+| Document citation precision@10 | 1.00 | 1.00 | **1.0000** |
+| Failed transaction queries | 0 | 0 | 0 |
+| Failed document queries | 0 | 0 | 0 |
+| Cross-profile retrieval violations | 0 | 0 | **0** |
 
-Recall@10 is high because the labelled queries carry explicit month, merchant
-and category signals that the deterministic hybrid lexical+metadata retriever
-can use. Citation precision is lower (~0.56): top-10 often includes supporting
-nearby transactions that fall outside the exact labelled expected set. These
-numbers were obtained after the RAG owner added hybrid retrieval; the plain
-vector-only path used in earlier runs was weaker. The benchmark reports the
-current path honestly and did not tune on test labels. A complete rerun with a
-different embedding provider or index configuration should re-measure both
-metrics.
+The semantic index therefore meets the ≥0.90 Recall@10 and citation-precision
+targets independently for both tracks, with zero cross-profile violations. The
+document expected-set recall of 0.9417 reflects the intentionally omitted OCR
+documents (7 scanned-statement labels per profile; regular statements still
+cover every month and are retrieved). No document numbers were fabricated.
 
-**Document recall: NOT_RUN.** Direct-seeded benchmark workspaces contain no
-`Document`/`DocumentChunk` rows, so document retrieval was **not fabricated**
-and is reported `NOT_RUN` with reason “Profile DB has no
-Document/DocumentChunk rows”. The harness supports `--profile-db` (and checks
-`data/pvcfo.db` by default) to index an ingestion-seeded workspace into a
-throwaway Qdrant collection and evaluate document recall if those rows exist;
-in this run they did not. Raw retrieval rows are in the report under
-`metrics.retrieval.per_profile`.
+Reproduce the retrieval-only run (the exact frozen options and collection are in
+`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json`):
+
+```bash
+PVC_FO_EMBEDDING_PROVIDER=ollama \
+PVC_FO_EMBEDDING_MODEL=bge-m3 \
+PVC_FO_EMBEDDING_DIM=1024 \
+PVC_FO_QDRANT_COLLECTION=pvcfo_chunks_bge_v1 \
+PVC_FO_LOCAL_LLM_BASE_URL=http://127.0.0.1:11434 \
+.venv/bin/python scripts/run_retrieval_eval.py \
+  --collection pvcfo_chunks_bge_v1 \
+  --skip-scanned --skip-receipts \
+  --embedding-batch-size 64 \
+  --ollama-num-thread 2 --ollama-num-ctx 1024 --ollama-num-batch 384 \
+  --output evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json
+```
+
+The hashing baseline (`hashing-blake2b-384`, same questions and filters) also
+reached transaction Recall@10 1.0000 / precision 1.0000 and document Recall@10
+1.0000 / precision 1.0000 with zero cross-profile violations; it is retained as
+the deterministic offline comparison. The earlier rc.1 frozen run reported
+transaction-only hashing metrics (recall 1.0, citation precision ~0.56) under
+the older lexical retriever; those numbers are historical and are superseded by
+the PV-1104 run above. Raw per-query rows are under
+`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json`
+(`result.per_profile`), and the local-AI environment/latency evidence is under
+`evidence/v1.0.0-rc.2/local-ai/`.
 
 ## 5. Forecast evaluation (AC-07)
 
@@ -228,15 +289,21 @@ baseline where history was insufficient (`insufficient_history_for_ets`,
 ## 6. Limitations and consistency notes
 
 * Mock/replay ceiling: proposal validity, utility and incremental value vs F
-  are synthetic; live cloud evidence for AC-09 remains BLOCKED. Only privacy
-  leakage differences between constructed contexts and local calculation
-  correctness are meaningful in this run.
-* No local LLM is configured; arm E therefore coincides with arm F.
-* Retrieval uses the current deterministic hybrid lexical+metadata path with
-  vector fallback and achieved recall@10 1.00 with citation precision ~0.56 on
-  the frozen labelled questions. Citation precision remains the limiting
-  metric. Document retrieval was not run because the directly-seeded
-  workspaces have no document chunks; no document numbers were fabricated.
+  are synthetic. The rc.2 live benchmark reports AC-09 PASS separately, but this
+  frozen run remains mock/replay; only privacy leakage differences between
+  constructed contexts and local calculation correctness are meaningful here.
+* No local LLM is configured in this frozen rc.1 run; arm E therefore coincides
+  with arm F. The rc.2 live run attempted arm E but its local-model availability
+  probe timed out (0/120; a prior E attempt is preserved), so no real local-LLM
+  result exists.
+* Retrieval in this frozen run uses the deterministic hybrid lexical+metadata
+  path with vector fallback and achieved recall@10 1.00 with citation precision
+  ~0.56 on the frozen labelled questions. Citation precision remains the
+  limiting metric in this run. Document retrieval was not run because the
+  directly-seeded workspaces have no document chunks; no document numbers were
+  fabricated. The separate rc.2 retrieval-only supplement reached 1.0/1.0 for
+  both transactions and documents (text statements only; scanned/receipts not
+  seeded).
 * The frozen task expected allocation values use lowercase asset classes while
   the local answer emits uppercase; scoring normalizes casing. The underlying
   label inconsistency should be resolved in the advisor/API integration layer.
@@ -251,8 +318,12 @@ baseline where history was insufficient (`insufficient_history_for_ets`,
 
 ## 7. Files
 
-* Frozen report and raw outputs: `benchmarks/results/20261222T202237Z/`
-* Latest copy/pointer: `benchmarks/results/latest.json`, `benchmarks/results/LATEST`
+* Frozen report and raw outputs: `benchmarks/results/20261223T103305Z/`
+* Latest mock copy/pointer: `benchmarks/results/latest.json`, `benchmarks/results/LATEST`
+* rc.2 live report: `benchmarks/results/live-20261223T085808Z/report.json`;
+  pointer `benchmarks/results/live-latest.json` / `benchmarks/results/LIVE_LATEST`;
+  evidence mirror `evidence/v1.0.0-rc.2/benchmark-live/`
+* rc.2 OCR/classification/routing/forecast reports: `evidence/v1.0.0-rc.2/metrics/`
 * Benchmark tests: `tests/benchmark/` (`pytest -m benchmark`)
 * Security testing matrix: `docs/security-testing.md`
 
@@ -282,12 +353,13 @@ from pvcfo.benchmark.lab import (
   2–4 minutes because it seeds two profiles, builds local indexes and evaluates
   120 tasks plus retrieval/forecast.
 * `latest_security_controls(settings)` reads
-  `evidence/v1.0.0-rc.1/security/controls.json`; `run_security_controls(settings)`
-  executes the fast fixed matrix (~10–16 s) and writes JSON/Markdown/JUnit
-  evidence. Full API route wiring (`/v1/benchmarks*`,
-  `/v1/security/controls*`, auth, demo guard and response shape) is owned by
-  the API Lead; this scope implements the functions and evidence, not the
-  routes.
+  `evidence/v1.0.0-rc.2/security/controls.json`; `run_security_controls(settings)`
+  executes the fixed matrix (~4 minutes when the active ST-09 egress matrix
+  runs; much shorter when the egress stack is unavailable and ST-09 reports
+  `NOT_RUN`) and writes JSON/Markdown/JUnit evidence. Full API route wiring
+  (`/v1/benchmarks*`, `/v1/security/controls*`, auth, demo guard and response
+  shape) is owned by the API Lead; this scope implements the functions and
+  evidence, not the routes.
 
 The frozen report includes provider/label status, manifest hashes, environment,
 config labels, task counts, failures, the four utility components, privacy

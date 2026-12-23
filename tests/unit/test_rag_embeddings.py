@@ -203,3 +203,95 @@ def test_mask_text_uses_library_when_available(monkeypatch):
     settings = _settings(masking_salt="salt-123")
     assert mask_text_for_index("some raw text", settings=settings) == "LIBRARY_MASKED"
     assert calls["args"] == ("some raw text", "salt-123")
+
+
+def test_ollama_embedder_batch_uses_api_embed_and_normalises(monkeypatch):
+    calls = []
+
+    class Response:
+        status_code = 200
+
+        def json(self):
+            return {"embeddings": [[3.0, 4.0, 0.0, 0.0], [0.0, 0.0, 0.0, 5.0]]}
+
+    def fake_post(url, json=None, timeout=None):
+        calls.append({"url": url, "json": json, "timeout": timeout})
+        return Response()
+
+    monkeypatch.setattr("pvcfo.rag.embeddings.httpx.post", fake_post)
+    embedder = OllamaEmbedder(base_url="http://127.0.0.1:11434", model="bge-m3", dim=4)
+    batch = embedder.embed_batch(["hello", "world"])
+    assert batch.shape == (2, 4)
+    assert np.allclose(batch[0], np.array([0.6, 0.8, 0.0, 0.0], dtype=np.float32))
+    assert np.allclose(batch[1], np.array([0.0, 0.0, 0.0, 1.0], dtype=np.float32))
+    assert calls[0]["url"] == "http://127.0.0.1:11434/api/embed"
+    assert calls[0]["json"] == {"model": "bge-m3", "input": ["hello", "world"]}
+
+
+def test_ollama_embedder_batch_falls_back_to_legacy_endpoint(monkeypatch):
+    calls = []
+
+    class Response:
+        def __init__(self, status_code, body):
+            self.status_code = status_code
+            self._body = body
+
+        def json(self):
+            return self._body
+
+    def fake_post(url, json=None, timeout=None):
+        calls.append(url)
+        if url.endswith("/api/embed"):
+            return Response(404, {"error": "not found"})
+        return Response(200, {"embedding": [3.0, 4.0, 0.0, 0.0]})
+
+    monkeypatch.setattr("pvcfo.rag.embeddings.httpx.post", fake_post)
+    embedder = OllamaEmbedder(base_url="http://localhost:11434", model="m", dim=4)
+    batch = embedder.embed_batch(["a", "b"])
+    assert batch.shape == (2, 4)
+    assert calls == [
+        "http://localhost:11434/api/embed",
+        "http://localhost:11434/api/embeddings",
+        "http://localhost:11434/api/embeddings",
+    ]
+
+
+def test_ollama_embedder_batch_dimension_mismatch_is_typed(monkeypatch):
+    class Response:
+        status_code = 200
+
+        def json(self):
+            return {"embeddings": [[1.0, 2.0, 3.0]]}
+
+    monkeypatch.setattr("pvcfo.rag.embeddings.httpx.post", lambda *a, **k: Response())
+    embedder = OllamaEmbedder(base_url="http://localhost:11434", model="m", dim=4)
+    with pytest.raises(RagConfigError):
+        embedder.embed_batch(["x"])
+
+
+def test_ollama_embedder_sends_optional_request_options(monkeypatch):
+    calls = []
+
+    class Response:
+        status_code = 200
+
+        def json(self):
+            return {"embeddings": [[3.0, 4.0, 0.0, 0.0]]}
+
+    def fake_post(url, json=None, timeout=None):
+        calls.append({"url": url, "json": json})
+        return Response()
+
+    monkeypatch.setattr("pvcfo.rag.embeddings.httpx.post", fake_post)
+    embedder = OllamaEmbedder(
+        base_url="http://127.0.0.1:11434",
+        model="bge-m3",
+        dim=4,
+        options={"num_thread": 2, "num_ctx": 1024, "num_batch": 384},
+    )
+    assert embedder.embed_batch(["hello"]).shape == (1, 4)
+    assert calls[0]["json"]["options"] == {
+        "num_thread": 2,
+        "num_ctx": 1024,
+        "num_batch": 384,
+    }

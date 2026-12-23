@@ -12,11 +12,18 @@ reach a cloud provider, and only through an allowlisted proxy:
    `pvcfo-edge`, a non-internal bridge with **IP masquerading disabled**; it
    can reach the services but has no NATed internet egress. Only the
    `egress-proxy` joins the masqueraded `egress-net`.
-2. **Application allowlist (always on).** `infra/egress-proxy/proxy.py` accepts
-   `CONNECT` only for hosts in `PVC_FO_EGRESS_ALLOWLIST` (default
-   `api.deepseek.com`), denies IP literals unless explicitly allowlisted, and
-   refuses plain HTTP forwarding. The privacy gateway sets
-   `PVC_FO_EGRESS_PROXY_URL=http://egress-proxy:3128` in the hybrid profile.
+2. **Application allowlist and source restriction (always on).** 
+   `infra/egress-proxy/proxy.py` accepts `CONNECT` only for hosts in the
+   effective allowlist (`PVC_FO_EGRESS_ALLOWLIST` plus
+   `PVC_FO_EGRESS_ALLOWLIST_EXTRA`). Provider/policy destinations default to
+   `api.deepseek.com,openrouter.ai`; the public market host
+   `www.ecb.europa.eu` is added through the extra variable. IP literals are
+   denied unless explicitly allowlisted, non-global resolved upstreams are
+   rejected, and plain HTTP forwarding is refused. Compose also restricts
+   sources by reverse-DNS container label to the privacy gateway, API (market
+   adapter) and a future market-data sidecar. The privacy gateway sets
+   `PVC_FO_EGRESS_PROXY_URL=http://egress-proxy:3128`; the hybrid API sets
+   `PVC_FO_MARKET_PROXY_URL=http://egress-proxy:3128`.
 3. **Host firewall (optional, documented here, not applied by tooling).**
    `nftables.conf` drops new forwarded connections from Docker bridge
    interfaces to public destinations except from the dedicated egress-proxy
@@ -31,7 +38,9 @@ reach a cloud provider, and only through an allowlisted proxy:
 | `nftables.conf` | nftables template; `@EGRESS_SUBNET@` is replaced by `apply.sh`. |
 | `apply.sh` | Auto-detects (or takes) the egress network CIDR, validates with `nft -c`, then creates only the `inet pvcfo_egress` table. Supports `--print`/`--check`. |
 | `remove.sh` | Deletes the `inet pvcfo_egress` table. |
-| `../scripts/verify_egress_matrix.py` | Checks the running topology (internal backend, proxy-only egress network, NAT-less port-relay edge), proxy allow/deny decisions, no host networking/privileged containers/Docker socket mounts, and (with `--active`) live direct-egress probes. |
+| `test_isolated.py` | Exercises the rendered template in temporary network namespaces only (deny unlisted source, allow egress subnet); verifies the host table and `net.ipv4.ip_forward` are unchanged. |
+| `../scripts/verify_egress_matrix.py` | Checks the running topology (internal backend, proxy-only egress network, NAT-less port-relay edge), proxy allow/deny decisions, no host networking/privileged containers/Docker socket mounts, and (with `--active`) the full active suite (direct egress, DNS, IPv4/IPv6, proxy allow/deny, source restriction). |
+| `../scripts/run_isolated_egress_lab.py` | Isolated redirect/private-upstream lab: controlled redirector, lab proxy and probe on separate lab networks. |
 
 ## Applying (not done by `make`/Compose)
 
@@ -56,9 +65,18 @@ sudo PVC_FO_EGRESS_SUBNET=172.30.0.0/24 ./infra/firewall/apply.sh
 Rollback: `sudo ./infra/firewall/remove.sh`. The rules use their own table and
 priority (-10), so Docker's tables are not modified.
 
-The firewall is not applied during development and is not exercised by the
-automated tests (there is no root/nftables in CI). It is validated only by
-shell syntax and rendered-rule inspection unless an operator applies it.
+The firewall is **not applied on the shared development VPS**. Docker network
+isolation and the application allowlist are the enforcement there. The
+template is exercised safely by `test_isolated.py` in temporary network
+namespaces (requires root/CAP_NET_ADMIN; it prints `NOT_RUN` otherwise):
+
+```bash
+.venv/bin/python infra/firewall/test_isolated.py --json
+```
+
+The rc.2 active evidence records 8/8 isolated firewall checks passing while
+the host table stayed absent. CI may not have CAP_NET_ADMIN; the script then
+reports `NOT_RUN` rather than modifying host rules.
 
 ## What the rules do
 
@@ -82,10 +100,12 @@ shell syntax and rendered-rule inspection unless an operator applies it.
 | Only `egress-proxy` is attached to `egress-net` | PASS | SKIP |
 | `port-relay` is on the internal backend plus a NAT-less edge network, alone on that edge | PASS | SKIP |
 | `privacy-gateway` is not on `egress-net` and has no published ports | PASS | SKIP |
-| Proxy allows `api.deepseek.com:443` (`--check`) | PASS | SKIP |
-| Proxy denies `example.com:443` and `1.1.1.1:443` | PASS | SKIP |
+| Proxy allows `api.deepseek.com:443`, `openrouter.ai:443`, `www.ecb.europa.eu:443` (`--check`) | PASS | SKIP |
+| Proxy denies `example.com:443`, `1.1.1.1:443`, IPv6 literal and loopback | PASS | SKIP |
 | No `network_mode: host`, `privileged`, or `/var/run/docker.sock` mount | PASS | SKIP |
-| `--active`: direct TCP 1.1.1.1:443 from backend containers fails | PASS | SKIP |
+| `--active`: direct DNS/UDP/TCP, HTTPS example.com, direct IPv4/IPv6 from every backend fails | PASS | SKIP |
+| `--active`: proxy allow from gateway/API, destination deny from all, source deny for masking/postgres/qdrant/n8n | PASS | SKIP |
+| `--active`: gateway `GET /api/v1/models` via proxy (TLS/HTTP 200), direct fails; API direct ECB fails | PASS | SKIP |
 
 Set `PVC_FO_CONTAINER_PREFIX=pvcfo-demo` and `COMPOSE_PROJECT_NAME=pvcfo-demo`
 for an isolated demo stack; the script reads both variables.
@@ -108,7 +128,14 @@ for an isolated demo stack; the script reads both variables.
   (the gateway itself only uses 443; restrict the proxy further if needed).
 * The firewall does not stop data leaving through the Docker embedded DNS
   resolver (queries initiated by containers) or through host processes. DNS
-  exfiltration via hostname labels is not addressed.
+  exfiltration via hostname labels is not addressed. In the Compose stack,
+  internal networks cannot resolve external names and direct UDP/TCP DNS is
+  blocked by the missing route; the active suite checks this per service.
+* Source restriction uses Docker reverse DNS labels. Both allowed sources
+  (privacy gateway and market API) share the same destination allowlist, so a
+  compromised API process could reach `openrouter.ai`/`api.deepseek.com` and a
+  compromised gateway could reach `www.ecb.europa.eu`. Per-source destination
+  mapping is a future hardening step.
 * Containers using `network_mode: host`, `macvlan`/`ipvlan` networks, or
   running on a remote Docker daemon are outside the scope of these rules.
   `verify_egress_matrix.py` checks the Compose network modes it knows about.
@@ -124,10 +151,12 @@ for an isolated demo stack; the script reads both variables.
 
 ## Policy alignment
 
-`policies/strict_hybrid.yaml` and `policies/controlled_hybrid.yaml` allow the
-destinations `mock-provider.local` (mock, no network) and `api.deepseek.com`.
-The compose egress allowlist defaults to `api.deepseek.com`; the mock provider
-never opens a socket. If another cloud destination is added to a policy, add
-the same hostname to `PVC_FO_EGRESS_ALLOWLIST` and re-run
-`./infra/scripts/verify_egress_matrix.py`. `scripts/dev_static_checks.py`
-checks this alignment in CI.
+`policies/strict_hybrid.yaml` and `policies/controlled_hybrid.yaml` are the
+source of truth for gateway provider destinations. The Compose
+`PVC_FO_EGRESS_ALLOWLIST` default stays aligned with them
+(`api.deepseek.com,openrouter.ai`); `PVC_FO_EGRESS_ALLOWLIST_EXTRA` adds the
+public market host `www.ecb.europa.eu`. The mock provider never opens a socket.
+If another provider destination is added to a policy, add the same hostname to
+`PVC_FO_EGRESS_ALLOWLIST` and re-run `./infra/scripts/verify_egress_matrix.py`
+and `scripts/dev_static_checks.py`. `scripts/dev_static_checks.py` checks the
+policy/default alignment in CI.

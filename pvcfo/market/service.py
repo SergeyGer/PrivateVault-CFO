@@ -253,8 +253,22 @@ def refresh_public_market_data(
                 code="MARKET_REFRESH_DISABLED",
             )
         url = settings.market_source_url
+        proxy_url = str(getattr(settings, "market_proxy_url", "") or "").strip()
+        if settings.profile in {"hybrid", "prod"} and not proxy_url:
+            raise MarketDataError(
+                "ECB refresh requires PVC_FO_MARKET_PROXY_URL (the allowlisted egress proxy)"
+            )
+        client_kwargs: dict[str, Any] = {
+            "timeout": 10.0,
+            "follow_redirects": False,
+            # Never pick up ambient *_PROXY variables or .netrc; egress must be
+            # the explicitly configured allowlisted proxy (or fail closed).
+            "trust_env": False,
+        }
+        if proxy_url:
+            client_kwargs["proxy"] = proxy_url
         try:
-            with httpx.Client(timeout=10.0, follow_redirects=False) as client:
+            with httpx.Client(**client_kwargs) as client:
                 response = client.get(url, headers={"Accept": "application/xml", "User-Agent": "PrivateVault-CFO/1.0"})
         except Exception as exc:  # noqa: BLE001 - network failure; cached snapshot remains
             raise MarketDataError("ECB public rate refresh failed", details={"reason": type(exc).__name__}) from exc

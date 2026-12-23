@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-23T08:36:33.494928+00:00",
+  "host": "vmd217536",
+  "cpu_model": "AMD EPYC Processor (with IBPB)",
+  "cpu_count": 12,
+  "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext ssbd ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt sha_ni xsaveopt xsavec xgetbv1 arat",
+  "memory_total_bytes": 50514505728,
+  "memory_available_bytes": 42316742656,
+  "ollama_version": "ollama version is 0.40.25",
+  "ollama_base_url": "http://127.0.0.1:11434",
+  "ollama_models": [
+    {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "size_bytes": 4683076291,
+      "parameter_size": "7.62B",
+      "quantization": "Q4_K_M",
+      "family": "qwen2",
+      "embedding_length": 3584,
+      "context_length": 32768
+    },
+    {
+      "name": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+      "size_bytes": 4683076291,
+      "parameter_size": "7.62B",
+      "quantization": "Q4_K_M",
+      "family": "qwen2",
+      "embedding_length": 3584,
+      "context_length": 32768
+    },
+    {
+      "name": "bge-m3:latest",
+      "size_bytes": 1157672605,
+      "parameter_size": "566.70M",
+      "quantization": "F16",
+      "family": "bert",
+      "embedding_length": 1024,
+      "context_length": 8192
+    }
+  ],
+  "ollama_loaded_models_at_snapshot": [],
+  "gpu": null,
+  "notes": "CPU-only VPS. No GPU. Ollama 0.40.25 systemd service on 127.0.0.1:11434."
+}

@@ -1,7 +1,8 @@
 # Screenshots
 
-Status: 19 PNG screenshots exist in this directory (desktop and mobile views
-of the React UI). They were captured against the **dev mock**
+Status (`v1.0.0-rc.2`): the 19 PNG screenshots in this directory are the
+**rc.1** set (desktop and mobile views of the React UI); no rc.2 real-stack
+screenshot set exists. They were captured against the **dev mock**
 (`apps/web/mock/mock-api.mjs`, base URL `http://127.0.0.1:8010`) using
 `tests/e2e/screenshots.mjs`. The mock serves synthetic fixture data and
 fabricated benchmark/security values. **These images are UI reference, not

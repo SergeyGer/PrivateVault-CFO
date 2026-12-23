@@ -38,7 +38,7 @@ separate files:
 | Profile | Command | Services started | Provider / egress |
 | --- | --- | --- | --- |
 | local (default) | `make up` or `docker compose up -d --build` | postgres, qdrant, api, masking-api, privacy-gateway, n8n, port-relay | mock/replay only; egress-proxy not started; no live cloud |
-| hybrid | `make hybrid-up` or `docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build` | local services + egress-proxy | API hybrid modes enabled; gateway points at egress-proxy; live cloud still requires `PVC_FO_LIVE_CLOUD_ENABLED=true` and `DEEPSEEK_API_KEY` |
+| hybrid | `make hybrid-up` or `docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build` | local services + egress-proxy | API hybrid modes enabled; gateway points at egress-proxy; OpenRouter is the default provider; live cloud still requires `PVC_FO_LIVE_CLOUD_ENABLED=true` and the selected provider key (DeepSeek direct remains selectable) |
 | demo | `make demo-up` (project `pvcfo-demo`) | postgres, qdrant, api, masking-api, privacy-gateway, port-relay | demo mode enforced by API (no uploads/imports, no live cloud, no benchmark/security writes, no market refresh); separate project, volumes, container prefix and ports |
 | test | `make test-up` (project `pvcfo-test`) | local services + egress-proxy + capture-sink | mock provider, fixture market data, deterministic capture sink; separate project/ports |
 
@@ -98,18 +98,23 @@ reachable from any other container and only `port-relay` joins it.
 * The browser talks only to the local API (port 8000); the API proxies gateway
   inspection calls. The browser never talks to the privacy gateway.
 * The privacy gateway reaches provider endpoints only through
-  `http://egress-proxy:3128` (`PVC_FO_EGRESS_PROXY_URL`). The proxy only allows
-  `CONNECT` to `PVC_FO_EGRESS_ALLOWLIST` (default `api.deepseek.com`) and denies
-  IP literals unless explicitly allowlisted.
+  `http://egress-proxy:3128` (`PVC_FO_EGRESS_PROXY_URL`). The API reaches the
+  allowlisted ECB endpoint through `PVC_FO_MARKET_PROXY_URL`. The proxy only
+  allows `CONNECT` to the effective allowlist (`PVC_FO_EGRESS_ALLOWLIST` plus
+  `_EXTRA`; defaults include `api.deepseek.com`, `openrouter.ai` and
+  `www.ecb.europa.eu`), only from the gateway/API source containers, and denies
+  IP literals and non-allowlisted hosts.
 * n8n calls only `http://api:8000` using `$env.PVC_FO_SERVICE_TOKEN` (mapped
   from `PVC_FO_API_TOKEN`), and has no internet route. Inbound n8n webhooks are
   reachable only through the host-bound `127.0.0.1:5678`.
 * `capture-sink` (test profile) lives only on `pvcfo-net`; its host port goes
   through the relay.
 * The optional host firewall (`infra/firewall/apply.sh`) drops Docker bridge
-  egress to public destinations except from the egress network. It is not
-  applied by Compose or Make; see `infra/firewall/README.md`, including the
-  honest residual limitations.
+  egress to public destinations except from the egress network. It is **not
+  applied** by Compose or Make, and no host `inet pvcfo_egress` table is present
+  on the shared host; the template was tested only in isolated network
+  namespaces. See `infra/firewall/README.md`, including the honest residual
+  limitations.
 
 ## 3. Docker images
 
@@ -155,8 +160,15 @@ Important variables (see `.env.example` for the full list):
 | `MASKING_SALT` | deterministic masking key; rotating it changes tokenization/account matching |
 | `PVC_FO_UI_PASSWORD`, `PVC_FO_SESSION_SECRET` | local UI login/session signing |
 | `PVC_FO_COOKIE_SECURE` | set `true` only when serving the UI over HTTPS (default false for localhost HTTP) |
-| `PVC_FO_CLOUD_PROVIDER`, `PVC_FO_LIVE_CLOUD_ENABLED`, `DEEPSEEK_API_KEY` | provider selection and explicit live-cloud opt-in (hybrid) |
-| `PVC_FO_EGRESS_ALLOWLIST` | egress proxy hostname allowlist (default `api.deepseek.com`) |
+| `PVC_FO_CLOUD_PROVIDER`, `PVC_FO_LIVE_CLOUD_ENABLED`, `DEEPSEEK_API_KEY` | provider selection, explicit live-cloud opt-in, and DeepSeek direct key (hybrid) |
+| `PVC_FO_HYBRID_CLOUD_PROVIDER`, `PVC_FO_HYBRID_CLOUD_MODEL` | hybrid override defaults: `openrouter` / `openai/gpt-4.1-mini` |
+| `OPENROUTER_API_KEY` | injected **only** into `privacy-gateway`; required for live OpenRouter calls |
+| `PVC_FO_OPENROUTER_MODEL_ALLOWLIST`, `PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST` | runtime model allowlist (reference: `openai/gpt-4.1-mini,openai/gpt-4.1-nano`) and provider allowlist (`azure`) |
+| `PVC_FO_OPENROUTER_ZDR`, `PVC_FO_OPENROUTER_DATA_COLLECTION`, `PVC_FO_OPENROUTER_PROMPT_LOGGING`, `PVC_FO_OPENROUTER_SAFETY_RETENTION`, `PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS` | OpenRouter routing/privacy flags; defaults `true`, `deny`, `false`, `false`, `true`. Account guardrail must be ZDR-only with Safety Retention excluded. |
+| `PVC_FO_EMBEDDING_PROVIDER`, `PVC_FO_EMBEDDING_MODEL`, `PVC_FO_EMBEDDING_DIM` | local embedding provider (`hashing` default, optional `fastembed`/`ollama`) |
+| `PVC_FO_LOCAL_LLM_PROVIDER`, `PVC_FO_LOCAL_LLM_BASE_URL` | optional local Ollama chat provider; default `none` |
+| `PVC_FO_MARKET_PROVIDER`, `PVC_FO_MARKET_PROXY_URL` | `fixture` default; hybrid ECB refresh uses the egress proxy |
+| `PVC_FO_EGRESS_ALLOWLIST`, `PVC_FO_EGRESS_ALLOWLIST_EXTRA` | egress proxy hostname allowlist (defaults include `api.deepseek.com`, `openrouter.ai`; extra `www.ecb.europa.eu`) |
 | `PVC_FO_CONTAINER_PREFIX` | container name prefix for running stacks side by side (default `pvcfo`) |
 | `PVC_FO_*_PUBLISH_PORT` | optional localhost port overrides (API/masking/gateway/n8n/Qdrant/capture-sink) |
 
@@ -255,24 +267,62 @@ public API, then calling `/webhook/...`):
 ### Hybrid (explicit live opt-in)
 
 ```bash
-# Keep .env values: PVC_FO_HYBRID_ENABLED is set by the override.
-# For real cloud calls set BOTH in .env:
+# Default hybrid destination is OpenRouter; live is off until explicitly enabled.
+# For live OpenRouter calls set these in .env:
+#   OPENROUTER_API_KEY=sk-or-v1-...
 #   PVC_FO_LIVE_CLOUD_ENABLED=true
+#   PVC_FO_HYBRID_CLOUD_PROVIDER=openrouter
+#   PVC_FO_HYBRID_CLOUD_MODEL=openai/gpt-4.1-mini
+#   PVC_FO_OPENROUTER_MODEL_ALLOWLIST=openai/gpt-4.1-mini,openai/gpt-4.1-nano
+#   PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST=azure
+# DeepSeek direct remains selectable:
+#   PVC_FO_HYBRID_CLOUD_PROVIDER=deepseek
 #   DEEPSEEK_API_KEY=<real key>
 make hybrid-up
 docker compose -f docker-compose.yml -f docker-compose.hybrid.yml ps
 ```
 
 With live disabled, the gateway and API use the deterministic mock provider even
-though `PVC_FO_CLOUD_PROVIDER=deepseek`. With live enabled, only the gateway
-process holds the provider transport; it uses `httpx` with
+though the hybrid destination is configured. With live enabled, only the
+gateway process holds the OpenRouter/DeepSeek transport; it uses `httpx` with
 `PVC_FO_EGRESS_PROXY_URL=http://egress-proxy:3128`, so any provider call must
-pass the proxy's hostname allowlist. The API is still the only browser-facing
-service; the gateway has no internet route. Cloud credentials are never needed
-for add/import/advice local-only flows.
+pass the proxy's hostname allowlist and source restriction. The API is still the
+only browser-facing service; the gateway has no direct internet route. Cloud
+credentials are never needed for add/import/advice local-only flows. The
+OpenRouter key is passed only to the gateway; the API process never receives it.
 
 `PVC_FO_HYBRID_MODE=controlled_hybrid` can be set in `.env` to select the
-controlled policy instead of `strict_hybrid`.
+controlled policy instead of `strict_hybrid`. `PVC_FO_OPENROUTER_ZDR` must be
+`true`, `PVC_FO_OPENROUTER_DATA_COLLECTION` must be `deny`, and
+`PVC_FO_OPENROUTER_SAFETY_RETENTION` must remain `false`; the gateway rejects
+invalid provider/model allowlists or Safety Retention providers before egress.
+The OpenRouter account/guardrail must itself be ZDR-only (Safety Retention
+excluded), because request-level `zdr` follows the account setting.
+
+### Local model runtime (reference VPS)
+
+For local semantic retrieval, install the optional fastembed extra and use a
+separate Qdrant collection:
+
+```bash
+.venv/bin/pip install -e ".[embeddings]"
+# PVC_FO_EMBEDDING_PROVIDER=fastembed
+# PVC_FO_EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+# PVC_FO_EMBEDDING_DIM=384
+# PVC_FO_QDRANT_COLLECTION=pvcfo_bench_fastembed_minilm_v1
+.venv/bin/python scripts/run_retrieval_eval.py \
+  --collection pvcfo_bench_fastembed_minilm_v1 \
+  --skip-scanned --skip-receipts \
+  --output evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json
+```
+
+The reference VPS is CPU-only (12 vCPU AMD EPYC, 47 GiB RAM, no GPU, AVX2). An
+Ollama 0.40.25 systemd service listens on `127.0.0.1:11434` with
+`qwen2.5:7b-instruct-q4_K_M`, `bge-m3:latest` and 4B candidates, but measured
+CPU inference was too slow for the benchmark (three-text bge-m3 batch 292.8 s
+including load; qwen7B ~0.04 tok/s; 7B load >3 min; 4B loads often >300 s). The
+Ollama provider code/tests are retained; no Ollama container is part of
+Compose. An ASUS NUC is an optional secondary reference platform, not required.
 
 ### Demo
 
@@ -285,7 +335,8 @@ curl -fsS http://127.0.0.1:28000/v1/demo/status
 The demo project has its own networks, named volumes, container prefix and
 host ports. API-side demo restrictions (`PVC_FO_DEMO_MODE=true`) block uploads,
 arbitrary imports, live cloud, benchmark/security run writes and market refresh.
-Do not add `DEEPSEEK_API_KEY`/live flags to a demo stack. The demo override does
+Do not add `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY` or live flags to a demo
+stack. The demo override does
 not include the port 8000/8001/8002/etc. bindings; use the demo ports above.
 
 To reset demo data, stop the demo project and remove **only its** volumes
@@ -318,28 +369,39 @@ Three layers:
 
 1. **Compose network topology** (always on): internal `pvcfo-net`, NAT-less
    relay edge, proxy-only `egress-net`.
-2. **Egress proxy allowlist** (always on in hybrid/test): stdlib CONNECT proxy
-   in `infra/egress-proxy/proxy.py`; `PVC_FO_EGRESS_ALLOWLIST` must stay aligned
-   with the policy destination hosts. `scripts/dev_static_checks.py` checks the
-   alignment in CI. The proxy logs only decision/method/host/port/reason.
-3. **Host firewall** (optional, not applied): `infra/firewall/apply.sh` renders
-   `nftables.conf` for the detected egress subnet and installs the
-   `inet pvcfo_egress` table. See its README for the rules, the verification
-   matrix script, and residual limitations.
+2. **Egress proxy allowlist and source restriction** (always on in hybrid/test):
+   stdlib CONNECT proxy in `infra/egress-proxy/proxy.py`;
+   `PVC_FO_EGRESS_ALLOWLIST` + `_EXTRA` must stay aligned with the policy
+   destination hosts. `scripts/dev_static_checks.py` checks alignment in CI. The
+   proxy allows only the gateway and API source containers, denies plain HTTP
+   forwarding, IP literals and non-allowlisted hosts, and logs only
+   decision/method/host/port/reason.
+3. **Host firewall** (optional, **not applied**): `infra/firewall/apply.sh`
+   renders `nftables.conf` for the detected egress subnet and installs the
+   `inet pvcfo_egress` table. It is not applied on the shared host; the template
+   was tested only in isolated network namespaces (8/8). See its README for the
+   rules, verification matrix and residual limitations.
 
-Verify the running topology and proxy decisions (read-only):
+Verify the running topology and active egress checks:
 
 ```bash
-.venv/bin/python infra/scripts/verify_egress_matrix.py
-.venv/bin/python infra/scripts/verify_egress_matrix.py --active
+.venv/bin/python infra/scripts/verify_egress_matrix.py            # read-only
+.venv/bin/python infra/scripts/verify_egress_matrix.py --active --json
+.venv/bin/python scripts/active_egress_tests.py --json \
+  --evidence-dir evidence/v1.0.0-rc.2/egress
 ```
 
+The rc.2 active matrix passed **107/107** checks (17 read-only + 90 active):
+direct DNS/HTTPS/IP/IPv6 denied, proxy CONNECT denied for example/IP/IPv6/
+loopback/plain HTTP, source restriction enforced, allowed gateway OpenRouter
+models and API ECB paths reachable only via the proxy, market sidecar wrote
+rates, redirect follow-up denied, and the isolated nftables test passed 8/8.
 The verifier reports FAIL for backend containers with non-internal networks,
 more than one container on the egress network, a relay edge network that does
 not disable masquerading, or wrong proxy allow/deny decisions. Missing
-containers are reported as SKIP so it is safe to run before the stack is up.
-`tests/integration/test_egress_proxy.py` exercises allow/deny CONNECT, hostname
-and IP-literal rules in-process without Docker or internet.
+containers are reported as SKIP. `tests/integration/test_egress_proxy.py`
+exercises allow/deny CONNECT, hostname and IP-literal rules in-process;
+`test_active_egress.py` includes an opt-in live suite.
 
 ## 8. Backup and restore
 
@@ -409,6 +471,7 @@ Rotate by editing `.env`, then recreating the affected containers. Never commit
 | `PVC_FO_CONSENT_SECRET` | Shared by API and gateway: rotate together, recreate both. Outstanding consent tokens become invalid (expected). |
 | `MASKING_SALT` | Rotating changes deterministic tokens/fingerprints and account matching. Plan a re-mask/re-index; do not rotate casually. `masking_data` vault is keyed from salt/encryption key. |
 | `DEEPSEEK_API_KEY` | Rotate at the provider, update `.env`, recreate `privacy-gateway` (and `api` for provider labels). Keep live disabled until verified. |
+| `OPENROUTER_API_KEY` | Rotate at OpenRouter, update `.env`, recreate `privacy-gateway` only (the key is not mounted in `api`). Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until the new key and account ZDR guardrail are verified. |
 | `QDRANT_API_KEY` | Update Qdrant and API together (Qdrant reads `QDRANT__SERVICE__API_KEY` from `.env`); recreate both. |
 | `POSTGRES_PASSWORD` | Change in `.env` and in the database (`ALTER USER ... PASSWORD ...`) then recreate API/gateway; role password is set on first init only. |
 | `N8N_ENCRYPTION_KEY` | Do not rotate without a full n8n data migration; losing it loses encrypted data. |
@@ -417,7 +480,10 @@ Rotate by editing `.env`, then recreating the affected containers. Never commit
 
 For the UI, use a strong password; basic-auth env variables in `.env` are legacy
 and not required for owner login. Set `PVC_FO_COOKIE_SECURE=true` only when a
-TLS-terminating reverse proxy is in front of the API.
+TLS-terminating reverse proxy is in front of the API. `MASKING_SALT` was
+transiently visible in one tool output during the rc.2 cycle (not in evidence);
+rotate it before a public release following the invasive re-mask/re-link/re-index
+plan above.
 
 ## 10. Evidence and release verification
 
@@ -435,8 +501,8 @@ Suites are `lint`, `static`, `unit`, `integration`, `security`, `e2e`,
 
 ```bash
 make evidence                          # all suites, skips allowed; RELEASE defaults to package version
-make evidence RELEASE=1.0.0rc1 SUITE=unit
-make verify-release RELEASE=1.0.0rc1   # strict release gate
+make evidence RELEASE=v1.0.0-rc.2 SUITE=unit
+make verify-release RELEASE=v1.0.0-rc.2   # strict release gate
 ```
 
 `lint` runs `ruff check .` plus `compileall`; `static` runs
@@ -444,9 +510,12 @@ make verify-release RELEASE=1.0.0rc1   # strict release gate
 validation, egress allowlist alignment); `unit`/`integration`/`security` run
 pytest suites (JUnit XML is captured); `e2e` drives the Playwright project in
 `tests/e2e` against `E2E_BASE_URL`; `benchmark` runs `scripts/run_benchmark.py`
-(deterministic A–F report).
-Integration/e2e suites expect the appropriate stack or services to be running;
-offline suites may skip. Verify artifact integrity with:
+(deterministic mock/replay A–F report). The rc.2 **live** benchmark and
+security/egress evidence are separate artifacts under
+`evidence/v1.0.0-rc.2/{live-smoke,benchmark-live,metrics,retrieval,egress,security}/`
+and are not produced by the `benchmark` suite. Integration/e2e suites expect the
+appropriate stack or services to be running; offline suites may skip. Verify
+artifact integrity with:
 
 ```bash
 cd evidence/<release>
@@ -478,8 +547,14 @@ CI-only placeholder key.
 * **API readiness reports gateway/masking false**: verify `docker compose ps`,
   check `/health/live` on 8001/8002 via the relay, and that service tokens in
   `.env` match across API, masking and gateway.
-* **Hybrid returns mock**: `PVC_FO_LIVE_CLOUD_ENABLED` must be `true`,
-  `DEEPSEEK_API_KEY` must be a real key, and the hybrid override must be in use.
+* **Hybrid returns mock**: `PVC_FO_LIVE_CLOUD_ENABLED` must be `true`, the
+  selected provider key (`OPENROUTER_API_KEY` or `DEEPSEEK_API_KEY`) must be a
+  real key, and the hybrid override must be in use. For OpenRouter, also confirm
+  the model/provider allowlists and that the account guardrail is ZDR-only.
+* **OpenRouter preflight failure**: check `/health/ready`, gateway logs for
+  `PROVIDER_CONFIG_INVALID`/`DESTINATION_NOT_CONFIGURED`, the model allowlist,
+  provider slug `azure`, and the gateway-only key; do not bypass the privacy
+  flags or provider allowlist.
   Egress failures surface as degraded/local fallbacks, never a silent live
   call. Check `docker compose logs egress-proxy` for ALLOW/DENY decisions (no
   payloads or credentials are logged).

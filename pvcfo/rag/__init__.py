@@ -62,8 +62,20 @@ from pvcfo.rag.outbox import (
     process_pending_outbox,
     rebuild_index_for_workspace,
 )
+from pvcfo.rag.rerank import (
+    CandidateFeatures,
+    QuerySignals,
+    document_type_prior,
+    infer_document_kind,
+    score_candidate,
+)
 from pvcfo.rag.retrieval import (
+    HYBRID_RERANK_STRATEGY,
     search,
+    search_hybrid,
+    search_hybrid_reranked,
+    search_hybrid_reranked_response,
+    search_hybrid_response,
     search_local,
     search_local_response,
     search_local_with_lexical_boost,
@@ -118,6 +130,17 @@ __all__ = [
     "search_local_response",
     "search_with_lexical_boost",
     "search_local_with_lexical_boost",
+    "search_hybrid",
+    "search_hybrid_response",
+    "search_hybrid_reranked",
+    "search_hybrid_reranked_response",
+    "HYBRID_RERANK_STRATEGY",
+    # reranking
+    "CandidateFeatures",
+    "QuerySignals",
+    "document_type_prior",
+    "infer_document_kind",
+    "score_candidate",
     # classification
     "Classification",
     "OllamaClient",

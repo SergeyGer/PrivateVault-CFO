@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "checked_at": "2026-12-23T08:45:31.815336+00:00",
+      "detail": "market-data refresh --provider ecb rc=0; stderr=-",
+      "id": "market.refresh_command",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:45:31.815336+00:00",
+      "detail": "{\"digest\": \"cff3717c7b4cee3acbd2fbe54c5774aeaf5eedf0c22068acc28710dc6e4254fb\", \"effective_date\": \"2026-12-22\", \"live\": true, \"provider\": \"ecb\", \"rows_written\": 3}",
+      "id": "market.refresh_result",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:45:31.815336+00:00",
+      "detail": "{\"ecb_rate_count\": 3, \"sample_rates\": [{\"as_of_date\": \"2026-12-22\", \"quote\": \"CHF\", \"rate\": \"0.92470000\", \"source\": \"ecb\"}, {\"as_of_date\": \"2026-12-22\", \"quote\": \"GBP\", \"rate\": \"0.83609000\", \"source\": \"ecb\"}, {\"as_of_date\": \"2026-12-22\", \"quote\": \"USD\", \"rate\": \"1.06900000\", \"source\": \"ecb\"}]}",
+      "id": "market.xml_parsed_normalized",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:45:31.815336+00:00",
+      "detail": "market_snapshots providers=['ecb']",
+      "id": "market.snapshot_persisted",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:45:31.815336+00:00",
+      "detail": "proxy logged an ALLOW decision for www.ecb.europa.eu",
+      "id": "market.proxy_allow_logged",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 65.095,
+  "finished_at": "2026-12-23T08:45:31.815336+00:00",
+  "note": "Sidecar used the updated checkout bind-mounted over pvcfo-api:local and PVC_FO_MARKET_PROXY_URL=http://egress-proxy:3128 on an isolated network.",
+  "started_at": "2026-12-23T08:44:26.720261+00:00",
+  "status": "passed",
+  "suite": "market-ecb-lab",
+  "summary": {
+    "fail": 0,
+    "pass": 5,
+    "total": 5
+  }
+}

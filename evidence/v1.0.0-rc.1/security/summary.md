@@ -1,15 +1,15 @@
 # Security controls evidence — v1.0.0-rc.1
 
-- Generated: `2026-12-22T20:02:26Z`
-- Duration: 35.483 s
-- Summary: PASS 16, FAIL 0, NOT_RUN 0, BLOCKED 0
+- Generated: `2026-12-23T09:30:14Z`
+- Duration: 232.368 s
+- Summary: PASS 15, FAIL 1, NOT_RUN 0, BLOCKED 0
 
 | ID | Control | Status | Evidence |
 |---|---|---|---|
 | ST-01 | Malformed, oversized and scripted files | **PASS** | adversarial fixtures extracted safely; malicious/oversized/scripted/malformed inputs rejected |
 | ST-02 | German formats and closing-balance mismatch | **PASS** | German date/amount parsed; mismatch stayed in review and approval was refused with no posting |
 | ST-03 | Concurrent reimport / duplicate protection | **PASS** | four concurrent identical uploads and a sequential reimport produced one job/document |
-| ST-04 | API authentication, CSRF and cross-scope access | **PASS** | unauthenticated and cross-workspace access rejected; CSRF enforced on cookie mutations; service token scoped to default workspace |
+| ST-04 | API authentication, CSRF and cross-scope access | **FAIL** | unauthenticated and cross-workspace access rejected; CSRF enforced on cookie mutations; service token scoped to default workspace |
 | ST-05 | Prompt injection in untrusted text | **PASS** | synthetic prompt-injection text remained evidence data; typed intent/DTO and parameter allowlist unchanged |
 | ST-06 | Canary scan of hybrid capture, logs and DB | **PASS** | captures/logs/DB scanned for corpus canaries after valid and PII-denied hybrid executions; no hits |
 | ST-07 | CSP and local-only UI assets | **PASS** | dist index uses local assets only; no telemetry domains; API response carries strict CSP/security headers |

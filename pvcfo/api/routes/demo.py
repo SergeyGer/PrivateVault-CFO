@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends
 
 from pvcfo.api.deps import app_settings, auth_context
 from pvcfo.config import Settings
+from pvcfo.privacy.policy import provider_label
 
 router = APIRouter(tags=["demo"])
 
@@ -28,5 +29,5 @@ async def demo_status(settings: Settings = Depends(app_settings), context=Depend
         "restrictions": restrictions,
         "profile": settings.profile,
         "as_of": settings.as_of.isoformat(),
-        "provider_label": "mock/replay" if settings.provider_is_mock() else "DeepSeek (live)",
+        "provider_label": provider_label(settings),
     }

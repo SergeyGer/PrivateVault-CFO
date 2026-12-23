@@ -1,0 +1,25 @@
+{
+  "command": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "/root/projects/PrivateVault-CFO/tests/unit",
+      "-q"
+    ]
+  ],
+  "description": "pytest tests/unit",
+  "duration_seconds": 1064.026,
+  "exit_code": 0,
+  "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "skip_reason": null,
+  "status": "passed",
+  "suite": "unit",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1,
+    "tests": 501
+  }
+}

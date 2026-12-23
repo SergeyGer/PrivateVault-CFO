@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from pvcfo.benchmark.security_lab import run_controls
+from pvcfo.benchmark.security_lab import RELEASE, run_controls
 
 pytestmark = pytest.mark.security
 
@@ -43,7 +43,7 @@ def test_security_controls_matrix_executes(settings, tmp_path):
         assert by_id[control_id]["status"] == "PASS", (control_id, by_id[control_id])
     # ST-09 must never be faked: either PASS with live evidence or NOT_RUN.
     assert by_id["ST-09"]["status"] in {"PASS", "NOT_RUN", "FAIL", "BLOCKED"}
-    json_path = evidence_dir / "v1.0.0-rc.1" / "security" / "controls.json"
+    json_path = evidence_dir / RELEASE / "security" / "controls.json"
     assert json_path.is_file()
     stored = json.loads(json_path.read_text(encoding="utf-8"))
     assert stored["summary"] == summary

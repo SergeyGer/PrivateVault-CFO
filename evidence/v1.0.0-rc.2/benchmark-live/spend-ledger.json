@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-23T10:13:34Z",
+  "release": "v1.0.0-rc.2",
+  "label": "live",
+  "total_cap_usd": 5.0,
+  "total_spent_usd": 1.400528,
+  "runs_included": [
+    {
+      "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T084356Z",
+      "spent_usd": 0.0
+    },
+    {
+      "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T085500Z",
+      "spent_usd": 0.0001076
+    },
+    {
+      "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T085808Z",
+      "spent_usd": 1.4004204
+    }
+  ],
+  "note": "Sum of per-response OpenRouter usage.cost ledgers across all live-* runs."
+}

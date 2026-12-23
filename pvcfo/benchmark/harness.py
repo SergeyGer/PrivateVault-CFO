@@ -18,7 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import sessionmaker
 
 from pvcfo import APP_NAME, __version__
@@ -36,7 +36,12 @@ from pvcfo.benchmark.arms import (
     score_task,
     task_context,
 )
-from pvcfo.benchmark.corpus import CorpusData, corpus_manifest_digest, load_corpus
+from pvcfo.benchmark.corpus import (
+    CorpusData,
+    corpus_manifest_digest,
+    load_corpus,
+    seed_profile_documents,
+)
 from pvcfo.benchmark.forecast import evaluate_forecast
 from pvcfo.benchmark.privacy import (
     canary_leak_rate,
@@ -161,7 +166,12 @@ def _profile_settings(base: Settings, tmpdir: Path, profile_id: str, collection:
             "deepseek_api_key": "",
             "mock_provider_mode": "valid",
             "masking_salt": "benchmark-synthetic-salt",
-            "embedding_provider": "hashing",
+            # Preserve the selected local embedding space so retrieval
+            # benchmarks can evaluate real semantic embeddings; the default is
+            # still deterministic hashing.
+            "embedding_provider": base.embedding_provider,
+            "embedding_model": base.embedding_model,
+            "embedding_dim": base.embedding_dim,
             "local_llm_provider": "none",
             "market_provider": "fixture",
             "qdrant_collection": collection,
@@ -173,7 +183,15 @@ def _profile_settings(base: Settings, tmpdir: Path, profile_id: str, collection:
 
 
 def _seed_profile(
-    corpus: CorpusData, base: Settings, tmpdir: Path, profile_id: str, collection: str
+    corpus: CorpusData,
+    base: Settings,
+    tmpdir: Path,
+    profile_id: str,
+    collection: str,
+    *,
+    seed_documents: bool = True,
+    include_scanned: bool = True,
+    include_receipts: bool = True,
 ) -> dict[str, Any]:
     profile_meta = corpus.profile(profile_id)
     settings = _profile_settings(base, tmpdir, profile_id, collection, profile_meta)
@@ -185,6 +203,17 @@ def _seed_profile(
         session.commit()
         started = time.perf_counter()
         seeded = seed_profile_direct(session, settings, workspace, profile_id)
+        documents = None
+        if seed_documents:
+            documents = seed_profile_documents(
+                session,
+                settings,
+                workspace,
+                profile_id,
+                corpus=corpus,
+                include_scanned=include_scanned,
+                include_receipts=include_receipts,
+            )
         session.commit()
         seconds = time.perf_counter() - started
     return {
@@ -193,6 +222,7 @@ def _seed_profile(
         "engine": engine,
         "factory": factory,
         "seeded": seeded,
+        "documents": documents,
         "seed_seconds": round(seconds, 3),
     }
 
@@ -434,6 +464,7 @@ def run_full_benchmark(
     *,
     include_retrieval: bool = True,
     profile_db: str | None = None,
+    seed_documents: bool = True,
 ) -> dict[str, Any]:
     """Run the frozen benchmark end-to-end and freeze the report."""
 
@@ -460,10 +491,22 @@ def run_full_benchmark(
     seeds: dict[str, Any] = {}
     try:
         for profile_id in TEST_PROFILES:
-            info = _seed_profile(corpus, settings, temp_root, profile_id, collection)
+            info = _seed_profile(
+                corpus,
+                settings,
+                temp_root,
+                profile_id,
+                collection,
+                seed_documents=seed_documents,
+            )
             profiles[profile_id] = info
             seeds[profile_id] = {
                 "seeded": info["seeded"],
+                "documents": {
+                    key: value
+                    for key, value in (info.get("documents") or {}).items()
+                    if key != "extraction_failures"
+                },
                 "seed_seconds": info["seed_seconds"],
             }
         # Open one evaluation session per profile and build snapshots.
@@ -494,6 +537,15 @@ def run_full_benchmark(
                         index,
                         recreate_collection=position == 0,
                     )
+                    # Mark faithful-seeded benchmark documents indexed after the
+                    # authoritative rebuild succeeds.  No status is invented for
+                    # rows that were not ingested/seeded.
+                    info["session"].execute(
+                        update(Document)
+                        .where(Document.workspace_id == profile_id)
+                        .values(status="INDEXED")
+                    )
+                    info["session"].commit()
                 retrieval_result = evaluate_retrieval(
                     corpus,
                     profiles={

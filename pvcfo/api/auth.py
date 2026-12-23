@@ -20,6 +20,7 @@ from pvcfo.core.canonical import new_token, sha256_hex, sign_token, verify_token
 from pvcfo.core.crypto import verify_password
 from pvcfo.core.errors import AuthError, CSRFError
 from pvcfo.core.timeutil import utcnow
+from pvcfo.privacy.policy import effective_provider, provider_label
 
 SESSION_COOKIE = "pvcfo_session"
 CSRF_COOKIE = "pvcfo_csrf"
@@ -220,6 +221,15 @@ def authenticate_user(settings: Settings, username: str, password: str) -> bool:
     return verify_password(username, settings.ui_username) and verify_password(password, settings.ui_password)
 
 
+def _provider_is_live(settings: Settings) -> bool:
+    """Whether a real cloud provider destination is selected (key gated by gateway)."""
+    return effective_provider(settings) != "mock"
+
+
+def _provider_label(settings: Settings) -> str:
+    return provider_label(settings)
+
+
 def current_session_dict(
     context: AuthContext | None, settings: Settings, *, csrf_token: str | None = None
 ) -> dict[str, Any]:
@@ -229,9 +239,9 @@ def current_session_dict(
         "mode": settings.mode,
         "effective_mode": settings.effective_mode,
         "hybrid_enabled": settings.hybrid_enabled,
-        "live_cloud_enabled": bool(settings.live_cloud_enabled and settings.cloud_provider == "deepseek" and settings.deepseek_api_key),
+        "live_cloud_enabled": _provider_is_live(settings),
         "cloud_provider": settings.cloud_provider,
-        "provider_label": "mock/replay" if settings.provider_is_mock() else "DeepSeek (live)",
+        "provider_label": _provider_label(settings),
         "demo_mode": settings.demo_mode,
         "as_of": settings.as_of.isoformat(),
         "server_time": utcnow().isoformat() + "Z",

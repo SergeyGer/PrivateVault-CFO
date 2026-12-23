@@ -1,0 +1,258 @@
+{
+  "artifacts": [
+    {
+      "bytes": 4900,
+      "path": "README.md",
+      "sha256": "64c1461a09391bdf4b983ca34489c8068fb291d2217f032186b95b9bd2aef835"
+    },
+    {
+      "bytes": 40767,
+      "path": "active-egress.json",
+      "sha256": "1cb974f3f3598467a63e13255aaac087a545e2f582674c4599c2fe0e0936fd34"
+    },
+    {
+      "bytes": 9358,
+      "path": "active-egress.txt",
+      "sha256": "8926361011813793b01ad6671721ec7ca6dfe86cbe8acf89dde7791fe3c31357"
+    },
+    {
+      "bytes": 17402,
+      "path": "active-verifier.json",
+      "sha256": "c5a4a4d66d394ff8e92b8bd69d1d8494bfa679b87ceed925f5bbc63f95b01242"
+    },
+    {
+      "bytes": 2072,
+      "path": "firewall-isolated.json",
+      "sha256": "cab77adc982ba8656d9394c4650ebdaffe5d868c60966ac2c43f5f286453f36b"
+    },
+    {
+      "bytes": 1850,
+      "path": "market-ecb-lab.json",
+      "sha256": "5ac82000a1cfc7e462ec37c38a40dc49ee9e110dda1ee5800bf31984dcc41e03"
+    },
+    {
+      "bytes": 307,
+      "path": "pytest-egress.txt",
+      "sha256": "55c5fc5ff1fd71e27b508fccbf3063d912ce0f22376e4e058090cc0ab22ff75f"
+    },
+    {
+      "bytes": 2464,
+      "path": "readonly-verifier.json",
+      "sha256": "aad1130f8b2167205e529ae734b1b6addb98abf19c4445bddab75fdca4af34c8"
+    },
+    {
+      "bytes": 6002,
+      "path": "redirect-lab.json",
+      "sha256": "a58cd2146894a5c58bd7067d213cafd50cad46c0dd006c3192aa38d682d31245"
+    }
+  ],
+  "commands": [
+    ".venv/bin/python infra/scripts/verify_egress_matrix.py --json",
+    ".venv/bin/python infra/scripts/verify_egress_matrix.py --active --json",
+    ".venv/bin/python scripts/active_egress_tests.py --json --evidence-dir evidence/v1.0.0-rc.2/egress",
+    ".venv/bin/python infra/scripts/run_market_ecb_lab.py --json",
+    ".venv/bin/python infra/scripts/run_isolated_egress_lab.py --json",
+    ".venv/bin/python infra/firewall/test_isolated.py --json",
+    ".venv/bin/python -m pytest tests/integration/test_egress_proxy.py tests/integration/test_active_egress.py -ra"
+  ],
+  "finished_at": "2026-12-23T08:57:18.218905+00:00",
+  "generated_at": "2026-12-23T08:58:42.707756+00:00",
+  "host_firewall": {
+    "applied": false,
+    "evidence": "firewall-isolated.json shows host table absent and host ip_forward unchanged",
+    "status": "not applied on shared host; isolated netns test only"
+  },
+  "release": "v1.0.0-rc.2",
+  "safety": {
+    "headers_or_bodies_recorded": false,
+    "inference_calls": 0,
+    "openrouter_check": "GET /api/v1/models only",
+    "secrets_in_evidence": false
+  },
+  "stack": {
+    "config_sha256": {
+      "docker-compose.hybrid.yml": "ab49f3ae93e87ea7aa75d01917610dd0c8c2184480025a43b3f2cd260afa1a7f",
+      "docker-compose.yml": "93a46fb46f5c6833a8b95b65c0fe857b9ad976a3239221cc4c330b52f08747ad",
+      "infra/egress-proxy/probe.py": "23a53970037e2e0f51023065ef413fa36b0d99eb7dab687e3be62980860c3607",
+      "infra/egress-proxy/proxy.py": "7fe559640c816359c6edb7d37b5b52db9a3f2ecbcb443000e0c8db45e1c5e711",
+      "pvcfo/config.py": "858d1d5de2f21a5811664e81f51b999bcd00c4e76911399142ed38a765d7d8f1",
+      "pvcfo/market/service.py": "39dfe8e7986e1a085c5ca8a079b3d4b0f62c137718e579a81d747cbc016a2392",
+      "scripts/active_egress_tests.py": "ce9c5a21773b6cdf71b6ad79136797daffe03e5fefcaa1259b4c669dac61d19d"
+    },
+    "containers": {
+      "api": {
+        "image": "pvcfo-api:local",
+        "image_id": "sha256:b602f39919807d23569d657f0c142b1492813cd9ae84f535e5697f4deaa2e68a",
+        "name": "pvcfo-api",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.9"
+        }
+      },
+      "egress-proxy": {
+        "image": "pvcfo-egress-proxy:local",
+        "image_id": "sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf",
+        "name": "pvcfo-egress-proxy",
+        "network_mode": "privatevault-cfo_egress-net",
+        "networks": {
+          "privatevault-cfo_egress-net": "172.20.0.2",
+          "privatevault-cfo_pvcfo-net": "172.18.0.6"
+        },
+        "source_allowlist": [
+          "pvcfo-privacy-gateway",
+          "pvcfo-api",
+          "pvcfo-market-data"
+        ]
+      },
+      "masking-api": {
+        "image": "pvcfo-masking-api:local",
+        "image_id": "sha256:d4c7e68735425e4a2460a346d20aa2033cb8adc8966ba44c98828d949c600f8e",
+        "name": "pvcfo-masking-api",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.2"
+        }
+      },
+      "n8n": {
+        "image": "n8nio/n8n:3.7.4",
+        "image_id": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
+        "name": "pvcfo-n8n",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.7"
+        }
+      },
+      "postgres": {
+        "image": "postgres:16-alpine",
+        "image_id": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+        "name": "pvcfo-postgres",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.4"
+        }
+      },
+      "privacy-gateway": {
+        "image": "pvcfo-privacy-gateway:local",
+        "image_id": "sha256:a9bf0c16d62a6d7bfac68c3ed9e92c7a8c8566e9c097b36d14cdf2ac107ab0f1",
+        "name": "pvcfo-privacy-gateway",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.8"
+        }
+      },
+      "qdrant": {
+        "image": "qdrant/qdrant:v1.21.0",
+        "image_id": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+        "name": "pvcfo-qdrant",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.3"
+        }
+      }
+    },
+    "git_sha": "270e7a7834034beb2b19f6315103cb95eb058463",
+    "prefix": "pvcfo",
+    "probe_method": "temporary container sharing each service network namespace; docker run --network container:<service> --user 10001 --cap-drop ALL",
+    "project": "privatevault-cfo",
+    "proxy_env_allowlist": {
+      "PVC_FO_EGRESS_ALLOWLIST": "api.deepseek.com,openrouter.ai",
+      "PVC_FO_EGRESS_ALLOWLIST_EXTRA": "www.ecb.europa.eu",
+      "PVC_FO_EGRESS_SOURCE_ALLOWLIST": "pvcfo-privacy-gateway,pvcfo-api,pvcfo-market-data"
+    },
+    "proxy_image_id": "sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf"
+  },
+  "started_at": "2026-12-23T08:36:24.543302+00:00",
+  "status": "passed",
+  "suite": "egress",
+  "suites": [
+    {
+      "command": ".venv/bin/python infra/scripts/verify_egress_matrix.py --json",
+      "file": "readonly-verifier.json",
+      "recorded_at": "2026-12-23T08:36:24.543302+00:00",
+      "status": "passed",
+      "suite": "egress-readonly",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 17,
+        "SKIP": 0
+      }
+    },
+    {
+      "command": ".venv/bin/python infra/scripts/verify_egress_matrix.py --active --json",
+      "file": "active-verifier.json",
+      "recorded_at": "2026-12-23T08:40:01.078358+00:00",
+      "status": "passed",
+      "suite": "egress-active-verifier",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 107,
+        "SKIP": 0
+      }
+    },
+    {
+      "command": ".venv/bin/python scripts/active_egress_tests.py --json --evidence-dir evidence/v1.0.0-rc.2/egress",
+      "file": "active-egress.json",
+      "finished_at": "2026-12-23T08:57:18.218905+00:00",
+      "started_at": "2026-12-23T08:55:12.343750+00:00",
+      "status": "passed",
+      "suite": "egress-active-runner",
+      "summary": {
+        "fail": 0,
+        "pass": 90,
+        "skip": 0,
+        "total": 90
+      }
+    },
+    {
+      "command": ".venv/bin/python infra/scripts/run_market_ecb_lab.py --json",
+      "file": "market-ecb-lab.json",
+      "finished_at": "2026-12-23T08:45:31.815336+00:00",
+      "started_at": "2026-12-23T08:44:26.720261+00:00",
+      "status": "passed",
+      "suite": "market-ecb-lab",
+      "summary": {
+        "fail": 0,
+        "pass": 5,
+        "total": 5
+      }
+    },
+    {
+      "command": ".venv/bin/python infra/scripts/run_isolated_egress_lab.py --json",
+      "file": "redirect-lab.json",
+      "finished_at": "2026-12-23T08:47:28.277394+00:00",
+      "started_at": "2026-12-23T08:45:52.846722+00:00",
+      "status": "passed",
+      "suite": "egress-isolated-redirect-lab",
+      "summary": {
+        "fail": 0,
+        "pass": 16,
+        "skip": 0,
+        "total": 16
+      }
+    },
+    {
+      "command": ".venv/bin/python infra/firewall/test_isolated.py --json",
+      "file": "firewall-isolated.json",
+      "finished_at": "2026-12-23T08:47:39.123243+00:00",
+      "started_at": "2026-12-23T08:47:34.819211+00:00",
+      "status": "passed",
+      "suite": "firewall-isolated-netns",
+      "summary": {
+        "fail": 0,
+        "pass": 8,
+        "total": 8
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/integration/test_egress_proxy.py tests/integration/test_active_egress.py -ra",
+      "file": "pytest-egress.txt",
+      "recorded_at": "2026-12-23T08:48:39.674083+00:00",
+      "status": "passed",
+      "suite": "egress-pytest",
+      "summary": {
+        "passed": 19,
+        "skipped": 1
+      }
+    }
+  ]
+}

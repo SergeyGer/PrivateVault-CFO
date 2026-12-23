@@ -59,12 +59,14 @@ missing tests are visible.
 * **Owners**: the project maintainer/local operator owns remediation and
   acceptance. No acceptance sign-off has been recorded in the repository.
 * **Evidence policy**: the ST-01–ST-16 control laboratory records 16 PASS
-  (`evidence/v1.0.0-rc.1/security/`); a pytest wrapper exists at
+  (`evidence/v1.0.0-rc.2/security/`); a pytest wrapper exists at
   `tests/security/test_security_controls.py`. Most controls use temporary
-  SQLite, TestClient and fake clocks; ST-09 runs the read-only Docker/proxy
-  verifier against the live stack. Active direct-egress probes, host firewall
-  rules and a live provider were not exercised. A read-only topology/allowlist
-  check is not proof that every possible egress path is blocked.
+  SQLite, TestClient and fake clocks; ST-09 runs the **active** egress matrix
+  (107/107). Host firewall rules are not applied, and additional host/DNS
+  channels remain residual. Live OpenRouter smoke and benchmark evidence now
+  exist separately from the control lab; DeepSeek direct and the real local-LLM
+  arm E were not completed. An active allowlist probe is not proof that every
+  possible egress path is blocked.
 * A high residual rating must be remediated before `v1.0`; lower residual risk
   requires explicit owner sign-off, which is still pending.
 
@@ -185,11 +187,11 @@ the assumption that qualifies it, mitigations and verification mapping.
   document flow.
 * Verification: CSP/security headers in `pvcfo/api/middleware.py`; UI source
   review; ST-07 PASS in the in-process lab (local assets, no telemetry domains,
-  CSP headers). Playwright specs now exist, but E2E acceptance is NOT RUN
-  (latest attempt failed). No screenshot is evidence of network behaviour.
+  CSP headers). rc.1 Playwright E2E passed 10/10 locally; public-demo browser
+  acceptance remains pending. No screenshot is evidence of network behaviour.
 * Residual: a user-run dev mock or browser extension can bypass application
-  controls; CSP allows inline styles but not inline scripts; browser network
-  inspection/E2E is not passing.
+  controls; CSP allows inline styles but not inline scripts; public-demo
+  browser-network inspection and rc.2 E2E are pending.
 
 ### T08 — Secret theft or dependency risk (Spoofing / information disclosure)
 

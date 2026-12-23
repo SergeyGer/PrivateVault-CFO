@@ -433,6 +433,50 @@ class RagIndex:
         records = self._scroll(workspace_id, kind=kind, entity_id=entity_id, with_payload=False)
         return [str(record.id) for record in records]
 
+    def _metadata_filter(
+        self,
+        workspace_id: str,
+        *,
+        kind: str | None = None,
+        metadata: dict[str, Any] | None = None,
+        point_ids: Sequence[str] | None = None,
+    ) -> qmodels.Filter:
+        """Build a workspace-scoped Qdrant filter with optional metadata.
+
+        ``metadata`` supports exact matching on the payload's keyword fields
+        (``category``, ``date``, ``document_id``, ``external_tx_id``,
+        ``source``, ``currency``, ``entity_id``).  Month/merchant filters are
+        applied on the retrieved payloads because the index stores full ISO
+        dates and merchant text, not separate fields.
+        """
+
+        must: list[Any] = [
+            qmodels.FieldCondition(key="workspace_id", match=qmodels.MatchValue(value=workspace_id))
+        ]
+        if kind is not None:
+            must.append(qmodels.FieldCondition(key="kind", match=qmodels.MatchValue(value=kind)))
+        allowed = {
+            "category",
+            "date",
+            "document_id",
+            "external_tx_id",
+            "source",
+            "currency",
+            "entity_id",
+        }
+        for key, value in (metadata or {}).items():
+            if key not in allowed or value in (None, ""):
+                continue
+            must.append(
+                qmodels.FieldCondition(key=key, match=qmodels.MatchValue(value=value))
+            )
+        if point_ids is not None:
+            ids = [str(item) for item in point_ids]
+            if not ids:
+                return qmodels.Filter(must=[qmodels.HasIdCondition(has_id=["__none__"])])
+            must.append(qmodels.HasIdCondition(has_id=ids))
+        return qmodels.Filter(must=must)
+
     def search_points(
         self,
         query_vector: Sequence[float] | np.ndarray,
@@ -441,18 +485,24 @@ class RagIndex:
         top_k: int = 10,
         kind: str | None = None,
         offset: int | None = None,
+        metadata: dict[str, Any] | None = None,
+        point_ids: Sequence[str] | None = None,
     ) -> list[Any]:
         """Low-level Qdrant similarity query scoped to one workspace.
 
         Returns raw scored points (payload included).  A missing collection
         yields an empty list; Qdrant failures raise ``RagUnavailableError``.
+        Optional ``metadata`` filters exact payload fields and ``point_ids``
+        restricts the similarity search to a known candidate set.
         """
 
         if kind is not None and kind not in KINDS:
             raise RagValidationError(f"Unknown RAG kind: {kind!r}")
         if not self.collection_exists():
             return []
-        query_filter = self._workspace_filter(workspace_id, kind=kind)
+        query_filter = self._metadata_filter(
+            workspace_id, kind=kind, metadata=metadata, point_ids=point_ids
+        )
         kwargs: dict[str, Any] = {
             "query": [float(value) for value in np.asarray(query_vector, dtype=np.float32).tolist()],
             "query_filter": query_filter,
@@ -470,9 +520,14 @@ class RagIndex:
         if not texts:
             return np.zeros((0, int(self.embedder.dim)), dtype=np.float32)
         try:
+            batch_size = max(1, int(getattr(self.settings, "rag_embedding_batch_size", 16) or 16))
+        except (TypeError, ValueError):  # pragma: no cover - defensive config guard
+            batch_size = 16
+        try:
             batch = getattr(self.embedder, "embed_batch", None)
             if callable(batch):
-                vectors = batch(list(texts))
+                rows = [batch(list(chunk)) for chunk in _chunks(list(texts), batch_size)]
+                vectors = np.vstack([np.asarray(row, dtype=np.float32) for row in rows])
             else:  # pragma: no cover - third-party/custom embedder without batch API
                 vectors = np.vstack([self.embedder.embed(text) for text in texts])
         except RagError:

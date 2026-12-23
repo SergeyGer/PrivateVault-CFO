@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-23T10:03:26.010404+00:00",
+  "host": "vmd217536",
+  "cpu_model": "AMD EPYC Processor (with IBPB)",
+  "cpu_count": 12,
+  "memory_total_bytes": 50514505728,
+  "ollama_version": "ollama version is 0.40.25",
+  "primary_ollama_url": "http://127.0.0.1:11434",
+  "models": [
+    {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "size_bytes": 4683076291,
+      "parameter_size": "7.62B",
+      "quantization": "Q4_K_M",
+      "family": "qwen2",
+      "embedding_length": 3584,
+      "context_length": 32768
+    },
+    {
+      "name": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+      "size_bytes": 4683076291,
+      "parameter_size": "7.62B",
+      "quantization": "Q4_K_M",
+      "family": "qwen2",
+      "embedding_length": 3584,
+      "context_length": 32768
+    },
+    {
+      "name": "bge-m3:latest",
+      "size_bytes": 1157672605,
+      "parameter_size": "566.70M",
+      "quantization": "F16",
+      "family": "bert",
+      "embedding_length": 1024,
+      "context_length": 8192
+    }
+  ],
+  "measurements": [
+    {
+      "id": "bge_m3_single_main_shared_service",
+      "server": "http://127.0.0.1:11434",
+      "endpoint": "/api/embed",
+      "model": "bge-m3",
+      "inputs": 1,
+      "seconds": 111.2,
+      "dimension": 1024,
+      "options": {},
+      "note": "Measured while the shared Ollama service was also serving other jobs; includes any model load time."
+    },
+    {
+      "id": "bge_m3_batch_default_threads",
+      "server": "http://127.0.0.1:11437",
+      "endpoint": "/api/embed",
+      "model": "bge-m3",
+      "inputs": 3,
+      "seconds": 292.846,
+      "load_seconds": 65.71,
+      "dimension": 1024,
+      "options": {
+        "num_ctx": 512,
+        "num_batch": 32
+      },
+      "note": "Dedicated local Ollama instance with the default 12-thread runner; about 76 seconds per short text after load."
+    },
+    {
+      "id": "bge_m3_batch_cpu_tuned",
+      "server": "http://127.0.0.1:11443",
+      "endpoint": "/api/embed",
+      "model": "bge-m3",
+      "inputs": 2,
+      "seconds": 2.19,
+      "single_input_seconds": 1.97,
+      "dimension": 1024,
+      "options": {
+        "num_thread": 2,
+        "num_ctx": 1024,
+        "num_batch": 256
+      },
+      "note": "Same installed bge-m3 model and Ollama binary; passing num_thread=2 avoids the 12-thread CPU pathology. The full retrieval evaluation uses num_batch=384 because the longest seeded document chunk tokenizes to 331 tokens."
+    },
+    {
+      "id": "qwen_chat_default_threads",
+      "server": "http://127.0.0.1:11437",
+      "endpoint": "/api/generate",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "request": "Reply with exactly one word: READY",
+      "response": "Ready",
+      "seconds_total": 309.178,
+      "load_seconds": 213.571,
+      "eval_count": 2,
+      "eval_seconds": 50.761,
+      "tokens_per_second": 0.04,
+      "options": {
+        "temperature": 0,
+        "num_predict": 8,
+        "num_ctx": 512,
+        "num_batch": 32
+      },
+      "note": "Default 12-thread runner. Latency includes the shared-service load/contention observed during provisioning."
+    },
+    {
+      "id": "qwen_chat_cpu_tuned",
+      "server": "http://127.0.0.1:11444",
+      "endpoint": "/api/generate",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "request": "Reply with exactly one word: READY",
+      "response": "Ready",
+      "seconds_total": 131.912,
+      "load_seconds": 112.173,
+      "prompt_eval_count": 15,
+      "eval_count": 2,
+      "eval_seconds": 2.548,
+      "tokens_per_second": 0.785,
+      "options": {
+        "temperature": 0,
+        "num_predict": 8,
+        "num_ctx": 512,
+        "num_batch": 256,
+        "num_thread": 2
+      },
+      "note": "CPU-tuned local chat smoke. A second short request (num_predict=2) returned OK with eval_time 2.016s and observed runner peak RSS 4,681,504 KiB."
+    }
+  ],
+  "memory_observations": {
+    "bge_runner_rss_kb": 1287280,
+    "qwen_runner_peak_rss_kb": 4681504,
+    "api_ps_bge_size_bytes": 1167966861,
+    "api_ps_qwen_size_bytes": 4783907798,
+    "size_vram_bytes": 0,
+    "free_available_bytes_at_snapshot": 35979874304,
+    "note": "Observed with /api/ps, ps -o rss and free -b. No GPU; all inference is CPU. The best observed local latency was with num_thread=2."
+  },
+  "model_provisioning": {
+    "bge-m3": {
+      "quantization": "F16",
+      "embedding_length": 1024,
+      "size_bytes": 1157672605
+    },
+    "qwen2.5:7b-instruct-q4_K_M": {
+      "quantization": "Q4_K_M",
+      "size_bytes": 4683076291
+    },
+    "qwen_hf_mirror": {
+      "name": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+      "quantization": "Q4_K_M",
+      "size_bytes": 4683076291
+    },
+    "notes": "The official qwen2.5 tag is now installed. The earlier failed pull attempts were retried and the Hugging Face mirror was also provisioned. bge-m3 is installed from the Ollama library."
+  },
+  "conclusion": "Both local chat and bge-m3 embeddings run against local Ollama. On this VPS the default 12-thread CPU runner for bge-m3 is pathologically slow; passing num_thread=2 via Ollama request options makes local bge-m3 practical. Chat and embeddings do not require any cloud key or external network."
+}

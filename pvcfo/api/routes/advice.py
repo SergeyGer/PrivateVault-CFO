@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from pvcfo.advisor.intents import intent_public_list
+from pvcfo.advisor.routing import INTENT_ROUTES, route_question, routing_policy
 from pvcfo.advisor.service import (
     get_advice_run,
     list_advice_runs,
@@ -20,7 +21,7 @@ from pvcfo.api.deps import app_settings, auth_context, auth_with_csrf, get_sessi
 from pvcfo.api.helpers import actor_of, workspace_for
 from pvcfo.api.idempotency import replay, request_fingerprint, store
 from pvcfo.config import Settings
-from pvcfo.core.errors import DemoRestrictedError
+from pvcfo.core.errors import DemoRestrictedError, ValidationError
 from pvcfo.privacy import spec
 from pvcfo.privacy.policy import effective_provider, load_policies, provider_label
 
@@ -36,6 +37,14 @@ class AdviceRequest(BaseModel):
     grant_consent: bool = True
     consent_token: str | None = None
     preview_id: str | None = None
+
+
+class AdvisorRouteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=1, max_length=2000)
+    intent: str | None = None
+    mode: str | None = None
+    consent_allowed: bool = False
 
 
 @router.get("/v1/advice/intents")
@@ -85,8 +94,11 @@ async def advice_intents(
             "description": "Opt-in bounded extra bands under a separate reviewed policy and preview.",
         },
     ]
+    intents = intent_public_list()
+    for item in intents:
+        item["route"] = INTENT_ROUTES.get(str(item.get("id")))
     return {
-        "intents": intent_public_list(),
+        "intents": intents,
         "modes": modes,
         "policy": policy_map,
         "provider": {
@@ -101,6 +113,50 @@ async def advice_intents(
         "hybrid_enabled": settings.hybrid_enabled,
         "demo_mode": settings.demo_mode,
     }
+
+
+@router.get("/v1/advisor/routing")
+async def advisor_routing(
+    settings: Settings = Depends(app_settings),
+    context=Depends(auth_context),
+) -> dict:
+    policy = routing_policy()
+    policy.update(
+        {
+            "mode_effective": settings.effective_mode,
+            "hybrid_enabled": settings.hybrid_enabled,
+            "demo_mode": settings.demo_mode,
+        }
+    )
+    return policy
+
+
+@router.post("/v1/advisor/route")
+async def advisor_route(
+    payload: AdvisorRouteRequest,
+    settings: Settings = Depends(app_settings),
+    context=Depends(auth_with_csrf),
+) -> dict:
+    mode = payload.mode or (
+        "local_only" if settings.effective_mode == "local_only" else settings.effective_mode
+    )
+    if mode not in ("local_only", "strict_hybrid", "controlled_hybrid"):
+        raise ValidationError("Unsupported advice mode", details={"mode": mode})
+    if settings.demo_mode and mode != "local_only":
+        raise DemoRestrictedError("Hybrid advisory modes are disabled in the synthetic public demo")
+    try:
+        result = route_question(
+            payload.question,
+            intent=payload.intent,
+            mode=mode,
+            hybrid_enabled=settings.hybrid_enabled,
+            consent_allowed=payload.consent_allowed,
+            local_only_required=False,
+        )
+    except ValueError as exc:
+        raise ValidationError(str(exc)) from exc
+    result.update({"mode": mode, "hybrid_enabled": settings.hybrid_enabled})
+    return result
 
 
 @router.post("/v1/advice/preview")

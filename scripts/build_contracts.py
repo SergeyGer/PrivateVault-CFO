@@ -40,6 +40,20 @@ DESTINATIONS = [
         "scheme": "https",
         "models": ["deepseek-chat", "deepseek-reasoner"],
     },
+    {
+        "id": "openrouter",
+        "provider": "openrouter",
+        "label": "OpenRouter (live)",
+        "host": "openrouter.ai",
+        "path": "/chat/completions",
+        "scheme": "https",
+        "models": [
+            "openai/gpt-4.1-mini",
+            "openai/gpt-4.1",
+            "openai/gpt-4o-mini",
+            "openai/gpt-4o",
+        ],
+    },
 ]
 
 FORBIDDEN_CLASSES = [

@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from pvcfo.advisor.intents import INTENT_BY_ID, validate_advice_params
 from pvcfo.advisor.local import build_local_answer
+from pvcfo.advisor.routing import build_routing
 from pvcfo.advisor.validator import validate_proposal
 from pvcfo.audit.service import append_audit_event
 from pvcfo.config import Settings
@@ -343,18 +344,42 @@ def preview_advice(
         "warnings": list(snapshot.warnings),
     }
     if mode == "local_only":
+        routing = build_routing(
+            intent,
+            question,
+            mode=mode,
+            hybrid_enabled=settings.hybrid_enabled,
+            consent_allowed=False,
+            local_only_required=False,
+        )
+        base["routing"] = routing
         append_audit_event(
             session,
             workspace.id,
             "advice.preview",
             actor=actor,
-            payload={"intent": intent, "mode": mode, "snapshot_digest": snapshot.digest, "local_only": True},
+            payload={
+                "intent": intent,
+                "mode": mode,
+                "snapshot_digest": snapshot.digest,
+                "local_only": True,
+                "routing": routing,
+            },
             settings=settings,
         )
         base.update({"policy": None, "destination": None, "purpose": None, "features": None, "feature_digest": None, "consent": None})
         return base
 
     compiled: CompileResult = compile_outbound(snapshot, intent, mode=mode, params=normalised, settings=settings)
+    routing = build_routing(
+        intent,
+        question,
+        mode=mode,
+        hybrid_enabled=settings.hybrid_enabled,
+        consent_allowed=bool(grant_consent) and not compiled.local_only_required,
+        local_only_required=bool(compiled.local_only_required),
+    )
+    base["routing"] = routing
     base.update(
         {
             "policy": {
@@ -385,6 +410,7 @@ def preview_advice(
                 "snapshot_digest": snapshot.digest,
                 "local_only_required": True,
                 "reason_codes": [r["code"] for r in compiled.reasons],
+                "routing": routing,
             },
             settings=settings,
         )
@@ -424,6 +450,7 @@ def preview_advice(
                 "policy_digest": policy.digest,
                 "preview_id": preview_id,
                 "grant_consent": False,
+                "routing": routing,
             },
             settings=settings,
         )
@@ -464,6 +491,7 @@ def preview_advice(
             "policy": _policy_public(policy),
             "purpose": spec.PURPOSE,
             "local_only": False,
+            "routing": routing,
         },
         status="active",
         created_by=actor,
@@ -515,6 +543,7 @@ def preview_advice(
             "feature_digest": compiled.feature_digest,
             "destination_id": destination_id,
             "expires_at": expires_at.isoformat() + "Z",
+            "routing": routing,
         },
         settings=settings,
     )
@@ -532,6 +561,7 @@ def preview_advice(
             "policy_digest": policy.digest,
             "destination_id": destination_id,
             "consent_id": preview_id,
+            "routing": routing,
         },
         settings=settings,
     )
@@ -576,6 +606,14 @@ def _run_to_dict(run: AdviceRun) -> dict[str, Any]:
             "reasons": list(run.gateway_reasons or []),
             "provider": run.provider,
             "model_id": run.model_id,
+            "requested_model": meta.get("requested_model"),
+            "actual_provider": meta.get("actual_provider"),
+            "actual_model": meta.get("actual_model"),
+            "model_config": meta.get("model_config"),
+            "usage": meta.get("usage"),
+            "cost": meta.get("cost"),
+            "prompt_logging": meta.get("prompt_logging"),
+            "safety_retention": meta.get("safety_retention"),
             "capture_digest": meta.get("capture_digest"),
             "capture_expires_at": meta.get("capture_expires_at"),
             "decision_at": meta.get("decision_at"),
@@ -606,6 +644,7 @@ def _run_to_dict(run: AdviceRun) -> dict[str, Any]:
         "intent": run.intent,
         "question": run.question,
         "local_only": run.mode == "local_only",
+        "routing": meta.get("routing"),
         "degraded": bool(run.degraded),
         "fallback_reason": run.fallback_reason,
         "policy": policy_obj,
@@ -755,6 +794,14 @@ def run_advice(
     evidence = analysis["evidence"]
 
     if mode == "local_only":
+        routing = build_routing(
+            intent,
+            question,
+            mode=mode,
+            hybrid_enabled=settings.hybrid_enabled,
+            consent_allowed=False,
+            local_only_required=False,
+        )
         run = _make_run_row(
             session,
             run_id,
@@ -768,6 +815,7 @@ def run_advice(
             evidence=evidence,
             status="completed",
             narrative=answer.get("summary", ""),
+            gateway_meta={"routing": routing},
         )
         append_audit_event(
             session,
@@ -781,6 +829,7 @@ def run_advice(
                 "local_only": True,
                 "snapshot_digest": snapshot.digest,
                 "status": "completed",
+                "routing": routing,
             },
             settings=settings,
         )
@@ -826,6 +875,14 @@ def run_advice(
     if destination is None or destination.get("id") != claims.get("destination_id") or consent.destination_id != claims.get("destination_id"):
         raise ConsentError("Consent destination is no longer allowed", code="CONSENT_SCOPE_MISMATCH")
     destination_id = str(destination.get("id"))
+    routing = build_routing(
+        intent,
+        question,
+        mode=mode,
+        hybrid_enabled=settings.hybrid_enabled,
+        consent_allowed=True,
+        local_only_required=False,
+    )
 
     # Create a pending run row before egress so the local run id is always traceable.
     run = _make_run_row(
@@ -845,6 +902,7 @@ def run_advice(
         feature_digest=compiled.feature_digest,
         consent_id=consent.id,
         narrative=None,
+        gateway_meta={"routing": routing},
     )
     session.flush()
     append_audit_event(
@@ -862,13 +920,18 @@ def run_advice(
             "feature_digest": compiled.feature_digest,
             "destination_id": destination_id,
             "consent_id": consent.id,
+            "routing": routing,
         },
         settings=settings,
     )
 
     gateway = get_gateway_client(settings)
     requested_at = utcnow().isoformat() + "Z"
-    gateway_meta: dict[str, Any] = {"destination_id": destination_id, "requested_at": requested_at}
+    gateway_meta: dict[str, Any] = {
+        "destination_id": destination_id,
+        "requested_at": requested_at,
+        "routing": routing,
+    }
     provider_name = effective_provider(settings)
     model_id: str | None = None
     if provider_name == "mock":
@@ -941,6 +1004,17 @@ def run_advice(
                 "circuit_open": response.get("circuit_open"),
                 "provider": response.get("provider") or provider_name,
                 "response_digest": response.get("response_digest"),
+                # Provider-independent audit: actual model/provider, frozen
+                # model configuration, token usage, cost and privacy flags.
+                "requested_model": response.get("requested_model") or model_id,
+                "actual_provider": response.get("actual_provider"),
+                "actual_model": response.get("actual_model"),
+                "model_config": response.get("model_config"),
+                "usage": response.get("usage"),
+                "cost": response.get("cost"),
+                "prompt_logging": response.get("prompt_logging"),
+                "safety_retention": response.get("safety_retention"),
+                "provider_audit": response.get("provider_audit"),
             }
         )
         incoming = response.get("proposal")
@@ -1027,6 +1101,14 @@ def run_advice(
             "capture_digest": capture_digest,
             "validation_valid": bool(validation.get("valid")) if validation else None,
             "validation_reasons": [r["code"] for r in validation.get("rejection_reasons", [])] if validation else [],
+            "routing": routing,
+            "actual_provider": gateway_meta.get("actual_provider"),
+            "actual_model": gateway_meta.get("actual_model"),
+            "model_config": gateway_meta.get("model_config"),
+            "usage": gateway_meta.get("usage"),
+            "cost": gateway_meta.get("cost"),
+            "prompt_logging": gateway_meta.get("prompt_logging"),
+            "safety_retention": gateway_meta.get("safety_retention"),
         },
         settings=settings,
     )
@@ -1044,6 +1126,7 @@ def run_advice(
             "fallback_reason": fallback_reason,
             "local_only": False,
             "snapshot_digest": snapshot.digest,
+            "routing": routing,
         },
         settings=settings,
     )
@@ -1074,6 +1157,7 @@ def list_advice_runs(session: Session, workspace_id: str, *, limit: int = 20) ->
             "status": r.status,
             "degraded": bool(r.degraded),
             "gateway_decision": r.gateway_decision,
+            "route": ((r.gateway_meta or {}).get("routing") or {}).get("route"),
             "created_at": r.created_at.isoformat() + "Z" if r.created_at else None,
             "audit_url": f"/v1/audit/{r.id}",
         }

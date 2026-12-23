@@ -1,9 +1,9 @@
 # Social preview artwork brief
 
-**Status: NOT PRODUCED. Pending owner approval and repository URL
-verification.** No image is attached to this document and no social-preview
-file is in the repository. Do not publish the repository with invented
-artwork or unverified claims.
+**Status (`v1.0.0-rc.2`): NOT PRODUCED. Pending owner approval and repository
+URL verification.** No image is attached to this document and no social-preview
+file is in the repository. Do not publish the repository with invented artwork
+or unverified claims.
 
 Target: a 1280 × 640 px GitHub-style social preview image for
 `PrivateVault CFO` (export at 2× = 2560 × 1280 for sharpness). Final file

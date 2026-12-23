@@ -195,6 +195,7 @@ services:
       PVC_FO_LOCAL_LLM_TIMEOUT_SECONDS: ${PVC_FO_LOCAL_LLM_TIMEOUT_SECONDS:-20.0}
       PVC_FO_MARKET_SOURCE_URL: ${PVC_FO_MARKET_SOURCE_URL:-https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml}
       PVC_FO_MARKET_STALE_HOURS: ${PVC_FO_MARKET_STALE_HOURS:-72}
+      PVC_FO_MARKET_PROXY_URL: ${PVC_FO_MARKET_PROXY_URL:-}
     volumes:
       - api_data:/app/data
     read_only: true
@@ -266,6 +267,8 @@ services:
       PVC_FO_GATEWAY_SERVICE_TOKEN: ${PVC_FO_GATEWAY_SERVICE_TOKEN:?set PVC_FO_GATEWAY_SERVICE_TOKEN in .env}
       PVC_FO_CONSENT_SECRET: ${PVC_FO_CONSENT_SECRET:?set PVC_FO_CONSENT_SECRET in .env}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      # OpenRouter key is injected ONLY into the privacy gateway.
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       PVC_FO_CAPTURE_DIR: /app/data/captures
       PVC_FO_CAPTURE_TTL_HOURS: ${PVC_FO_CAPTURE_TTL_HOURS:-24}
       PVC_FO_MOCK_PROVIDER_MODE: ${PVC_FO_MOCK_PROVIDER_MODE:-valid}
@@ -351,7 +354,11 @@ services:
       - test
     restart: unless-stopped
     environment:
-      PVC_FO_EGRESS_ALLOWLIST: ${PVC_FO_EGRESS_ALLOWLIST:-api.deepseek.com}
+      PVC_FO_EGRESS_ALLOWLIST: ${PVC_FO_EGRESS_ALLOWLIST:-api.deepseek.com,openrouter.ai}
+      PVC_FO_EGRESS_ALLOWLIST_EXTRA: ${PVC_FO_EGRESS_ALLOWLIST_EXTRA:-www.ecb.europa.eu}
+      # Only the privacy gateway and the API (public market adapter) may use the
+      # proxy.  Values are container names as returned by Docker reverse DNS.
+      PVC_FO_EGRESS_SOURCE_ALLOWLIST: "${PVC_FO_CONTAINER_PREFIX:-pvcfo}-privacy-gateway,${PVC_FO_CONTAINER_PREFIX:-pvcfo}-api,${PVC_FO_CONTAINER_PREFIX:-pvcfo}-market-data"
       PVC_FO_EGRESS_BIND: 0.0.0.0
       PVC_FO_EGRESS_PORT: "3128"
       PVC_FO_EGRESS_LOG_LEVEL: ${PVC_FO_EGRESS_LOG_LEVEL:-INFO}

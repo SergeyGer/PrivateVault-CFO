@@ -66,6 +66,8 @@ never loaded).
 | POST | `/v1/advice/runs` | local or hybrid run (Idempotency-Key) |
 | GET | `/v1/advice/runs` | recent runs |
 | GET | `/v1/advice/runs/{id}` | run detail |
+| GET | `/v1/advisor/routing` | deterministic routing policy, rules and examples |
+| POST | `/v1/advisor/route` | classify a finance question and return its routing decision |
 | GET | `/v1/audit` | audit event search |
 | GET | `/v1/audit/verify` | hash-chain verification |
 | GET | `/v1/audit/{correlation_id}` | trace for run/import id |
@@ -177,7 +179,7 @@ For receipts `receipt` = `{merchant, date, total_minor, currency, reference, mat
 ### Advice
 `GET /v1/advice/intents`:
 ```json
-{"intents":[{"id":"spending_summary","label":"Spending summary","description":"...","params":[{"name":"months","type":"integer","required":false,"default":3}],"modes":["local_only","strict_hybrid","controlled_hybrid"]}],
+{"intents":[{"id":"spending_summary","label":"Spending summary","description":"...","params":[{"name":"months","type":"integer","required":false,"default":3}],"modes":["local_only","strict_hybrid","controlled_hybrid"],"route":"sql"}],
  "modes":[{"id":"local_only","label":"Local Only","enabled":true,"requires_consent":false,"provider":"none"},{"id":"strict_hybrid","label":"Strict Hybrid","enabled":false,"requires_consent":true,"provider":"mock"}],
  "policy":{"strict_hybrid":{"policy_id":"strict_hybrid","policy_version":"1.0.0","policy_digest":"..."},"controlled_hybrid":{...}},
  "provider":{"name":"mock","label":"mock/replay","live":false},
@@ -187,9 +189,9 @@ For receipts `receipt` = `{merchant, date, total_minor, currency, reference, mat
 `{"intent":"goal_feasibility","question":"Can I reach my goal?","params":{},"mode":"strict_hybrid","grant_consent":true}`
 - `params` per intent: `months` (1..12, default 3) for spending/recurring; `horizon_months` (3/6/12/24, default 6) for forecast/goal/portfolio; `goal_id` optional for goal; `scenario_ids` optional array; `question` optional free text (kept local, never sent).
 - Response local-only:
-`{"mode":"local_only","intent":"...","local_only":true,"local_only_required":false,"reasons":[],"snapshot_digest":"...","policy":null,"destination":null,"features":null,"feature_digest":null,"consent":null,"local_answer":{...},"warnings":[]}`
+`{"mode":"local_only","intent":"...","local_only":true,"local_only_required":false,"reasons":[],"routing":{"route":"sql","intent":"...","deterministic":true,"reasons":["intent:...","base_route:sql","mode:local_only_forbids_cloud","route:sql"],"data_sources":["ledger_sql","ledger_snapshot"],"local_rag_required":false,"cloud_allowed":false,"cloud_required":false,"fallback_route":"sql"},"snapshot_digest":"...","policy":null,"destination":null,"features":null,"feature_digest":null,"consent":null,"local_answer":{...},"warnings":[]}`
 - Hybrid success:
-`{"mode":"strict_hybrid","intent":"...","local_only":false,"local_only_required":false,"reasons":[],"snapshot_digest":"...","policy":{"policy_id":"strict_hybrid","policy_version":"1.0.0","policy_digest":"..."},"destination":{"id":"mock","provider":"mock","label":"mock/replay","host":"mock-provider.local"},"purpose":"financial_advisory","features":{...dto...},"feature_digest":"...","feature_bytes":312,"preview_id":"...","consent":{"id":"...","token":"...","expires_at":"...","status":"active"},"disclosure":{"distinct_used":2,"limit":5,"window_hours":24,"would_be_new":true,"reused":false},"local_answer":{...},"warnings":[]}`
+`{"mode":"strict_hybrid","intent":"...","local_only":false,"local_only_required":false,"reasons":[],"routing":{"route":"cloud","intent":"...","deterministic":true,"reasons":["..."],"data_sources":["ledger_snapshot","engine_scenarios","privacy_filtered_typed_features"],"local_rag_required":false,"cloud_allowed":true,"cloud_required":true,"fallback_route":"engine"},"snapshot_digest":"...","policy":{"policy_id":"strict_hybrid","policy_version":"1.0.0","policy_digest":"..."},"destination":{"id":"mock","provider":"mock","label":"mock/replay","host":"mock-provider.local"},"purpose":"financial_advisory","features":{...dto...},"feature_digest":"...","feature_bytes":312,"preview_id":"...","consent":{"id":"...","token":"...","expires_at":"...","status":"active"},"disclosure":{"distinct_used":2,"limit":5,"window_hours":24,"would_be_new":true,"reused":false},"local_answer":{...},"warnings":[]}`
 - Hybrid blocked (local-only required / hybrid disabled): `403 HYBRID_DISABLED` for disabled; for local-only required return `200` with `local_only:true, local_only_required:true, reasons:[{"code":"LIQUIDITY_NON_POSITIVE",...}], local_answer`, no consent. Gateway unavailable → `503 GATEWAY_UNAVAILABLE` (fail closed; local answer may still be in error details? UI can switch to local mode).
 `local_answer` shape (also final run answer):
 ```json
@@ -200,10 +202,22 @@ For receipts `receipt` = `{merchant, date, total_minor, currency, reference, mat
  "evidence":[{"kind":"transaction","id":"...","external_tx_id":"...","label":"...","date":"...","snippet":"..."}],
  "charts":[{"type":"cashflow","title":"...","series":[{"month":"2027-01","value_minor":0}]}]}
 ```
+
+#### Deterministic routing (PV-1106)
+Every preview/run response now includes an additive `routing` object:
+`{"route":"sql|engine|local_rag|cloud","intent":"...","deterministic":true,"reasons":["..."],"data_sources":["ledger_sql","ledger_snapshot"],"local_rag_required":false,"cloud_allowed":false,"cloud_required":false,"fallback_route":"sql"}`.
+- Route meanings: `sql` = reconciled ledger SQL/snapshot queries for balances, spending totals, recurring items and fees; `engine` = deterministic forecast/scenario/goal/FX/portfolio computations; `local_rag` = local masked evidence/explanation retrieval; `cloud` = optional reasoning layer under an explicit hybrid mode. Balance/fee/income questions that match none of the six advisory intents classify as the route-only intent `ledger_query` (route `sql`); `intent` values `evidence_retrieval` and `ledger_query` are route-only and are not accepted by `/v1/advice/preview` or `/v1/advice/runs`.
+- `deterministic` is always `true`. Classification uses only fixed keyword/phrase/regex rules on the question plus the declared intent, mode and consent flags; no LLM, embedding or randomness is involved, and the question text is never sent to cloud.
+- `cloud_allowed` is true only for cloud-eligible reasoning intents (`liquidity_forecast`, `goal_feasibility`, `portfolio_scenario`) when `mode` is `strict_hybrid`/`controlled_hybrid`, hybrid is enabled, consent is granted/allowed and policy does not require local-only. `cloud_required` is true only when `route` is `cloud`. In `local_only` mode both are always `false` and `route` is never `cloud`; if hybrid compilation requires local-only, preview returns the local route and no consent.
+- `fallback_route` is the deterministic local route that produces the answer. Numeric values always come from `sql`/`engine`; a cloud route may add only validated proposals/narrative and never replaces the local numeric answer. The pre-existing privacy-compiled hybrid execution path is unchanged for compatibility; `routing` records the primary deterministic route and whether cloud reasoning is justified for the intent (`cloud_allowed`/`cloud_required`).
+- The decision is persisted in the run's `gateway_meta.routing` (returned as `routing` by `GET /v1/advice/runs/{id}`), and included in `advice.preview`/`advice.run_*` audit payloads. `GET /v1/advice/runs` summaries also expose `route`.
+- `GET /v1/advisor/routing` returns the policy, route descriptions, cloud-eligible intents, guarantees and examples for all six intents plus an evidence query.
+- `POST /v1/advisor/route` body `{"question":"...","intent":null,"mode":"local_only","consent_allowed":false}` returns `{"question":"...","classification":{"intent":"...","route":"...","signals":[...]},"routing":{...},"mode":"local_only","hybrid_enabled":false}`. `intent` and `mode` are optional; mode defaults to the effective deployment mode. A question-only call classifies the intent; an explicit valid intent is authoritative for the routing decision while question signals are still recorded in `reasons`.
+
 `POST /v1/advice/runs` body same as preview minus `grant_consent`, plus `consent_token`, `preview_id`; header `Idempotency-Key` recommended. Response `201` (or `200` on replay):
 ```json
 {"id":"...","status":"completed|completed_degraded|denied|rejected_proposal|completed_local","mode":"strict_hybrid","intent":"...","question":"...",
- "local_only":false,"degraded":false,"fallback_reason":null,
+ "local_only":false,"routing":{"route":"engine","intent":"...","deterministic":true,"reasons":["..."],"data_sources":["..."],"local_rag_required":false,"cloud_allowed":false,"cloud_required":false,"fallback_route":"engine"},"degraded":false,"fallback_reason":null,
  "policy":{...},"snapshot_digest":"...","feature_digest":"...","feature_dto":{...},
  "consent_id":"...",
  "gateway":{"decision_id":"...","state":"RESPONSE_VALIDATED|DENIED|DEGRADED_LOCAL|REJECTED_RESPONSE","reasons":[],"provider":"mock","model_id":"mock-advisor-v1","capture_digest":"...","decision_at":"..."},

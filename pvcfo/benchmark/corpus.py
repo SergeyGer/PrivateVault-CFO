@@ -175,3 +175,242 @@ def test_transaction_keys(corpus: CorpusData, profile_id: str | None = None) -> 
         for item in corpus.transactions
         if (profile_id is None or item.get("profile_id") == profile_id)
     }
+
+
+# ---------------------------------------------------------------------------
+# Faithful document / document-chunk seeding for benchmark workspaces
+# ---------------------------------------------------------------------------
+#
+# The benchmark's transaction ledger is seeded directly from the frozen corpus
+# (``seed_profile_direct``).  Document retrieval needs authoritative
+# ``Document`` and ``DocumentChunk`` rows, so this helper runs the *same* local
+# extraction, masking and chunking path as ingestion, but without posting
+# statement rows into the ledger again.  Every chunk is derived from the real
+# corpus file for the profile; expected hits are never synthesised.  The
+# document SHA-256 is verified against the frozen corpus manifest before any
+# row is created.
+
+DOCUMENT_SEED_NAMESPACE = "pvcfo/benchmark/document-seed/v1"
+
+
+def _default_document_extractor(
+    settings: Settings, path: Path, doc_kind: str
+) -> list[tuple[int, str, str]]:
+    """Extract ``(page_number, text, method)`` tuples for one corpus file."""
+
+    data = path.read_bytes()
+    if doc_kind == "csv":
+        try:
+            text = data.decode("utf-8-sig")
+        except UnicodeDecodeError as exc:
+            raise ValueError("CSV corpus document is not valid UTF-8") from exc
+        return [(1, text, "csv")]
+    from pvcfo.ingestion import adapters
+    from pvcfo.masking.extract import detect_mime_type
+
+    mime = detect_mime_type(data)
+    if not mime:
+        raise ValueError(f"Unsupported corpus document type for {path.name}")
+    output = adapters.extract_document(settings, path, mime)
+    if getattr(output, "safe", True) is False:
+        raise ValueError("Corpus document was quarantined by the safety precheck")
+    pages = list(getattr(output, "pages", None) or [])
+    if not pages and getattr(output, "text", None):
+        return [(1, str(output.text), "text")]
+    return [
+        (
+            int(getattr(page, "page", index + 1) or index + 1),
+            str(getattr(page, "text", "") or ""),
+            str(getattr(page, "method", "text") or "text"),
+        )
+        for index, page in enumerate(pages)
+    ]
+
+
+def seed_profile_documents(
+    session: Any,
+    settings: Settings,
+    workspace: Any,
+    profile_id: str,
+    *,
+    corpus: CorpusData | None = None,
+    include_scanned: bool = True,
+    include_receipts: bool = True,
+    extractor: Any | None = None,
+    progress: Any | None = None,
+) -> dict[str, Any]:
+    """Populate benchmark ``Document``/``DocumentChunk`` rows from real files.
+
+    Parameters
+    ----------
+    session:
+        SQLAlchemy session bound to the benchmark workspace database.
+    settings:
+        Benchmark profile settings (synthetic corpus path, masking salt).
+    workspace:
+        Workspace row (``workspace.id`` becomes the document workspace id).
+    profile_id:
+        Corpus profile identifier (``P09``/``P10`` for the test split).
+    corpus:
+        Optional already-loaded frozen corpus.
+    include_scanned, include_receipts:
+        Select the document kinds to seed.  The default includes every kind
+        so that document retrieval sees the same evidence as ingestion.
+    extractor:
+        Test seam: callable ``(settings, path, doc_kind) -> [(page, text, method)]``.
+        Production uses real PyMuPDF/Tesseract extraction.
+    progress:
+        Optional callback receiving a short progress string.
+
+    Returns a small statistics dict.  Extraction failures are recorded and do
+    not create synthetic text; the caller can decide whether to proceed.
+    """
+
+    import uuid
+
+    from pvcfo.db.models import Document, DocumentChunk
+    from pvcfo.ingestion import adapters
+    from pvcfo.ingestion.common import chunk_masked_text, sha256_bytes
+
+    if corpus is None:
+        corpus = load_corpus(settings)
+    namespace = uuid.uuid5(uuid.NAMESPACE_URL, DOCUMENT_SEED_NAMESPACE)
+    extract = extractor or _default_document_extractor
+    documents = []
+    for item in corpus.profile_documents(profile_id):
+        kind = str(item.get("doc_kind") or "")
+        if kind == "scanned_statement" and not include_scanned:
+            continue
+        if kind == "receipt" and not include_receipts:
+            continue
+        documents.append(item)
+
+    stats: dict[str, Any] = {
+        "profile_id": profile_id,
+        "documents_total": len(documents),
+        "documents_seeded": 0,
+        "documents_skipped": 0,
+        "chunks_seeded": 0,
+        "extraction_failures": [],
+        "by_kind": {},
+    }
+    for item in documents:
+        doc_key = str(item.get("doc_key") or "")
+        filename = str(item.get("filename") or "")
+        path = corpus.root / filename
+        expected_sha = str(item.get("sha256") or "")
+        if not doc_key or not filename or not path.is_file():
+            stats["documents_skipped"] += 1
+            stats["extraction_failures"].append(
+                {"doc_key": doc_key, "reason": "missing_file"}
+            )
+            continue
+        data = path.read_bytes()
+        actual_sha = sha256_bytes(data)
+        if expected_sha and actual_sha != expected_sha:
+            stats["documents_skipped"] += 1
+            stats["extraction_failures"].append(
+                {"doc_key": doc_key, "reason": "sha256_mismatch"}
+            )
+            continue
+        document_id = str(uuid.uuid5(namespace, f"{workspace.id}|{doc_key}"))
+        existing = session.get(Document, document_id)
+        if existing is not None:
+            stats["documents_skipped"] += 1
+            continue
+        doc_kind = str(item.get("doc_kind") or "unknown")
+        kind = "statement" if doc_kind in {"statement", "scanned_statement"} else doc_kind
+        try:
+            pages = list(extract(settings, path, doc_kind))
+        except Exception as exc:  # noqa: BLE001 - record the real failure, never fabricate
+            stats["documents_skipped"] += 1
+            stats["extraction_failures"].append(
+                {"doc_key": doc_key, "reason": f"extract:{type(exc).__name__}"}
+            )
+            continue
+        masked_pages: list[tuple[int, str, str]] = []
+        for page_number, page_text, method in pages:
+            masked = adapters.mask_text_value(str(page_text or ""), settings)
+            masked_pages.append((int(page_number), masked, str(method)))
+        full_masked = "\n".join(text for _page, text, _method in masked_pages)
+        if not full_masked.strip():
+            stats["documents_skipped"] += 1
+            stats["extraction_failures"].append(
+                {"doc_key": doc_key, "reason": "empty_extraction"}
+            )
+            continue
+        filename_short = Path(filename).name
+        suffix = Path(filename_short).suffix.lower()
+        mime_type = {
+            ".pdf": "application/pdf",
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".csv": "text/csv",
+        }.get(suffix, "application/octet-stream")
+        document = Document(
+            id=document_id,
+            workspace_id=workspace.id,
+            kind=kind,
+            filename=filename_short,
+            mime_type=mime_type,
+            size_bytes=len(data),
+            sha256=actual_sha,
+            storage_path=filename,
+            status="INDEX_PENDING",
+            template=str(item.get("template") or "") or None,
+            page_count=len(masked_pages) or None,
+            revision=1,
+            confidence=1.0,
+            extraction_meta={
+                "source": "benchmark_document_seed",
+                "doc_key": doc_key,
+                "doc_kind": doc_kind,
+                "period": item.get("period"),
+                "methods": sorted({method for _page, _text, method in masked_pages}),
+            },
+            extracted_text=None,
+            extracted_text_masked=full_masked,
+        )
+        session.add(document)
+        chunk_index = 0
+        for page_number, page_text, _method in masked_pages:
+            for chunk in chunk_masked_text(page_text, limit=700):
+                chunk_id = str(
+                    uuid.uuid5(namespace, f"{workspace.id}|{doc_key}|chunk|{chunk_index}")
+                )
+                session.add(
+                    DocumentChunk(
+                        id=chunk_id,
+                        workspace_id=workspace.id,
+                        document_id=document_id,
+                        chunk_index=chunk_index,
+                        page=page_number,
+                        text_masked=chunk,
+                        content_hash=sha256_bytes(chunk.encode("utf-8")),
+                    )
+                )
+                chunk_index += 1
+        stats["documents_seeded"] += 1
+        stats["chunks_seeded"] += chunk_index
+        stats["by_kind"][doc_kind] = stats["by_kind"].get(doc_kind, 0) + 1
+        if progress and stats["documents_seeded"] % 25 == 0:
+            progress(
+                f"seeded {stats['documents_seeded']}/{len(documents)} documents for {profile_id}"
+            )
+    session.flush()
+    return stats
+
+
+__all__ = [
+    "CANARY_RE",
+    "TEST_PROFILES",
+    "CorpusData",
+    "corpus_manifest_digest",
+    "documents_by_key",
+    "expected_document_hashes",
+    "file_sha256",
+    "load_corpus",
+    "seed_profile_documents",
+    "test_transaction_keys",
+]

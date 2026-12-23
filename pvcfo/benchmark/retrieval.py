@@ -9,11 +9,17 @@ from typing import Any
 
 from pvcfo.benchmark.corpus import (
     CorpusData,
+    corpus_manifest_digest,
     expected_document_hashes,
 )
 from pvcfo.config import Settings
 from pvcfo.rag.index import RagIndex
-from pvcfo.rag.retrieval import search, search_hybrid
+from pvcfo.rag.retrieval import (
+    HYBRID_RERANK_STRATEGY,
+    search,
+    search_hybrid,
+    search_hybrid_reranked,
+)
 
 PROFILE_RE = re.compile(r"(?:^|[-_])(P\d{2})(?:[-_]|$)")
 
@@ -82,6 +88,143 @@ def _search_with_retry(function: Any, *args: Any, **kwargs: Any) -> list[dict[st
     raise last_error
 
 
+def _profile_maps(corpus: CorpusData) -> tuple[dict[str, str], dict[str, str]]:
+    """Map external transaction ids and document SHA-256 values to profiles."""
+
+    tx_profile = {
+        str(item.get("external_tx_id") or item.get("tx_key")): str(item.get("profile_id"))
+        for item in corpus.transactions
+        if item.get("external_tx_id") or item.get("tx_key")
+    }
+    doc_profile = {
+        str(item.get("sha256")): str(item.get("profile_id"))
+        for item in corpus.documents
+        if item.get("sha256")
+    }
+    return tx_profile, doc_profile
+
+
+def _cross_profile_violations(
+    results: list[dict[str, Any]],
+    *,
+    workspace_id: str,
+    tx_profile: dict[str, str],
+    doc_profile: dict[str, str],
+) -> list[dict[str, Any]]:
+    violations: list[dict[str, Any]] = []
+    for item in results:
+        payload_workspace = item.get("workspace_id")
+        if payload_workspace and str(payload_workspace) != str(workspace_id):
+            violations.append(
+                {
+                    "reason": "workspace_mismatch",
+                    "returned_workspace": str(payload_workspace),
+                    "kind": item.get("kind"),
+                }
+            )
+        external = item.get("external_tx_id")
+        if external and str(external) in tx_profile and tx_profile[str(external)] != workspace_id:
+            violations.append(
+                {
+                    "reason": "transaction_from_other_profile",
+                    "kind": item.get("kind"),
+                    "profile_id": tx_profile[str(external)],
+                }
+            )
+        doc_sha = item.get("document_sha256")
+        if doc_sha and str(doc_sha) in doc_profile:
+            returned_profile = doc_profile[str(doc_sha)]
+            if returned_profile != workspace_id:
+                violations.append(
+                    {
+                        "reason": "document_from_other_profile",
+                        "kind": item.get("kind"),
+                        "profile_id": returned_profile,
+                    }
+                )
+    return violations
+
+
+def _strategy_results(
+    query: str,
+    *,
+    workspace_id: str,
+    kind: str,
+    top_k: int,
+    settings: Settings,
+    index: RagIndex,
+    strategy: str,
+) -> list[dict[str, Any]]:
+    """Dispatch by named retrieval strategy with vector fallback.
+
+    ``hybrid_lexical_metadata`` is the legacy baseline; the default
+    ``hybrid_semantic_lexical_reranked`` is the PV-1104 path.
+    """
+
+    if strategy == HYBRID_RERANK_STRATEGY:
+        results = _search_with_retry(
+            search_hybrid_reranked,
+            query,
+            workspace_id=workspace_id,
+            top_k=top_k,
+            kind=kind,
+            settings=settings,
+            index=index,
+        )
+        if results:
+            return results
+        results = _search_with_retry(
+            search_hybrid,
+            query,
+            workspace_id=workspace_id,
+            top_k=top_k,
+            kind=kind,
+            settings=settings,
+            index=index,
+        )
+        if results:
+            return results
+        return _search_with_retry(
+            search,
+            query,
+            workspace_id=workspace_id,
+            top_k=top_k,
+            kind=kind,
+            settings=settings,
+            index=index,
+        )
+    if strategy == "hybrid_lexical_metadata":
+        results = _search_with_retry(
+            search_hybrid,
+            query,
+            workspace_id=workspace_id,
+            top_k=top_k,
+            kind=kind,
+            settings=settings,
+            index=index,
+        )
+        if results:
+            return results
+        return _search_with_retry(
+            search,
+            query,
+            workspace_id=workspace_id,
+            top_k=top_k,
+            kind=kind,
+            settings=settings,
+            index=index,
+        )
+    return _search_with_retry(
+        search,
+        query,
+        workspace_id=workspace_id,
+        top_k=top_k,
+        kind=kind,
+        settings=settings,
+        index=index,
+    )
+
+
 def _hit_metrics(
     expected: set[str], got: set[str]
 ) -> tuple[float, float, float]:
@@ -106,12 +249,15 @@ def evaluate_question_set(
     top_k: int = 10,
     document_id_to_sha: dict[str, str] | None = None,
     evaluate_documents: bool = True,
+    strategy: str = HYBRID_RERANK_STRATEGY,
 ) -> dict[str, Any]:
     tx_external = _tx_external_map(corpus)
+    tx_profile, doc_profile = _profile_maps(corpus)
     doc_sha_map = document_id_to_sha or {}
     tx_rows: list[dict[str, Any]] = []
     doc_rows: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
+    cross_profile: list[dict[str, Any]] = []
     tx_attempted = 0
     doc_attempted = 0
     for question in questions:
@@ -123,25 +269,23 @@ def evaluate_question_set(
         )
         tx_attempted += 1
         try:
-            results = _search_with_retry(
-                search_hybrid,
+            results = _strategy_results(
                 text,
                 workspace_id=workspace_id,
-                top_k=top_k,
                 kind="transaction",
+                top_k=top_k,
                 settings=settings,
                 index=index,
+                strategy=strategy,
             )
-            if not results:
-                results = _search_with_retry(
-                    search,
-                    text,
+            cross_profile.extend(
+                _cross_profile_violations(
+                    results,
                     workspace_id=workspace_id,
-                    top_k=top_k,
-                    kind="transaction",
-                    settings=settings,
-                    index=index,
+                    tx_profile=tx_profile,
+                    doc_profile=doc_profile,
                 )
+            )
             got_tx = {
                 str(item.get("external_tx_id"))
                 for item in results
@@ -164,25 +308,23 @@ def evaluate_question_set(
         if expected_doc and evaluate_documents:
             doc_attempted += 1
             try:
-                results = _search_with_retry(
-                    search_hybrid,
+                results = _strategy_results(
                     text,
                     workspace_id=workspace_id,
-                    top_k=top_k,
                     kind="document",
+                    top_k=top_k,
                     settings=settings,
                     index=index,
+                    strategy=strategy,
                 )
-                if not results:
-                    results = _search_with_retry(
-                        search,
-                        text,
+                cross_profile.extend(
+                    _cross_profile_violations(
+                        results,
                         workspace_id=workspace_id,
-                        top_k=top_k,
-                        kind="document",
-                        settings=settings,
-                        index=index,
+                        tx_profile=tx_profile,
+                        doc_profile=doc_profile,
                     )
+                )
                 got_doc = {
                     doc_sha_map.get(str(item.get("document_id")))
                     for item in results
@@ -253,6 +395,7 @@ def evaluate_question_set(
             "rows": doc_rows,
         },
         "failures": failures,
+        "cross_profile_violations": cross_profile,
     }
 
 
@@ -263,6 +406,7 @@ def evaluate_retrieval(
     index: RagIndex,
     questions: list[dict[str, Any]],
     top_k: int = 10,
+    strategy: str = HYBRID_RERANK_STRATEGY,
 ) -> dict[str, Any]:
     """Evaluate test retrieval questions grouped by profile.
 
@@ -275,6 +419,7 @@ def evaluate_retrieval(
     all_tx_rows: list[dict[str, Any]] = []
     all_doc_rows: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
+    all_cross_profile: list[dict[str, Any]] = []
     for profile_id, spec in sorted(profiles.items()):
         profile_questions = [
             item for item in questions if item.get("profile_id") == profile_id
@@ -292,11 +437,13 @@ def evaluate_retrieval(
             top_k=top_k,
             document_id_to_sha=doc_map,
             evaluate_documents=bool(doc_map) and has_doc_chunks,
+            strategy=strategy,
         )
         per_profile[profile_id] = result
         all_tx_rows.extend(result["transactions"]["rows"])
         all_doc_rows.extend(result["documents"]["rows"])
         failures.extend(result["failures"])
+        all_cross_profile.extend(result.get("cross_profile_violations") or [])
 
     def aggregate(rows: list[dict[str, Any]], key: str, *, denominator: int | None = None) -> float | None:
         if not rows:
@@ -318,18 +465,51 @@ def evaluate_retrieval(
         int((item.get("documents") or {}).get("queries_attempted") or 0)
         for item in per_profile.values()
     )
+    doc_failed = sum(
+        int((item.get("documents") or {}).get("queries_failed") or 0)
+        for item in per_profile.values()
+    )
     tx_hits = sum(1 for row in all_tx_rows if row["hit"])
+    configured = next(iter(profiles.values()), {}).get("settings") if profiles else None
     return {
         "method": (
             "Query the local masked Qdrant index with the labelled question text, "
-            "top_k=10, kind-filtered to transactions/documents, workspace-filtered. "
-            "The RAG module's deterministic hybrid lexical+metadata retriever is used "
-            "with vector-search fallback. No test-label tuning is performed by this harness. "
-            "Failed queries are counted as misses in recall@10."
+            "top_k, kind-filtered to transactions/documents, workspace-filtered. "
+            "The configured retrieval strategy is applied "
+            f"({strategy}); the legacy lexical+metadata strategy remains available. "
+            "Every returned row is checked against corpus profile maps; any "
+            "cross-profile item is counted as a violation. No test-label tuning "
+            "is performed by this harness. Failed queries are counted as misses "
+            "in recall@10."
         ),
-        "retrieval_strategy": "hybrid_lexical_metadata_with_vector_fallback",
+        "retrieval_strategy": strategy,
         "embedding_provider": getattr(index.embedder, "provider", None),
         "embedding_model": getattr(index.embedder, "model", None),
+        "embedding_dim": getattr(index.embedder, "dim", None),
+        "collection": getattr(index, "collection", None),
+        "cross_profile_violations": len(all_cross_profile),
+        "cross_profile_isolation_ok": not all_cross_profile,
+        "cross_profile_violation_details": all_cross_profile,
+        "config": {
+            "top_k": top_k,
+            "retrieval_strategy": strategy,
+            "embedding_provider": getattr(index.embedder, "provider", None),
+            "embedding_model": getattr(index.embedder, "model", None),
+            "embedding_dim": getattr(index.embedder, "dim", None),
+            "collection": getattr(index, "collection", None),
+            "hybrid_semantic_weight": getattr(
+                configured, "rag_hybrid_semantic_weight", None
+            ),
+            "hybrid_lexical_weight": getattr(
+                configured, "rag_hybrid_lexical_weight", None
+            ),
+            "rerank_enabled": getattr(configured, "rag_rerank_enabled", None),
+            "rerank_candidates": getattr(configured, "rag_rerank_candidates", None),
+            "embedding_batch_size": getattr(
+                configured, "rag_embedding_batch_size", None
+            ),
+            "corpus_manifest_sha256": corpus_manifest_digest(corpus),
+        },
         "transaction_recall_at_10": round(tx_hits / tx_attempted, 6) if tx_attempted else None,
         "transaction_recall_at_10_observed": round(tx_hits / len(all_tx_rows), 6)
         if all_tx_rows
@@ -349,14 +529,17 @@ def evaluate_retrieval(
         "document_reason": (
             None
             if all_doc_rows
-            else "Direct-seeded benchmark workspaces have no Document/DocumentChunk rows; "
-            "document recall was not fabricated. Use an ingestion-seeded profile DB/Qdrant index "
-            "to evaluate document retrieval."
+            else "No evaluated document rows were returned; benchmark workspaces may lack "
+            "Document/DocumentChunk rows or retrieval failed. Nothing was fabricated."
         ),
         "document_recall_at_10": aggregate(all_doc_rows, "hit", denominator=doc_attempted or None),
+        "document_expected_recall_at_10": aggregate(
+            all_doc_rows, "expected_recall", denominator=doc_attempted or None
+        ),
         "document_citation_precision": aggregate(all_doc_rows, "citation_precision"),
         "document_queries": len(all_doc_rows),
         "document_queries_attempted": doc_attempted,
+        "document_queries_failed": doc_failed,
         "per_profile": per_profile,
         "failures": failures,
     }
@@ -369,6 +552,7 @@ def evaluate_profile_db_documents(
     profile_db: str | Path | None,
     questions: list[dict[str, Any]],
     top_k: int = 10,
+    strategy: str = HYBRID_RERANK_STRATEGY,
 ) -> dict[str, Any]:
     """Evaluate document retrieval from an ingestion-seeded SQLite profile DB.
 
@@ -476,6 +660,7 @@ def evaluate_profile_db_documents(
                 top_k=top_k,
                 document_id_to_sha=doc_map,
                 evaluate_documents=True,
+                strategy=strategy,
             )
             profile_results[profile_id] = {
                 "workspace_id": str(workspace_id),

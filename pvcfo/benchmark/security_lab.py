@@ -56,7 +56,7 @@ from pvcfo.privacy.compiler import compile_outbound
 from pvcfo.privacy.consent import issue_consent_token
 from pvcfo.privacy.policy import load_policy
 
-RELEASE = "v1.0.0-rc.1"
+RELEASE = "v1.0.0-rc.2"
 DEFAULT_NAMES = {
     "ST-01": "Malformed, oversized and scripted files",
     "ST-02": "German formats and closing-balance mismatch",
@@ -629,8 +629,13 @@ def _st04(base: Settings, tmp: Path) -> tuple[str, str, dict[str, Any]]:
                 headers={"X-CSRF-Token": csrf or ""},
             )
             # A same-origin session for another workspace must not authenticate.
+            # httpx 0.29 keeps a domain-scoped and a host-scoped cookie with the
+            # same name; clear the jar before installing the cross-workspace
+            # token so the request cannot accidentally carry the valid default
+            # session alongside it.
             other_settings = settings.model_copy(update={"workspace_id": "other"})
             other_token, _other_csrf = issue_session(other_settings, username=settings.ui_username)
+            client.cookies.clear()
             client.cookies.set(SESSION_COOKIE, other_token)
             cross_scope = client.get("/v1/accounts")
             # Service token is bound to the default workspace; create an account
@@ -961,11 +966,11 @@ def _st09(base: Settings, tmp: Path) -> tuple[str, str, dict[str, Any]]:
         return ("NOT_RUN", "egress matrix verifier script is missing", {})
     try:
         proc = subprocess.run(
-            [sys.executable, str(script), "--json"],
+            [sys.executable, str(script), "--active", "--json"],
             cwd=str(base.root),
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=360,
             check=False,
         )
         payload = json.loads(proc.stdout or "{}")
@@ -1001,7 +1006,7 @@ def _st09(base: Settings, tmp: Path) -> tuple[str, str, dict[str, Any]]:
         reason,
         {
             "script": str(script.relative_to(base.root)),
-            "mode": "read-only Docker metadata; no firewall rules applied",
+            "mode": "active egress matrix (read-only metadata + active probes); no host firewall rules applied",
             "results": results,
             "failures": failures,
             "skipped_critical": skipped,
@@ -1655,7 +1660,7 @@ def run_controls(settings: Settings) -> dict[str, Any]:
             ],
             "notes": [
                 "PASS requires executed evidence in this run.",
-                "ST-09 uses the read-only Docker/proxy verifier and reports NOT_RUN only when the live Compose stack (including egress-proxy) is incomplete; no firewall rules are applied.",
+                "ST-09 runs the active egress matrix (read-only topology plus active probes from each private service, proxy allow/deny checks, gateway and market allowed paths). It reports NOT_RUN when the live Compose stack is incomplete; host firewall rules are not applied (isolated netns test only).",
                 "Gateway and API controls use TestClient with temporary SQLite databases and injected fake clocks.",
                 "No anonymity claim is made for ST-11.",
             ],

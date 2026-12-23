@@ -1,7 +1,7 @@
 # Operations: backup, restore, retention, deletion, keys and incidents
 
-Scope: operating the reference Compose stack for `v1.0.0-rc.1` (snapshot
-2026-12-22). Deployment details live in [deployment.md](deployment.md) and the
+Scope: operating the reference Compose stack for `v1.0.0-rc.2` (snapshot
+2026-12-23). Deployment details live in [deployment.md](deployment.md) and the
 day-to-day operator playbook is [runbook.md](runbook.md). This document
 integrates the requirements that are easy to miss: what is backed up, what is
 retained or deletable, how secrets can be rotated safely, how to rebuild the
@@ -190,9 +190,10 @@ Change values in `.env`, then recreate the affected services. Never commit
 | `PVC_FO_UI_PASSWORD`, `PVC_FO_SESSION_SECRET` | API browser sessions | Recreate API. Rotating session secret invalidates all browser sessions; the password should be changed if exposure is suspected. |
 | `PVC_FO_GATEWAY_SERVICE_TOKEN` | API ↔ gateway | Update both, recreate both; pending requests fail closed. |
 | `PVC_FO_CONSENT_SECRET` | API ↔ gateway | Update both, recreate both. Outstanding consent tokens are invalid (expected). Revoke active consents before/after. |
-| `MASKING_SALT` | Masking tokens, account identifier matching, deterministic fingerprints; falls back as vault key if `PVC_FO_ENCRYPTION_KEY` is unset | **Do not rotate casually.** New tokens/hashes will not match existing data; token-vault ciphertext may become unreadable. Plan a re-mask/account re-link/re-index and test on a scratch copy. |
+| `MASKING_SALT` | Masking tokens, account identifier matching, deterministic fingerprints; falls back as vault key if `PVC_FO_ENCRYPTION_KEY` is unset | **Do not rotate casually.** New tokens/hashes will not match existing data; token-vault ciphertext may become unreadable. Plan a re-mask/account re-link/re-index and test on a scratch copy. **rc.2 hygiene:** the value was transiently visible in one tool output (not evidence); rotate before public release. |
 | `PVC_FO_ENCRYPTION_KEY` (if set) | Token vault encryption | Changing it makes entries written under the old key unreadable unless re-encrypted; old and new keys are not both supported by the vault API. Expire/allow TTL expiry before rotation. |
-| `DEEPSEEK_API_KEY` | Gateway (and API provider label) | Revoke at the provider, update `.env`, recreate gateway/API. Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until verified. |
+| `DEEPSEEK_API_KEY` | Gateway (DeepSeek direct; API provider label) | Revoke at the provider, update `.env`, recreate gateway/API. Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until verified. |
+| `OPENROUTER_API_KEY` | Gateway only | Revoke at OpenRouter, update `.env`, recreate only `privacy-gateway` (the API must not receive it). Confirm account ZDR-only/Safety Retention excluded and keep live disabled until verified. |
 | `QDRANT_API_KEY` | Qdrant, API, integration tests | Update `.env`, recreate Qdrant and API; check the key in scripts/CI uses a placeholder only. |
 | `POSTGRES_PASSWORD` | PostgreSQL, API, gateway | Change with `ALTER USER ... PASSWORD ...` (or re-init) and `.env`, then recreate API/gateway. Init scripts set it only on first volume creation. |
 | `N8N_ENCRYPTION_KEY` | n8n data volume | Losing it loses encrypted n8n credentials/state. Do not rotate without a full n8n migration/backup. |
@@ -243,6 +244,15 @@ Notes:
   Qdrant `verify_index` compares stored payloads to authoritative rows.
 * If you change `MASKING_SALT`, the masked text/token values and thus point
   payloads change; re-index after the re-mask plan. Do not mix embedding spaces.
+* The rc.2 semantic path uses fastembed ONNX multilingual MiniLM (384-d) and a
+  separate collection; the default hashing collection remains untouched. Ollama
+  embedding is still selectable but CPU inference was measured as impractical
+  for bulk re-indexing on the reference VPS. A collection vector-size mismatch
+  fails rather than silently mixing providers.
+* Retrieval evidence is produced by `scripts/run_retrieval_eval.py`; its
+  `--skip-scanned`/`--skip-receipts` flags were used for the rc.2 text-statement
+  evaluation. A full corpus rebuild would need to include those documents and
+  re-measure recall/precision.
 
 The integration test `tests/integration/test_rag_qdrant.py` covers rebuild and
 workspace filtering against a real Qdrant when one is available; it is skipped
@@ -256,8 +266,10 @@ otherwise. No standalone rebuild UI/button exists.
    `PVC_FO_LIVE_CLOUD_ENABLED=false`) for API/gateway, stop `egress-proxy` and
    the gateway if necessary, then recreate the API. The local deterministic
    path remains usable.
-2. Rotate `DEEPSEEK_API_KEY` at the provider and revoke it if leakage is
-   possible. Rotate service/consent tokens if they may have been exposed.
+2. Rotate the selected provider key (`OPENROUTER_API_KEY` or
+   `DEEPSEEK_API_KEY`) at the provider and revoke it if leakage is possible.
+   Rotate service/consent tokens if they may have been exposed. If OpenRouter
+   was involved, verify the account ZDR/Safety Retention guardrail.
 3. Preserve (do not delete) gateway decisions, policy events, capture files,
    audit chain, n8n logs and container logs. Capture files may expire in 24 h;
    copy them to encrypted incident storage if needed.
@@ -338,13 +350,17 @@ captures (24 h), and Qdrant only with the rebuild plan. Do not delete
 
 ## 8. Evidence and operations status
 
-* `evidence/` may contain a release-specific suite tree with manifests,
-  JUnit XML, logs and checksums. Use the checksums to verify integrity; never
-  place raw private data in evidence. At this snapshot an in-process
-  security-control run exists under `evidence/v1.0.0-rc.1/security/`
-  (16 PASS, with ST-09 read-only live-stack checks), benchmark results exist under
-  `benchmarks/results/` (mock/replay; live BLOCKED; retrieval ran), and
-  smoke artifacts exist under `evidence/smoke/`. Treat those statuses as
-  current until superseded by a later run.
+* `evidence/` contains release-specific artifacts with manifests, JUnit XML,
+  logs and checksums. Use the checksums to verify integrity; never place raw
+  private data in evidence. rc.2 evidence includes:
+  `evidence/v1.0.0-rc.2/security/` (16/16, ST-09 active 107/107),
+  `benchmark-live/` (live A–D/F complete, E blocked; AC-09 PASS),
+  `live-smoke/` (6/6), `egress/`, `metrics/` (OCR/classification/routing/forecast),
+  `retrieval/` (fastembed + hashing), and `local-ai/` (environment only).
+  The frozen mock/replay benchmark remains under `benchmarks/results/`; rc.1
+  evidence remains valid where not superseded. rc.2 suite bundles/aggregate are
+  being finalized; the acceptance matrix may be regenerated again after final
+  suites. Treat the latest generated artifacts as current rather than these
+  prose summaries.
 * There is no automated backup, retention purge, workspace deletion/export,
   restore test or key-rotation test. These remain known operational gaps.

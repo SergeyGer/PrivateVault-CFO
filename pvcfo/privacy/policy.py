@@ -187,24 +187,36 @@ def load_policies(settings: Settings | None = None) -> dict[str, PolicyBundle]:
 
 
 def effective_provider(settings: Settings) -> str:
-    """Return the active provider name using fail-closed live gating."""
-    if (
-        settings.cloud_provider == "deepseek"
-        and settings.live_cloud_enabled
-        and bool(settings.deepseek_api_key)
-    ):
+    """Return the active provider name using fail-closed live gating.
+
+    OpenRouter-specific allowlist/ZDR/key validation is enforced by the
+    privacy gateway before any HTTP request.  Selection here deliberately does
+    not require the OpenRouter key: the API/advisor process must be able to
+    route to the OpenRouter destination without the key ever being injected
+    into its environment.  A missing gateway key fails closed before egress.
+    """
+    if not settings.live_cloud_enabled:
+        return "mock"
+    if settings.cloud_provider == "deepseek" and bool(settings.deepseek_api_key):
         return "deepseek"
+    if settings.cloud_provider == "openrouter":
+        return "openrouter"
     return "mock"
 
 
 def active_destination(settings: Settings, policy: PolicyBundle | None = None) -> dict[str, Any] | None:
     """Return the configured active destination for a policy (or None)."""
     provider = effective_provider(settings)
-    destination_id = "mock" if provider == "mock" else "deepseek"
+    destination_id = provider if provider in {"mock", "deepseek", "openrouter"} else "mock"
     if policy is None:
         return None
     return policy.destination(destination_id)
 
 
 def provider_label(settings: Settings) -> str:
-    return "mock/replay" if effective_provider(settings) == "mock" else "DeepSeek (live)"
+    provider = effective_provider(settings)
+    if provider == "mock":
+        return "mock/replay"
+    if provider == "openrouter":
+        return "OpenRouter (live)"
+    return "DeepSeek (live)"

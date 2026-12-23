@@ -349,8 +349,132 @@ def validate_dto_against_policy(
 # Fixed provider request template
 # ---------------------------------------------------------------------------
 
-def build_provider_body(dto: dict[str, Any], *, model_id: str) -> str:
-    body = {
+_STRICT_UNSUPPORTED_KEYWORDS = frozenset(
+    {
+        "$schema",
+        "$id",
+        "title",
+        "minItems",
+        "maxItems",
+        "uniqueItems",
+        "minimum",
+        "maximum",
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "minLength",
+        "maxLength",
+        "pattern",
+        "format",
+        "multipleOf",
+        "minProperties",
+        "maxProperties",
+        "allOf",
+        "if",
+        "then",
+        "else",
+        "not",
+    }
+)
+
+
+def _strict_schema_node(node: Any) -> Any:
+    """Project a JSON Schema onto the OpenAI-compatible strict subset.
+
+    Local validation still uses the full contract schema; this projection only
+    shapes what the provider is asked to enforce.  It removes constraints that
+    strict structured-output providers reject and requires every declared
+    object property, as strict mode demands.
+    """
+    if isinstance(node, dict):
+        result: dict[str, Any] = {}
+        for key, value in node.items():
+            if key in _STRICT_UNSUPPORTED_KEYWORDS:
+                continue
+            if key == "const":
+                result["enum"] = [value]
+            elif key in {"properties", "$defs", "definitions"} and isinstance(value, dict):
+                result[key] = {name: _strict_schema_node(item) for name, item in value.items()}
+            else:
+                result[key] = _strict_schema_node(value)
+        if result.get("type") == "object" and isinstance(result.get("properties"), dict):
+            result["required"] = list(result["properties"].keys())
+            result["additionalProperties"] = False
+        return result
+    if isinstance(node, list):
+        return [_strict_schema_node(item) for item in node]
+    return node
+
+
+def strict_cloud_proposal_schema(
+    schema: dict[str, Any] | None = None, *, intent: str | None = None
+) -> dict[str, Any]:
+    """Return the strict-mode provider projection of the cloud proposal schema.
+
+    The proposal contract is a union of two shapes: compare_scenarios (no
+    allocations) and allocation_plan (allocations required).  OpenAI-compatible
+    structured-output providers require a root ``type: object`` schema, so the
+    gateway selects the concrete variant for the DTO intent (allocation_plan
+    only for portfolio_scenario) instead of sending a top-level ``anyOf``.
+    Local validation remains the full contract with min/max/uniqueness and
+    semantic checks.
+    """
+    full = schema or spec.cloud_proposal_schema()
+    properties = full.get("properties") if isinstance(full, dict) else None
+    if not isinstance(properties, dict):
+        raise ValueError("Cloud proposal schema properties are unavailable")
+    common = {
+        key: _strict_schema_node(value)
+        for key, value in properties.items()
+        if key != "allocations"
+    }
+    compare_props = {
+        **common,
+        "proposal_type": {"type": "string", "enum": ["compare_scenarios"]},
+    }
+    variants: list[dict[str, Any]] = [
+        {
+            "type": "object",
+            "additionalProperties": False,
+            "required": list(compare_props.keys()),
+            "properties": compare_props,
+        }
+    ]
+    if "allocations" in properties:
+        allocation_props = {
+            **common,
+            "proposal_type": {"type": "string", "enum": ["allocation_plan"]},
+            "allocations": _strict_schema_node(properties["allocations"]),
+        }
+        variants.append(
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": list(allocation_props.keys()),
+                "properties": allocation_props,
+            }
+        )
+    if intent == "portfolio_scenario" and len(variants) > 1:
+        return variants[1]
+    return variants[0]
+
+
+def build_provider_body(
+    dto: dict[str, Any],
+    *,
+    model_id: str,
+    provider: str = "deepseek",
+    openrouter_provider_allowlist: list[str] | tuple[str, ...] | None = None,
+    structured_outputs: bool = False,
+    proposal_schema: dict[str, Any] | None = None,
+) -> str:
+    """Build the fixed chat-completions body for the selected adapter.
+
+    The message template is identical for every provider.  OpenRouter adds
+    only its explicit routing object and, when enabled, the native
+    ``json_schema`` response format.  No run id, workspace, user metadata or
+    model fallback list is ever inserted.
+    """
+    body: dict[str, Any] = {
         "model": model_id,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -360,6 +484,28 @@ def build_provider_body(dto: dict[str, Any], *, model_id: str) -> str:
         "max_tokens": MAX_PROVIDER_TOKENS,
         "response_format": {"type": "json_object"},
     }
+    if provider == "openrouter":
+        allowlist = [str(item) for item in (openrouter_provider_allowlist or [])]
+        if not allowlist:
+            raise ValueError("OpenRouter provider allowlist is required")
+        body["provider"] = {
+            "only": allowlist,
+            "zdr": True,
+            "data_collection": "deny",
+            "allow_fallbacks": False,
+            "require_parameters": True,
+        }
+        if structured_outputs:
+            schema = proposal_schema or spec.cloud_proposal_schema()
+            intent = dto.get("intent") if isinstance(dto, dict) else None
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "pvcfo_cloud_proposal",
+                    "strict": True,
+                    "schema": strict_cloud_proposal_schema(schema, intent=intent),
+                },
+            }
     return canonical_json(body)
 
 
@@ -369,6 +515,10 @@ def validate_provider_body(
     dto: dict[str, Any],
     model_id: str,
     allowed_models: list[str] | tuple[str, ...],
+    provider: str = "deepseek",
+    openrouter_provider_allowlist: list[str] | tuple[str, ...] | None = None,
+    structured_outputs: bool = False,
+    proposal_schema: dict[str, Any] | None = None,
 ) -> None:
     """Defense-in-depth check of the final serialized provider body."""
     try:
@@ -381,7 +531,16 @@ def validate_provider_body(
         raise ProviderBodyError("Model is not allowlisted for this destination")
     try:
         parsed = json.loads(body_text)
-        expected = json.loads(build_provider_body(dto, model_id=model_id))
+        expected = json.loads(
+            build_provider_body(
+                dto,
+                model_id=model_id,
+                provider=provider,
+                openrouter_provider_allowlist=openrouter_provider_allowlist,
+                structured_outputs=structured_outputs,
+                proposal_schema=proposal_schema,
+            )
+        )
     except (TypeError, ValueError) as exc:
         raise ProviderBodyError("Provider body could not be parsed") from exc
     if canonical_json(parsed) != canonical_json(expected):
@@ -521,3 +680,44 @@ def extract_proposal_from_response(response: Any) -> tuple[Any | None, str | Non
     except JSONReject:
         return None, "INVALID_RESPONSE"
     return proposal, None
+
+
+def extract_response_metadata(response: Any) -> dict[str, Any]:
+    """Extract untrusted audit metadata (provider/model/usage) safely.
+
+    The values are recorded for audit only and never influence validation.
+    Missing, malformed or negative values are omitted rather than coerced.
+    """
+    metadata: dict[str, Any] = {
+        "actual_provider": None,
+        "actual_model": None,
+        "usage": {},
+    }
+    if not isinstance(response, dict):
+        return metadata
+    provider = response.get("provider")
+    if isinstance(provider, str) and provider.strip():
+        metadata["actual_provider"] = provider.strip()[:128]
+    model = response.get("model")
+    if isinstance(model, str) and model.strip():
+        metadata["actual_model"] = model.strip()[:256]
+    usage = response.get("usage")
+    if not isinstance(usage, dict):
+        return metadata
+    tokens: dict[str, Any] = {}
+    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        value = usage.get(key)
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            tokens[key] = value
+    if "total_tokens" not in tokens and "prompt_tokens" in tokens and "completion_tokens" in tokens:
+        tokens["total_tokens"] = tokens["prompt_tokens"] + tokens["completion_tokens"]
+    cost = usage.get("cost")
+    if (
+        isinstance(cost, (int, float))
+        and not isinstance(cost, bool)
+        and math.isfinite(float(cost))
+        and float(cost) >= 0
+    ):
+        tokens["cost_reported_usd"] = float(cost)
+    metadata["usage"] = tokens
+    return metadata

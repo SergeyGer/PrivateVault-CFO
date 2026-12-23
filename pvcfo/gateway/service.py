@@ -9,7 +9,9 @@ raise ``GatewayRequestError``.
 
 from __future__ import annotations
 
+import json
 import logging
+import math
 from collections.abc import Mapping
 from datetime import datetime, timedelta
 from typing import Any
@@ -36,16 +38,19 @@ from pvcfo.gateway.clock import (
 )
 from pvcfo.gateway.provider import (
     BaseProvider,
+    OpenRouterConfig,
     ProviderCall,
     ProviderConfigurationError,
     ProviderResult,
     default_providers,
+    resolve_openrouter_config,
 )
 from pvcfo.gateway.validation import (
     JSONReject,
     ProviderBodyError,
     build_provider_body,
     extract_proposal_from_response,
+    extract_response_metadata,
     load_cloud_proposal_schema,
     parse_json_strict,
     validate_cloud_proposal,
@@ -236,6 +241,7 @@ class GatewayService:
         disclosure: dict[str, Any] | None = None
         claims: dict[str, Any] | None = None
         model_id: str | None = None
+        openrouter_config: OpenRouterConfig | None = None
 
         def finish(state: str, reasons: list[str], **overrides: Any) -> dict[str, Any]:
             return self._finalize(
@@ -353,12 +359,26 @@ class GatewayService:
         provider = self.providers.get(provider_name)
         if provider is None:
             return finish("DENIED", ["DESTINATION_NOT_CONFIGURED"], bundle=bundle, claims=claims)
+        if provider_name == "openrouter":
+            try:
+                openrouter_config = resolve_openrouter_config(self.settings)
+            except ProviderConfigurationError:
+                return finish(
+                    "DENIED",
+                    ["PROVIDER_CONFIG_INVALID"],
+                    bundle=bundle,
+                    claims=claims,
+                    provider_name=provider_name,
+                )
         models = list(active.get("models") or [])
         if provider_name == "mock":
             model_id = str(models[0]) if models else None
         else:
             configured_model = str(getattr(self.settings, "cloud_model", "") or "")
             model_id = configured_model if configured_model in models else None
+        if model_id and openrouter_config is not None:
+            if model_id not in openrouter_config.model_allowlist:
+                model_id = None
         if not model_id:
             return finish("DENIED", ["DESTINATION_NOT_CONFIGURED"], bundle=bundle, claims=claims)
         try:
@@ -382,10 +402,22 @@ class GatewayService:
             return finish("DENIED", ["REQUEST_EXPIRED"], bundle=bundle, claims=claims)
 
         # 7. Fixed provider body/header/URL validation before any budget use/send.
+        body_options: dict[str, Any] = {}
+        if provider_name == "openrouter" and openrouter_config is not None:
+            body_options = {
+                "provider": "openrouter",
+                "openrouter_provider_allowlist": openrouter_config.provider_allowlist,
+                "structured_outputs": openrouter_config.structured_outputs,
+                "proposal_schema": self.cloud_schema,
+            }
         try:
-            body_text = build_provider_body(dto, model_id=model_id)
+            body_text = build_provider_body(dto, model_id=model_id, **body_options)
             validate_provider_body(
-                body_text, dto=dto, model_id=model_id, allowed_models=models
+                body_text,
+                dto=dto,
+                model_id=model_id,
+                allowed_models=models,
+                **body_options,
             )
         except (ProviderBodyError, ValueError):
             return finish(
@@ -463,6 +495,7 @@ class GatewayService:
                     ttl_seconds=self.settings.capture_ttl_seconds(),
                     secret_values=(
                         str(getattr(self.settings, "deepseek_api_key", "") or ""),
+                        str(getattr(self.settings, "openrouter_api_key", "") or ""),
                         self.settings.gateway_service_token,
                         self.settings.consent_secret,
                         token,
@@ -501,6 +534,7 @@ class GatewayService:
 
         response_digest: str | None = None
         proposal: dict[str, Any] | None = None
+        response_metadata: dict[str, Any] = {}
         if result.outcome == "response":
             response_bytes = result.response_body or b""
             response_digest = sha256_hex(response_bytes)
@@ -509,6 +543,7 @@ class GatewayService:
             except JSONReject:
                 state, reasons = "REJECTED_RESPONSE", ["INVALID_JSON"]
             else:
+                response_metadata = extract_response_metadata(response_obj)
                 candidate, error = extract_proposal_from_response(response_obj)
                 if error is not None:
                     state, reasons = "REJECTED_RESPONSE", [error]
@@ -525,6 +560,14 @@ class GatewayService:
             state = "DEGRADED_LOCAL"
             reasons = [result.reason_code or "PROVIDER_ERROR"]
 
+        provider_audit = self._provider_audit(
+            provider_name=provider_name,
+            model_id=model_id,
+            openrouter_config=openrouter_config,
+            result=result,
+            body_text=body_text,
+            response_metadata=response_metadata,
+        )
         return finish(
             state,
             reasons,
@@ -537,11 +580,115 @@ class GatewayService:
             response_digest=response_digest,
             capture_meta=capture_meta,
             provider_result=result,
+            provider_audit=provider_audit,
         )
 
     # ------------------------------------------------------------------
     # Decision construction / persistence
     # ------------------------------------------------------------------
+    def _computed_openrouter_cost(
+        self, model_id: str | None, usage: dict[str, Any]
+    ) -> float | None:
+        """Compute cost from optional configured per-1M-token pricing."""
+        if not model_id:
+            return None
+        raw = str(getattr(self.settings, "openrouter_pricing", "") or "").strip()
+        if not raw:
+            return None
+        try:
+            pricing = json.loads(raw)
+        except (TypeError, ValueError):
+            return None
+        if not isinstance(pricing, dict):
+            return None
+        entry = pricing.get(model_id)
+        if not isinstance(entry, dict):
+            return None
+        prompt_rate = entry.get("prompt")
+        completion_rate = entry.get("completion")
+        prompt_tokens = usage.get("prompt_tokens")
+        completion_tokens = usage.get("completion_tokens")
+        if not all(
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(float(value))
+            and float(value) >= 0
+            for value in (prompt_rate, completion_rate, prompt_tokens, completion_tokens)
+        ):
+            return None
+        computed = (
+            float(prompt_tokens) * float(prompt_rate)
+            + float(completion_tokens) * float(completion_rate)
+        ) / 1_000_000.0
+        return round(computed, 8)
+
+    def _provider_audit(
+        self,
+        *,
+        provider_name: str | None,
+        model_id: str | None,
+        openrouter_config: OpenRouterConfig | None,
+        result: ProviderResult,
+        body_text: str,
+        response_metadata: dict[str, Any],
+    ) -> dict[str, Any]:
+        usage = dict(response_metadata.get("usage") or {})
+        reported = usage.get("cost_reported_usd")
+        computed = self._computed_openrouter_cost(model_id, usage) if provider_name == "openrouter" else None
+        if reported is None:
+            total_cost = computed
+        else:
+            total_cost = reported
+        cost = {
+            "reported_usd": reported,
+            "computed_usd": computed,
+            "total_usd": total_cost,
+            "source": (
+                "usage.cost"
+                if reported is not None
+                else ("pricing" if computed is not None else None)
+            ),
+            "pricing_configured": computed is not None,
+        }
+        usage["cost_computed_usd"] = computed
+        usage["cost_usd"] = total_cost
+        actual_model = response_metadata.get("actual_model")
+        if actual_model is None and result.outcome == "response":
+            actual_model = model_id
+        model_config: dict[str, Any]
+        if openrouter_config is not None:
+            model_config = openrouter_config.audit_dict()
+        else:
+            model_config = {
+                "model": model_id,
+                "provider": provider_name,
+                "structured_output_mode": "json_object",
+                "fallback_models": False,
+            }
+        return {
+            "provider": provider_name,
+            "requested_model": model_id,
+            "actual_provider": response_metadata.get("actual_provider"),
+            "actual_model": actual_model,
+            "model_config": model_config,
+            "usage": usage,
+            "cost": cost,
+            "prompt_logging": (
+                openrouter_config.prompt_logging if openrouter_config is not None else False
+            ),
+            "safety_retention": (
+                openrouter_config.safety_retention if openrouter_config is not None else False
+            ),
+            "request_body_sha256": sha256_hex(body_text),
+            "response_digest": (
+                sha256_hex(result.response_body) if result.response_body is not None else None
+            ),
+            "latency_ms": int(result.latency_ms),
+            "attempts": int(result.attempts),
+            "retries": int(result.retries),
+            "circuit_open": bool(result.circuit_open),
+        }
+
     def _finalize(
         self,
         *,
@@ -560,6 +707,7 @@ class GatewayService:
         response_digest: str | None = None,
         capture_meta: dict[str, Any] | None = None,
         provider_result: ProviderResult | None = None,
+        provider_audit: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         decided_at = to_naive_utc(self.clock.now())
         if disclosure is None:
@@ -586,6 +734,7 @@ class GatewayService:
             response_digest=response_digest,
             capture_meta=capture_meta,
             provider_result=provider_result,
+            provider_audit=provider_audit,
             decided_at=decided_at,
         )
         try:
@@ -636,6 +785,7 @@ class GatewayService:
         response_digest: str | None,
         capture_meta: dict[str, Any] | None,
         provider_result: ProviderResult | None,
+        provider_audit: dict[str, Any] | None,
         decided_at: datetime,
     ) -> dict[str, Any]:
         intent: str | None = None
@@ -688,7 +838,7 @@ class GatewayService:
             "retries": int(result.retries) if result is not None else 0,
             "circuit_open": bool(result.circuit_open) if result is not None else False,
             "latency_ms": int(result.latency_ms) if result is not None else 0,
-            "detail": None,
+            "detail": {"provider_audit": provider_audit} if provider_audit is not None else None,
             "created_at": decided_at,
             "updated_at": decided_at,
         }
@@ -719,6 +869,7 @@ class GatewayService:
             "retries": int(decision.get("retries") or 0),
             "circuit_open": bool(decision.get("circuit_open")),
             "latency_ms": int(decision.get("latency_ms") or 0),
+            "provider_audit": (decision.get("detail") or {}).get("provider_audit"),
             "decision_at": iso_utc(decision.get("decision_at")),
             "requested_at": iso_utc(decision.get("requested_at")),
             "consent_jti": decision.get("consent_jti"),
@@ -756,6 +907,7 @@ class GatewayService:
             response_digest=None,
             capture_meta=None,
             provider_result=None,
+            provider_audit=None,
             decided_at=decided_at,
         )
         event_payload = self._event_payload(decision)
@@ -864,6 +1016,21 @@ class GatewayService:
             "circuit_open": bool(decision.get("circuit_open")),
             "decision_at": iso_utc(decision.get("decision_at")),
         }
+        detail = decision.get("detail") if isinstance(decision.get("detail"), dict) else None
+        provider_audit = detail.get("provider_audit") if detail else None
+        if isinstance(provider_audit, dict):
+            response["provider_audit"] = provider_audit
+            if isinstance(provider_audit.get("usage"), dict):
+                response["usage"] = provider_audit["usage"]
+            if isinstance(provider_audit.get("cost"), dict):
+                response["cost"] = provider_audit["cost"]
+                if provider_audit["cost"].get("total_usd") is not None:
+                    response["cost_usd"] = provider_audit["cost"]["total_usd"]
+            if isinstance(provider_audit.get("model_config"), dict):
+                response["model_config"] = provider_audit["model_config"]
+            response["actual_provider"] = provider_audit.get("actual_provider")
+            response["actual_model"] = provider_audit.get("actual_model")
+            response["request_body_sha256"] = provider_audit.get("request_body_sha256")
         if decision.get("proposal") is not None:
             response["proposal"] = decision["proposal"]
         if decision.get("response_digest") is not None:

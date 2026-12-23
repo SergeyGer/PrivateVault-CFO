@@ -1,6 +1,6 @@
 """Provider adapters for the Financial Privacy Gateway.
 
-Two adapters exist:
+Three adapters exist:
 
 * ``MockProvider`` — deterministic, offline, fixed-template proposals derived
   only from the canonical DTO received in the serialized request body.  Test
@@ -8,8 +8,13 @@ Two adapters exist:
 * ``DeepSeekProvider`` — OpenAI-compatible chat completions against the
   allowlisted destination URL derived from policy host/path and
   ``cloud_base_url``.  Fail closed unless live cloud is explicitly enabled.
+* ``OpenRouterProvider`` — the same fixed chat-completions message template
+  sent to ``openrouter.ai`` with explicit model/provider allowlists, ZDR
+  routing, ``data_collection=deny``, no fallbacks and optional native
+  ``json_schema`` structured outputs.  Fail closed unless live cloud, a key
+  and a valid OpenRouter configuration are all present.
 
-Both adapters share bounded retry + circuit-breaker behaviour.  The actual
+All adapters share bounded retry + circuit-breaker behaviour.  The actual
 provider body and headers are built and validated by the service; the adapter
 never adds metadata such as run id, workspace or user identifiers.
 """
@@ -46,6 +51,355 @@ MOCK_MODES = {
 
 class ProviderConfigurationError(ValueError):
     """Provider/destination configuration is not allowlisted or incomplete."""
+
+
+# OpenRouter provider slugs are explicit request-level routing targets.  The
+# list is intentionally conservative: unknown slugs fail closed until reviewed.
+OPENROUTER_KNOWN_PROVIDERS = frozenset(
+    {
+        "ai21",
+        "aion-labs",
+        "alibaba",
+        "amazon",
+        "amazon-bedrock",
+        "anthropic",
+        "arcee-ai",
+        "atoma",
+        "azure",
+        "baidu",
+        "bedrock",
+        "bytedance",
+        "bytedance-seed",
+        "cerebras",
+        "chutes",
+        "cloudflare",
+        "cohere",
+        "crusoe",
+        "databricks",
+        "deepinfra",
+        "deepseek",
+        "featherless",
+        "fireworks",
+        "google",
+        "google-ai-studio",
+        "google-vertex",
+        "groq",
+        "hyperbolic",
+        "ibm",
+        "inception",
+        "infermatic",
+        "kluster",
+        "lambda",
+        "liquid",
+        "mancer",
+        "meta",
+        "meta-llama",
+        "microsoft",
+        "minimax",
+        "mistral",
+        "mistralai",
+        "moonshot",
+        "moonshotai",
+        "morph",
+        "nebulous",
+        "nebius",
+        "neversleep",
+        "nousresearch",
+        "novita",
+        "nvidia",
+        "openai",
+        "openrouter",
+        "oracle",
+        "parasail",
+        "perplexity",
+        "poolside",
+        "relace",
+        "sambanova",
+        "snowflake",
+        "stepfun",
+        "stepfun-ai",
+        "switchpoint",
+        "targon",
+        "tencent",
+        "together",
+        "undi95",
+        "vertex",
+        "x-ai",
+        "xai",
+        "xiaomi",
+        "z-ai",
+        "zhipu",
+        "zhipuai",
+    }
+)
+
+# OpenRouter's Safety Retention tiers exist for Google models (including
+# Vertex endpoints) and "all other models".  These slugs are rejected
+# unconditionally: the deployment must use ZDR-only routing and must not rely
+# on account-level "allow Safety Retention" behaviour.
+OPENROUTER_SAFETY_RETENTION_PROVIDERS = frozenset(
+    {
+        "google",
+        "google-ai-studio",
+        "google-vertex",
+        "google-vertex-ai",
+        "vertex",
+    }
+)
+
+# Models verified to support OpenRouter's native Chat Completions
+# ``response_format: json_schema`` structured outputs.  When structured outputs
+# are enabled, anything outside this list fails closed; operators can disable
+# ``openrouter_structured_outputs`` to fall back to ``json_object``.
+OPENROUTER_STRUCTURED_OUTPUT_MODELS = frozenset(
+    {
+        "openai/gpt-4.1",
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4o",
+        "openai/gpt-4o-mini",
+    }
+)
+
+
+@dataclass(frozen=True)
+class OpenRouterConfig:
+    """Validated, secret-free OpenRouter routing configuration."""
+
+    base_url: str
+    model: str
+    model_allowlist: tuple[str, ...]
+    provider_allowlist: tuple[str, ...]
+    zdr: bool
+    data_collection: str
+    prompt_logging: bool
+    safety_retention: bool
+    structured_outputs: bool
+
+    def audit_dict(self) -> dict[str, Any]:
+        return {
+            "model": self.model,
+            "model_allowlist": list(self.model_allowlist),
+            "provider_allowlist": list(self.provider_allowlist),
+            "provider_routing": {
+                "only": list(self.provider_allowlist),
+                "zdr": self.zdr,
+                "data_collection": self.data_collection,
+                "allow_fallbacks": False,
+                "require_parameters": True,
+            },
+            "structured_outputs": self.structured_outputs,
+            "structured_output_mode": "json_schema" if self.structured_outputs else "json_object",
+            "prompt_logging": self.prompt_logging,
+            "safety_retention": self.safety_retention,
+            "base_url": self.base_url,
+        }
+
+
+def _parse_allowlist(value: Any, *, field: str) -> tuple[str, ...]:
+    if not isinstance(value, str) or not value.strip():
+        raise ProviderConfigurationError(f"{field} must not be empty")
+    parts = [part.strip() for part in value.split(",")]
+    if any(not part for part in parts):
+        raise ProviderConfigurationError(f"{field} contains an empty entry")
+    if len(set(parts)) != len(parts):
+        raise ProviderConfigurationError(f"{field} contains duplicate entries")
+    return tuple(parts)
+
+
+def _validate_openrouter_base_url(value: Any) -> str:
+    base = str(value or "").strip()
+    try:
+        parsed = urlsplit(base)
+    except ValueError as exc:
+        raise ProviderConfigurationError("openrouter_base_url is invalid") from exc
+    if parsed.scheme != "https":
+        raise ProviderConfigurationError("openrouter_base_url must use https")
+    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise ProviderConfigurationError("openrouter_base_url must be a bare allowlisted origin")
+    if (parsed.hostname or "").lower() != "openrouter.ai":
+        raise ProviderConfigurationError("openrouter_base_url host is not allowlisted")
+    if parsed.port not in {None, 443}:
+        raise ProviderConfigurationError("openrouter_base_url port is not allowlisted")
+    if parsed.path.rstrip("/") != "/api/v1":
+        raise ProviderConfigurationError("openrouter_base_url path must be /api/v1")
+    return "https://openrouter.ai/api/v1"
+
+
+def is_openrouter_safety_retention_provider(slug: str) -> bool:
+    normalized = str(slug or "").strip().lower()
+    return (
+        normalized in OPENROUTER_SAFETY_RETENTION_PROVIDERS
+        or "google" in normalized
+        or "vertex" in normalized
+    )
+
+
+def resolve_openrouter_config(settings: Settings) -> OpenRouterConfig:
+    """Validate OpenRouter settings or raise ``ProviderConfigurationError``.
+
+    This is pure/offline and is safe to call at request time.  It rejects
+    empty/invalid allowlists, unknown or Safety-Retention providers, unknown
+    models, disabled ZDR, non-deny data collection and any configuration that
+    enables Safety Retention.  It never exposes or logs the API key.
+    """
+    if bool(getattr(settings, "openrouter_safety_retention", False)):
+        raise ProviderConfigurationError("OpenRouter Safety Retention must be disabled")
+    if not bool(getattr(settings, "openrouter_zdr", False)):
+        raise ProviderConfigurationError("OpenRouter ZDR routing must be enabled")
+    if str(getattr(settings, "openrouter_data_collection", "") or "").strip().lower() != "deny":
+        raise ProviderConfigurationError("OpenRouter data_collection must be deny")
+
+    models = _parse_allowlist(
+        getattr(settings, "openrouter_model_allowlist", ""),
+        field="openrouter_model_allowlist",
+    )
+    for model in models:
+        if "/" not in model:
+            raise ProviderConfigurationError("OpenRouter model allowlist contains an invalid model id")
+    configured_model = str(getattr(settings, "cloud_model", "") or "").strip()
+    if not configured_model:
+        raise ProviderConfigurationError("cloud_model is required for OpenRouter")
+    if configured_model not in models:
+        raise ProviderConfigurationError("cloud_model is not in openrouter_model_allowlist")
+
+    structured_outputs = bool(getattr(settings, "openrouter_structured_outputs", False))
+    if structured_outputs and configured_model not in OPENROUTER_STRUCTURED_OUTPUT_MODELS:
+        raise ProviderConfigurationError(
+            "cloud_model is not verified for OpenRouter structured outputs"
+        )
+
+    providers = tuple(
+        part.lower()
+        for part in _parse_allowlist(
+            getattr(settings, "openrouter_provider_allowlist", ""),
+            field="openrouter_provider_allowlist",
+        )
+    )
+    for provider_slug in providers:
+        if provider_slug not in OPENROUTER_KNOWN_PROVIDERS:
+            raise ProviderConfigurationError(
+                f"OpenRouter provider allowlist contains an unknown provider: {provider_slug}"
+            )
+        if is_openrouter_safety_retention_provider(provider_slug):
+            raise ProviderConfigurationError(
+                "OpenRouter provider allowlist may use Safety Retention endpoints"
+            )
+
+    base_url = _validate_openrouter_base_url(getattr(settings, "openrouter_base_url", ""))
+    return OpenRouterConfig(
+        base_url=base_url,
+        model=configured_model,
+        model_allowlist=models,
+        provider_allowlist=providers,
+        zdr=True,
+        data_collection="deny",
+        prompt_logging=bool(getattr(settings, "openrouter_prompt_logging", False)),
+        safety_retention=False,
+        structured_outputs=structured_outputs,
+    )
+
+
+def openrouter_preflight(
+    settings: Settings,
+    *,
+    timeout_seconds: float = 10.0,
+    transport: Any = None,
+) -> dict[str, Any]:
+    """Optional operator-invoked check against OpenRouter's public metadata.
+
+    It verifies that each configured model exposes an endpoint for at least one
+    allowlisted provider and that those endpoints advertise structured-output
+    support when required.  This function is never called at import time or by
+    the request pipeline; importing ``provider`` performs no network I/O.
+    """
+    config = resolve_openrouter_config(settings)
+    report: dict[str, Any] = {
+        "ok": True,
+        "models": {},
+        "problems": [],
+        "structured_outputs": config.structured_outputs,
+        "provider_allowlist": list(config.provider_allowlist),
+    }
+    client_kwargs: dict[str, Any] = {
+        "timeout": float(timeout_seconds),
+        "follow_redirects": False,
+    }
+    if transport is not None:
+        client_kwargs["transport"] = transport
+    try:
+        with httpx.Client(**client_kwargs) as client:
+            for model in config.model_allowlist:
+                model_report: dict[str, Any] = {
+                    "available": False,
+                    "providers": [],
+                    "structured_outputs_supported": False,
+                }
+                report["models"][model] = model_report
+                url = f"{config.base_url}/models/{model}/endpoints"
+                try:
+                    response = client.get(url)
+                    payload = response.json() if response.status_code == 200 else None
+                except (httpx.HTTPError, ValueError):
+                    payload = None
+                if not isinstance(payload, dict):
+                    report["ok"] = False
+                    report["problems"].append(f"{model}: endpoint metadata unavailable")
+                    continue
+                data = payload.get("data")
+                endpoints = data.get("endpoints") if isinstance(data, dict) else None
+                if not isinstance(endpoints, list):
+                    report["ok"] = False
+                    report["problems"].append(f"{model}: endpoint metadata malformed")
+                    continue
+                matched: list[dict[str, Any]] = []
+                for endpoint in endpoints:
+                    if not isinstance(endpoint, dict):
+                        continue
+                    names: set[str] = set()
+                    for key in ("provider_name", "provider", "tag"):
+                        value = endpoint.get(key)
+                        if isinstance(value, str) and value.strip():
+                            normalized = value.strip().lower()
+                            names.add(normalized)
+                            names.add(normalized.split("/", 1)[0])
+                    if not names.intersection(config.provider_allowlist):
+                        continue
+                    supported = endpoint.get("supported_parameters")
+                    supported_set = (
+                        {str(item).lower() for item in supported}
+                        if isinstance(supported, list)
+                        else set()
+                    )
+                    structured = bool(
+                        {"structured_outputs", "response_format"} & supported_set
+                    )
+                    matched.append(
+                        {
+                            "provider_name": endpoint.get("provider_name"),
+                            "tag": endpoint.get("tag"),
+                            "structured_outputs": structured,
+                        }
+                    )
+                model_report["providers"] = matched
+                model_report["available"] = bool(matched)
+                if not matched:
+                    report["ok"] = False
+                    report["problems"].append(
+                        f"{model}: no endpoint for an allowlisted provider"
+                    )
+                    continue
+                if config.structured_outputs:
+                    structured_any = any(item["structured_outputs"] for item in matched)
+                    model_report["structured_outputs_supported"] = structured_any
+                    if not structured_any:
+                        report["ok"] = False
+                        report["problems"].append(
+                            f"{model}: no allowlisted endpoint advertises structured outputs"
+                        )
+    except httpx.HTTPError:
+        report["ok"] = False
+        report["problems"].append("preflight transport failure")
+    return report
 
 
 @dataclass
@@ -85,9 +439,16 @@ class BaseProvider(ABC):
 
     name = "base"
 
-    def __init__(self, settings: Settings, clock: Clock | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        clock: Clock | None = None,
+        *,
+        transport: Any = None,
+    ) -> None:
         self.settings = settings
         self.clock = clock or SystemClock()
+        self._transport = transport
         self._failure_count = 0
         self._open_until: float | None = None
 
@@ -102,6 +463,57 @@ class BaseProvider(ABC):
     @abstractmethod
     def _send_once(self, call: ProviderCall) -> ProviderResult:  # pragma: no cover
         raise NotImplementedError
+
+    def _http_post(self, call: ProviderCall) -> ProviderResult:
+        """POST once and map transport/HTTP status to a provider outcome.
+
+        Non-2xx and malformed 2xx responses are mapped without retrying here;
+        only transient outcomes are retried by :meth:`call`.  Redirects are
+        never followed.
+        """
+        proxy = str(
+            getattr(self.settings, "egress_proxy_url", "")
+            or getattr(self.settings, "provider_http_proxy", "")
+            or ""
+        )
+        client_kwargs: dict[str, Any] = {
+            "timeout": float(call.timeout_seconds),
+            "follow_redirects": False,
+        }
+        if self._transport is not None:
+            # Injected transports (unit tests) must not be combined with a proxy.
+            client_kwargs["transport"] = self._transport
+        elif proxy:
+            client_kwargs["proxy"] = proxy
+        try:
+            with httpx.Client(**client_kwargs) as client:
+                response = client.post(
+                    call.url,
+                    headers=call.headers,
+                    content=call.body_text.encode("utf-8"),
+                )
+        except httpx.TimeoutException:
+            return ProviderResult(outcome="timeout", reason_code="PROVIDER_TIMEOUT")
+        except (httpx.TransportError, OSError):
+            return ProviderResult(outcome="unavailable", reason_code="PROVIDER_UNAVAILABLE")
+        except httpx.HTTPError:
+            return ProviderResult(outcome="unavailable", reason_code="PROVIDER_UNAVAILABLE")
+        body = response.content
+        if response.status_code == 429:
+            return ProviderResult(
+                outcome="rate_limited",
+                status_code=429,
+                reason_code="PROVIDER_RATE_LIMITED",
+            )
+        if 500 <= response.status_code <= 599:
+            return ProviderResult(
+                outcome="server_error", status_code=response.status_code, reason_code="PROVIDER_5XX"
+            )
+        if 200 <= response.status_code <= 299:
+            return ProviderResult(outcome="response", status_code=response.status_code, response_body=body)
+        return ProviderResult(
+            outcome="http_error", status_code=response.status_code, reason_code="PROVIDER_ERROR"
+        )
 
     # -- circuit breaker -------------------------------------------------
     def is_circuit_open(self) -> bool:
@@ -514,50 +926,64 @@ class DeepSeekProvider(BaseProvider):
     def _send_once(self, call: ProviderCall) -> ProviderResult:
         if not self.is_enabled():
             return ProviderResult(outcome="unavailable", reason_code="PROVIDER_UNAVAILABLE")
-        proxy = str(
-            getattr(self.settings, "egress_proxy_url", "")
-            or getattr(self.settings, "provider_http_proxy", "")
-            or ""
-        )
-        client_kwargs: dict[str, Any] = {
-            "timeout": float(call.timeout_seconds),
-            "follow_redirects": False,
-        }
-        if proxy:
-            client_kwargs["proxy"] = proxy
+        return self._http_post(call)
+
+
+# ---------------------------------------------------------------------------
+# Live OpenRouter (OpenAI-compatible, allowlisted/ZDR-only) provider
+# ---------------------------------------------------------------------------
+
+
+class OpenRouterProvider(BaseProvider):
+    name = "openrouter"
+
+    def is_enabled(self) -> bool:
+        settings = self.settings
+        if not (
+            settings.cloud_provider == "openrouter"
+            and settings.live_cloud_enabled
+            and bool(settings.openrouter_api_key)
+        ):
+            return False
         try:
-            with httpx.Client(**client_kwargs) as client:
-                response = client.post(
-                    call.url,
-                    headers=call.headers,
-                    content=call.body_text.encode("utf-8"),
-                )
-        except httpx.TimeoutException:
-            return ProviderResult(outcome="timeout", reason_code="PROVIDER_TIMEOUT")
-        except (httpx.TransportError, OSError):
+            resolve_openrouter_config(settings)
+        except ProviderConfigurationError:
+            return False
+        return True
+
+    def build_url(self, destination: dict[str, Any]) -> str:
+        config = resolve_openrouter_config(self.settings)
+        configured_host = str(destination.get("host") or "")
+        configured_path = str(destination.get("path") or "")
+        if (
+            not configured_host
+            or configured_host.lower() != "openrouter.ai"
+            or not configured_path.startswith("/")
+            or ".." in configured_path
+            or any(token in configured_path for token in ("?", "#", "\\", " "))
+            or any(token in configured_host for token in ("/", "@", " ", "\\"))
+        ):
+            raise ProviderConfigurationError("OpenRouter destination is malformed")
+        parsed = urlsplit(config.base_url)
+        if (parsed.hostname or "").lower() != configured_host.lower():
+            raise ProviderConfigurationError("OpenRouter base URL host is not allowlisted")
+        return f"https://{configured_host}/api/v1{configured_path}"
+
+    def build_headers(self) -> dict[str, str]:
+        key = str(getattr(self.settings, "openrouter_api_key", "") or "")
+        if not key:
+            raise ProviderConfigurationError("OpenRouter API key is not configured")
+        return fixed_headers(f"Bearer {key}")
+
+    def _send_once(self, call: ProviderCall) -> ProviderResult:
+        if not self.is_enabled():
             return ProviderResult(outcome="unavailable", reason_code="PROVIDER_UNAVAILABLE")
-        except httpx.HTTPError:
-            return ProviderResult(outcome="unavailable", reason_code="PROVIDER_UNAVAILABLE")
-        body = response.content
-        if response.status_code == 429:
-            return ProviderResult(
-                outcome="rate_limited",
-                status_code=429,
-                reason_code="PROVIDER_RATE_LIMITED",
-            )
-        if 500 <= response.status_code <= 599:
-            return ProviderResult(
-                outcome="server_error", status_code=response.status_code, reason_code="PROVIDER_5XX"
-            )
-        if 200 <= response.status_code <= 299:
-            return ProviderResult(outcome="response", status_code=response.status_code, response_body=body)
-        return ProviderResult(
-            outcome="http_error", status_code=response.status_code, reason_code="PROVIDER_ERROR"
-        )
+        return self._http_post(call)
 
 
 def default_providers(settings: Settings, clock: Clock | None = None) -> dict[str, BaseProvider]:
     return {
         "mock": MockProvider(settings, clock),
         "deepseek": DeepSeekProvider(settings, clock),
+        "openrouter": OpenRouterProvider(settings, clock),
     }

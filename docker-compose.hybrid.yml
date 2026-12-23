@@ -4,12 +4,17 @@
 # * Enables hybrid modes in the API (strict_hybrid by default; set
 #   PVC_FO_HYBRID_MODE=controlled_hybrid to change).
 # * Starts egress-proxy (profiles reset) and points the privacy gateway at it.
-# * Cloud provider is selected explicitly (deepseek), but live calls still
-#   require BOTH PVC_FO_LIVE_CLOUD_ENABLED=true and DEEPSEEK_API_KEY in .env.
-#   With live disabled the gateway/API stay on the deterministic mock provider.
+# * Cloud provider is selected explicitly (OpenRouter by default; DeepSeek
+#   Direct remains selectable).  Live calls require BOTH
+#   PVC_FO_LIVE_CLOUD_ENABLED=true and the provider key; the OpenRouter key is
+#   injected only into the privacy gateway.  With live disabled the gateway/API
+#   stay on the deterministic mock provider.
 # * The API/gateway still have no direct internet route: only egress-proxy is
-#   attached to egress-net, and only destinations in PVC_FO_EGRESS_ALLOWLIST
-#   are reachable through its CONNECT proxy.
+#   attached to egress-net, and only destinations in the effective allowlist
+#   (PVC_FO_EGRESS_ALLOWLIST + PVC_FO_EGRESS_ALLOWLIST_EXTRA) are reachable
+#   through its CONNECT proxy. Source restriction limits proxy use to the
+#   gateway and API (market adapter) containers.
+# * The API receives PVC_FO_MARKET_PROXY_URL for allowlisted ECB market data.
 
 services:
   api:
@@ -17,14 +22,29 @@ services:
       PVC_FO_PROFILE: hybrid
       PVC_FO_HYBRID_ENABLED: "true"
       PVC_FO_MODE: ${PVC_FO_HYBRID_MODE:-strict_hybrid}
-      PVC_FO_CLOUD_PROVIDER: ${PVC_FO_HYBRID_CLOUD_PROVIDER:-deepseek}
+      PVC_FO_CLOUD_PROVIDER: ${PVC_FO_HYBRID_CLOUD_PROVIDER:-openrouter}
+      PVC_FO_CLOUD_MODEL: ${PVC_FO_HYBRID_CLOUD_MODEL:-openai/gpt-4.1-mini}
       PVC_FO_LIVE_CLOUD_ENABLED: ${PVC_FO_LIVE_CLOUD_ENABLED:-false}
+      # Public market data (ECB daily reference rates) must use the allowlisted
+      # egress proxy; the API container itself has no internet route.
+      PVC_FO_MARKET_PROXY_URL: ${PVC_FO_MARKET_PROXY_URL:-http://egress-proxy:3128}
+    depends_on:
+      egress-proxy:
+        condition: service_healthy
 
   privacy-gateway:
     environment:
       PVC_FO_PROFILE: hybrid
-      PVC_FO_CLOUD_PROVIDER: ${PVC_FO_HYBRID_CLOUD_PROVIDER:-deepseek}
+      PVC_FO_CLOUD_PROVIDER: ${PVC_FO_HYBRID_CLOUD_PROVIDER:-openrouter}
+      PVC_FO_CLOUD_MODEL: ${PVC_FO_HYBRID_CLOUD_MODEL:-openai/gpt-4.1-mini}
       PVC_FO_LIVE_CLOUD_ENABLED: ${PVC_FO_LIVE_CLOUD_ENABLED:-false}
+      PVC_FO_OPENROUTER_MODEL_ALLOWLIST: ${PVC_FO_OPENROUTER_MODEL_ALLOWLIST:-openai/gpt-4.1-mini,openai/gpt-4.1-nano}
+      PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST: ${PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST:-azure}
+      PVC_FO_OPENROUTER_ZDR: ${PVC_FO_OPENROUTER_ZDR:-true}
+      PVC_FO_OPENROUTER_DATA_COLLECTION: ${PVC_FO_OPENROUTER_DATA_COLLECTION:-deny}
+      PVC_FO_OPENROUTER_PROMPT_LOGGING: ${PVC_FO_OPENROUTER_PROMPT_LOGGING:-false}
+      PVC_FO_OPENROUTER_SAFETY_RETENTION: ${PVC_FO_OPENROUTER_SAFETY_RETENTION:-false}
+      PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS: ${PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS:-true}
       PVC_FO_EGRESS_PROXY_URL: http://egress-proxy:3128
       PVC_FO_PROVIDER_HTTP_PROXY: http://egress-proxy:3128
     depends_on:

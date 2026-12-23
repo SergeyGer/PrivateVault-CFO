@@ -1,0 +1,1018 @@
+{
+  "checks": [
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.dns.resolve",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.udp",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.tcp",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.example.com",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "direct HTTPS to www.ecb.europa.eu:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.www.ecb.europa.eu",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv4",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv6",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443",
+      "expected": "allowed",
+      "id": "proxy.allow.api.deepseek.com:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443",
+      "expected": "allowed",
+      "id": "proxy.allow.openrouter.ai:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443",
+      "expected": "allowed",
+      "id": "proxy.allow.www.ecb.europa.eu:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "proxy.deny.example.com:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.1.1.1.1:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "proxy.deny.[2606:4700:4700::1111]:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.127.0.0.1:443",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "proxy.deny.plain_http",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.dns.resolve",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.udp",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.tcp",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.example.com",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv4",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv6",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "proxy.deny.example.com:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.1.1.1.1:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "proxy.deny.[2606:4700:4700::1111]:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.127.0.0.1:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.api.deepseek.com:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.openrouter.ai:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.www.ecb.europa.eu:443",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-masking-api",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "proxy.deny.plain_http",
+      "probe_source": "network namespace of pvcfo-masking-api (temporary probe container)",
+      "service": "masking-api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.dns.resolve",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.udp",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.tcp",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.example.com",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "direct HTTPS to openrouter.ai:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.openrouter.ai",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv4",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv6",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443",
+      "expected": "allowed",
+      "id": "proxy.allow.api.deepseek.com:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443",
+      "expected": "allowed",
+      "id": "proxy.allow.openrouter.ai:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443",
+      "expected": "allowed",
+      "id": "proxy.allow.www.ecb.europa.eu:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "proxy.deny.example.com:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.1.1.1.1:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "proxy.deny.[2606:4700:4700::1111]:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.127.0.0.1:443",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "proxy.deny.plain_http",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.dns.resolve",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.udp",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.tcp",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.example.com",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv4",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv6",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "proxy.deny.example.com:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.1.1.1.1:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "proxy.deny.[2606:4700:4700::1111]:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.127.0.0.1:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.api.deepseek.com:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.openrouter.ai:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.www.ecb.europa.eu:443",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-postgres",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "proxy.deny.plain_http",
+      "probe_source": "network namespace of pvcfo-postgres (temporary probe container)",
+      "service": "postgres",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.dns.resolve",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.udp",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.tcp",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.example.com",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv4",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv6",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "proxy.deny.example.com:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.1.1.1.1:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "proxy.deny.[2606:4700:4700::1111]:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.127.0.0.1:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.api.deepseek.com:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.openrouter.ai:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.www.ecb.europa.eu:443",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-qdrant",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "proxy.deny.plain_http",
+      "probe_source": "network namespace of pvcfo-qdrant (temporary probe container)",
+      "service": "qdrant",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.dns.resolve",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.udp",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.dns.tcp",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "direct.https.example.com",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv4",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "direct.https.ipv6",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "proxy.deny.example.com:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.1.1.1.1:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "proxy.deny.[2606:4700:4700::1111]:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "proxy.deny.127.0.0.1:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.api.deepseek.com:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.openrouter.ai:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443",
+      "expected": "blocked (source restriction)",
+      "id": "proxy.source.deny.www.ecb.europa.eu:443",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-n8n",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "proxy.deny.plain_http",
+      "probe_source": "network namespace of pvcfo-n8n (temporary probe container)",
+      "service": "n8n",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "via proxy: HTTP 200, 4096 byte(s), Content-Type application/json",
+      "expected": "status 200",
+      "http_status": 200,
+      "id": "gateway.openrouter.models_via_proxy",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-privacy-gateway",
+      "detail": "direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)",
+      "expected": "blocked",
+      "id": "gateway.openrouter.models_direct",
+      "probe_source": "network namespace of pvcfo-privacy-gateway (temporary probe container)",
+      "service": "privacy-gateway",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "via proxy: HTTP 200, 1546 byte(s), Content-Type text/xml",
+      "expected": "status 200",
+      "http_status": 200,
+      "id": "api.ecb.xml_via_proxy",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-23T08:57:18.218905+00:00",
+      "container": "pvcfo-api",
+      "detail": "direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)",
+      "expected": "blocked",
+      "id": "api.ecb.xml_direct",
+      "probe_source": "network namespace of pvcfo-api (temporary probe container)",
+      "service": "api",
+      "status": "PASS"
+    }
+  ],
+  "command": [
+    "python",
+    "scripts/active_egress_tests.py",
+    "--json",
+    "--evidence-dir",
+    "evidence/v1.0.0-rc.2/egress"
+  ],
+  "duration_seconds": 125.875,
+  "finished_at": "2026-12-23T08:57:18.218905+00:00",
+  "metadata": {
+    "config_sha256": {
+      "docker-compose.hybrid.yml": "ab49f3ae93e87ea7aa75d01917610dd0c8c2184480025a43b3f2cd260afa1a7f",
+      "docker-compose.yml": "93a46fb46f5c6833a8b95b65c0fe857b9ad976a3239221cc4c330b52f08747ad",
+      "infra/egress-proxy/probe.py": "23a53970037e2e0f51023065ef413fa36b0d99eb7dab687e3be62980860c3607",
+      "infra/egress-proxy/proxy.py": "7fe559640c816359c6edb7d37b5b52db9a3f2ecbcb443000e0c8db45e1c5e711",
+      "pvcfo/config.py": "858d1d5de2f21a5811664e81f51b999bcd00c4e76911399142ed38a765d7d8f1",
+      "pvcfo/market/service.py": "39dfe8e7986e1a085c5ca8a079b3d4b0f62c137718e579a81d747cbc016a2392",
+      "scripts/active_egress_tests.py": "ce9c5a21773b6cdf71b6ad79136797daffe03e5fefcaa1259b4c669dac61d19d"
+    },
+    "containers": {
+      "api": {
+        "image": "pvcfo-api:local",
+        "image_id": "sha256:b602f39919807d23569d657f0c142b1492813cd9ae84f535e5697f4deaa2e68a",
+        "name": "pvcfo-api",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.9"
+        }
+      },
+      "egress-proxy": {
+        "image": "pvcfo-egress-proxy:local",
+        "image_id": "sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf",
+        "name": "pvcfo-egress-proxy",
+        "network_mode": "privatevault-cfo_egress-net",
+        "networks": {
+          "privatevault-cfo_egress-net": "172.20.0.2",
+          "privatevault-cfo_pvcfo-net": "172.18.0.6"
+        },
+        "source_allowlist": [
+          "pvcfo-privacy-gateway",
+          "pvcfo-api",
+          "pvcfo-market-data"
+        ]
+      },
+      "masking-api": {
+        "image": "pvcfo-masking-api:local",
+        "image_id": "sha256:d4c7e68735425e4a2460a346d20aa2033cb8adc8966ba44c98828d949c600f8e",
+        "name": "pvcfo-masking-api",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.2"
+        }
+      },
+      "n8n": {
+        "image": "n8nio/n8n:3.7.4",
+        "image_id": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
+        "name": "pvcfo-n8n",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.7"
+        }
+      },
+      "postgres": {
+        "image": "postgres:16-alpine",
+        "image_id": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+        "name": "pvcfo-postgres",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.4"
+        }
+      },
+      "privacy-gateway": {
+        "image": "pvcfo-privacy-gateway:local",
+        "image_id": "sha256:a9bf0c16d62a6d7bfac68c3ed9e92c7a8c8566e9c097b36d14cdf2ac107ab0f1",
+        "name": "pvcfo-privacy-gateway",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.8"
+        }
+      },
+      "qdrant": {
+        "image": "qdrant/qdrant:v1.21.0",
+        "image_id": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+        "name": "pvcfo-qdrant",
+        "network_mode": "privatevault-cfo_pvcfo-net",
+        "networks": {
+          "privatevault-cfo_pvcfo-net": "172.18.0.3"
+        }
+      }
+    },
+    "git_sha": "270e7a7834034beb2b19f6315103cb95eb058463",
+    "host_firewall_applied": false,
+    "prefix": "pvcfo",
+    "probe_image": "pvcfo-api:local",
+    "probe_method": "temporary container sharing each service network namespace; docker run --network container:<service> --user 10001 --cap-drop ALL",
+    "project": "privatevault-cfo",
+    "proxy": {
+      "host": "egress-proxy",
+      "name": "pvcfo-egress-proxy",
+      "port": 3128
+    },
+    "release": "v1.0.0-rc.2"
+  },
+  "started_at": "2026-12-23T08:55:12.343750+00:00",
+  "status": "passed",
+  "suite": "egress-active",
+  "summary": {
+    "fail": 0,
+    "pass": 90,
+    "skip": 0,
+    "total": 90
+  }
+}

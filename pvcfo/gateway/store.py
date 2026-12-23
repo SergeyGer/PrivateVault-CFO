@@ -371,7 +371,9 @@ def _decision_to_dict(row: DecisionRecord) -> dict[str, Any]:
 
 
 def _decision_summary(row: DecisionRecord) -> dict[str, Any]:
-    return {
+    detail = row.detail if isinstance(row.detail, dict) else {}
+    provider_audit = detail.get("provider_audit") if isinstance(detail, dict) else None
+    summary: dict[str, Any] = {
         "decision_id": row.id,
         "run_id": row.run_id,
         "workspace_id": row.workspace_id,
@@ -390,6 +392,15 @@ def _decision_summary(row: DecisionRecord) -> dict[str, Any]:
         "capture_expires_at": iso_utc(row.capture_expires_at),
         "disclosure": dict(row.disclosure or {}),
     }
+    if isinstance(provider_audit, dict):
+        summary["provider_audit"] = provider_audit
+        if isinstance(provider_audit.get("usage"), dict):
+            summary["usage"] = provider_audit["usage"]
+        if isinstance(provider_audit.get("cost"), dict):
+            summary["cost"] = provider_audit["cost"]
+        summary["actual_provider"] = provider_audit.get("actual_provider")
+        summary["actual_model"] = provider_audit.get("actual_model")
+    return summary
 
 
 def _consent_to_dict(row: ConsentRecord) -> dict[str, Any]:

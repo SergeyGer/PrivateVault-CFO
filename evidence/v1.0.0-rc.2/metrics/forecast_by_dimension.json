@@ -1,0 +1,496 @@
+{
+  "as_of": "2026-12-22",
+  "base_currency": "EUR",
+  "baseline": {
+    "overall": {
+      "coverage": 0.801076,
+      "horizon": 3,
+      "mae_minor": 70984,
+      "n_errors": 186,
+      "n_origins": 62,
+      "profiles": 2,
+      "wape": 0.317692
+    },
+    "profiles": {
+      "P09": {
+        "coverage": 0.806452,
+        "interval_level": 0.8,
+        "mae_expenses_minor": 57898,
+        "mae_income_minor": 30655,
+        "mae_minor": 67263,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.305925,
+        "warnings": []
+      },
+      "P10": {
+        "coverage": 0.795699,
+        "interval_level": 0.8,
+        "mae_expenses_minor": 61120,
+        "mae_income_minor": 33173,
+        "mae_minor": 74704,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.329459,
+        "warnings": []
+      }
+    }
+  },
+  "baseline_vs_ets": {
+    "baseline_mae_minor": 70984,
+    "deploy_decision": "baseline",
+    "ets_mae_improves_on_baseline": false,
+    "ets_mae_minor": 81226
+  },
+  "by_currency": {
+    "EUR": {
+      "baseline": {
+        "coverage": 0.801076,
+        "horizon": 3,
+        "mae_minor": 70984,
+        "n_errors": 186,
+        "n_origins": 62,
+        "profiles": 2,
+        "wape": 0.317692
+      },
+      "coverage_note": "Frozen forecast holdouts are base-currency aggregates only. Per-transaction original currency and non-base-currency forecast targets are not present, so non-EUR/currency-level statistical accuracy is NOT_RUN (not fabricated).",
+      "currency": "EUR",
+      "ets": {
+        "coverage": 0.806452,
+        "horizon": 3,
+        "mae_minor": 81226,
+        "n_errors": 186,
+        "n_origins": 62,
+        "profiles": 2,
+        "wape": 0.363325
+      },
+      "profiles": [
+        "P09",
+        "P10"
+      ],
+      "scope": "base_currency_aggregate",
+      "status": "RAN",
+      "unit": "base_currency_minor_units"
+    }
+  },
+  "by_horizon": {
+    "1": {
+      "baseline": {
+        "coverage": 0.787879,
+        "horizon": 1,
+        "mae_minor": 69740,
+        "n_errors": 66,
+        "n_origins": 66,
+        "profiles": 2,
+        "wape": 0.313877
+      },
+      "horizon_months": 1,
+      "is_frozen_holdout_horizon": false,
+      "note": "Supplementary rolling-origin diagnostic on the same frozen monthly series.",
+      "profiles": {
+        "P09": {
+          "coverage": 0.787879,
+          "mae_minor": 64658,
+          "n_errors": 33,
+          "n_origins": 33,
+          "wape": 0.293911
+        },
+        "P10": {
+          "coverage": 0.787879,
+          "mae_minor": 74823,
+          "n_errors": 33,
+          "n_origins": 33,
+          "wape": 0.333843
+        }
+      },
+      "status": "RAN"
+    },
+    "12": {
+      "baseline": {
+        "coverage": 0.799242,
+        "horizon": 12,
+        "mae_minor": 71975,
+        "n_errors": 528,
+        "n_origins": 44,
+        "profiles": 2,
+        "wape": 0.317445
+      },
+      "horizon_months": 12,
+      "is_frozen_holdout_horizon": false,
+      "note": "Supplementary rolling-origin diagnostic on the same frozen monthly series.",
+      "profiles": {
+        "P09": {
+          "coverage": 0.799242,
+          "mae_minor": 67450,
+          "n_errors": 264,
+          "n_origins": 22,
+          "wape": 0.301321
+        },
+        "P10": {
+          "coverage": 0.799242,
+          "mae_minor": 76500,
+          "n_errors": 264,
+          "n_origins": 22,
+          "wape": 0.333569
+        }
+      },
+      "status": "RAN"
+    },
+    "3": {
+      "baseline": {
+        "coverage": 0.801076,
+        "horizon": 3,
+        "mae_minor": 70984,
+        "n_errors": 186,
+        "n_origins": 62,
+        "profiles": 2,
+        "wape": 0.317692
+      },
+      "horizon_months": 3,
+      "is_frozen_holdout_horizon": true,
+      "note": "Frozen holdout horizon.",
+      "profiles": {
+        "P09": {
+          "coverage": 0.806452,
+          "interval_level": 0.8,
+          "mae_expenses_minor": 57898,
+          "mae_income_minor": 30655,
+          "mae_minor": 67263,
+          "n_errors": 93,
+          "n_origins": 31,
+          "wape": 0.305925,
+          "warnings": []
+        },
+        "P10": {
+          "coverage": 0.795699,
+          "interval_level": 0.8,
+          "mae_expenses_minor": 61120,
+          "mae_income_minor": 33173,
+          "mae_minor": 74704,
+          "n_errors": 93,
+          "n_origins": 31,
+          "wape": 0.329459,
+          "warnings": []
+        }
+      },
+      "status": "RAN"
+    },
+    "6": {
+      "baseline": {
+        "coverage": 0.797619,
+        "horizon": 6,
+        "mae_minor": 70911,
+        "n_errors": 336,
+        "n_origins": 56,
+        "profiles": 2,
+        "wape": 0.312666
+      },
+      "horizon_months": 6,
+      "is_frozen_holdout_horizon": false,
+      "note": "Supplementary rolling-origin diagnostic on the same frozen monthly series.",
+      "profiles": {
+        "P09": {
+          "coverage": 0.797619,
+          "mae_minor": 66709,
+          "n_errors": 168,
+          "n_origins": 28,
+          "wape": 0.298287
+        },
+        "P10": {
+          "coverage": 0.797619,
+          "mae_minor": 75113,
+          "n_errors": 168,
+          "n_origins": 28,
+          "wape": 0.327045
+        }
+      },
+      "status": "RAN"
+    }
+  },
+  "by_profile": {
+    "P09": {
+      "baseline": {
+        "coverage": 0.806452,
+        "interval_level": 0.8,
+        "mae_expenses_minor": 57898,
+        "mae_income_minor": 30655,
+        "mae_minor": 67263,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.305925,
+        "warnings": []
+      },
+      "ets": {
+        "coverage": 0.806452,
+        "mae_minor": 73975,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.33645,
+        "warnings": [
+          "insufficient_history_for_ets",
+          "ets_fallback_baseline"
+        ]
+      },
+      "profile_id": "P09",
+      "split": "test"
+    },
+    "P10": {
+      "baseline": {
+        "coverage": 0.795699,
+        "interval_level": 0.8,
+        "mae_expenses_minor": 61120,
+        "mae_income_minor": 33173,
+        "mae_minor": 74704,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.329459,
+        "warnings": []
+      },
+      "ets": {
+        "coverage": 0.806452,
+        "mae_minor": 88477,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.390199,
+        "warnings": [
+          "insufficient_history_for_ets",
+          "ets_fallback_baseline"
+        ]
+      },
+      "profile_id": "P10",
+      "split": "test"
+    }
+  },
+  "by_scenario": {
+    "all_passed": true,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "definition": "Deterministic scenario oracle exactness: exact equality of published golden scenario metrics with the local scenario engine, not a statistical forecast-accuracy metric. Statistical forecast holdouts contain no scenario labels.",
+    "scenarios": {
+      "BASE": {
+        "deterministic_scenario_oracle": {
+          "checks": [
+            {
+              "actual": 5040000,
+              "expected": 5040000,
+              "name": "BASE end cash",
+              "passed": true
+            }
+          ],
+          "checks_passed": 1,
+          "checks_total": 1,
+          "metric": "exact_equality",
+          "passed": true,
+          "status": "RAN",
+          "unit": "base_currency_minor_units"
+        },
+        "statistical_forecast_accuracy": {
+          "reason": "frozen_forecast_holdouts_have_no_scenario_labels",
+          "status": "NOT_RUN"
+        }
+      },
+      "STRESS": {
+        "deterministic_scenario_oracle": {
+          "checks": [
+            {
+              "actual": 2160000,
+              "expected": 2160000,
+              "name": "STRESS month 3 cash",
+              "passed": true
+            },
+            {
+              "actual": 1170000,
+              "expected": 1170000,
+              "name": "STRESS month 6 cash",
+              "passed": true
+            },
+            {
+              "actual": 2190000,
+              "expected": 2190000,
+              "name": "STRESS month 12 cash",
+              "passed": true
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "STRESS no negative cash",
+              "passed": true
+            }
+          ],
+          "checks_passed": 4,
+          "checks_total": 4,
+          "metric": "exact_equality",
+          "passed": true,
+          "status": "RAN",
+          "unit": "base_currency_minor_units"
+        },
+        "statistical_forecast_accuracy": {
+          "reason": "frozen_forecast_holdouts_have_no_scenario_labels",
+          "status": "NOT_RUN"
+        }
+      }
+    },
+    "status": "RAN"
+  },
+  "corpus_version": "corpus_v1",
+  "coverage_definition": "Heuristic 80% empirical residual interval: each rolling-origin point forecast is bracketed by symmetric +/- the 80th percentile of absolute net-flow residuals from the rolling-origin errors. It is a trailing-error heuristic, not a calibrated probabilistic guarantee; empirical coverage is reported against the 80% nominal level.",
+  "coverage_is_calibrated": false,
+  "definition": "Monthly income/expenses are base-currency sums of statement rows with kind income/expense (transfers excluded), converted at booking-date FX. Each holdout origin is the final training month; target months are the three chronological months after it.",
+  "dimension_coverage": {
+    "currency": {
+      "covered": [
+        "EUR"
+      ],
+      "note": "Holdout targets are base-currency aggregates only; no per-currency series exist.",
+      "status": "PARTIAL"
+    },
+    "horizon": {
+      "covered": [
+        "1",
+        "3",
+        "6",
+        "12"
+      ],
+      "note": "Horizons 1/3/6/12 are rolling-origin diagnostics on the same frozen series.",
+      "official_holdout_horizon": 3,
+      "status": "RAN"
+    },
+    "profile": {
+      "covered": [
+        "P09",
+        "P10"
+      ],
+      "status": "RAN"
+    },
+    "scenario": {
+      "deterministic_scenario_oracle": [
+        "BASE",
+        "STRESS"
+      ],
+      "note": "Statistical accuracy and deterministic scenario oracle exactness are distinct.",
+      "statistical_accuracy": "NOT_RUN",
+      "statistical_reason": "forecast_holdouts_have_no_scenario_labels",
+      "status": "RAN"
+    }
+  },
+  "ets": {
+    "overall": {
+      "coverage": 0.806452,
+      "horizon": 3,
+      "mae_minor": 81226,
+      "n_errors": 186,
+      "n_origins": 62,
+      "profiles": 2,
+      "wape": 0.363325
+    },
+    "profiles": {
+      "P09": {
+        "coverage": 0.806452,
+        "mae_minor": 73975,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.33645,
+        "warnings": [
+          "insufficient_history_for_ets",
+          "ets_fallback_baseline"
+        ]
+      },
+      "P10": {
+        "coverage": 0.806452,
+        "mae_minor": 88477,
+        "n_errors": 93,
+        "n_origins": 31,
+        "wape": 0.390199,
+        "warnings": [
+          "insufficient_history_for_ets",
+          "ets_fallback_baseline"
+        ]
+      }
+    },
+    "reason": null,
+    "statsmodels_version": "0.15.0",
+    "status": "RAN"
+  },
+  "failures": [],
+  "frozen_origins": {
+    "P09": [
+      {
+        "origin_month": "2026-06",
+        "target_months": [
+          "2026-07",
+          "2026-08",
+          "2026-09"
+        ],
+        "train_through": "2026-06"
+      },
+      {
+        "origin_month": "2026-07",
+        "target_months": [
+          "2026-08",
+          "2026-09",
+          "2026-10"
+        ],
+        "train_through": "2026-07"
+      },
+      {
+        "origin_month": "2026-08",
+        "target_months": [
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "train_through": "2026-08"
+      }
+    ],
+    "P10": [
+      {
+        "origin_month": "2026-06",
+        "target_months": [
+          "2026-07",
+          "2026-08",
+          "2026-09"
+        ],
+        "train_through": "2026-06"
+      },
+      {
+        "origin_month": "2026-07",
+        "target_months": [
+          "2026-08",
+          "2026-09",
+          "2026-10"
+        ],
+        "train_through": "2026-07"
+      },
+      {
+        "origin_month": "2026-08",
+        "target_months": [
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "train_through": "2026-08"
+      }
+    ]
+  },
+  "generated_at": "2026-12-23T08:01:47Z",
+  "history_end": "2026-11-30",
+  "holdout_horizon_months": 3,
+  "mae_unit": "base_currency_minor_units",
+  "mae_unit_description": "All MAE values are integer minor units of the base currency (EUR cents in this holdout). WAPE is a unitless ratio.",
+  "model": "baseline",
+  "model_description": "seasonal-naive (>=12 active months) else trailing 3-month median",
+  "nominal_coverage": 0.8,
+  "notes": [
+    "rolling_origin_evaluate evaluates every origin with at least 3 training months; the frozen origin list is reported for traceability.",
+    "Aggregate MAE/WAPE/coverage are macro-averages over the test profiles.",
+    "Baseline is deployed unless ETS is both available and lower-MAE on these held-out profiles.",
+    "All MAE values are in base-currency minor units (EUR cents for corpus_v1); WAPE is unitless.",
+    "Nominal coverage is 80% and the interval is a heuristic trailing-error interval, not a calibrated probabilistic guarantee.",
+    "By-scenario statistical accuracy is not available because holdouts have no scenario labels; the deterministic scenario oracle exactness is reported separately."
+  ],
+  "status": "RAN",
+  "test_profiles": [
+    "P09",
+    "P10"
+  ]
+}

@@ -1,9 +1,10 @@
 # Architecture
 
-Implementation snapshot for `v1.0.0-rc.1` (package version `1.0.0rc1`),
-taken on 2026-12-22. The repository is the source of truth; this document
-describes what the code and Compose files implement today, not the full target
-vision. Requirement identifiers (for example `FR-12`, `SEC-01`) refer to
+Implementation snapshot for `v1.0.0-rc.2` (release label; the Python package
+metadata in `pyproject.toml` still reports `1.0.0rc1`), taken on 2026-12-23.
+The repository is the source of truth; this document describes what the code
+and Compose files implement today, not the full target vision. Requirement
+identifiers (for example `FR-12`, `SEC-01`) refer to
 `PrivateVault_CFO_Technical_Specification_v1.0`.
 
 Related contracts: [engineering-contracts.md](engineering-contracts.md),
@@ -43,13 +44,13 @@ packaging.
 | n8n orchestration | Self-hosted n8n container, sanitized workflow exports in `workflows/n8n/` | `n8n` | Workflow A (ingestion) and Workflow C (typed advisory); HTTP nodes only; calls the local API. |
 | Ingestion worker | Background asyncio loop inside the API process; standalone loop in `services/ingestion/main.py` for operators | `api` | No separate Compose ingestion service. See section 9. |
 | PostgreSQL / Qdrant | PostgreSQL 16 and Qdrant containers | `postgres`, `qdrant` | Two databases (`pvcfo`, `pvcfo_gateway`) in one PostgreSQL instance; one shared database user. Qdrant is local and workspace-filtered. |
-| Ollama (optional) | External/local endpoint configured by settings | Not a Compose service | No Ollama container; embeddings default to deterministic hashing, local LLM default is `none`. Live local models were **not exercised** in this snapshot. |
+| Local models (optional) | Ollama 0.40.25 on the reference VPS (`127.0.0.1:11434`) and fastembed ONNX in the API process; settings select the provider | Not a Compose service | Embeddings default to deterministic hashing; `fastembed` with multilingual MiniLM (384-d) is the measured rc.2 semantic path; Ollama embed/chat provider code is retained but CPU inference was too slow for the benchmark. Local LLM default is `none`; the real local-LLM arm is blocked. |
 | Financial engine | Python libraries `pvcfo.ledger`, `pvcfo.engine` | `api` | Deterministic Decimal/minor-unit calculations and scenario/forecast validation. |
 | Privacy compiler | Python library `pvcfo.privacy` | `api` | Compiles the typed DTO and signs consent tokens; never in the gateway. |
 | Financial Privacy Gateway | Separate FastAPI service + separate SQLAlchemy metadata/DB | `privacy-gateway` | No ledger, upload or token-vault database access; only policy, gateway DB and provider logic. |
 | Public market adapter | Python library `pvcfo.market`, API route, and CLI `services/market-data/main.py` | `api` / operator CLI | Default `fixture`; `ecb` only when hybrid is enabled. No private inputs. |
-| External providers | Provider adapters `mock` and `deepseek` | `privacy-gateway` | Live calls require `cloud_provider=deepseek`, `live_cloud_enabled=true` and an API key. With live disabled the adapter falls back to the mock provider. |
-| Host firewall | nftables template + operator scripts in `infra/firewall/` | Linux host | **Not applied by tooling** and not exercised in automation; an optional defence-in-depth layer. |
+| External providers | Provider adapters `mock`, `deepseek`, `openrouter` | `privacy-gateway` | Hybrid defaults to OpenRouter; DeepSeek direct is preserved. Live calls require `live_cloud_enabled=true`, a key and a provider explicitly selected. The OpenRouter key is injected only into the gateway. With live disabled the effective provider is mock. Provider/model allowlists, ZDR/data-collection flags, strict structured outputs and audit fields are enforced in the gateway. |
+| Host firewall | nftables template + operator scripts in `infra/firewall/` | Linux host | **Not applied by tooling** on the shared host; the template was exercised only in an isolated network namespace. A defence-in-depth layer, not the primary egress control. |
 
 Implementation contracts for the list above are pinned in
 [engineering-contracts.md](engineering-contracts.md). Where this document and
@@ -108,7 +109,8 @@ flowchart TB
     qd --> qd_data
     n8n --> n8n_data
     gw --> proxy
-    proxy -->|"allowlisted HTTPS CONNECT"| provider["External provider\napi.deepseek.com"]
+    api -->|"market ECB only"| proxy
+    proxy -->|"allowlisted HTTPS CONNECT"| provider["External provider\nopenrouter.ai / api.deepseek.com\nwww.ecb.europa.eu"]
 
     classDef internal fill:#0d1a15,stroke:#e6c05c,color:#f0f5f0
     classDef external fill:#1a3028,stroke:#ff8c7d,color:#f0f5f0
@@ -124,7 +126,11 @@ Network facts taken from `docker-compose.yml`, `docker-compose.hybrid.yml`,
   `capture-sink` attach only to it. Backends have no direct internet route.
 * `egress-proxy` is the only service on the non-internal `egress-net` and is
   started only by the hybrid/test overrides. It accepts HTTP `CONNECT` only for
-  hosts in `PVC_FO_EGRESS_ALLOWLIST` (default `api.deepseek.com`).
+  hosts in the effective allowlist (`PVC_FO_EGRESS_ALLOWLIST` plus optional
+  `PVC_FO_EGRESS_ALLOWLIST_EXTRA`; defaults include `api.deepseek.com`,
+  `openrouter.ai` and `www.ecb.europa.eu`), and only from the gateway or API
+  (market adapter) source containers. The rc.2 active matrix verified 107/107
+  checks; host firewall rules are not applied.
 * `port-relay` joins `pvcfo-net` and the NAT-disabled `pvcfo-edge` so that
   Docker can publish UI/API ports on `127.0.0.1`. It also republishes
   `masking-api` (8001), `privacy-gateway` (8002), `n8n` (5678) and `qdrant`
@@ -150,13 +156,44 @@ Network facts taken from `docker-compose.yml`, `docker-compose.hybrid.yml`,
 | Profile | Provider | Egress proxy | Mode | Network behaviour |
 | --- | --- | --- | --- | --- |
 | `local` (default) | `mock` | Not started | `local_only` | All containers on internal network; no outbound path; market uses fixture. |
-| `hybrid` | `mock` unless live flags are set; policy destination `deepseek` | Started | `strict_hybrid` by default (`PVC_FO_HYBRID_MODE` can select `controlled_hybrid`) | Only the gateway can reach the gateway → proxy path; live calls additionally require `PVC_FO_LIVE_CLOUD_ENABLED=true` and `DEEPSEEK_API_KEY`. |
+| `hybrid` | `mock` unless live flags are set; default destination `openrouter` (DeepSeek direct preserved) | Started | `strict_hybrid` by default (`PVC_FO_HYBRID_MODE` can select `controlled_hybrid`) | Only the gateway (providers) and API (ECB market) can use the proxy; live calls additionally require `PVC_FO_LIVE_CLOUD_ENABLED=true` and the selected provider key. |
 | `test` | `mock` | Started | `local_only` defaults; tests may enable hybrid | Adds `capture-sink`; mock-provider capture enabled. |
 | `demo` | `mock` | Not started by the demo override | Forced `local_only`; hybrid disabled | Separate Compose project/volumes expected; uploads, live cloud and write labs are disabled by API guards. |
 
 The local profile can operate without internet access during normal use once
 images, base data and any optional local models are provisioned. "Offline
 provisioning" itself is a deployment procedure, not an application feature.
+
+### Cloud provider path (PV-1103)
+
+* The hybrid profile defaults to OpenRouter (`cloud_provider=openrouter`,
+  destination `openrouter`, endpoint `openrouter.ai/api/v1/chat/completions`)
+  with runtime model allowlist (`openai/gpt-4.1-mini`, `openai/gpt-4.1-nano`
+  in the reference configuration; policy destination models are broader) and
+  provider allowlist `azure`. DeepSeek direct remains a selectable destination.
+* **Key isolation.** `OPENROUTER_API_KEY` is passed only to the
+  `privacy-gateway` container. The API/advisor process can select the
+  destination and may report provider labels, but it never receives the key.
+  The gateway fails closed before egress when the key/config is invalid.
+* **Request constraints.** The gateway sends explicit provider routing
+  (`only`, `allow_fallbacks=false`, `require_parameters=true`, `zdr=true`,
+  `data_collection=deny`) with no `models` fallback, native strict JSON-schema
+  structured outputs where supported, and local validation against the full
+  proposal contract. **ZDR caveat:** request-level `zdr` follows the
+  OpenRouter account/guardrail setting; the account must be ZDR-only with
+  Safety Retention excluded, and the runtime provider allowlist is the
+  fail-closed backstop rather than a substitute for the account setting.
+* **Audit.** Gateway decisions and hash-chained gateway audit events include
+  the actual provider/model (for example Azure / `openai/gpt-4.1-mini`),
+  `model_config`, usage, cost, latency and request/response digests. The live
+  smoke and benchmark evidence are under `evidence/v1.0.0-rc.2/live-smoke/`
+  and `evidence/v1.0.0-rc.2/benchmark-live/`.
+
+Local retrieval uses a fastembed ONNX multilingual MiniLM embedder (384-d) with
+hashing as the default/offline fallback; Ollama inference was measured as
+CPU-bound and too slow (see [rag.md](rag.md) and
+`evidence/v1.0.0-rc.2/local-ai/`). An ASUS NUC is an optional secondary
+reference platform, not part of this evidence.
 
 ## 4. Trust boundaries and data planes
 
@@ -327,7 +364,7 @@ sequenceDiagram
     participant C as privacy compiler
     participant G as privacy-gateway
     participant GD as gateway DB
-    participant P as provider (mock or DeepSeek)
+    participant P as provider (mock, OpenRouter, or DeepSeek)
     participant X as egress-proxy
 
     U->>API: Preview (intent, params, mode=strict_hybrid)
@@ -363,15 +400,20 @@ sequenceDiagram
     API->>API: audit event (digests, decision, provider, fallback, no raw body)
 ```
 
-The gateway is the only process with a permitted provider egress path. The
-provider request is assembled from a fixed system template plus the canonical
-DTO; run/workspace identifiers and token maps are not included
-(`policies/strict_hybrid.yaml`, `pvcfo/gateway/validation.py`).
+The gateway is the only process with a permitted **provider** egress path; the
+API is separately allowed through the proxy only for allowlisted ECB market
+data. The provider request is assembled from a fixed system template plus the
+canonical DTO; run/workspace identifiers and token maps are not included
+(`policies/strict_hybrid.yaml`, `pvcfo/gateway/validation.py`). For OpenRouter,
+the body additionally carries explicit provider routing, ZDR/data-collection
+flags and a strict JSON-schema response format; the audit records the actual
+provider/model and model configuration.
 
 The mock provider is the default and deterministic; `provider_label` is
-`mock/replay`. A configured DeepSeek provider cannot be used until the live
-flags are set, and the egress proxy remains deny-by-default for any destination
-not in its allowlist.
+`mock/replay`. OpenRouter is the default hybrid destination but cannot be used
+until the live flag and key are set; DeepSeek direct remains selectable. The
+egress proxy remains deny-by-default for any destination not in its allowlist,
+with source restriction to the gateway and API.
 
 ## 6. Module map
 
@@ -392,7 +434,7 @@ not in its allowlist.
 | `pvcfo/api/` | FastAPI app, auth/CSRF, guards, routes, static UI fallback | `FR-20` |
 | `pvcfo/synthetic/` | deterministic corpus generator and oracles | `FR-18` |
 | `pvcfo/demo/` | synthetic demo seeding from corpus v1 | `FR-21` |
-| `pvcfo/benchmark/` | A–F benchmark harness, privacy/retrieval/forecast metrics, ST-01–ST-16 control lab (mostly in-process; ST-09 runs the read-only Docker/proxy verifier) | `FR-19`, `AC-01`–`AC-10` |
+| `pvcfo/benchmark/` | A–F benchmark harness (mock and live), privacy/retrieval/forecast metrics, ST-01–ST-16 control lab (mostly in-process; ST-09 runs active egress matrix) | `FR-19`, `AC-01`–`AC-10` |
 | `apps/web/` | React UI, local mock for UI development | `FR-20` |
 | `services/` | thin entry points and Dockerfiles for api, masking-api, privacy-gateway, ingestion worker, market-data | `SEC-01` |
 | `policies/`, `schemas/` | versioned YAML policies and JSON Schemas | `SEC-03`–`SEC-05` |
@@ -411,19 +453,21 @@ not in its allowlist.
 | Missing or stale FX is explicit. | `get_fx_quote` chooses the latest rate on/before the date, inverts when necessary, flags stale; missing raises `FXRateError`; no 1:1 fallback. | `test_fx.py`, `test_snapshot.py`. |
 | A statement commits only after exact reconciliation. | Opening + rows must equal closing; mismatches produce review, never a balancing entry; overlap/duplicate handling (`pvcfo/ingestion/service.py`). | `test_ingestion_pipeline.py`, `test_ingestion_receipts_csv.py`, `test_ingestion_validation.py`. |
 | The gateway sees only typed features, not private records. | DTO compiler constructs a fresh dict; gateway validates allowlists and rejects free text/identifiers; separate DB and image (`pvcfo/privacy/compiler.py`, `pvcfo/gateway/`). | `test_privacy_compiler.py`, `test_gateway.py`, `test_policy.py`. |
+| The OpenRouter key exists only in the gateway. | Compose injects `OPENROUTER_API_KEY` only into `privacy-gateway`; provider selection in the API/advisor does not require the key; the gateway fails closed if the key/config is missing. | `tests/unit/test_gateway_openrouter.py`, `test_gateway_provider.py`; live smoke captures show redacted authorization. |
+| Cloud provider routing is explicit and fails closed. | Runtime model/provider allowlists; `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`, `require_parameters=true`; no `models` fallback; strict JSON-schema outputs; unknown Safety Retention providers rejected. | `tests/unit/test_gateway_openrouter.py`; live smoke (`evidence/v1.0.0-rc.2/live-smoke/`). OpenRouter account guardrail must be ZDR-only. |
 | Denials fail closed and never retry to a less restrictive policy. | Gateway state machine returns `DENIED` before provider call; no policy fallback; schema/policy/consent errors are non-retryable (`pvcfo/gateway/service.py`). | `test_gateway.py` (schema, PII, consent, budget, TTL, destination cases), `test_gateway_provider.py`. |
 | Cloud proposals cannot act on the ledger. | Validator accepts only typed proposal enums, then recalculates locally; no execution path exists for payments, trading or account changes (`pvcfo/advisor/validator.py`). | `test_advisor_validator.py`. |
 | Every action leaves sanitized, hash-chained audit evidence. | `pvcfo/audit/service.py` chains per-workspace events; gateway policy events are separately hash-chained; checkpoints are helper functions, not automatic external anchors. | `test_audit_chain.py`, `test_gateway_audit.py`; host-admin tamper resistance is out of scope (`SEC-08`). |
-| Raw documents/PII do not appear in logs. | Access logs disabled in API entry point; audit payloads use ids/counts/digests; gateway validation logs only decision metadata. Code review plus masking/gateway tests. | `test_masking_masking.py`, `test_gateway.py` canary checks; formal log scan (`ST-06`) not present. |
+| Raw documents/PII do not appear in logs. | Access logs disabled in API entry point; audit payloads use ids/counts/digests; gateway validation logs only decision metadata. Code review plus masking/gateway tests. | `test_masking_masking.py`, `test_gateway.py` canary checks; ST-06/ST-10 canary scans pass in-process. |
 | Default and demo deployments make no cloud calls. | Default Compose mode is `local_only`; mock provider unless live flags are set; demo guards reject uploads/hybrid/market refresh; egress-proxy absent in local/demo. | Code paths in `pvcfo/config.py`, `pvcfo/api/deps.py`, `pvcfo/api/routes/advice.py`; tests pending for demo/API guard suite. |
-| Indexing is local and masked. | Embedding providers are local; default hashing; raw documents are not indexed; masked text only (`docs/rag.md`). | `test_rag_embeddings.py`, `test_rag_outbox.py`; live Ollama/fastembed **NOT RUN**. |
+| Indexing is local and masked. | Embedding providers are local; default hashing with optional fastembed ONNX; raw documents are not indexed; masked text only (`docs/rag.md`). | `test_rag_embeddings.py`, `test_rag_outbox.py`; rc.2 fastembed and hashing retrieval evaluations both 1.0/1.0 with 0 cross-profile violations; Ollama CPU is too slow and the real local LLM arm is blocked. |
 
 ## 8. Deployment profiles
 
 | Profile | How it is selected | Services started | Mode/provider | Intended use |
 | --- | --- | --- | --- | --- |
 | `local` | default `docker-compose.yml` | n8n, qdrant, postgres, api, masking-api, privacy-gateway, port-relay | `local_only`, `mock` | Private local deployment; no outbound provider path. |
-| `hybrid` | `docker-compose.yml` + `docker-compose.hybrid.yml` | adds `egress-proxy`; enables hybrid in API/gateway | `strict_hybrid` (default), `controlled_hybrid` opt-in; live DeepSeek only with flags+key | Explicit consent-gated cloud advisory. Still mock/replay by default. |
+| `hybrid` | `docker-compose.yml` + `docker-compose.hybrid.yml` | adds `egress-proxy`; enables hybrid in API/gateway | `strict_hybrid` (default), `controlled_hybrid` opt-in; OpenRouter default, DeepSeek direct selectable; live only with flag+key | Explicit consent-gated cloud advisory. Still mock/replay by default. |
 | `demo` | `docker-compose.yml` + `docker-compose.demo.yml` | Uses demo override; to be deployed as a separate Compose project/volumes | Forced `local_only`, mock, fixture | Synthetic-only public/preview demo. |
 | `test` | `docker-compose.yml` + `docker-compose.test.yml` | adds `egress-proxy`, `capture-sink`; mock capture | Forced mock; tests may enable hybrid per process | Deterministic integration/security tests. |
 
@@ -441,8 +485,8 @@ deployment model is an explicit scope decision (see ADR-001).
 | Extraction/OCR/masking | `masking-api` container when `PVC_FO_MASKING_URL` is set (Compose does); otherwise library in-process | Container path is the reference deployment; in-process path is intentional for tests. |
 | Privacy gateway | Separate service and database | Enforces policy independently; the API cannot validate or constrain provider calls by itself. |
 | Qdrant | External service | Index is rebuildable; not involved in balance calculations. |
-| Market refresh | API route/CLI, fixture default | ECB fetch is only allowed with hybrid opt-in; no separate always-on adapter. |
-| Benchmark/security lab | Python library in the API plus `scripts/run_benchmark.py` / `scripts/run_security_controls.py` and `/v1/benchmarks*`, `/v1/security/controls*` routes | Runs in-process/CLI; results are mock/replay and labelled. The security lab uses temporary SQLite, TestClient and fake clocks. |
+| Market refresh | API route/CLI, fixture default; ECB refresh uses the allowlisted egress proxy in hybrid | No separate always-on adapter; ECB public rates only. |
+| Benchmark/security lab | Python library in the API plus `scripts/run_benchmark.py`, `scripts/run_live_benchmark.py` / `scripts/run_security_controls.py` and `/v1/benchmarks*`, `/v1/security/controls*` routes | Runs in-process/CLI; the frozen benchmark is mock/replay and the rc.2 live benchmark is separate, labelled evidence. The security lab uses temporary SQLite, TestClient and fake clocks; ST-09 runs active egress probes against the stack. |
 
 ## 10. Data-flow summary (what crosses which boundary)
 
@@ -466,28 +510,29 @@ These are observed in this snapshot and are tracked in
 [known-limitations.md](known-limitations.md) and
 [traceability.md](traceability.md).
 
-1. **Not executed live paths.** No evidence for a live DeepSeek call, a real
-   local Ollama/fastembed model, a passing Playwright browser run (the latest
-   attempt failed), active direct-egress probes, the optional host firewall, or
-   performance measurements. The ST-01–ST-16 control lab recorded 16 PASS;
-   ST-09 is a read-only topology/proxy check against the live stack, not active
-   egress testing or live-provider use.
-2. **Benchmark and security lab are mock/replay.** The benchmark harness and
-   API routes exist, and `benchmarks/results/latest.json` records a frozen
-   mock/replay run (live status BLOCKED; retrieval ran against Qdrant).
+1. **Live paths: partial.** rc.2 has live OpenRouter smoke/benchmark evidence
+   (`live-smoke/`, `benchmark-live/`) and **AC-09 PASS**; the real local-LLM arm
+   E is 0/120 and **AC-10 BLOCKED**. DeepSeek direct was not called live.
+   Playwright E2E passed 10/10 for rc.1 on the local stack, but there is no
+   public-demo browser run. Active egress passed; the host firewall is not
+   applied. Performance measurements (NFR-02) remain missing.
+2. **Benchmark evidence has two labels.** `benchmarks/results/latest.json`
+   still records the frozen rc.1 mock/replay run; the rc.2 live benchmark is
+   separate (`benchmarks/results/live-*`, `evidence/v1.0.0-rc.2/benchmark-live/`).
    The React Benchmark & Security screen is present; screenshots under
    `docs/screenshots/` were captured against the dev mock and are not benchmark
    evidence. The mock utility ceiling is documented in the report.
-3. **Public demo.** Demo mode restrictions and a demo Compose override exist,
-   but no public deployment, session-isolation test, or AC-11 evidence exists.
-4. **Network enforcement is layered but not host-complete.** The read-only
-   ST-09 egress verifier passed 14 checks against the live stack (internal
-   networks, gateway isolation, proxy allow/deny). Host firewall rules are
-   optional and not applied by tooling, and active direct-egress probes
-   (direct IP, DNS, IPv6, redirects) were not run. Egress-proxy destination
-   control is hostname-based; DNS rebinding, DNS exfiltration, IPv6, and a
-   compromised proxy are documented residual risks
-   (`infra/firewall/README.md`).
+3. **Public demo and media.** Demo mode restrictions and a demo Compose override
+   exist, but no public deployment, session-isolation test, or AC-11 evidence
+   exists. The 60-second video (AC-12), social artwork, and rc.2 real-stack
+   screenshots are not produced.
+4. **Network enforcement is layered but not host-complete.** ST-09 active mode
+   passed 107/107 checks (17 read-only + 90 active); the host firewall is not
+   applied. Source restriction relies on Docker reverse-DNS labels, the gateway
+   and API share one destination allowlist, and Docker DNS/host channels remain
+   outside container controls. Hostname-based destination control means DNS
+   rebinding, DNS exfiltration, IPv6 and a compromised proxy remain documented
+   residual risks (`infra/firewall/README.md`).
 5. **Exposure surface wider than the target.** `port-relay` publishes Qdrant,
    n8n, masking-api and privacy-gateway on `127.0.0.1` in addition to the API.
    Localhost-only binding limits remote exposure but does not satisfy the

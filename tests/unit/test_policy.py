@@ -41,13 +41,16 @@ def test_policy_files_load_digest_and_match_contract():
             key: list(value) for key, value in spec.intent_required(mode).items()
         }
         destinations = {item["id"]: item for item in bundle.destinations}
-        assert set(destinations) == {"mock", "deepseek"}
+        assert set(destinations) == {"mock", "deepseek", "openrouter"}
         assert destinations["mock"]["host"] == "mock-provider.local"
         assert destinations["mock"]["path"] == "/v1/chat/completions"
         assert destinations["mock"]["models"] == ["mock-advisor-v1"]
         assert destinations["deepseek"]["host"] == "api.deepseek.com"
         assert destinations["deepseek"]["path"] == "/chat/completions"
         assert "deepseek-chat" in destinations["deepseek"]["models"]
+        assert destinations["openrouter"]["host"] == "openrouter.ai"
+        assert destinations["openrouter"]["path"] == "/chat/completions"
+        assert "openai/gpt-4.1-mini" in destinations["openrouter"]["models"]
         limits = bundle.limits()
         assert limits["max_dto_bytes"] == 4096
         assert limits["disclosure_budget"] == {
@@ -121,6 +124,38 @@ def test_effective_provider_fail_closed_gating():
     policy = load_policy("strict_hybrid", mock_settings)
     active = active_destination(mock_settings, policy)
     assert active is not None and active["id"] == "mock"
+
+    assert (
+        effective_provider(
+            Settings(
+                cloud_provider="openrouter",
+                live_cloud_enabled=False,
+                openrouter_api_key="sk-or-x",
+                cloud_model="openai/gpt-4.1-mini",
+            )
+        )
+        == "mock"
+    )
+    assert (
+        effective_provider(
+            Settings(
+                cloud_provider="openrouter",
+                live_cloud_enabled=True,
+                openrouter_api_key="",
+                cloud_model="openai/gpt-4.1-mini",
+            )
+        )
+        == "openrouter"
+    )
+    openrouter_settings = Settings(
+        cloud_provider="openrouter",
+        live_cloud_enabled=True,
+        openrouter_api_key="sk-or-x",
+        cloud_model="openai/gpt-4.1-mini",
+    )
+    assert effective_provider(openrouter_settings) == "openrouter"
+    active = active_destination(openrouter_settings, policy)
+    assert active is not None and active["id"] == "openrouter"
 
 
 def test_compiled_outbound_schema_enforces_allowlists():

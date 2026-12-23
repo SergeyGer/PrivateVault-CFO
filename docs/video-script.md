@@ -1,10 +1,12 @@
 # 60-second product video script (AC-12)
 
-**Status: NOT PRODUCED.** This is a production script/storyboard, not a
-deliverable video. The repository URL is not yet verified (the specification
-proposes `github.com/SergeyGer/privatevault-cfo`; confirm the published URL
-before recording), and the final 5 seconds must show the real URL. Record only
-against synthetic data and label mock/replay runs as such.
+**Status (`v1.0.0-rc.2`): NOT PRODUCED.** This is a production
+script/storyboard, not a deliverable video. No MP4, SRT, voiceover or public
+streaming link exists, and no rc.2 recording has been made. The repository URL is
+not yet verified (the specification proposes
+`github.com/SergeyGer/privatevault-cfo`; confirm the published URL before
+recording), and the final 5 seconds must show the real URL. Record only against
+synthetic data and label mock/replay runs as such.
 
 Acceptance target (`AC-12`): 60 ± 2 s, first 5 s describe the problem, final
 5 s show the verified repository URL, English voiceover, optional separate
@@ -75,7 +77,7 @@ time, omit it rather than showing dev-mock fixtures as a result.
       tokens or `.env`.
 - [ ] "Reconciled ledger", "local calculation", "typed preview", "disclosure
       budget", "capture", "audit chain" and "no tools/account actions" match
-      visible evidence or the code in `v1.0.0-rc.1`.
+      visible evidence or the code in `v1.0.0-rc.2`.
 - [ ] No "anonymous", "zero leakage", "air-gapped", "GDPR certified",
       "bank-grade" or unverified accuracy claims.
 - [ ] English voiceover clear; optional SRT supplied; no intrusive burned-in

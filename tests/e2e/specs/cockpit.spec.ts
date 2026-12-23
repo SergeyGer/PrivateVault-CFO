@@ -29,7 +29,7 @@ test.describe('Authentication and Overview', () => {
     await expect(page.getByRole('heading', { level: 1, name: /Your financial position/i })).toBeVisible();
     // Persistent header badges: synthetic/demo identity and provider label.
     await expect(page.locator('.topbar').getByText(/synthetic data|private workspace/i).first()).toBeVisible();
-    await expect(page.locator('.topbar').getByText(/mock\/replay|^live$/i).first()).toBeVisible();
+    await expect(page.locator('.topbar').getByText(/mock\/replay|OpenRouter \(live\)|DeepSeek \(live\)|^live$/i).first()).toBeVisible();
     expect(pageErrors).toEqual([]);
   });
 
