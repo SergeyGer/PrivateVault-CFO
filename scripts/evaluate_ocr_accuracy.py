@@ -49,7 +49,7 @@ from pvcfo.ingestion import parsers  # noqa: E402
 from pvcfo.masking.extract import extract_document  # noqa: E402
 
 DEFAULT_CORPUS = ROOT / "datasets" / "synthetic" / "corpus_v1"
-DEFAULT_RELEASE = "v1.0.0-rc.2"
+DEFAULT_RELEASE = "v1.0.0-rc.3"
 DEFAULT_OUTPUT = ROOT / "evidence" / DEFAULT_RELEASE / "metrics" / "ocr.json"
 
 FIELDS: tuple[str, ...] = (

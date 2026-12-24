@@ -21,6 +21,7 @@ from pvcfo.core.canonical import canonical_json, sha256_json
 from pvcfo.core.categories import category_type
 from pvcfo.core.errors import ValidationError
 from pvcfo.ledger.types import FinancialSnapshot, RecurringView
+from pvcfo.privacy import risk as risk_gate
 from pvcfo.privacy import spec
 from pvcfo.privacy.policy import (
     PolicyBundle,
@@ -194,6 +195,9 @@ class CompileResult:
     destination: dict[str, Any] | None = None
     schema_version: str = spec.DTO_SCHEMA_VERSION
     warnings: list[str] = field(default_factory=list)
+    risk: dict[str, Any] | None = None
+    risk_context: dict[str, Any] | None = None
+    risk_classes: list[str] = field(default_factory=list)
     internal: dict[str, Any] = field(default_factory=dict)
 
     def to_public_dict(self) -> dict[str, Any]:
@@ -592,6 +596,37 @@ def compile_outbound(
     for key in features:
         if key in spec.FORBIDDEN_FIELD_NAMES:
             raise CompilerError("Compiled DTO contains a forbidden field", details={"field": key})
+    try:
+        assessment = risk_gate.assess_compiler_risk(
+            snapshot,
+            bands,
+            raw,
+            features,
+            intent=intent,
+            signing_secret=settings.consent_secret,
+        )
+    except risk_gate.RiskConfigurationError as exc:
+        # Privacy risk policy is a required control: missing/drifted thresholds
+        # fail closed instead of sending an uninspected DTO.
+        return CompileResult(
+            intent=intent,
+            mode=mode,
+            local_only=True,
+            local_only_required=True,
+            reasons=[
+                {
+                    "code": risk_gate.REASON_CONFIG_UNAVAILABLE,
+                    "message": "High-risk disclosure thresholds are unavailable; local-only.",
+                    "field": None,
+                }
+            ],
+            policy_id=policy.policy_id,
+            policy_version=policy.policy_version,
+            policy_digest=policy.digest,
+            destination_id=destination_id,
+            destination=destination,
+            internal={"raw": raw, "bands": bands, "policy": policy.policy_id, "risk_error": str(exc)},
+        )
     return CompileResult(
         intent=intent,
         mode=mode,
@@ -607,5 +642,8 @@ def compile_outbound(
         policy_digest=policy.digest,
         destination_id=destination_id,
         destination=destination,
+        risk=assessment.to_dict(),
+        risk_context=assessment.risk_context,
+        risk_classes=list(assessment.classes),
         internal={"raw": raw, "bands": bands, "policy": policy.policy_id},
     )

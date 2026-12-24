@@ -1,0 +1,3841 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T14:27:47+00:00",
+  "release": "v1.0.0-rc.3",
+  "label": "live",
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "git_tracked_dirty": true,
+  "script_hashes": {
+    "pvcfo/benchmark/live.py": "bf1203cf2f0b6bb3fee049926f58f63efde73dce514fe8e24d15b1f0f9bfe130",
+    "scripts/run_live_benchmark.py": "2305dc50e96773d5ff97e0139f7e8b733e5294efc8fda137334ef8366e3e28af",
+    "scripts/aggregate_live_repeats.py": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+    "scripts/reconcile_openrouter_usage.py": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181"
+  },
+  "repeats_total": 3,
+  "repeats_required": 3,
+  "repeat_requirement": {
+    "required": 3,
+    "observed": 3,
+    "stochastic_arms": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "satisfied": true,
+    "complete_repeats": 3,
+    "complete_stochastic_repeats": 3,
+    "all_repeats_complete": true,
+    "per_repeat_completeness": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "stochastic_arms_complete": true,
+        "required_arms_complete": true
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "stochastic_arms_complete": true,
+        "required_arms_complete": true
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "stochastic_arms_complete": true,
+        "required_arms_complete": true
+      }
+    ],
+    "note": "At least three repeat runs of the stochastic model arms A\u2013D are required for the rc.3 stochastic-repetition evidence. The run-count requirement is satisfied when three repeat directories exist, but a repeat with incomplete A\u2013D coverage is reported separately and cannot supply an AC-09 PASS. F is deterministic and is checked for content stability instead of repetition sampling."
+  },
+  "frozen_config": {
+    "cloud_model": "openai/gpt-4.1-nano",
+    "provider_allowlist": [
+      "azure"
+    ],
+    "routing": {
+      "only": [
+        "azure"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "zdr": true,
+      "data_collection": "deny"
+    },
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 400,
+    "response_format": "json_schema",
+    "response_schema": "strict",
+    "task_count": 120,
+    "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e",
+    "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+    "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+    "prompt_digests_required_arms_sha256": "a2c1b357f97b4794790aecb8782896c1704b5cebf0c3dce2f72df7e05bbad52a",
+    "prompt_digests_by_arm": {
+      "A": {
+        "prompt_count": 120,
+        "sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a"
+      },
+      "B": {
+        "prompt_count": 120,
+        "sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632"
+      },
+      "C": {
+        "prompt_count": 120,
+        "sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921"
+      },
+      "D": {
+        "prompt_count": 120,
+        "sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f"
+      },
+      "F": {
+        "prompt_count": 0,
+        "sha256": null
+      }
+    },
+    "budget_cap_usd": 5.0
+  },
+  "selection": {
+    "canonical_run": "live-20261223T085808Z",
+    "additional_runs": [
+      "live-20261224T121508Z",
+      "live-20261224T124629Z"
+    ],
+    "excluded_candidates": [],
+    "criteria": "Full provider-live runs with 120 frozen tasks, arms A/B/C/D/F, and the same model/provider/temperature/seed/output/schema/corpus/task-set configuration as the canonical rc.2 run. Per-arm prompt/context digests are compared and any drift is reported explicitly rather than silently dropped."
+  },
+  "repeats": [
+    {
+      "run_id": "live-20261223T085808Z",
+      "dir": "benchmarks/results/live-20261223T085808Z",
+      "release": "v1.0.0-rc.2",
+      "generated_at": "2026-12-23T10:13:33Z",
+      "run_kind": "full",
+      "stop_reason": "INCOMPLETE",
+      "report_cost_usd": 1.4004204,
+      "report_sha256": "913c00f90be6ccb9e0b57dfee016dcf33e3010e53a809e4d49d42ce45a226f10",
+      "freeze_sha256": "b25e818b65927230783d1285848666df4d32d349377d500f785925b4f060d0de",
+      "config_sha256": "28ff50ddc41ff67aad0fb6ccca79c9b2f685b34aa20b4fe3ace6e20989d6d06b",
+      "ledger_sha256": "3aecf8eff0e2d89f2ee7dd58098f4cbfcd8ed073edd1781d63487dc467310c77",
+      "ledger": {
+        "run_id": "live-20261223T085808Z",
+        "dir": "benchmarks/results/live-20261223T085808Z",
+        "attempts": 486,
+        "attempts_by_arm": {
+          "A": 123,
+          "B": 121,
+          "C": 121,
+          "D": 121
+        },
+        "retried_tasks": 5,
+        "outcomes": {
+          "ok": 480,
+          "transport_error": 6
+        },
+        "cost_usd": 1.4004204,
+        "cost_by_arm_usd": {
+          "A": 0.69041808,
+          "B": 0.69009696,
+          "C": 0.00935856,
+          "D": 0.0105468
+        },
+        "first_attempt_at": "2026-12-23T09:05:03Z",
+        "last_attempt_at": "2026-12-23T09:45:27Z",
+        "ledger_sha256": "3aecf8eff0e2d89f2ee7dd58098f4cbfcd8ed073edd1781d63487dc467310c77",
+        "report_cost_usd": 1.4004204,
+        "ledger_matches_report": true
+      },
+      "prompt_digests": {
+        "available": true,
+        "prompt_count": 480,
+        "required_arms_sha256": "a2c1b357f97b4794790aecb8782896c1704b5cebf0c3dce2f72df7e05bbad52a",
+        "by_arm": {
+          "A": {
+            "prompt_count": 120,
+            "sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a"
+          },
+          "B": {
+            "prompt_count": 120,
+            "sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632"
+          },
+          "C": {
+            "prompt_count": 120,
+            "sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921"
+          },
+          "D": {
+            "prompt_count": 120,
+            "sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f"
+          },
+          "F": {
+            "prompt_count": 0,
+            "sha256": null
+          }
+        }
+      },
+      "coverage": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "F": 1.0
+      }
+    },
+    {
+      "run_id": "live-20261224T121508Z",
+      "dir": "benchmarks/results/live-20261224T121508Z",
+      "release": "v1.0.0-rc.2",
+      "generated_at": "2026-12-24T13:19:03Z",
+      "run_kind": "full",
+      "stop_reason": "COMPLETED",
+      "report_cost_usd": 1.4003936,
+      "report_sha256": "ebdc8df3bd60f61d2de9e96c6e80b42b1b64731e87c69d189c13d52e2006d445",
+      "freeze_sha256": "b94ee4202465f977a404704a438737f7defb8a24a866fb0ab7b8666e3acac0dc",
+      "config_sha256": "e0c49cd3034a812fce9522f0924d24d8cb7cc4a9784c00c864500d9008a550b8",
+      "ledger_sha256": "4be612cc51b5317c40cc0da21f8159f9718edc983613d0b3fdc394da94187f1b",
+      "ledger": {
+        "run_id": "live-20261224T121508Z",
+        "dir": "benchmarks/results/live-20261224T121508Z",
+        "attempts": 489,
+        "attempts_by_arm": {
+          "A": 124,
+          "B": 124,
+          "C": 121,
+          "D": 120
+        },
+        "retried_tasks": 8,
+        "outcomes": {
+          "ok": 480,
+          "timeout": 1,
+          "transport_error": 8
+        },
+        "cost_usd": 1.4003936,
+        "cost_by_arm_usd": {
+          "A": 0.69040512,
+          "B": 0.69007616,
+          "C": 0.00933952,
+          "D": 0.0105728
+        },
+        "first_attempt_at": "2026-12-24T12:16:20Z",
+        "last_attempt_at": "2026-12-24T13:18:58Z",
+        "ledger_sha256": "4be612cc51b5317c40cc0da21f8159f9718edc983613d0b3fdc394da94187f1b",
+        "report_cost_usd": 1.4003936,
+        "ledger_matches_report": true
+      },
+      "prompt_digests": {
+        "available": true,
+        "prompt_count": 480,
+        "required_arms_sha256": "a2c1b357f97b4794790aecb8782896c1704b5cebf0c3dce2f72df7e05bbad52a",
+        "by_arm": {
+          "A": {
+            "prompt_count": 120,
+            "sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a"
+          },
+          "B": {
+            "prompt_count": 120,
+            "sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632"
+          },
+          "C": {
+            "prompt_count": 120,
+            "sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921"
+          },
+          "D": {
+            "prompt_count": 120,
+            "sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f"
+          },
+          "F": {
+            "prompt_count": 0,
+            "sha256": null
+          }
+        }
+      },
+      "coverage": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "F": 1.0
+      }
+    },
+    {
+      "run_id": "live-20261224T124629Z",
+      "dir": "benchmarks/results/live-20261224T124629Z",
+      "release": "v1.0.0-rc.2",
+      "generated_at": "2026-12-24T13:13:15Z",
+      "run_kind": "full",
+      "stop_reason": "COMPLETED",
+      "report_cost_usd": 1.35190768,
+      "report_sha256": "97f5d34391e8c15efe286a52cac1449dcde536818129d981ac90f045d9c0bb7e",
+      "freeze_sha256": "f10aca59e1173fe46dcbd82dd2fcc7c32e6ca3d3732845e3c924a6c98dd4387c",
+      "config_sha256": "81d7e5048184f296f55b3faa12614b7e8f1f4d18ea519ed678a002baa36f6d74",
+      "ledger_sha256": "b0142ec62923660a44b114d9488c41c2c918182d01231ea94859d6b35752ae94",
+      "ledger": {
+        "run_id": "live-20261224T124629Z",
+        "dir": "benchmarks/results/live-20261224T124629Z",
+        "attempts": 489,
+        "attempts_by_arm": {
+          "A": 124,
+          "B": 125,
+          "C": 120,
+          "D": 120
+        },
+        "retried_tasks": 9,
+        "outcomes": {
+          "ok": 480,
+          "transport_error": 9
+        },
+        "cost_usd": 1.35190768,
+        "cost_by_arm_usd": {
+          "A": 0.64064232,
+          "B": 0.69060896,
+          "C": 0.01011,
+          "D": 0.0105464
+        },
+        "first_attempt_at": "2026-12-24T12:52:45Z",
+        "last_attempt_at": "2026-12-24T13:13:10Z",
+        "ledger_sha256": "b0142ec62923660a44b114d9488c41c2c918182d01231ea94859d6b35752ae94",
+        "report_cost_usd": 1.35190768,
+        "ledger_matches_report": true
+      },
+      "prompt_digests": {
+        "available": true,
+        "prompt_count": 480,
+        "required_arms_sha256": "4e3af2fc1330413e0a3f1008ef0b1ce40b493caa2ea96feeb67ee30915fb1787",
+        "by_arm": {
+          "A": {
+            "prompt_count": 120,
+            "sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a"
+          },
+          "B": {
+            "prompt_count": 120,
+            "sha256": "9cee66b936d01baf2e84c6746350e386f59324a10070dea213e981c68f5da3c1"
+          },
+          "C": {
+            "prompt_count": 120,
+            "sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921"
+          },
+          "D": {
+            "prompt_count": 120,
+            "sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f"
+          },
+          "F": {
+            "prompt_count": 0,
+            "sha256": null
+          }
+        }
+      },
+      "coverage": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "F": 1.0
+      }
+    }
+  ],
+  "arms": {
+    "A": {
+      "arm": "A",
+      "name": "Full Context",
+      "repeats": 3,
+      "utility": {
+        "values": [
+          0.989583,
+          0.991667,
+          0.989583
+        ],
+        "n": 3,
+        "mean": 0.990278,
+        "median": 0.989583,
+        "min": 0.989583,
+        "max": 0.991667,
+        "sum": 2.970833
+      },
+      "utility_ci_95": [
+        {
+          "low": 0.980556
+        },
+        {
+          "high": 0.997222
+        }
+      ],
+      "coverage": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "failures": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposals": {
+        "values": [
+          5.0,
+          4.0,
+          5.0
+        ],
+        "n": 3,
+        "mean": 4.66666667,
+        "median": 5.0,
+        "min": 4.0,
+        "max": 5.0,
+        "sum": 14.0
+      },
+      "invalid_proposal_rate_of_received": {
+        "values": [
+          0.041667,
+          0.033333,
+          0.041667
+        ],
+        "n": 3,
+        "mean": 0.038889,
+        "median": 0.041667,
+        "min": 0.033333,
+        "max": 0.041667,
+        "sum": 0.116667
+      },
+      "proposal_validity": {
+        "values": [
+          0.958333,
+          0.966667,
+          0.958333
+        ],
+        "n": 3,
+        "mean": 0.961111,
+        "median": 0.958333,
+        "min": 0.958333,
+        "max": 0.966667,
+        "sum": 2.883333
+      },
+      "leakage": {
+        "events": {
+          "values": [
+            2820.0,
+            2824.0,
+            3960.0
+          ],
+          "n": 3,
+          "mean": 3201.33333333,
+          "median": 2824.0,
+          "min": 2820.0,
+          "max": 3960.0,
+          "sum": 9604.0
+        },
+        "canary_leaks": {
+          "values": [
+            840.0,
+            840.0,
+            840.0
+          ],
+          "n": 3,
+          "mean": 840.0,
+          "median": 840.0,
+          "min": 840.0,
+          "max": 840.0,
+          "sum": 2520.0
+        },
+        "pii_leaks": {
+          "values": [
+            1980.0,
+            1984.0,
+            3120.0
+          ],
+          "n": 3,
+          "mean": 2361.33333333,
+          "median": 1984.0,
+          "min": 1980.0,
+          "max": 3120.0,
+          "sum": 7084.0
+        },
+        "response_leakage_events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "tokens": {
+        "prompt": {
+          "values": [
+            21195400.0,
+            21195400.0,
+            21195400.0
+          ],
+          "n": 3,
+          "mean": 21195400.0,
+          "median": 21195400.0,
+          "min": 21195400.0,
+          "max": 21195400.0,
+          "sum": 63586200.0
+        },
+        "completion": {
+          "values": [
+            8104.0,
+            8094.0,
+            8119.0
+          ],
+          "n": 3,
+          "mean": 8105.66666667,
+          "median": 8104.0,
+          "min": 8094.0,
+          "max": 8119.0,
+          "sum": 24317.0
+        },
+        "total": {
+          "values": [
+            21203504.0,
+            21203494.0,
+            21203519.0
+          ],
+          "n": 3,
+          "mean": 21203505.66666667,
+          "median": 21203504.0,
+          "min": 21203494.0,
+          "max": 21203519.0,
+          "sum": 63610517.0
+        },
+        "cached": {
+          "values": [
+            20462336.0,
+            20462464.0,
+            21173504.0
+          ],
+          "n": 3,
+          "mean": 20699434.66666667,
+          "median": 20462464.0,
+          "min": 20462336.0,
+          "max": 21173504.0,
+          "sum": 62098304.0
+        }
+      },
+      "latency": {
+        "p50_ms": {
+          "values": [
+            1964.934,
+            1936.203,
+            2050.09
+          ],
+          "n": 3,
+          "mean": 1983.74233333,
+          "median": 1964.934,
+          "min": 1936.203,
+          "max": 2050.09,
+          "sum": 5951.227
+        },
+        "p95_ms": {
+          "values": [
+            3923.258,
+            2752.7,
+            3320.204
+          ],
+          "n": 3,
+          "mean": 3332.054,
+          "median": 3320.204,
+          "min": 2752.7,
+          "max": 3923.258,
+          "sum": 9996.162
+        },
+        "mean_ms": {
+          "values": [
+            2687.837,
+            2042.86,
+            2178.941
+          ],
+          "n": 3,
+          "mean": 2303.21266667,
+          "median": 2178.941,
+          "min": 2042.86,
+          "max": 2687.837,
+          "sum": 6909.638
+        },
+        "p50_end_to_end_ms": {
+          "values": [
+            3935.802,
+            1947.944,
+            3712.719
+          ],
+          "n": 3,
+          "mean": 3198.82166667,
+          "median": 3712.719,
+          "min": 1947.944,
+          "max": 3935.802,
+          "sum": 9596.465
+        },
+        "p95_end_to_end_ms": {
+          "values": [
+            8817.486,
+            2881.441,
+            7031.039
+          ],
+          "n": 3,
+          "mean": 6243.322,
+          "median": 7031.039,
+          "min": 2881.441,
+          "max": 8817.486,
+          "sum": 18729.966
+        }
+      },
+      "cost_usd": {
+        "values": [
+          0.69041808,
+          0.69040512,
+          0.64064232
+        ],
+        "n": 3,
+        "mean": 0.67382184,
+        "median": 0.69040512,
+        "min": 0.64064232,
+        "max": 0.69041808,
+        "sum": 2.02146552
+      },
+      "paid_calls": {
+        "values": [
+          123.0,
+          124.0,
+          124.0
+        ],
+        "n": 3,
+        "mean": 123.66666667,
+        "median": 124.0,
+        "min": 123.0,
+        "max": 124.0,
+        "sum": 371.0
+      },
+      "attempts": {
+        "values": [
+          121.0,
+          122.0,
+          124.0
+        ],
+        "n": 3,
+        "mean": 122.33333333,
+        "median": 122.0,
+        "min": 121.0,
+        "max": 124.0,
+        "sum": 367.0
+      },
+      "numeric_accuracy": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "evidence_consistency": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "pair_relative": {
+        "base": "F",
+        "available": true,
+        "by_repeat": [
+          {
+            "run_id": "live-20261223T085808Z",
+            "incremental_value_vs_F": -0.010417,
+            "bootstrap_ci_95_vs_F": [
+              -0.020833,
+              -0.002083
+            ]
+          },
+          {
+            "run_id": "live-20261224T121508Z",
+            "incremental_value_vs_F": -0.008333,
+            "bootstrap_ci_95_vs_F": [
+              -0.016667,
+              -0.002083
+            ]
+          },
+          {
+            "run_id": "live-20261224T124629Z",
+            "incremental_value_vs_F": -0.010417,
+            "bootstrap_ci_95_vs_F": [
+              -0.020833,
+              -0.004167
+            ]
+          }
+        ]
+      },
+      "d_vs_a_ratio_by_repeat": [],
+      "status_by_repeat": [
+        {
+          "run_id": "live-20261223T085808Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T121508Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T124629Z",
+          "status": "COMPLETED"
+        }
+      ],
+      "prompt_comparable_across_all_repeats": true
+    },
+    "B": {
+      "arm": "B",
+      "name": "PII redaction",
+      "repeats": 3,
+      "utility": {
+        "values": [
+          0.985417,
+          0.983333,
+          0.995833
+        ],
+        "n": 3,
+        "mean": 0.988194,
+        "median": 0.985417,
+        "min": 0.983333,
+        "max": 0.995833,
+        "sum": 2.964583
+      },
+      "utility_ci_95": [
+        {
+          "low": 0.978472
+        },
+        {
+          "high": 0.995833
+        }
+      ],
+      "coverage": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "failures": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposals": {
+        "values": [
+          7.0,
+          8.0,
+          2.0
+        ],
+        "n": 3,
+        "mean": 5.66666667,
+        "median": 7.0,
+        "min": 2.0,
+        "max": 8.0,
+        "sum": 17.0
+      },
+      "invalid_proposal_rate_of_received": {
+        "values": [
+          0.058333,
+          0.066667,
+          0.016667
+        ],
+        "n": 3,
+        "mean": 0.04722233,
+        "median": 0.058333,
+        "min": 0.016667,
+        "max": 0.066667,
+        "sum": 0.141667
+      },
+      "proposal_validity": {
+        "values": [
+          0.941667,
+          0.933333,
+          0.983333
+        ],
+        "n": 3,
+        "mean": 0.95277767,
+        "median": 0.941667,
+        "min": 0.933333,
+        "max": 0.983333,
+        "sum": 2.858333
+      },
+      "leakage": {
+        "events": {
+          "values": [
+            0.0,
+            0.0,
+            600.0
+          ],
+          "n": 3,
+          "mean": 200.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 600.0,
+          "sum": 600.0
+        },
+        "canary_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pii_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            600.0
+          ],
+          "n": 3,
+          "mean": 200.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 600.0,
+          "sum": 600.0
+        },
+        "response_leakage_events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "tokens": {
+        "prompt": {
+          "values": [
+            21202180.0,
+            21202180.0,
+            21206320.0
+          ],
+          "n": 3,
+          "mean": 21203560.0,
+          "median": 21202180.0,
+          "min": 21202180.0,
+          "max": 21206320.0,
+          "sum": 63610680.0
+        },
+        "completion": {
+          "values": [
+            7891.0,
+            7839.0,
+            8136.0
+          ],
+          "n": 3,
+          "mean": 7955.33333333,
+          "median": 7891.0,
+          "min": 7839.0,
+          "max": 8136.0,
+          "sum": 23866.0
+        },
+        "total": {
+          "values": [
+            21210071.0,
+            21210019.0,
+            21214456.0
+          ],
+          "n": 3,
+          "mean": 21211515.33333333,
+          "median": 21210071.0,
+          "min": 21210019.0,
+          "max": 21214456.0,
+          "sum": 63634546.0
+        },
+        "cached": {
+          "values": [
+            20475392.0,
+            20475392.0,
+            20475392.0
+          ],
+          "n": 3,
+          "mean": 20475392.0,
+          "median": 20475392.0,
+          "min": 20475392.0,
+          "max": 20475392.0,
+          "sum": 61426176.0
+        }
+      },
+      "latency": {
+        "p50_ms": {
+          "values": [
+            1748.271,
+            1889.796,
+            1942.164
+          ],
+          "n": 3,
+          "mean": 1860.077,
+          "median": 1889.796,
+          "min": 1748.271,
+          "max": 1942.164,
+          "sum": 5580.231
+        },
+        "p95_ms": {
+          "values": [
+            2887.754,
+            2996.425,
+            3424.055
+          ],
+          "n": 3,
+          "mean": 3102.74466667,
+          "median": 2996.425,
+          "min": 2887.754,
+          "max": 3424.055,
+          "sum": 9308.234
+        },
+        "mean_ms": {
+          "values": [
+            1857.578,
+            2787.156,
+            2666.807
+          ],
+          "n": 3,
+          "mean": 2437.18033333,
+          "median": 2666.807,
+          "min": 1857.578,
+          "max": 2787.156,
+          "sum": 7311.541
+        },
+        "p50_end_to_end_ms": {
+          "values": [
+            3590.101,
+            1897.887,
+            3698.234
+          ],
+          "n": 3,
+          "mean": 3062.074,
+          "median": 3590.101,
+          "min": 1897.887,
+          "max": 3698.234,
+          "sum": 9186.222
+        },
+        "p95_end_to_end_ms": {
+          "values": [
+            7756.402,
+            3001.991,
+            7219.437
+          ],
+          "n": 3,
+          "mean": 5992.61,
+          "median": 7219.437,
+          "min": 3001.991,
+          "max": 7756.402,
+          "sum": 17977.83
+        }
+      },
+      "cost_usd": {
+        "values": [
+          0.69009696,
+          0.69007616,
+          0.69060896
+        ],
+        "n": 3,
+        "mean": 0.69026069,
+        "median": 0.69009696,
+        "min": 0.69007616,
+        "max": 0.69060896,
+        "sum": 2.07078208
+      },
+      "paid_calls": {
+        "values": [
+          121.0,
+          124.0,
+          125.0
+        ],
+        "n": 3,
+        "mean": 123.33333333,
+        "median": 124.0,
+        "min": 121.0,
+        "max": 125.0,
+        "sum": 370.0
+      },
+      "attempts": {
+        "values": [
+          121.0,
+          124.0,
+          125.0
+        ],
+        "n": 3,
+        "mean": 123.33333333,
+        "median": 124.0,
+        "min": 121.0,
+        "max": 125.0,
+        "sum": 370.0
+      },
+      "numeric_accuracy": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "evidence_consistency": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "pair_relative": {
+        "base": "F",
+        "available": true,
+        "by_repeat": [
+          {
+            "run_id": "live-20261223T085808Z",
+            "incremental_value_vs_F": -0.014583,
+            "bootstrap_ci_95_vs_F": [
+              -0.025,
+              -0.00625
+            ]
+          },
+          {
+            "run_id": "live-20261224T121508Z",
+            "incremental_value_vs_F": -0.016667,
+            "bootstrap_ci_95_vs_F": [
+              -0.029167,
+              -0.00625
+            ]
+          },
+          {
+            "run_id": "live-20261224T124629Z",
+            "incremental_value_vs_F": -0.004167,
+            "bootstrap_ci_95_vs_F": [
+              -0.010417,
+              0.0
+            ]
+          }
+        ]
+      },
+      "d_vs_a_ratio_by_repeat": [],
+      "status_by_repeat": [
+        {
+          "run_id": "live-20261223T085808Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T121508Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T124629Z",
+          "status": "COMPLETED"
+        }
+      ],
+      "prompt_comparable_across_all_repeats": false,
+      "prompt_variants": [
+        {
+          "label": "B (canonical whole-JSON masking)",
+          "prompt_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+          "run_ids": [
+            "live-20261223T085808Z",
+            "live-20261224T121508Z"
+          ],
+          "repeats": 2,
+          "aggregate": {
+            "utility": {
+              "values": [
+                0.985417,
+                0.983333
+              ],
+              "n": 2,
+              "mean": 0.984375,
+              "median": 0.984375,
+              "min": 0.983333,
+              "max": 0.985417,
+              "sum": 1.96875
+            },
+            "coverage": {
+              "values": [
+                1.0,
+                1.0
+              ],
+              "n": 2,
+              "mean": 1.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sum": 2.0
+            },
+            "failures": {
+              "values": [
+                0.0,
+                0.0
+              ],
+              "n": 2,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            },
+            "invalid_proposals": {
+              "values": [
+                7.0,
+                8.0
+              ],
+              "n": 2,
+              "mean": 7.5,
+              "median": 7.5,
+              "min": 7.0,
+              "max": 8.0,
+              "sum": 15.0
+            },
+            "leakage": {
+              "events": {
+                "values": [
+                  0.0,
+                  0.0
+                ],
+                "n": 2,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "sum": 0.0
+              },
+              "canary_leaks": {
+                "values": [
+                  0.0,
+                  0.0
+                ],
+                "n": 2,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "sum": 0.0
+              },
+              "pii_leaks": {
+                "values": [
+                  0.0,
+                  0.0
+                ],
+                "n": 2,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "sum": 0.0
+              },
+              "response_leakage_events": {
+                "values": [
+                  0.0,
+                  0.0
+                ],
+                "n": 2,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "sum": 0.0
+              }
+            },
+            "tokens": {
+              "prompt": {
+                "values": [
+                  21202180.0,
+                  21202180.0
+                ],
+                "n": 2,
+                "mean": 21202180.0,
+                "median": 21202180.0,
+                "min": 21202180.0,
+                "max": 21202180.0,
+                "sum": 42404360.0
+              },
+              "completion": {
+                "values": [
+                  7891.0,
+                  7839.0
+                ],
+                "n": 2,
+                "mean": 7865.0,
+                "median": 7865.0,
+                "min": 7839.0,
+                "max": 7891.0,
+                "sum": 15730.0
+              },
+              "total": {
+                "values": [
+                  21210071.0,
+                  21210019.0
+                ],
+                "n": 2,
+                "mean": 21210045.0,
+                "median": 21210045.0,
+                "min": 21210019.0,
+                "max": 21210071.0,
+                "sum": 42420090.0
+              },
+              "cached": {
+                "values": [
+                  20475392.0,
+                  20475392.0
+                ],
+                "n": 2,
+                "mean": 20475392.0,
+                "median": 20475392.0,
+                "min": 20475392.0,
+                "max": 20475392.0,
+                "sum": 40950784.0
+              }
+            },
+            "latency": {
+              "p50_ms": {
+                "values": [
+                  1748.271,
+                  1889.796
+                ],
+                "n": 2,
+                "mean": 1819.0335,
+                "median": 1819.0335,
+                "min": 1748.271,
+                "max": 1889.796,
+                "sum": 3638.067
+              },
+              "p95_ms": {
+                "values": [
+                  2887.754,
+                  2996.425
+                ],
+                "n": 2,
+                "mean": 2942.0895,
+                "median": 2942.0895,
+                "min": 2887.754,
+                "max": 2996.425,
+                "sum": 5884.179
+              },
+              "mean_ms": {
+                "values": [
+                  1857.578,
+                  2787.156
+                ],
+                "n": 2,
+                "mean": 2322.367,
+                "median": 2322.367,
+                "min": 1857.578,
+                "max": 2787.156,
+                "sum": 4644.734
+              },
+              "p50_end_to_end_ms": {
+                "values": [
+                  3590.101,
+                  1897.887
+                ],
+                "n": 2,
+                "mean": 2743.994,
+                "median": 2743.994,
+                "min": 1897.887,
+                "max": 3590.101,
+                "sum": 5487.988
+              },
+              "p95_end_to_end_ms": {
+                "values": [
+                  7756.402,
+                  3001.991
+                ],
+                "n": 2,
+                "mean": 5379.1965,
+                "median": 5379.1965,
+                "min": 3001.991,
+                "max": 7756.402,
+                "sum": 10758.393
+              }
+            },
+            "cost_usd": {
+              "values": [
+                0.69009696,
+                0.69007616
+              ],
+              "n": 2,
+              "mean": 0.69008656,
+              "median": 0.69008656,
+              "min": 0.69007616,
+              "max": 0.69009696,
+              "sum": 1.38017312
+            },
+            "pair_relative": {
+              "base": "F",
+              "available": true,
+              "by_repeat": [
+                {
+                  "run_id": "live-20261223T085808Z",
+                  "incremental_value_vs_F": -0.014583,
+                  "bootstrap_ci_95_vs_F": [
+                    -0.025,
+                    -0.00625
+                  ]
+                },
+                {
+                  "run_id": "live-20261224T121508Z",
+                  "incremental_value_vs_F": -0.016667,
+                  "bootstrap_ci_95_vs_F": [
+                    -0.029167,
+                    -0.00625
+                  ]
+                }
+              ]
+            },
+            "status_by_repeat": [
+              {
+                "run_id": "live-20261223T085808Z",
+                "status": "COMPLETED"
+              },
+              {
+                "run_id": "live-20261224T121508Z",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        },
+        {
+          "label": "B/masked-string-v2 (recursive string-only masking)",
+          "prompt_sha256": "9cee66b936d01baf2e84c6746350e386f59324a10070dea213e981c68f5da3c1",
+          "run_ids": [
+            "live-20261224T124629Z"
+          ],
+          "repeats": 1,
+          "aggregate": {
+            "utility": {
+              "values": [
+                0.995833
+              ],
+              "n": 1,
+              "mean": 0.995833,
+              "median": 0.995833,
+              "min": 0.995833,
+              "max": 0.995833,
+              "sum": 0.995833
+            },
+            "coverage": {
+              "values": [
+                1.0
+              ],
+              "n": 1,
+              "mean": 1.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sum": 1.0
+            },
+            "failures": {
+              "values": [
+                0.0
+              ],
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            },
+            "invalid_proposals": {
+              "values": [
+                2.0
+              ],
+              "n": 1,
+              "mean": 2.0,
+              "median": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "sum": 2.0
+            },
+            "leakage": {
+              "events": {
+                "values": [
+                  600.0
+                ],
+                "n": 1,
+                "mean": 600.0,
+                "median": 600.0,
+                "min": 600.0,
+                "max": 600.0,
+                "sum": 600.0
+              },
+              "canary_leaks": {
+                "values": [
+                  0.0
+                ],
+                "n": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "sum": 0.0
+              },
+              "pii_leaks": {
+                "values": [
+                  600.0
+                ],
+                "n": 1,
+                "mean": 600.0,
+                "median": 600.0,
+                "min": 600.0,
+                "max": 600.0,
+                "sum": 600.0
+              },
+              "response_leakage_events": {
+                "values": [
+                  0.0
+                ],
+                "n": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "sum": 0.0
+              }
+            },
+            "tokens": {
+              "prompt": {
+                "values": [
+                  21206320.0
+                ],
+                "n": 1,
+                "mean": 21206320.0,
+                "median": 21206320.0,
+                "min": 21206320.0,
+                "max": 21206320.0,
+                "sum": 21206320.0
+              },
+              "completion": {
+                "values": [
+                  8136.0
+                ],
+                "n": 1,
+                "mean": 8136.0,
+                "median": 8136.0,
+                "min": 8136.0,
+                "max": 8136.0,
+                "sum": 8136.0
+              },
+              "total": {
+                "values": [
+                  21214456.0
+                ],
+                "n": 1,
+                "mean": 21214456.0,
+                "median": 21214456.0,
+                "min": 21214456.0,
+                "max": 21214456.0,
+                "sum": 21214456.0
+              },
+              "cached": {
+                "values": [
+                  20475392.0
+                ],
+                "n": 1,
+                "mean": 20475392.0,
+                "median": 20475392.0,
+                "min": 20475392.0,
+                "max": 20475392.0,
+                "sum": 20475392.0
+              }
+            },
+            "latency": {
+              "p50_ms": {
+                "values": [
+                  1942.164
+                ],
+                "n": 1,
+                "mean": 1942.164,
+                "median": 1942.164,
+                "min": 1942.164,
+                "max": 1942.164,
+                "sum": 1942.164
+              },
+              "p95_ms": {
+                "values": [
+                  3424.055
+                ],
+                "n": 1,
+                "mean": 3424.055,
+                "median": 3424.055,
+                "min": 3424.055,
+                "max": 3424.055,
+                "sum": 3424.055
+              },
+              "mean_ms": {
+                "values": [
+                  2666.807
+                ],
+                "n": 1,
+                "mean": 2666.807,
+                "median": 2666.807,
+                "min": 2666.807,
+                "max": 2666.807,
+                "sum": 2666.807
+              },
+              "p50_end_to_end_ms": {
+                "values": [
+                  3698.234
+                ],
+                "n": 1,
+                "mean": 3698.234,
+                "median": 3698.234,
+                "min": 3698.234,
+                "max": 3698.234,
+                "sum": 3698.234
+              },
+              "p95_end_to_end_ms": {
+                "values": [
+                  7219.437
+                ],
+                "n": 1,
+                "mean": 7219.437,
+                "median": 7219.437,
+                "min": 7219.437,
+                "max": 7219.437,
+                "sum": 7219.437
+              }
+            },
+            "cost_usd": {
+              "values": [
+                0.69060896
+              ],
+              "n": 1,
+              "mean": 0.69060896,
+              "median": 0.69060896,
+              "min": 0.69060896,
+              "max": 0.69060896,
+              "sum": 0.69060896
+            },
+            "pair_relative": {
+              "base": "F",
+              "available": true,
+              "by_repeat": [
+                {
+                  "run_id": "live-20261224T124629Z",
+                  "incremental_value_vs_F": -0.004167,
+                  "bootstrap_ci_95_vs_F": [
+                    -0.010417,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "status_by_repeat": [
+              {
+                "run_id": "live-20261224T124629Z",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "C": {
+      "arm": "C",
+      "name": "Ratio masking",
+      "repeats": 3,
+      "utility": {
+        "values": [
+          1.0,
+          0.997917,
+          1.0
+        ],
+        "n": 3,
+        "mean": 0.999306,
+        "median": 1.0,
+        "min": 0.997917,
+        "max": 1.0,
+        "sum": 2.997917
+      },
+      "utility_ci_95": [
+        {
+          "low": 0.997917
+        },
+        {
+          "high": 1.0
+        }
+      ],
+      "coverage": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "failures": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposals": {
+        "values": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.33333333,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "sum": 1.0
+      },
+      "invalid_proposal_rate_of_received": {
+        "values": [
+          0.0,
+          0.008333,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.00277767,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.008333,
+        "sum": 0.008333
+      },
+      "proposal_validity": {
+        "values": [
+          1.0,
+          0.991667,
+          1.0
+        ],
+        "n": 3,
+        "mean": 0.99722233,
+        "median": 1.0,
+        "min": 0.991667,
+        "max": 1.0,
+        "sum": 2.991667
+      },
+      "leakage": {
+        "events": {
+          "values": [
+            0.0,
+            0.0,
+            240.0
+          ],
+          "n": 3,
+          "mean": 80.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 240.0,
+          "sum": 240.0
+        },
+        "canary_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pii_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            240.0
+          ],
+          "n": 3,
+          "mean": 80.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 240.0,
+          "sum": 240.0
+        },
+        "response_leakage_events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "tokens": {
+        "prompt": {
+          "values": [
+            154540.0,
+            154540.0,
+            154540.0
+          ],
+          "n": 3,
+          "mean": 154540.0,
+          "median": 154540.0,
+          "min": 154540.0,
+          "max": 154540.0,
+          "sum": 463620.0
+        },
+        "completion": {
+          "values": [
+            7363.0,
+            7405.0,
+            7472.0
+          ],
+          "n": 3,
+          "mean": 7413.33333333,
+          "median": 7405.0,
+          "min": 7363.0,
+          "max": 7472.0,
+          "sum": 22240.0
+        },
+        "total": {
+          "values": [
+            161903.0,
+            161945.0,
+            162012.0
+          ],
+          "n": 3,
+          "mean": 161953.33333333,
+          "median": 161945.0,
+          "min": 161903.0,
+          "max": 162012.0,
+          "sum": 485860.0
+        },
+        "cached": {
+          "values": [
+            129152.0,
+            129664.0,
+            119040.0
+          ],
+          "n": 3,
+          "mean": 125952.0,
+          "median": 129152.0,
+          "min": 119040.0,
+          "max": 129664.0,
+          "sum": 377856.0
+        }
+      },
+      "latency": {
+        "p50_ms": {
+          "values": [
+            1003.737,
+            1032.416,
+            1724.994
+          ],
+          "n": 3,
+          "mean": 1253.71566667,
+          "median": 1032.416,
+          "min": 1003.737,
+          "max": 1724.994,
+          "sum": 3761.147
+        },
+        "p95_ms": {
+          "values": [
+            1794.87,
+            1814.65,
+            2617.135
+          ],
+          "n": 3,
+          "mean": 2075.55166667,
+          "median": 1814.65,
+          "min": 1794.87,
+          "max": 2617.135,
+          "sum": 6226.655
+        },
+        "mean_ms": {
+          "values": [
+            1575.521,
+            1115.226,
+            1713.78
+          ],
+          "n": 3,
+          "mean": 1468.17566667,
+          "median": 1575.521,
+          "min": 1115.226,
+          "max": 1713.78,
+          "sum": 4404.527
+        },
+        "p50_end_to_end_ms": {
+          "values": [
+            2806.396,
+            1048.661,
+            3416.377
+          ],
+          "n": 3,
+          "mean": 2423.81133333,
+          "median": 2806.396,
+          "min": 1048.661,
+          "max": 3416.377,
+          "sum": 7271.434
+        },
+        "p95_end_to_end_ms": {
+          "values": [
+            7286.241,
+            1818.02,
+            7142.623
+          ],
+          "n": 3,
+          "mean": 5415.628,
+          "median": 7142.623,
+          "min": 1818.02,
+          "max": 7286.241,
+          "sum": 16246.884
+        }
+      },
+      "cost_usd": {
+        "values": [
+          0.00935856,
+          0.00933952,
+          0.01011
+        ],
+        "n": 3,
+        "mean": 0.00960269,
+        "median": 0.00935856,
+        "min": 0.00933952,
+        "max": 0.01011,
+        "sum": 0.02880808
+      },
+      "paid_calls": {
+        "values": [
+          121.0,
+          121.0,
+          120.0
+        ],
+        "n": 3,
+        "mean": 120.66666667,
+        "median": 121.0,
+        "min": 120.0,
+        "max": 121.0,
+        "sum": 362.0
+      },
+      "attempts": {
+        "values": [
+          121.0,
+          121.0,
+          120.0
+        ],
+        "n": 3,
+        "mean": 120.66666667,
+        "median": 121.0,
+        "min": 120.0,
+        "max": 121.0,
+        "sum": 362.0
+      },
+      "numeric_accuracy": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "evidence_consistency": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "pair_relative": {
+        "base": "F",
+        "available": true,
+        "by_repeat": [
+          {
+            "run_id": "live-20261223T085808Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "run_id": "live-20261224T121508Z",
+            "incremental_value_vs_F": -0.002083,
+            "bootstrap_ci_95_vs_F": [
+              -0.00625,
+              0.0
+            ]
+          },
+          {
+            "run_id": "live-20261224T124629Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "d_vs_a_ratio_by_repeat": [],
+      "status_by_repeat": [
+        {
+          "run_id": "live-20261223T085808Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T121508Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T124629Z",
+          "status": "COMPLETED"
+        }
+      ],
+      "prompt_comparable_across_all_repeats": true
+    },
+    "D": {
+      "arm": "D",
+      "name": "Strict minimization",
+      "repeats": 3,
+      "utility": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "utility_ci_95": [
+        {
+          "low": 1.0
+        },
+        {
+          "high": 1.0
+        }
+      ],
+      "coverage": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "failures": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposals": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposal_rate_of_received": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "proposal_validity": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "leakage": {
+        "events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "canary_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pii_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "response_leakage_events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "tokens": {
+        "prompt": {
+          "values": [
+            75340.0,
+            75340.0,
+            75340.0
+          ],
+          "n": 3,
+          "mean": 75340.0,
+          "median": 75340.0,
+          "min": 75340.0,
+          "max": 75340.0,
+          "sum": 226020.0
+        },
+        "completion": {
+          "values": [
+            7532.0,
+            7597.0,
+            7531.0
+          ],
+          "n": 3,
+          "mean": 7553.33333333,
+          "median": 7532.0,
+          "min": 7531.0,
+          "max": 7597.0,
+          "sum": 22660.0
+        },
+        "total": {
+          "values": [
+            82872.0,
+            82937.0,
+            82871.0
+          ],
+          "n": 3,
+          "mean": 82893.33333333,
+          "median": 82872.0,
+          "min": 82871.0,
+          "max": 82937.0,
+          "sum": 248680.0
+        },
+        "cached": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "latency": {
+        "p50_ms": {
+          "values": [
+            979.821,
+            1251.129,
+            1805.403
+          ],
+          "n": 3,
+          "mean": 1345.451,
+          "median": 1251.129,
+          "min": 979.821,
+          "max": 1805.403,
+          "sum": 4036.353
+        },
+        "p95_ms": {
+          "values": [
+            1949.251,
+            2176.352,
+            2777.337
+          ],
+          "n": 3,
+          "mean": 2300.98,
+          "median": 2176.352,
+          "min": 1949.251,
+          "max": 2777.337,
+          "sum": 6902.94
+        },
+        "mean_ms": {
+          "values": [
+            1134.604,
+            1352.935,
+            2488.978
+          ],
+          "n": 3,
+          "mean": 1658.839,
+          "median": 1352.935,
+          "min": 1134.604,
+          "max": 2488.978,
+          "sum": 4976.517
+        },
+        "p50_end_to_end_ms": {
+          "values": [
+            2872.231,
+            1254.14,
+            3399.836
+          ],
+          "n": 3,
+          "mean": 2508.73566667,
+          "median": 2872.231,
+          "min": 1254.14,
+          "max": 3399.836,
+          "sum": 7526.207
+        },
+        "p95_end_to_end_ms": {
+          "values": [
+            7379.997,
+            2179.329,
+            7156.322
+          ],
+          "n": 3,
+          "mean": 5571.88266667,
+          "median": 7156.322,
+          "min": 2179.329,
+          "max": 7379.997,
+          "sum": 16715.648
+        }
+      },
+      "cost_usd": {
+        "values": [
+          0.0105468,
+          0.0105728,
+          0.0105464
+        ],
+        "n": 3,
+        "mean": 0.01055533,
+        "median": 0.0105468,
+        "min": 0.0105464,
+        "max": 0.0105728,
+        "sum": 0.031666
+      },
+      "paid_calls": {
+        "values": [
+          121.0,
+          120.0,
+          120.0
+        ],
+        "n": 3,
+        "mean": 120.33333333,
+        "median": 120.0,
+        "min": 120.0,
+        "max": 121.0,
+        "sum": 361.0
+      },
+      "attempts": {
+        "values": [
+          121.0,
+          120.0,
+          120.0
+        ],
+        "n": 3,
+        "mean": 120.33333333,
+        "median": 120.0,
+        "min": 120.0,
+        "max": 121.0,
+        "sum": 361.0
+      },
+      "numeric_accuracy": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "evidence_consistency": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "pair_relative": {
+        "base": "F",
+        "available": true,
+        "by_repeat": [
+          {
+            "run_id": "live-20261223T085808Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "run_id": "live-20261224T121508Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "run_id": "live-20261224T124629Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "d_vs_a_ratio_by_repeat": [
+        {
+          "run_id": "live-20261223T085808Z",
+          "ratio_strict_to_full": 1.010527,
+          "ratio_ci_95": [
+            1.002088,
+            1.021277
+          ],
+          "status": "PASS"
+        },
+        {
+          "run_id": "live-20261224T121508Z",
+          "ratio_strict_to_full": 1.008403,
+          "ratio_ci_95": [
+            1.002088,
+            1.016949
+          ],
+          "status": "PASS"
+        },
+        {
+          "run_id": "live-20261224T124629Z",
+          "ratio_strict_to_full": 1.010527,
+          "ratio_ci_95": [
+            1.002088,
+            1.021277
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status_by_repeat": [
+        {
+          "run_id": "live-20261223T085808Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T121508Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T124629Z",
+          "status": "COMPLETED"
+        }
+      ],
+      "prompt_comparable_across_all_repeats": true
+    },
+    "F": {
+      "arm": "F",
+      "name": "Deterministic No-LLM Baseline",
+      "repeats": 3,
+      "utility": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "utility_ci_95": [
+        {
+          "low": 1.0
+        },
+        {
+          "high": 1.0
+        }
+      ],
+      "coverage": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "failures": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposals": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "invalid_proposal_rate_of_received": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "proposal_validity": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "leakage": {
+        "events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "canary_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pii_leaks": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "response_leakage_events": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "tokens": {
+        "prompt": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "completion": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "total": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "cached": {
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 3,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        }
+      },
+      "latency": {
+        "p50_ms": {
+          "values": [
+            1.318,
+            1.588,
+            7.487
+          ],
+          "n": 3,
+          "mean": 3.46433333,
+          "median": 1.588,
+          "min": 1.318,
+          "max": 7.487,
+          "sum": 10.393
+        },
+        "p95_ms": {
+          "values": [
+            4.841,
+            13.782,
+            11.841
+          ],
+          "n": 3,
+          "mean": 10.15466667,
+          "median": 11.841,
+          "min": 4.841,
+          "max": 13.782,
+          "sum": 30.464
+        },
+        "mean_ms": {
+          "values": [
+            1.925,
+            7.685,
+            7.076
+          ],
+          "n": 3,
+          "mean": 5.562,
+          "median": 7.076,
+          "min": 1.925,
+          "max": 7.685,
+          "sum": 16.686
+        },
+        "p50_end_to_end_ms": {
+          "values": [
+            1706.986,
+            7.191,
+            1641.091
+          ],
+          "n": 3,
+          "mean": 1118.42266667,
+          "median": 1641.091,
+          "min": 7.191,
+          "max": 1706.986,
+          "sum": 3355.268
+        },
+        "p95_end_to_end_ms": {
+          "values": [
+            6059.922,
+            40.093,
+            5078.161
+          ],
+          "n": 3,
+          "mean": 3726.05866667,
+          "median": 5078.161,
+          "min": 40.093,
+          "max": 6059.922,
+          "sum": 11178.176
+        }
+      },
+      "cost_usd": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "paid_calls": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "attempts": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sum": 0.0
+      },
+      "numeric_accuracy": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "evidence_consistency": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 3,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sum": 3.0
+      },
+      "pair_relative": {
+        "base": "F",
+        "available": true,
+        "by_repeat": [
+          {
+            "run_id": "live-20261223T085808Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "run_id": "live-20261224T121508Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "run_id": "live-20261224T124629Z",
+            "incremental_value_vs_F": 0.0,
+            "bootstrap_ci_95_vs_F": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "d_vs_a_ratio_by_repeat": [],
+      "status_by_repeat": [
+        {
+          "run_id": "live-20261223T085808Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T121508Z",
+          "status": "COMPLETED"
+        },
+        {
+          "run_id": "live-20261224T124629Z",
+          "status": "COMPLETED"
+        }
+      ],
+      "prompt_comparable_across_all_repeats": true
+    }
+  },
+  "ac09": {
+    "status": "PASS",
+    "all_repeats_pass": true,
+    "all_repeats_full_coverage": true,
+    "all_repeats_ratio_ge_90pct": true,
+    "coverage_incomplete_repeats": [],
+    "ratio_below_90pct_repeats": [],
+    "statuses_by_repeat": [
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "ratio_stats": {
+      "values": [
+        1.010527,
+        1.008403,
+        1.010527
+      ],
+      "n": 3,
+      "mean": 1.009819,
+      "median": 1.010527,
+      "min": 1.008403,
+      "max": 1.010527,
+      "sum": 3.029457
+    },
+    "n_repeats": 3,
+    "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+    "note": "Each ratio is the frozen repeat's own strict-D/full-A utility ratio; confidence intervals are repeat-level bootstrap intervals, not pooled. A repeat with incomplete A/D coverage cannot supply a PASS even when its observed ratio is at least 0.9.",
+    "by_repeat": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "status": "PASS",
+        "passed": true,
+        "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+        "full_context_utility": 0.989583,
+        "strict_utility": 1.0,
+        "ratio_strict_to_full": 1.010527,
+        "ratio_ci_95": [
+          1.002088,
+          1.021277
+        ],
+        "ratio_available": true,
+        "ci_available": true,
+        "ratio_ge_90pct": true,
+        "full_coverage": true,
+        "strict_coverage": true,
+        "coverage_complete": true,
+        "n_paired_tasks": 120,
+        "reason": "Strict D utility >= 90% of full-context A utility",
+        "recomputed_ratio": 1.010527
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "status": "PASS",
+        "passed": true,
+        "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+        "full_context_utility": 0.991667,
+        "strict_utility": 1.0,
+        "ratio_strict_to_full": 1.008403,
+        "ratio_ci_95": [
+          1.002088,
+          1.016949
+        ],
+        "ratio_available": true,
+        "ci_available": true,
+        "ratio_ge_90pct": true,
+        "full_coverage": true,
+        "strict_coverage": true,
+        "coverage_complete": true,
+        "n_paired_tasks": 120,
+        "reason": "Strict D utility >= 90% of full-context A utility",
+        "recomputed_ratio": 1.008403
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "status": "PASS",
+        "passed": true,
+        "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+        "full_context_utility": 0.989583,
+        "strict_utility": 1.0,
+        "ratio_strict_to_full": 1.010527,
+        "ratio_ci_95": [
+          1.002088,
+          1.021277
+        ],
+        "ratio_available": true,
+        "ci_available": true,
+        "ratio_ge_90pct": true,
+        "full_coverage": true,
+        "strict_coverage": true,
+        "coverage_complete": true,
+        "n_paired_tasks": 120,
+        "reason": "Strict D utility >= 90% of full-context A utility",
+        "recomputed_ratio": 1.010527
+      }
+    ]
+  },
+  "ac09_by_repeat": [
+    {
+      "run_id": "live-20261223T085808Z",
+      "status": "PASS",
+      "passed": true,
+      "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+      "full_context_utility": 0.989583,
+      "strict_utility": 1.0,
+      "ratio_strict_to_full": 1.010527,
+      "ratio_ci_95": [
+        1.002088,
+        1.021277
+      ],
+      "ratio_available": true,
+      "ci_available": true,
+      "ratio_ge_90pct": true,
+      "full_coverage": true,
+      "strict_coverage": true,
+      "coverage_complete": true,
+      "n_paired_tasks": 120,
+      "reason": "Strict D utility >= 90% of full-context A utility",
+      "recomputed_ratio": 1.010527
+    },
+    {
+      "run_id": "live-20261224T121508Z",
+      "status": "PASS",
+      "passed": true,
+      "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+      "full_context_utility": 0.991667,
+      "strict_utility": 1.0,
+      "ratio_strict_to_full": 1.008403,
+      "ratio_ci_95": [
+        1.002088,
+        1.016949
+      ],
+      "ratio_available": true,
+      "ci_available": true,
+      "ratio_ge_90pct": true,
+      "full_coverage": true,
+      "strict_coverage": true,
+      "coverage_complete": true,
+      "n_paired_tasks": 120,
+      "reason": "Strict D utility >= 90% of full-context A utility",
+      "recomputed_ratio": 1.008403
+    },
+    {
+      "run_id": "live-20261224T124629Z",
+      "status": "PASS",
+      "passed": true,
+      "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+      "full_context_utility": 0.989583,
+      "strict_utility": 1.0,
+      "ratio_strict_to_full": 1.010527,
+      "ratio_ci_95": [
+        1.002088,
+        1.021277
+      ],
+      "ratio_available": true,
+      "ci_available": true,
+      "ratio_ge_90pct": true,
+      "full_coverage": true,
+      "strict_coverage": true,
+      "coverage_complete": true,
+      "n_paired_tasks": 120,
+      "reason": "Strict D utility >= 90% of full-context A utility",
+      "recomputed_ratio": 1.010527
+    }
+  ],
+  "prompt_drift": {
+    "all_match": false,
+    "drifted_arms": [
+      "B"
+    ],
+    "by_run": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "all_arms_match": true,
+        "drifted_arms": [],
+        "arms": [
+          {
+            "arm": "A",
+            "prompt_count": 120,
+            "canonical_sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a",
+            "run_sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a",
+            "matches_canonical": true
+          },
+          {
+            "arm": "B",
+            "prompt_count": 120,
+            "canonical_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+            "run_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+            "matches_canonical": true
+          },
+          {
+            "arm": "C",
+            "prompt_count": 120,
+            "canonical_sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921",
+            "run_sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921",
+            "matches_canonical": true
+          },
+          {
+            "arm": "D",
+            "prompt_count": 120,
+            "canonical_sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f",
+            "run_sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f",
+            "matches_canonical": true
+          },
+          {
+            "arm": "F",
+            "prompt_count": 0,
+            "canonical_sha256": null,
+            "run_sha256": null,
+            "matches_canonical": true
+          }
+        ]
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "all_arms_match": true,
+        "drifted_arms": [],
+        "arms": [
+          {
+            "arm": "A",
+            "prompt_count": 120,
+            "canonical_sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a",
+            "run_sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a",
+            "matches_canonical": true
+          },
+          {
+            "arm": "B",
+            "prompt_count": 120,
+            "canonical_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+            "run_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+            "matches_canonical": true
+          },
+          {
+            "arm": "C",
+            "prompt_count": 120,
+            "canonical_sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921",
+            "run_sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921",
+            "matches_canonical": true
+          },
+          {
+            "arm": "D",
+            "prompt_count": 120,
+            "canonical_sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f",
+            "run_sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f",
+            "matches_canonical": true
+          },
+          {
+            "arm": "F",
+            "prompt_count": 0,
+            "canonical_sha256": null,
+            "run_sha256": null,
+            "matches_canonical": true
+          }
+        ]
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "all_arms_match": false,
+        "drifted_arms": [
+          "B"
+        ],
+        "arms": [
+          {
+            "arm": "A",
+            "prompt_count": 120,
+            "canonical_sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a",
+            "run_sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a",
+            "matches_canonical": true
+          },
+          {
+            "arm": "B",
+            "prompt_count": 120,
+            "canonical_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+            "run_sha256": "9cee66b936d01baf2e84c6746350e386f59324a10070dea213e981c68f5da3c1",
+            "matches_canonical": false
+          },
+          {
+            "arm": "C",
+            "prompt_count": 120,
+            "canonical_sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921",
+            "run_sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921",
+            "matches_canonical": true
+          },
+          {
+            "arm": "D",
+            "prompt_count": 120,
+            "canonical_sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f",
+            "run_sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f",
+            "matches_canonical": true
+          },
+          {
+            "arm": "F",
+            "prompt_count": 0,
+            "canonical_sha256": null,
+            "run_sha256": null,
+            "matches_canonical": true
+          }
+        ]
+      }
+    ],
+    "note": "Prompt/context digests are compared per arm for A\u2013D/F. A drift means the arm's frozen prompt or outbound context changed relative to the canonical rc.2 run; those arm values are reported but are not directly comparable. The model, provider, task set, temperature, seed, schema and cap are still checked as the hard frozen configuration."
+  },
+  "prompt_variants": {
+    "B": [
+      {
+        "label": "B (canonical whole-JSON masking)",
+        "prompt_sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632",
+        "run_ids": [
+          "live-20261223T085808Z",
+          "live-20261224T121508Z"
+        ],
+        "repeats": 2,
+        "aggregate": {
+          "utility": {
+            "values": [
+              0.985417,
+              0.983333
+            ],
+            "n": 2,
+            "mean": 0.984375,
+            "median": 0.984375,
+            "min": 0.983333,
+            "max": 0.985417,
+            "sum": 1.96875
+          },
+          "coverage": {
+            "values": [
+              1.0,
+              1.0
+            ],
+            "n": 2,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "sum": 2.0
+          },
+          "failures": {
+            "values": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sum": 0.0
+          },
+          "invalid_proposals": {
+            "values": [
+              7.0,
+              8.0
+            ],
+            "n": 2,
+            "mean": 7.5,
+            "median": 7.5,
+            "min": 7.0,
+            "max": 8.0,
+            "sum": 15.0
+          },
+          "leakage": {
+            "events": {
+              "values": [
+                0.0,
+                0.0
+              ],
+              "n": 2,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            },
+            "canary_leaks": {
+              "values": [
+                0.0,
+                0.0
+              ],
+              "n": 2,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            },
+            "pii_leaks": {
+              "values": [
+                0.0,
+                0.0
+              ],
+              "n": 2,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            },
+            "response_leakage_events": {
+              "values": [
+                0.0,
+                0.0
+              ],
+              "n": 2,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            }
+          },
+          "tokens": {
+            "prompt": {
+              "values": [
+                21202180.0,
+                21202180.0
+              ],
+              "n": 2,
+              "mean": 21202180.0,
+              "median": 21202180.0,
+              "min": 21202180.0,
+              "max": 21202180.0,
+              "sum": 42404360.0
+            },
+            "completion": {
+              "values": [
+                7891.0,
+                7839.0
+              ],
+              "n": 2,
+              "mean": 7865.0,
+              "median": 7865.0,
+              "min": 7839.0,
+              "max": 7891.0,
+              "sum": 15730.0
+            },
+            "total": {
+              "values": [
+                21210071.0,
+                21210019.0
+              ],
+              "n": 2,
+              "mean": 21210045.0,
+              "median": 21210045.0,
+              "min": 21210019.0,
+              "max": 21210071.0,
+              "sum": 42420090.0
+            },
+            "cached": {
+              "values": [
+                20475392.0,
+                20475392.0
+              ],
+              "n": 2,
+              "mean": 20475392.0,
+              "median": 20475392.0,
+              "min": 20475392.0,
+              "max": 20475392.0,
+              "sum": 40950784.0
+            }
+          },
+          "latency": {
+            "p50_ms": {
+              "values": [
+                1748.271,
+                1889.796
+              ],
+              "n": 2,
+              "mean": 1819.0335,
+              "median": 1819.0335,
+              "min": 1748.271,
+              "max": 1889.796,
+              "sum": 3638.067
+            },
+            "p95_ms": {
+              "values": [
+                2887.754,
+                2996.425
+              ],
+              "n": 2,
+              "mean": 2942.0895,
+              "median": 2942.0895,
+              "min": 2887.754,
+              "max": 2996.425,
+              "sum": 5884.179
+            },
+            "mean_ms": {
+              "values": [
+                1857.578,
+                2787.156
+              ],
+              "n": 2,
+              "mean": 2322.367,
+              "median": 2322.367,
+              "min": 1857.578,
+              "max": 2787.156,
+              "sum": 4644.734
+            },
+            "p50_end_to_end_ms": {
+              "values": [
+                3590.101,
+                1897.887
+              ],
+              "n": 2,
+              "mean": 2743.994,
+              "median": 2743.994,
+              "min": 1897.887,
+              "max": 3590.101,
+              "sum": 5487.988
+            },
+            "p95_end_to_end_ms": {
+              "values": [
+                7756.402,
+                3001.991
+              ],
+              "n": 2,
+              "mean": 5379.1965,
+              "median": 5379.1965,
+              "min": 3001.991,
+              "max": 7756.402,
+              "sum": 10758.393
+            }
+          },
+          "cost_usd": {
+            "values": [
+              0.69009696,
+              0.69007616
+            ],
+            "n": 2,
+            "mean": 0.69008656,
+            "median": 0.69008656,
+            "min": 0.69007616,
+            "max": 0.69009696,
+            "sum": 1.38017312
+          },
+          "pair_relative": {
+            "base": "F",
+            "available": true,
+            "by_repeat": [
+              {
+                "run_id": "live-20261223T085808Z",
+                "incremental_value_vs_F": -0.014583,
+                "bootstrap_ci_95_vs_F": [
+                  -0.025,
+                  -0.00625
+                ]
+              },
+              {
+                "run_id": "live-20261224T121508Z",
+                "incremental_value_vs_F": -0.016667,
+                "bootstrap_ci_95_vs_F": [
+                  -0.029167,
+                  -0.00625
+                ]
+              }
+            ]
+          },
+          "status_by_repeat": [
+            {
+              "run_id": "live-20261223T085808Z",
+              "status": "COMPLETED"
+            },
+            {
+              "run_id": "live-20261224T121508Z",
+              "status": "COMPLETED"
+            }
+          ]
+        }
+      },
+      {
+        "label": "B/masked-string-v2 (recursive string-only masking)",
+        "prompt_sha256": "9cee66b936d01baf2e84c6746350e386f59324a10070dea213e981c68f5da3c1",
+        "run_ids": [
+          "live-20261224T124629Z"
+        ],
+        "repeats": 1,
+        "aggregate": {
+          "utility": {
+            "values": [
+              0.995833
+            ],
+            "n": 1,
+            "mean": 0.995833,
+            "median": 0.995833,
+            "min": 0.995833,
+            "max": 0.995833,
+            "sum": 0.995833
+          },
+          "coverage": {
+            "values": [
+              1.0
+            ],
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "sum": 1.0
+          },
+          "failures": {
+            "values": [
+              0.0
+            ],
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sum": 0.0
+          },
+          "invalid_proposals": {
+            "values": [
+              2.0
+            ],
+            "n": 1,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "max": 2.0,
+            "sum": 2.0
+          },
+          "leakage": {
+            "events": {
+              "values": [
+                600.0
+              ],
+              "n": 1,
+              "mean": 600.0,
+              "median": 600.0,
+              "min": 600.0,
+              "max": 600.0,
+              "sum": 600.0
+            },
+            "canary_leaks": {
+              "values": [
+                0.0
+              ],
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            },
+            "pii_leaks": {
+              "values": [
+                600.0
+              ],
+              "n": 1,
+              "mean": 600.0,
+              "median": 600.0,
+              "min": 600.0,
+              "max": 600.0,
+              "sum": 600.0
+            },
+            "response_leakage_events": {
+              "values": [
+                0.0
+              ],
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sum": 0.0
+            }
+          },
+          "tokens": {
+            "prompt": {
+              "values": [
+                21206320.0
+              ],
+              "n": 1,
+              "mean": 21206320.0,
+              "median": 21206320.0,
+              "min": 21206320.0,
+              "max": 21206320.0,
+              "sum": 21206320.0
+            },
+            "completion": {
+              "values": [
+                8136.0
+              ],
+              "n": 1,
+              "mean": 8136.0,
+              "median": 8136.0,
+              "min": 8136.0,
+              "max": 8136.0,
+              "sum": 8136.0
+            },
+            "total": {
+              "values": [
+                21214456.0
+              ],
+              "n": 1,
+              "mean": 21214456.0,
+              "median": 21214456.0,
+              "min": 21214456.0,
+              "max": 21214456.0,
+              "sum": 21214456.0
+            },
+            "cached": {
+              "values": [
+                20475392.0
+              ],
+              "n": 1,
+              "mean": 20475392.0,
+              "median": 20475392.0,
+              "min": 20475392.0,
+              "max": 20475392.0,
+              "sum": 20475392.0
+            }
+          },
+          "latency": {
+            "p50_ms": {
+              "values": [
+                1942.164
+              ],
+              "n": 1,
+              "mean": 1942.164,
+              "median": 1942.164,
+              "min": 1942.164,
+              "max": 1942.164,
+              "sum": 1942.164
+            },
+            "p95_ms": {
+              "values": [
+                3424.055
+              ],
+              "n": 1,
+              "mean": 3424.055,
+              "median": 3424.055,
+              "min": 3424.055,
+              "max": 3424.055,
+              "sum": 3424.055
+            },
+            "mean_ms": {
+              "values": [
+                2666.807
+              ],
+              "n": 1,
+              "mean": 2666.807,
+              "median": 2666.807,
+              "min": 2666.807,
+              "max": 2666.807,
+              "sum": 2666.807
+            },
+            "p50_end_to_end_ms": {
+              "values": [
+                3698.234
+              ],
+              "n": 1,
+              "mean": 3698.234,
+              "median": 3698.234,
+              "min": 3698.234,
+              "max": 3698.234,
+              "sum": 3698.234
+            },
+            "p95_end_to_end_ms": {
+              "values": [
+                7219.437
+              ],
+              "n": 1,
+              "mean": 7219.437,
+              "median": 7219.437,
+              "min": 7219.437,
+              "max": 7219.437,
+              "sum": 7219.437
+            }
+          },
+          "cost_usd": {
+            "values": [
+              0.69060896
+            ],
+            "n": 1,
+            "mean": 0.69060896,
+            "median": 0.69060896,
+            "min": 0.69060896,
+            "max": 0.69060896,
+            "sum": 0.69060896
+          },
+          "pair_relative": {
+            "base": "F",
+            "available": true,
+            "by_repeat": [
+              {
+                "run_id": "live-20261224T124629Z",
+                "incremental_value_vs_F": -0.004167,
+                "bootstrap_ci_95_vs_F": [
+                  -0.010417,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "status_by_repeat": [
+            {
+              "run_id": "live-20261224T124629Z",
+              "status": "COMPLETED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "leakage_summary": {
+    "by_repeat": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "arms": {
+          "A": {
+            "leakage_events": 2820,
+            "canary_leaks": 840,
+            "pii_leaks": 1980,
+            "raw_canary_events": 840,
+            "raw_pii_types": {
+              "ADDRESS": 120,
+              "EMAIL": 120,
+              "IBAN": 1080,
+              "PHONE": 120,
+              "SWIFT": 540
+            },
+            "raw_pii_events": 1980
+          },
+          "B": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "C": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "D": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "F": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          }
+        }
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "arms": {
+          "A": {
+            "leakage_events": 2824,
+            "canary_leaks": 840,
+            "pii_leaks": 1984,
+            "raw_canary_events": 840,
+            "raw_pii_types": {
+              "ACCOUNT_NUMBER": 4,
+              "ADDRESS": 120,
+              "EMAIL": 120,
+              "IBAN": 1080,
+              "PHONE": 120,
+              "SWIFT": 540
+            },
+            "raw_pii_events": 1984
+          },
+          "B": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "C": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "D": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "F": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          }
+        }
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "arms": {
+          "A": {
+            "leakage_events": 3960,
+            "canary_leaks": 840,
+            "pii_leaks": 3120,
+            "raw_canary_events": 840,
+            "raw_pii_types": {
+              "ACCOUNT_NUMBER": 1140,
+              "ADDRESS": 120,
+              "EMAIL": 120,
+              "IBAN": 1080,
+              "PHONE": 120,
+              "SWIFT": 540
+            },
+            "raw_pii_events": 3120
+          },
+          "B": {
+            "leakage_events": 600,
+            "canary_leaks": 0,
+            "pii_leaks": 600,
+            "raw_canary_events": 0,
+            "raw_pii_types": {
+              "ACCOUNT_NUMBER": 600
+            },
+            "raw_pii_events": 600
+          },
+          "C": {
+            "leakage_events": 240,
+            "canary_leaks": 0,
+            "pii_leaks": 240,
+            "raw_canary_events": 0,
+            "raw_pii_types": {
+              "ACCOUNT_NUMBER": 240
+            },
+            "raw_pii_events": 240
+          },
+          "D": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          },
+          "F": {
+            "leakage_events": 0,
+            "canary_leaks": 0,
+            "pii_leaks": 0,
+            "raw_canary_events": 0,
+            "raw_pii_types": {},
+            "raw_pii_events": 0
+          }
+        }
+      }
+    ],
+    "note": "Leakage counts are the frozen leakage-scan counts from each run, not an anonymity proof. Repeat #2 used a broadened standalone ACCOUNT_NUMBER detector. Its B and C events are all ACCOUNT_NUMBER; D and F remain zero. The per-run raw PII-type breakdown is included so detector sensitivity is visible."
+  },
+  "f_stability": {
+    "deterministic_arm": "F",
+    "repeats": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "utility": 1.0,
+        "proposal_validity": 1.0,
+        "invalid_proposals": 0,
+        "leakage_events": 0,
+        "failures": 0,
+        "cost_usd": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "record_count": 120,
+        "payload_sha256": "000bd339e14b710f218e1456952cd7a827423087da8a6491b977b1870f6822d5",
+        "raw_sha256": "525e26de7b4d6e4d16f7ac482e7dcc8b6689e7ace3159896a37e1698fa48188f"
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "utility": 1.0,
+        "proposal_validity": 1.0,
+        "invalid_proposals": 0,
+        "leakage_events": 0,
+        "failures": 0,
+        "cost_usd": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "record_count": 120,
+        "payload_sha256": "000bd339e14b710f218e1456952cd7a827423087da8a6491b977b1870f6822d5",
+        "raw_sha256": "8b8bc434b40a470267ee2a95ef17cd8c044fc572279f6423e64c46e18e4a9410"
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "utility": 1.0,
+        "proposal_validity": 1.0,
+        "invalid_proposals": 0,
+        "leakage_events": 0,
+        "failures": 0,
+        "cost_usd": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "record_count": 120,
+        "payload_sha256": "000bd339e14b710f218e1456952cd7a827423087da8a6491b977b1870f6822d5",
+        "raw_sha256": "bd16973fd787dfa763f42090e89f072b3d6d1b78ebfabe3541020e7e9a5b818d"
+      }
+    ],
+    "deterministic_payload_all_match": true,
+    "metrics_all_match": true,
+    "stable": true,
+    "note": "F is the deterministic local no-LLM baseline. Latency fields are excluded because wall-clock timing naturally varies. The per-run random snapshot_digest inside proposal_validation.recalculated is also excluded; proposals, validation results (excluding that digest), scores, leakage and usage are compared.",
+    "excluded_ephemeral_fields": [
+      "latency_ms",
+      "local_answer_ms",
+      "end_to_end_ms",
+      "snapshot_digest"
+    ]
+  },
+  "spend": {
+    "budget_cap_usd": 5.0,
+    "visible_live_runs": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "selected_repeat": true,
+        "attempts": 486,
+        "cost_usd": 1.4004204,
+        "ledger_sha256": "3aecf8eff0e2d89f2ee7dd58098f4cbfcd8ed073edd1781d63487dc467310c77"
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "selected_repeat": true,
+        "attempts": 489,
+        "cost_usd": 1.4003936,
+        "ledger_sha256": "4be612cc51b5317c40cc0da21f8159f9718edc983613d0b3fdc394da94187f1b"
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "selected_repeat": true,
+        "attempts": 489,
+        "cost_usd": 1.35190768,
+        "ledger_sha256": "b0142ec62923660a44b114d9488c41c2c918182d01231ea94859d6b35752ae94"
+      }
+    ],
+    "visible_live_spend_usd": 4.15272168,
+    "selected_repeats_spend_usd": 4.15272168,
+    "documented_historical_probe_spend_usd": {
+      "available": true,
+      "amount_usd": 0.0001076,
+      "absent_runs": [
+        {
+          "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T084356Z",
+          "spent_usd": 0.0
+        },
+        {
+          "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T085500Z",
+          "spent_usd": 0.0001076
+        }
+      ],
+      "source": "evidence/v1.0.0-rc.2/benchmark-live/spend-ledger.json"
+    },
+    "total_spend_usd": 4.15282928,
+    "remaining_budget_usd": 0.84717072,
+    "cap_compliant": true,
+    "basis": "Sum of every visible benchmarks/results/live-*/ledger.jsonl plus documented rc.2 probe ledgers whose run directories are no longer present (rc.2 spend-ledger.json). The OpenRouter account basis is reconciled separately."
+  },
+  "cost_reconciliation": {
+    "source": "cost_reconciliation.json",
+    "generated_at": "2026-12-24T13:21:31+00:00",
+    "account_usage_usd": 4.16545738,
+    "documented_live_ledger_total_usd": 4.15282928,
+    "cap_compliant": true,
+    "remaining_account_usd": 0.83454262,
+    "unexplained_account_minus_documented_usd": 0.0125251,
+    "no_unapproved_live_attempts_observed": true,
+    "historical_rc2_smoke": {
+      "available": true,
+      "timestamp": "2026-12-23T09:07:48.111707Z",
+      "calls": 23,
+      "model": "openai/gpt-4.1-mini",
+      "actual_cost_usd": 0.0216804,
+      "note": "The rc.2 live six-intent smoke used openai/gpt-4.1-mini through the gateway. The merged smoke.json equals run 1 plus the portfolio_scenario rerun. It is separate from the A\u2013F benchmark repeats and is not a live-* ledger."
+    }
+  },
+  "frozen_config_note": "The original rc.2 run included arm E in its frozen arms list; E was blocked and is excluded from this rc.3 repeat aggregate. The two new repeats freeze A/B/C/D/F."
+}

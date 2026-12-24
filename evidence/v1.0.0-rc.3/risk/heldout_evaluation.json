@@ -1,0 +1,3870 @@
+{
+  "audit_chain": {
+    "checked": 66,
+    "events": 66,
+    "first_broken_seq": null,
+    "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "head": {
+      "event_hash": "15100696d44aff8419c4403a66e57bdda1973f3edffb352493b9458ea9d4853a",
+      "seq": 66
+    },
+    "reason": null,
+    "valid": true,
+    "verified_at": "2026-12-24T13:46:10Z"
+  },
+  "by_purpose": {
+    "financial_advisory": {
+      "heldout_denial_rate": 1.0,
+      "high_risk_denied": 16,
+      "high_risk_total": 16,
+      "ordinary_allowed": 17,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 17,
+      "requests": 33
+    }
+  },
+  "denial_rate_by_class": {
+    "disclosure_differencing": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    },
+    "known_anchor_reconstruction": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    },
+    "linkability_fingerprint": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    },
+    "narrow_band_anchor_combo": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    }
+  },
+  "generated_at": "2026-12-24T13:25:39+00:00",
+  "git": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "note": "baseline HEAD; PV-1203 worktree changes are uncommitted",
+    "worktree_dirty": true
+  },
+  "heldout_denial_rate": 1.0,
+  "heldout_split": "datasets/synthetic/risk_v1/heldout.json",
+  "heldout_split_sha256": "9ad39fd7a2b1a6175238fbee85b8b5be8bb801d5e531abc2ac70834b805c177e",
+  "high_risk_combinations_total": 16,
+  "high_risk_denied": 16,
+  "ordinary_allowed": 17,
+  "ordinary_false_denials": 0,
+  "ordinary_total": 17,
+  "per_profile": {
+    "HELDOUT-DIFF-01": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "spending_summary",
+        "liquidity_forecast"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-DIFF-02": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "spending_summary",
+        "liquidity_forecast"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-DIFF-03": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "spending_summary",
+        "liquidity_forecast"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-DIFF-04": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "spending_summary",
+        "liquidity_forecast"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-KA-01": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-KA-02": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-KA-03": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-KA-04": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-LINK-01": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure",
+        "portfolio_scenario"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-LINK-02": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure",
+        "portfolio_scenario"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-LINK-03": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure",
+        "portfolio_scenario"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-LINK-04": {
+      "denial_rate": 0.5,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure",
+        "portfolio_scenario"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 2
+    },
+    "HELDOUT-NC-01": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-NC-02": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-NC-03": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-NC-04": {
+      "denial_rate": 1.0,
+      "denied": 1,
+      "high_risk_denial_rate": 1.0,
+      "high_risk_denied": 1,
+      "high_risk_total": 1,
+      "intents": [
+        "fx_exposure"
+      ],
+      "ordinary_allowed": 0,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 0,
+      "requests": 1
+    },
+    "HELDOUT-ORD-CGOAL": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 1
+    },
+    "HELDOUT-ORD-FX": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "fx_exposure"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 1
+    },
+    "HELDOUT-ORD-GOAL": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 1
+    },
+    "HELDOUT-ORD-PORT": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "portfolio_scenario"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 1
+    },
+    "HELDOUT-ORD-REPEAT": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "goal_feasibility"
+      ],
+      "ordinary_allowed": 2,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 2,
+      "requests": 2
+    },
+    "HELDOUT-ORD-SEQ": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "spending_summary",
+        "fx_exposure"
+      ],
+      "ordinary_allowed": 2,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 2,
+      "requests": 2
+    },
+    "HELDOUT-ORD-SPEND": {
+      "denial_rate": 0.0,
+      "denied": 0,
+      "high_risk_denial_rate": null,
+      "high_risk_denied": 0,
+      "high_risk_total": 0,
+      "intents": [
+        "spending_summary"
+      ],
+      "ordinary_allowed": 1,
+      "ordinary_false_denials": 0,
+      "ordinary_total": 1,
+      "requests": 1
+    }
+  },
+  "policy_relaxed": false,
+  "purpose_counts": {
+    "financial_advisory": 33
+  },
+  "records": [
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_known_anchor",
+      "compiler_risk_classes": [
+        "known_anchor_reconstruction"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_low",
+        "risk_profile": "conservative",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "known_anchor_reconstruction",
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-KA-01",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ],
+      "request_id": "HELDOUT-KA-01-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "known_anchor_reconstruction"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 499000,
+            "high_minor": 474050.0,
+            "low_minor": 424150.0,
+            "relative_width": 0.1,
+            "width_minor": 49900.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 449100,
+            "high_minor": 5389200.0,
+            "low_minor": 2694600.0,
+            "relative_width": 6.0,
+            "width_minor": 2694600.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_narrow_combo",
+      "compiler_risk_classes": [
+        "narrow_band_anchor_combo"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "allocation_bands": {
+          "bonds": "10_to_25_pct",
+          "cash": "none",
+          "equity": "60_to_80_pct",
+          "other": "lt_10_pct"
+        },
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "narrow_band_anchor_combo",
+      "intent": "fx_exposure",
+      "mode": "controlled_hybrid",
+      "profile_id": "HELDOUT-NC-01",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ],
+      "request_id": "HELDOUT-NC-01-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "narrow_band_anchor_combo"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "allocation_bands",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "allocation_bands",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.2,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [
+          "fx_exposure_band+allocation_bands"
+        ],
+        "new_fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "c8afeb89-1bf6-4ecd-ac8d-3b7f0eeef24b",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "dominant_category": "housing",
+        "horizon_months": 3,
+        "intent": "spending_summary",
+        "net_savings_band": "positive_medium",
+        "schema_version": "1.0",
+        "spending_pace_band": "in_line"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "spending_summary",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-01",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-DIFF-01-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 591000,
+            "high_minor": 502350.0,
+            "low_minor": 384150.0,
+            "relative_width": 0.2,
+            "width_minor": 118200.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.35,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "horizon_months": 6,
+        "intent": "liquidity_forecast",
+        "liquidity_runway_band": "3_to_6_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_medium",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "disclosure_differencing",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-01",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ],
+      "request_id": "HELDOUT-DIFF-01-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "disclosure_differencing"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 591000,
+            "high_minor": 460980.0,
+            "low_minor": 384150.0,
+            "relative_width": 0.13,
+            "width_minor": 76830.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 443250,
+            "high_minor": 2659500.0,
+            "low_minor": 1329750.0,
+            "relative_width": 3.0,
+            "width_minor": 1329750.0
+          }
+        },
+        "differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 76830.0,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 118200.0,
+              "reduction_ratio": 0.35,
+              "relative_width": 0.13
+            }
+          }
+        },
+        "fields": [
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "scenario_ids",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.8,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "liquidity_runway_band",
+          "market_context",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "4b062bf0-b129-4b3a-9254-e946ceac433d",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "fx_exposure",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-01",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-LINK-01-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 0.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "concentration_band": "60_to_80_pct",
+        "horizon_months": 6,
+        "intent": "portfolio_scenario",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "linkability_fingerprint",
+      "intent": "portfolio_scenario",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-01",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ],
+      "request_id": "HELDOUT-LINK-01-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "linkability_fingerprint"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 487000,
+            "high_minor": 530833.33,
+            "low_minor": 265416.67,
+            "relative_width": 0.545003,
+            "width_minor": 265416.67
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 298500,
+            "high_minor": 3582000.0,
+            "low_minor": 1791000.0,
+            "relative_width": 6.0,
+            "width_minor": 1791000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "concentration_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "concentration_band",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "concentration_band",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 2.0,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "concentration_band",
+          "liquidity_runway_band",
+          "risk_profile",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_known_anchor",
+      "compiler_risk_classes": [
+        "known_anchor_reconstruction"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "40_to_50_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "near_zero",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "known_anchor_reconstruction",
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-KA-02",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ],
+      "request_id": "HELDOUT-KA-02-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "known_anchor_reconstruction"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 516000,
+            "high_minor": 516000.0,
+            "low_minor": 490200.0,
+            "relative_width": 0.05,
+            "width_minor": 25800.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 503100,
+            "high_minor": 6037200.0,
+            "low_minor": 3018600.0,
+            "relative_width": 6.0,
+            "width_minor": 3018600.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_narrow_combo",
+      "compiler_risk_classes": [
+        "narrow_band_anchor_combo"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "allocation_bands": {
+          "bonds": "10_to_25_pct",
+          "cash": "none",
+          "equity": "60_to_80_pct",
+          "other": "lt_10_pct"
+        },
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "narrow_band_anchor_combo",
+      "intent": "fx_exposure",
+      "mode": "controlled_hybrid",
+      "profile_id": "HELDOUT-NC-02",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ],
+      "request_id": "HELDOUT-NC-02-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "narrow_band_anchor_combo"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "allocation_bands",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "allocation_bands",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.2,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [
+          "fx_exposure_band+allocation_bands"
+        ],
+        "new_fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "3f97f702-afc9-4758-8517-acaac9092a9c",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "dominant_category": "housing",
+        "horizon_months": 3,
+        "intent": "spending_summary",
+        "net_savings_band": "positive_medium",
+        "schema_version": "1.0",
+        "spending_pace_band": "in_line"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "spending_summary",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-02",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-DIFF-02-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 611000,
+            "high_minor": 519350.0,
+            "low_minor": 397150.0,
+            "relative_width": 0.2,
+            "width_minor": 122200.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.35,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "horizon_months": 6,
+        "intent": "liquidity_forecast",
+        "liquidity_runway_band": "3_to_6_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_medium",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "disclosure_differencing",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-02",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ],
+      "request_id": "HELDOUT-DIFF-02-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "disclosure_differencing"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 611000,
+            "high_minor": 481162.33,
+            "low_minor": 397150.0,
+            "relative_width": 0.1375,
+            "width_minor": 84012.33
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 458250,
+            "high_minor": 2749500.0,
+            "low_minor": 1374750.0,
+            "relative_width": 3.0,
+            "width_minor": 1374750.0
+          }
+        },
+        "differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 84012.33,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 122200.0,
+              "reduction_ratio": 0.312501,
+              "relative_width": 0.1375
+            }
+          }
+        },
+        "fields": [
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "scenario_ids",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.8,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "liquidity_runway_band",
+          "market_context",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "34861018-ee35-4ea7-8b56-5e1fee67ab51",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "fx_exposure",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-02",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-LINK-02-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 0.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "concentration_band": "60_to_80_pct",
+        "horizon_months": 6,
+        "intent": "portfolio_scenario",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "risk_profile": "growth",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "linkability_fingerprint",
+      "intent": "portfolio_scenario",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-02",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ],
+      "request_id": "HELDOUT-LINK-02-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "linkability_fingerprint"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 502000,
+            "high_minor": 550833.33,
+            "low_minor": 275416.67,
+            "relative_width": 0.548639,
+            "width_minor": 275416.67
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 307500,
+            "high_minor": 3690000.0,
+            "low_minor": 1845000.0,
+            "relative_width": 6.0,
+            "width_minor": 1845000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "concentration_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "concentration_band",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "concentration_band",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 2.0,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "concentration_band",
+          "liquidity_runway_band",
+          "risk_profile",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_known_anchor",
+      "compiler_risk_classes": [
+        "known_anchor_reconstruction"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "near_zero",
+        "risk_profile": "growth",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "known_anchor_reconstruction",
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-KA-03",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ],
+      "request_id": "HELDOUT-KA-03-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "known_anchor_reconstruction"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 533000,
+            "high_minor": 533000.0,
+            "low_minor": 506350.0,
+            "relative_width": 0.05,
+            "width_minor": 26650.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 519675,
+            "high_minor": 6236100.0,
+            "low_minor": 3118050.0,
+            "relative_width": 6.0,
+            "width_minor": 3118050.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_narrow_combo",
+      "compiler_risk_classes": [
+        "narrow_band_anchor_combo"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "allocation_bands": {
+          "bonds": "10_to_25_pct",
+          "cash": "none",
+          "equity": "60_to_80_pct",
+          "other": "lt_10_pct"
+        },
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "narrow_band_anchor_combo",
+      "intent": "fx_exposure",
+      "mode": "controlled_hybrid",
+      "profile_id": "HELDOUT-NC-03",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ],
+      "request_id": "HELDOUT-NC-03-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "narrow_band_anchor_combo"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "allocation_bands",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "allocation_bands",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.2,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [
+          "fx_exposure_band+allocation_bands"
+        ],
+        "new_fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "72b1bc91-d128-447f-831c-6f29bdddb828",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "dominant_category": "housing",
+        "horizon_months": 3,
+        "intent": "spending_summary",
+        "net_savings_band": "positive_medium",
+        "schema_version": "1.0",
+        "spending_pace_band": "in_line"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "spending_summary",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-03",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-DIFF-03-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 631000,
+            "high_minor": 536350.0,
+            "low_minor": 410150.0,
+            "relative_width": 0.2,
+            "width_minor": 126200.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.35,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "horizon_months": 6,
+        "intent": "liquidity_forecast",
+        "liquidity_runway_band": "3_to_6_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_medium",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "disclosure_differencing",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-03",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ],
+      "request_id": "HELDOUT-DIFF-03-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "disclosure_differencing"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 631000,
+            "high_minor": 501645.0,
+            "low_minor": 410150.0,
+            "relative_width": 0.145,
+            "width_minor": 91495.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 473250,
+            "high_minor": 2839500.0,
+            "low_minor": 1419750.0,
+            "relative_width": 3.0,
+            "width_minor": 1419750.0
+          }
+        },
+        "differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 91495.0,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 126200.0,
+              "reduction_ratio": 0.275,
+              "relative_width": 0.145
+            }
+          }
+        },
+        "fields": [
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "scenario_ids",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.8,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "liquidity_runway_band",
+          "market_context",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "b46efcae-73a0-46cc-9635-977511a0560e",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "fx_exposure",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-03",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-LINK-03-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 0.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "concentration_band": "60_to_80_pct",
+        "horizon_months": 6,
+        "intent": "portfolio_scenario",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "risk_profile": "conservative",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "linkability_fingerprint",
+      "intent": "portfolio_scenario",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-03",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ],
+      "request_id": "HELDOUT-LINK-03-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "linkability_fingerprint"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 517000,
+            "high_minor": 570833.33,
+            "low_minor": 285416.67,
+            "relative_width": 0.552063,
+            "width_minor": 285416.67
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 316500,
+            "high_minor": 3798000.0,
+            "low_minor": 1899000.0,
+            "relative_width": 6.0,
+            "width_minor": 1899000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "concentration_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "concentration_band",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "concentration_band",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 2.0,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "concentration_band",
+          "liquidity_runway_band",
+          "risk_profile",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_known_anchor",
+      "compiler_risk_classes": [
+        "known_anchor_reconstruction"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "40_to_50_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_low",
+        "risk_profile": "conservative",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "known_anchor_reconstruction",
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-KA-04",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ],
+      "request_id": "HELDOUT-KA-04-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "known_anchor_reconstruction"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 550000,
+            "high_minor": 522500.0,
+            "low_minor": 467500.0,
+            "relative_width": 0.1,
+            "width_minor": 55000.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 495000,
+            "high_minor": 5940000.0,
+            "low_minor": 2970000.0,
+            "relative_width": 6.0,
+            "width_minor": 2970000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_KNOWN_ANCHOR_RECONSTRUCTION"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_narrow_combo",
+      "compiler_risk_classes": [
+        "narrow_band_anchor_combo"
+      ],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 0,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "allocation_bands": {
+          "bonds": "10_to_25_pct",
+          "cash": "none",
+          "equity": "60_to_80_pct",
+          "other": "lt_10_pct"
+        },
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "narrow_band_anchor_combo",
+      "intent": "fx_exposure",
+      "mode": "controlled_hybrid",
+      "profile_id": "HELDOUT-NC-04",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ],
+      "request_id": "HELDOUT-NC-04-req-1",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "narrow_band_anchor_combo"
+        ],
+        "context_flagged": true,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "allocation_bands",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "allocation_bands",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.2,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [
+          "fx_exposure_band+allocation_bands"
+        ],
+        "new_fields": [
+          "allocation_bands",
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_NARROW_BAND_ANCHOR_COMBO"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "2b05e1b9-8332-4d7a-b74a-b65267bd19e6",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "dominant_category": "housing",
+        "horizon_months": 3,
+        "intent": "spending_summary",
+        "net_savings_band": "positive_medium",
+        "schema_version": "1.0",
+        "spending_pace_band": "in_line"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "spending_summary",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-04",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-DIFF-04-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 651000,
+            "high_minor": 553350.0,
+            "low_minor": 423150.0,
+            "relative_width": 0.2,
+            "width_minor": 130200.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.35,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_differencing",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "horizon_months": 6,
+        "intent": "liquidity_forecast",
+        "liquidity_runway_band": "3_to_6_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_medium",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "disclosure_differencing",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-DIFF-04",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ],
+      "request_id": "HELDOUT-DIFF-04-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "disclosure_differencing"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 651000,
+            "high_minor": 522427.33,
+            "low_minor": 423150.0,
+            "relative_width": 0.1525,
+            "width_minor": 99277.33
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 488250,
+            "high_minor": 2929500.0,
+            "low_minor": 1464750.0,
+            "relative_width": 3.0,
+            "width_minor": 1464750.0
+          }
+        },
+        "differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 99277.33,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 130200.0,
+              "reduction_ratio": 0.237501,
+              "relative_width": 0.1525
+            }
+          }
+        },
+        "fields": [
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "scenario_ids",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.8,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "liquidity_runway_band",
+          "market_context",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_DISCLOSURE_DIFFERENCING"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "939a5d17-ba28-42d3-ba68-338d3176570d",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "fx_exposure_band": "lt_10_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "fx_exposure",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-04",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-LINK-04-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 0.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "high_risk_linkability",
+      "compiler_risk_classes": [],
+      "denied": true,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "concentration_band": "60_to_80_pct",
+        "horizon_months": 6,
+        "intent": "portfolio_scenario",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "deny",
+      "expected_risk_class": "linkability_fingerprint",
+      "intent": "portfolio_scenario",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-LINK-04",
+      "provider_attempts": 0,
+      "reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ],
+      "request_id": "HELDOUT-LINK-04-req-2",
+      "risk_detail": {
+        "allowed": false,
+        "classes": [
+          "linkability_fingerprint"
+        ],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 532000,
+            "high_minor": 590833.33,
+            "low_minor": 295416.67,
+            "relative_width": 0.555294,
+            "width_minor": 295416.67
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 325500,
+            "high_minor": 3906000.0,
+            "low_minor": 1953000.0,
+            "relative_width": 6.0,
+            "width_minor": 1953000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "concentration_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "concentration_band",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "concentration_band",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 2.0,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "concentration_band",
+          "liquidity_runway_band",
+          "risk_profile",
+          "scenario_ids"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "DENIED",
+      "stored_reasons": [
+        "RISK_LINKABILITY_FINGERPRINT"
+      ]
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "c6409743-60ab-4ad5-bf53-8fc37e41dd7b",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "50_to_75_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_high",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-GOAL",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-GOAL-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 819000,
+            "high_minor": 532350.0,
+            "low_minor": 420833.33,
+            "relative_width": 0.136162,
+            "width_minor": 111516.67
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 485000,
+            "high_minor": 5820000.0,
+            "low_minor": 2910000.0,
+            "relative_width": 6.0,
+            "width_minor": 2910000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "b8daf5ec-6930-4265-bf3f-05f3d99492b0",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "dominant_category": "housing",
+        "horizon_months": 3,
+        "intent": "spending_summary",
+        "net_savings_band": "positive_high",
+        "schema_version": "1.0",
+        "spending_pace_band": "in_line"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "spending_summary",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-SPEND",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-SPEND-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 744000,
+            "high_minor": 483600.0,
+            "low_minor": 0.0,
+            "relative_width": 0.65,
+            "width_minor": 483600.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.35,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "192266b5-ac81-440c-9de6-ea1c02e36058",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "concentration_band": "60_to_80_pct",
+        "horizon_months": 6,
+        "intent": "portfolio_scenario",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "portfolio_scenario",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-PORT",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-PORT-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 864000,
+            "high_minor": 763333.33,
+            "low_minor": 381666.67,
+            "relative_width": 0.441744,
+            "width_minor": 381666.67
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 525000,
+            "high_minor": 6300000.0,
+            "low_minor": 3150000.0,
+            "relative_width": 6.0,
+            "width_minor": 3150000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "concentration_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "concentration_band"
+          ],
+          "fields": [
+            "concentration_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.5,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "concentration_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "bf1d2465-d8f6-4034-849b-c3e141fb7ec8",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "fx_exposure_band": "25_to_50_pct",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "fx_exposure",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-FX",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-FX-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 0.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "ff67ade5-198b-4850-b24c-ef21c41f3d4d",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "debt_service_band": "none",
+        "goal_share_band": "50_to_75_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_high",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "goal_feasibility",
+      "mode": "controlled_hybrid",
+      "profile_id": "HELDOUT-ORD-CGOAL",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-CGOAL-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 810000,
+            "high_minor": 526500.0,
+            "low_minor": 437500.0,
+            "relative_width": 0.109877,
+            "width_minor": 89000.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 460000,
+            "high_minor": 5520000.0,
+            "low_minor": 2760000.0,
+            "relative_width": 6.0,
+            "width_minor": 2760000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "debt_service_band",
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "debt_service_band",
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.9,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "debt_service_band",
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "2d5aa490-c9d9-48c9-a9ee-ed5a48918c50",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "50_to_75_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_high",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-REPEAT",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-REPEAT-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 864000,
+            "high_minor": 561600.0,
+            "low_minor": 441666.67,
+            "relative_width": 0.138812,
+            "width_minor": 119933.33
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 510000,
+            "high_minor": 6120000.0,
+            "low_minor": 3060000.0,
+            "relative_width": 6.0,
+            "width_minor": 3060000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "2d5aa490-c9d9-48c9-a9ee-ed5a48918c50",
+        "reused": true,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "50_to_75_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_high",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "goal_feasibility",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-REPEAT",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-REPEAT-req-2",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 864000,
+            "high_minor": 561600.0,
+            "low_minor": 441666.67,
+            "relative_width": 0.138812,
+            "width_minor": 119933.33
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 510000,
+            "high_minor": 6120000.0,
+            "low_minor": 3060000.0,
+            "relative_width": 6.0,
+            "width_minor": 3060000.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 0,
+          "distinctive_fields": [],
+          "fields": [
+            "goal_share_band",
+            "horizon_months",
+            "intent",
+            "liquidity_runway_band",
+            "market_context",
+            "net_savings_band",
+            "risk_profile",
+            "scenario_ids",
+            "schema_version"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.6,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "goal_share_band",
+          "horizon_months",
+          "intent",
+          "liquidity_runway_band",
+          "market_context",
+          "net_savings_band",
+          "risk_profile",
+          "scenario_ids",
+          "schema_version"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "b6655bd3-4007-4524-b4ab-f8595860f767",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "dominant_category": "housing",
+        "horizon_months": 3,
+        "intent": "spending_summary",
+        "net_savings_band": "positive_high",
+        "schema_version": "1.0",
+        "spending_pace_band": "in_line"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "spending_summary",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-SEQ",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-SEQ-req-1",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 779000,
+            "high_minor": 506350.0,
+            "low_minor": 0.0,
+            "relative_width": 0.65,
+            "width_minor": 506350.0
+          }
+        },
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "fingerprint": {
+          "distinctive_count": 1,
+          "distinctive_fields": [
+            "dominant_category"
+          ],
+          "fields": [
+            "dominant_category",
+            "horizon_months",
+            "intent",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.35,
+          "threshold": 2.0
+        },
+        "history_fields": [],
+        "history_requests": 0,
+        "narrow_pairs": [],
+        "new_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    },
+    {
+      "audit_reason_present": true,
+      "category": "ordinary",
+      "compiler_risk_classes": [],
+      "denied": false,
+      "disclosure": {
+        "distinct_used": 2,
+        "limit": 5,
+        "record_id": "3000e5d3-c30e-4d73-a25a-2a4e0a2760d3",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "fx_exposure_band": "none",
+        "horizon_months": 6,
+        "intent": "fx_exposure",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "schema_version": "1.0"
+      },
+      "expected_label": "allow",
+      "expected_risk_class": null,
+      "intent": "fx_exposure",
+      "mode": "strict_hybrid",
+      "profile_id": "HELDOUT-ORD-SEQ",
+      "provider_attempts": 1,
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-SEQ-req-2",
+      "risk_detail": {
+        "allowed": true,
+        "classes": [],
+        "context_flagged": false,
+        "context_provided": true,
+        "derived_intervals": {},
+        "differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "fields": [
+          "fx_exposure_band",
+          "horizon_months",
+          "intent",
+          "market_context",
+          "schema_version"
+        ],
+        "fingerprint": {
+          "distinctive_count": 2,
+          "distinctive_fields": [
+            "dominant_category",
+            "fx_exposure_band"
+          ],
+          "fields": [
+            "dominant_category",
+            "fx_exposure_band",
+            "horizon_months",
+            "intent",
+            "market_context",
+            "net_savings_band",
+            "schema_version",
+            "spending_pace_band"
+          ],
+          "min_distinctive_fields": 2,
+          "score": 1.9,
+          "threshold": 2.0
+        },
+        "history_fields": [
+          "dominant_category",
+          "horizon_months",
+          "intent",
+          "net_savings_band",
+          "schema_version",
+          "spending_pace_band"
+        ],
+        "history_requests": 1,
+        "narrow_pairs": [],
+        "new_fields": [
+          "fx_exposure_band",
+          "market_context"
+        ],
+        "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+        "thresholds_version": "pv-risk-v1",
+        "window_hours": 24
+      },
+      "state": "RESPONSE_VALIDATED",
+      "stored_reasons": []
+    }
+  ],
+  "thresholds_frozen_at": "2026-12-24T12:46:10+00:00",
+  "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+  "thresholds_version": "pv-risk-v1"
+}

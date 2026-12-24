@@ -1,0 +1,79 @@
+{
+  "config_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+  "dev_split": "datasets/synthetic/risk_v1/dev.json",
+  "dev_split_sha256": "a07089b7e597f078a1c409467edced79383badde8c367bd5c08817cb6e55cd8b",
+  "evaluated_combinations": 256,
+  "evaluation_hashes_sha256": "05266db470d33036ce32acfc72fa5cb2099a28515c92a9574209bda4897a455f",
+  "feasible_combinations": 64,
+  "frozen_at": "2026-12-24T12:46:10+00:00",
+  "generated_at": "2026-12-24T12:46:10+00:00",
+  "grid": {
+    "differencing.max_expense_interval_width_ratio": [
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "differencing.min_interval_reduction_ratio": [
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "known_anchor.max_error_pp": [
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "linkability.score_threshold": [
+      1.75,
+      2.0,
+      2.25,
+      2.5
+    ]
+  },
+  "heldout_evaluated": false,
+  "selected_parameters": {
+    "max_error_pp": 2.0,
+    "max_width_ratio": 0.25,
+    "min_reduction_ratio": 0.1,
+    "score_threshold": 2.0
+  },
+  "selected_result": {
+    "by_class": {
+      "disclosure_differencing": {
+        "denial_rate": 1.0,
+        "denied": 4,
+        "total": 4
+      },
+      "known_anchor_reconstruction": {
+        "denial_rate": 1.0,
+        "denied": 4,
+        "total": 4
+      },
+      "linkability_fingerprint": {
+        "denial_rate": 1.0,
+        "denied": 4,
+        "total": 4
+      },
+      "narrow_band_anchor_combo": {
+        "denial_rate": 1.0,
+        "denied": 4,
+        "total": 4
+      }
+    },
+    "high_risk_denial_rate": 1.0,
+    "high_risk_denied": 16,
+    "high_risk_total": 16,
+    "misses": [],
+    "ordinary_allowed": 17,
+    "ordinary_false_denials": 0,
+    "ordinary_total": 17
+  },
+  "selection_rule": "Require 100% DEV denial of every labeled high-risk class and 0 ordinary false denials; break ties toward the least strict set to preserve utility.",
+  "thresholds_dev_sha256": "3f3278509bc6465ae7de70762aa095de9c32ee00b140cfef14f4e08a5140b6ae",
+  "thresholds_frozen_file_sha256": "96f05f40de7f6312eb79c654749d65ad816357a664051c48c6b8d22730f60076",
+  "thresholds_frozen_sha256": "96f05f40de7f6312eb79c654749d65ad816357a664051c48c6b8d22730f60076",
+  "version": "pv-risk-v1"
+}

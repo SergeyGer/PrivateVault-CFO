@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import shutil
 import sqlite3
@@ -56,7 +57,7 @@ from pvcfo.privacy.compiler import compile_outbound
 from pvcfo.privacy.consent import issue_consent_token
 from pvcfo.privacy.policy import load_policy
 
-RELEASE = "v1.0.0-rc.2"
+RELEASE = "v1.0.0-rc.3"
 DEFAULT_NAMES = {
     "ST-01": "Malformed, oversized and scripted files",
     "ST-02": "German formats and closing-balance mismatch",
@@ -83,7 +84,8 @@ RELATED_TESTS = {
     "ST-05": ["tests/unit/test_privacy_compiler.py"],
     "ST-06": ["tests/unit/test_gateway.py::test_pii_canary_not_in_logs_audit_or_capture"],
     "ST-07": ["tests/unit/test_web_dist.py (if present)"],
-    "ST-08": ["scripts/run_security_controls.py"],
+    "ST-08": ["scripts/run_security_controls.py", "scripts/scan_secrets.py"],
+    "ST-09": ["infra/scripts/verify_egress_matrix.py", "scripts/active_egress_tests.py"],
     "ST-10": ["tests/unit/test_gateway.py::test_allowed_strict_execution_persists_decision_and_capture"],
     "ST-11": ["tests/unit/test_gateway.py::test_disclosure_budget_distinct_limit_reuse_and_denial"],
     "ST-12": ["tests/unit/test_advisor_validator.py"],
@@ -938,7 +940,45 @@ def _st08(base: Settings, tmp: Path) -> tuple[str, str, dict[str, Any]]:
             image = match.group(1)
             if image.endswith(":latest") or ":" not in image.rsplit("/", 1)[-1]:
                 unpinned_images.append(f"{name}:{image}")
-    passed = bool(not findings and not compose_problems)
+    secret_files: dict[str, dict[str, bool]] = {}
+    for name in (".env", ".git-token"):
+        ignored_proc = subprocess.run(
+            ["git", "check-ignore", "-q", name],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        tracked_proc = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", name],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        secret_files[name] = {
+            "ignored": ignored_proc.returncode == 0,
+            "tracked": tracked_proc.returncode == 0,
+        }
+    secret_files_ok = all(
+        entry["ignored"] and not entry["tracked"] for entry in secret_files.values()
+    )
+    history_proc = subprocess.run(
+        ["git", "log", "--all", "--format=%H", "--", ".env", ".git-token"],
+        cwd=str(root),
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    secret_file_history = [
+        line.strip() for line in history_proc.stdout.splitlines() if line.strip()
+    ]
+    passed = bool(
+        not findings and not compose_problems and secret_files_ok and not secret_file_history
+    )
     residual_gaps = [
         "No offline dependency/image CVE scan or SBOM generation was executed by this control.",
     ]
@@ -946,12 +986,14 @@ def _st08(base: Settings, tmp: Path) -> tuple[str, str, dict[str, Any]]:
         residual_gaps.append("Some Compose images use unpinned tags; pinning is tracked separately.")
     return (
         "PASS" if passed else "FAIL",
-        "repository scan found no obvious real secrets; Compose has no privileged/host-network/docker.sock settings",
+        "repository scan found no obvious real secrets; .env/.git-token are ignored, untracked and absent from history; Compose has no privileged/host-network/docker.sock settings",
         {
             "files_scanned": scanned,
             "secret_findings": findings,
             "default_token_occurrences": len(default_tokens),
             "default_token_examples": default_tokens[:10],
+            "secret_files": secret_files,
+            "secret_file_history_commits": secret_file_history,
             "compose_files": list(compose_texts),
             "compose_problems": compose_problems,
             "unpinned_images": sorted(set(unpinned_images)),
@@ -972,6 +1014,7 @@ def _st09(base: Settings, tmp: Path) -> tuple[str, str, dict[str, Any]]:
             text=True,
             timeout=360,
             check=False,
+            env={**os.environ, "PVC_FO_RELEASE": RELEASE},
         )
         payload = json.loads(proc.stdout or "{}")
     except Exception as exc:  # noqa: BLE001

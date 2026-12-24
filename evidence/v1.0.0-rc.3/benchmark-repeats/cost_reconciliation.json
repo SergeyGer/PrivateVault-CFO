@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T13:21:31+00:00",
+  "release": "v1.0.0-rc.3",
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "budget_cap_usd": 5.0,
+  "account": {
+    "available": true,
+    "checked_at": "2026-12-24T13:21:31+00:00",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "key_usage": {
+      "limit": 100,
+      "limit_remaining": 95.83454262,
+      "usage": 4.16545738,
+      "usage_daily": 2.76297776,
+      "usage_weekly": 4.16545738,
+      "usage_monthly": 4.16545738,
+      "is_free_tier": false
+    },
+    "credits": {
+      "total_credits": 30,
+      "total_usage": 4.16545738
+    },
+    "key_usage_matches_credits_usage": true
+  },
+  "baseline": {
+    "available": true,
+    "source": "evidence/v1.0.0-rc.3/benchmark-repeats/account_baseline.json",
+    "checked_at": "2026-12-24T12:12:41+00:00",
+    "key_usage_usd": 1.40247962,
+    "credits_total_usage_usd": 1.40247962,
+    "purpose": "Pre-repeat account usage checkpoint for the two approved PV-1205 repeats. No paid calls were made to produce this file."
+  },
+  "ledgers": {
+    "visible_runs": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "dir": "benchmarks/results/live-20261223T085808Z",
+        "ledger_path": "benchmarks/results/live-20261223T085808Z/ledger.jsonl",
+        "ledger_sha256": "3aecf8eff0e2d89f2ee7dd58098f4cbfcd8ed073edd1781d63487dc467310c77",
+        "report_sha256": "913c00f90be6ccb9e0b57dfee016dcf33e3010e53a809e4d49d42ce45a226f10",
+        "run_kind": "full",
+        "release": "v1.0.0-rc.2",
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "task_count": 120,
+        "attempts": 486,
+        "attempts_by_arm": {
+          "A": 123,
+          "B": 121,
+          "C": 121,
+          "D": 121
+        },
+        "outcomes": {
+          "ok": 480,
+          "transport_error": 6
+        },
+        "retried_tasks": 5,
+        "cost_usd": 1.4004204,
+        "cost_by_arm_usd": {
+          "A": 0.69041808,
+          "B": 0.69009696,
+          "C": 0.00935856,
+          "D": 0.0105468
+        },
+        "report_cost_usd": 1.4004204,
+        "ledger_matches_report": true,
+        "config_prior_spend_usd": 0.0001076,
+        "report_key_usage_before_usd": 1.40247962,
+        "report_key_usage_after_usd": 1.40247962,
+        "first_attempt_at": "2026-12-23T09:05:03Z",
+        "last_attempt_at": "2026-12-23T09:45:27Z"
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "dir": "benchmarks/results/live-20261224T121508Z",
+        "ledger_path": "benchmarks/results/live-20261224T121508Z/ledger.jsonl",
+        "ledger_sha256": "4be612cc51b5317c40cc0da21f8159f9718edc983613d0b3fdc394da94187f1b",
+        "report_sha256": "ebdc8df3bd60f61d2de9e96c6e80b42b1b64731e87c69d189c13d52e2006d445",
+        "run_kind": "full",
+        "release": "v1.0.0-rc.2",
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "task_count": 120,
+        "attempts": 489,
+        "attempts_by_arm": {
+          "A": 124,
+          "B": 124,
+          "C": 121,
+          "D": 120
+        },
+        "outcomes": {
+          "ok": 480,
+          "timeout": 1,
+          "transport_error": 8
+        },
+        "retried_tasks": 8,
+        "cost_usd": 1.4003936,
+        "cost_by_arm_usd": {
+          "A": 0.69040512,
+          "B": 0.69007616,
+          "C": 0.00933952,
+          "D": 0.0105728
+        },
+        "report_cost_usd": 1.4003936,
+        "ledger_matches_report": true,
+        "config_prior_spend_usd": 1.4004204,
+        "report_key_usage_before_usd": 4.16008334,
+        "report_key_usage_after_usd": 4.16008334,
+        "first_attempt_at": "2026-12-24T12:16:20Z",
+        "last_attempt_at": "2026-12-24T13:18:58Z"
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "dir": "benchmarks/results/live-20261224T124629Z",
+        "ledger_path": "benchmarks/results/live-20261224T124629Z/ledger.jsonl",
+        "ledger_sha256": "b0142ec62923660a44b114d9488c41c2c918182d01231ea94859d6b35752ae94",
+        "report_sha256": "97f5d34391e8c15efe286a52cac1449dcde536818129d981ac90f045d9c0bb7e",
+        "run_kind": "full",
+        "release": "v1.0.0-rc.2",
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "task_count": 120,
+        "attempts": 489,
+        "attempts_by_arm": {
+          "A": 124,
+          "B": 125,
+          "C": 120,
+          "D": 120
+        },
+        "outcomes": {
+          "ok": 480,
+          "transport_error": 9
+        },
+        "retried_tasks": 9,
+        "cost_usd": 1.35190768,
+        "cost_by_arm_usd": {
+          "A": 0.64064232,
+          "B": 0.69060896,
+          "C": 0.01011,
+          "D": 0.0105464
+        },
+        "report_cost_usd": 1.35190768,
+        "ledger_matches_report": true,
+        "config_prior_spend_usd": 2.79543996,
+        "report_key_usage_before_usd": 2.80817566,
+        "report_key_usage_after_usd": 4.15950714,
+        "first_attempt_at": "2026-12-24T12:52:45Z",
+        "last_attempt_at": "2026-12-24T13:13:10Z"
+      }
+    ],
+    "visible_total_usd": 4.15272168,
+    "approved_repeat_run_ids": [
+      "live-20261223T085808Z",
+      "live-20261224T121508Z",
+      "live-20261224T124629Z"
+    ],
+    "approved_repeat_total_usd": 4.15272168,
+    "documented_historical_probes": {
+      "available": true,
+      "amount_usd": 0.0001076,
+      "runs": [
+        {
+          "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T084356Z",
+          "spent_usd": 0.0,
+          "ledger_present": false
+        },
+        {
+          "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T085500Z",
+          "spent_usd": 0.0001076,
+          "ledger_present": false
+        },
+        {
+          "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261223T085808Z",
+          "spent_usd": 1.4004204,
+          "ledger_present": true
+        }
+      ],
+      "source": "evidence/v1.0.0-rc.2/benchmark-live/spend-ledger.json",
+      "note": "Historical probe run directories no longer present under benchmarks/results; amounts are the rc.2 spend-ledger's recorded values."
+    },
+    "documented_live_total_usd": 4.15282928,
+    "post_baseline_runs": [
+      {
+        "run_id": "live-20261224T121508Z",
+        "cost_usd": 1.4003936,
+        "attempts": 489,
+        "first_attempt_at": "2026-12-24T12:16:20Z",
+        "last_attempt_at": "2026-12-24T13:18:58Z"
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "cost_usd": 1.35190768,
+        "attempts": 489,
+        "first_attempt_at": "2026-12-24T12:52:45Z",
+        "last_attempt_at": "2026-12-24T13:13:10Z"
+      }
+    ],
+    "post_baseline_total_usd": 2.75230128
+  },
+  "smoke_evidence": {
+    "available": true,
+    "source": "evidence/v1.0.0-rc.2/live-smoke/smoke.json",
+    "timestamp": "2026-12-23T09:07:48.111707Z",
+    "release": "v1.0.0-rc.2",
+    "mode": "strict_hybrid",
+    "model": "openai/gpt-4.1-mini",
+    "calls": 23,
+    "actual_cost_usd": 0.0216804,
+    "components": [
+      {
+        "file": "smoke_run1_five_intents.json",
+        "timestamp": "2026-12-23T09:07:48.111707Z",
+        "calls": 19,
+        "actual_cost_usd": 0.0213316,
+        "model": "openai/gpt-4.1-mini",
+        "ok": false
+      },
+      {
+        "file": "portfolio_scenario_rerun.json",
+        "timestamp": "2026-12-23T09:13:02.392348Z",
+        "calls": 4,
+        "actual_cost_usd": 0.0003488,
+        "model": "openai/gpt-4.1-mini",
+        "ok": true
+      }
+    ],
+    "components_sum_usd": 0.0216804,
+    "components_match_merged": true,
+    "note": "The rc.2 live six-intent smoke used openai/gpt-4.1-mini through the gateway. The merged smoke.json equals run 1 plus the portfolio_scenario rerun. It is separate from the A\u2013F benchmark repeats and is not a live-* ledger."
+  },
+  "reconciliation": {
+    "account_key_usage_usd": 4.16545738,
+    "account_credits_total_usage_usd": 4.16545738,
+    "account_usage_usd": 4.16545738,
+    "account_minus_visible_ledger_usd": 0.0127357,
+    "account_minus_documented_live_ledger_usd": 0.0126281,
+    "documented_direct_probe_usd": 0.000103,
+    "smoke_documented_usd": 0.0216804,
+    "smoke_reflected_in_account_usage": false,
+    "unexplained_account_minus_documented_usd": 0.0125251,
+    "account_usage_delta_since_baseline_usd": 2.76297776,
+    "approved_repeat_ledger_spend_since_baseline_usd": 2.75230128,
+    "account_delta_minus_approved_repeats_usd": 0.01067648,
+    "explanation": "Visible live ledgers total $4.15272168; adding the documented absent rc.2 probe ledgers ($0.00010760) gives $4.15282928. The OpenRouter key usage at the check was $4.16545738; the difference against documented live ledgers is $0.0126281. A direct strict-schema connectivity probe of $0.00010300 is documented in docs/benchmark-live.md section 7. The rc.2 live smoke recorded $0.02168040 using openai/gpt-4.1-mini and appears to be on a different key/account (account usage is not high enough to include it). Unexplained account-minus-documented residual: $0.0125251 (other callers on the shared key and/or undocumented probes are possible). Post-checkpoint delta: account +$2.76297776 vs approved repeat ledgers +$2.75230128."
+  },
+  "cap_compliance": {
+    "budget_cap_usd": 5.0,
+    "account_usage_usd": 4.16545738,
+    "documented_live_ledger_total_usd": 4.15282928,
+    "visible_live_ledger_total_usd": 4.15272168,
+    "basis_usage_usd": 4.16545738,
+    "cap_compliant": true,
+    "remaining_account_usd": 0.83454262,
+    "remaining_ledger_usd": 0.84717072,
+    "account_within_cap": true,
+    "ledger_within_cap": true
+  },
+  "paid_call_scope": {
+    "approved_repeat_run_ids": [
+      "live-20261223T085808Z",
+      "live-20261224T121508Z",
+      "live-20261224T124629Z"
+    ],
+    "visible_live_run_ids": [
+      "live-20261223T085808Z",
+      "live-20261224T121508Z",
+      "live-20261224T124629Z"
+    ],
+    "live_runs_outside_approved_repeats": [],
+    "visible_live_attempts_total": 1464,
+    "visible_live_attempts_outside_approved": 0,
+    "historical_rc2_smoke": {
+      "available": true,
+      "timestamp": "2026-12-23T09:07:48.111707Z",
+      "calls": 23,
+      "model": "openai/gpt-4.1-mini",
+      "actual_cost_usd": 0.0216804,
+      "note": "The rc.2 live six-intent smoke used openai/gpt-4.1-mini through the gateway. The merged smoke.json equals run 1 plus the portfolio_scenario rerun. It is separate from the A\u2013F benchmark repeats and is not a live-* ledger."
+    },
+    "incidents_and_non_repeat_smokes": {
+      "source": "infrastructure_incidents.json",
+      "failed_attempts_count": 5,
+      "failed_attempt_run_dirs": [
+        "benchmarks/results/live-20261224T123402Z",
+        "benchmarks/results/live-20261224T123447Z",
+        "benchmarks/results/live-20261224T124029Z",
+        "benchmarks/results/live-20261224T124037Z",
+        "benchmarks/results/live-20261224T124236Z"
+      ],
+      "failed_attempt_paid_calls": 0,
+      "failed_attempt_spend_usd": 0.0,
+      "non_repeat_smokes_count": 1,
+      "non_repeat_smoke_paid_calls": 0,
+      "non_repeat_smoke_spend_usd": 0.0,
+      "preservation": {
+        "failed_directories_initially_preserved": true,
+        "failed_directories_removed_by_another_workstream": true,
+        "note": "The empty failed-attempt directories were preserved when observed. Another workstream later removed them during cleanup. No paid calls or spend occurred in those attempts. Their run IDs, outcomes and timestamps are recorded here and in the coordination snapshot; the three valid repeat directories remain unchanged."
+      },
+      "note": "Documented pre-paid failed attempts and the F-only smoke made zero paid calls. The failed-attempt directories were later removed by another workstream; the incident evidence preserves their run IDs and outcomes."
+    },
+    "run_key_usage_before_after": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "before_usd": 1.40247962,
+        "after_usd": 1.40247962,
+        "report_cost_usd": 1.4004204
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "before_usd": 4.16008334,
+        "after_usd": 4.16008334,
+        "report_cost_usd": 1.4003936
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "before_usd": 2.80817566,
+        "after_usd": 4.15950714,
+        "report_cost_usd": 1.35190768
+      }
+    ],
+    "no_unapproved_live_attempts_observed": true,
+    "conclusion": "All visible live-* paid attempts belong to the approved repeat directories. Between the pre-repeat checkpoint and the final account check, account usage changed by $2.762978; approved post-checkpoint ledgers total $2.752301. Historical rc.2 smoke evidence (openai/gpt-4.1-mini, 23 calls) is documented separately and is not part of the A\u2013F benchmark. 5 documented pre-paid failed attempts and 1 F-only smoke(s) made zero paid calls."
+  },
+  "evidence": {
+    "account_checked_at": "2026-12-24T13:21:31+00:00",
+    "baseline_file": "evidence/v1.0.0-rc.3/benchmark-repeats/account_baseline.json",
+    "baseline_checked_at": "2026-12-24T12:12:41+00:00",
+    "visible_ledger_timestamps": [
+      {
+        "run_id": "live-20261223T085808Z",
+        "first_attempt_at": "2026-12-23T09:05:03Z",
+        "last_attempt_at": "2026-12-23T09:45:27Z",
+        "attempts": 486,
+        "cost_usd": 1.4004204
+      },
+      {
+        "run_id": "live-20261224T121508Z",
+        "first_attempt_at": "2026-12-24T12:16:20Z",
+        "last_attempt_at": "2026-12-24T13:18:58Z",
+        "attempts": 489,
+        "cost_usd": 1.4003936
+      },
+      {
+        "run_id": "live-20261224T124629Z",
+        "first_attempt_at": "2026-12-24T12:52:45Z",
+        "last_attempt_at": "2026-12-24T13:13:10Z",
+        "attempts": 489,
+        "cost_usd": 1.35190768
+      }
+    ],
+    "note": "The OpenRouter key is read from settings and is never printed, logged or written. Only usage, credit, limit and timestamp metadata are retained."
+  }
+}

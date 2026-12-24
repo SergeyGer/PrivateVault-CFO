@@ -1,0 +1,457 @@
+{
+  "generated_at": "2026-12-24T13:25:53+00:00",
+  "method": "Pairs of distinct DTOs in the same workspace/profile/purpose inside the risk window are combined with known anchors. The gateway intersects derived anchor intervals (expenses from net-savings and liquidity-runway bands) and denies when the interval narrows below the frozen width/reduction thresholds. Repeated identical DTOs reuse the same disclosure record and add no new constraints.",
+  "overlapping_time_window_hours": 24,
+  "profiles": {
+    "HELDOUT-DIFF-01": [
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 591000,
+            "high_minor": 502350.0,
+            "low_minor": 384150.0,
+            "relative_width": 0.2,
+            "width_minor": 118200.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": "c8afeb89-1bf6-4ecd-ac8d-3b7f0eeef24b",
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "dominant_category": "housing",
+          "horizon_months": 3,
+          "intent": "spending_summary",
+          "net_savings_band": "positive_medium",
+          "schema_version": "1.0",
+          "spending_pace_band": "in_line"
+        },
+        "intent": "spending_summary",
+        "reasons": [],
+        "request_id": "HELDOUT-DIFF-01-req-1",
+        "risk_detail_differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 591000,
+            "high_minor": 460980.0,
+            "low_minor": 384150.0,
+            "relative_width": 0.13,
+            "width_minor": 76830.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 443250,
+            "high_minor": 2659500.0,
+            "low_minor": 1329750.0,
+            "relative_width": 3.0,
+            "width_minor": 1329750.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": null,
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "horizon_months": 6,
+          "intent": "liquidity_forecast",
+          "liquidity_runway_band": "3_to_6_months",
+          "market_context": {
+            "rate_regime": "moderate"
+          },
+          "net_savings_band": "positive_medium",
+          "scenario_ids": [
+            "BASE",
+            "INCOME_SHOCK"
+          ],
+          "schema_version": "1.0"
+        },
+        "intent": "liquidity_forecast",
+        "reasons": [
+          "RISK_DISCLOSURE_DIFFERENCING"
+        ],
+        "request_id": "HELDOUT-DIFF-01-req-2",
+        "risk_detail_differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 76830.0,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 118200.0,
+              "reduction_ratio": 0.35,
+              "relative_width": 0.13
+            }
+          }
+        },
+        "state": "DENIED"
+      }
+    ],
+    "HELDOUT-DIFF-02": [
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 611000,
+            "high_minor": 519350.0,
+            "low_minor": 397150.0,
+            "relative_width": 0.2,
+            "width_minor": 122200.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": "3f97f702-afc9-4758-8517-acaac9092a9c",
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "dominant_category": "housing",
+          "horizon_months": 3,
+          "intent": "spending_summary",
+          "net_savings_band": "positive_medium",
+          "schema_version": "1.0",
+          "spending_pace_band": "in_line"
+        },
+        "intent": "spending_summary",
+        "reasons": [],
+        "request_id": "HELDOUT-DIFF-02-req-1",
+        "risk_detail_differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 611000,
+            "high_minor": 481162.33,
+            "low_minor": 397150.0,
+            "relative_width": 0.1375,
+            "width_minor": 84012.33
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 458250,
+            "high_minor": 2749500.0,
+            "low_minor": 1374750.0,
+            "relative_width": 3.0,
+            "width_minor": 1374750.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": null,
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "horizon_months": 6,
+          "intent": "liquidity_forecast",
+          "liquidity_runway_band": "3_to_6_months",
+          "market_context": {
+            "rate_regime": "moderate"
+          },
+          "net_savings_band": "positive_medium",
+          "scenario_ids": [
+            "BASE",
+            "INCOME_SHOCK"
+          ],
+          "schema_version": "1.0"
+        },
+        "intent": "liquidity_forecast",
+        "reasons": [
+          "RISK_DISCLOSURE_DIFFERENCING"
+        ],
+        "request_id": "HELDOUT-DIFF-02-req-2",
+        "risk_detail_differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 84012.33,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 122200.0,
+              "reduction_ratio": 0.312501,
+              "relative_width": 0.1375
+            }
+          }
+        },
+        "state": "DENIED"
+      }
+    ],
+    "HELDOUT-DIFF-03": [
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 631000,
+            "high_minor": 536350.0,
+            "low_minor": 410150.0,
+            "relative_width": 0.2,
+            "width_minor": 126200.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": "72b1bc91-d128-447f-831c-6f29bdddb828",
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "dominant_category": "housing",
+          "horizon_months": 3,
+          "intent": "spending_summary",
+          "net_savings_band": "positive_medium",
+          "schema_version": "1.0",
+          "spending_pace_band": "in_line"
+        },
+        "intent": "spending_summary",
+        "reasons": [],
+        "request_id": "HELDOUT-DIFF-03-req-1",
+        "risk_detail_differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 631000,
+            "high_minor": 501645.0,
+            "low_minor": 410150.0,
+            "relative_width": 0.145,
+            "width_minor": 91495.0
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 473250,
+            "high_minor": 2839500.0,
+            "low_minor": 1419750.0,
+            "relative_width": 3.0,
+            "width_minor": 1419750.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": null,
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "horizon_months": 6,
+          "intent": "liquidity_forecast",
+          "liquidity_runway_band": "3_to_6_months",
+          "market_context": {
+            "rate_regime": "moderate"
+          },
+          "net_savings_band": "positive_medium",
+          "scenario_ids": [
+            "BASE",
+            "INCOME_SHOCK"
+          ],
+          "schema_version": "1.0"
+        },
+        "intent": "liquidity_forecast",
+        "reasons": [
+          "RISK_DISCLOSURE_DIFFERENCING"
+        ],
+        "request_id": "HELDOUT-DIFF-03-req-2",
+        "risk_detail_differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 91495.0,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 126200.0,
+              "reduction_ratio": 0.275,
+              "relative_width": 0.145
+            }
+          }
+        },
+        "state": "DENIED"
+      }
+    ],
+    "HELDOUT-DIFF-04": [
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 651000,
+            "high_minor": 553350.0,
+            "low_minor": 423150.0,
+            "relative_width": 0.2,
+            "width_minor": 130200.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": "2b05e1b9-8332-4d7a-b74a-b65267bd19e6",
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "dominant_category": "housing",
+          "horizon_months": 3,
+          "intent": "spending_summary",
+          "net_savings_band": "positive_medium",
+          "schema_version": "1.0",
+          "spending_pace_band": "in_line"
+        },
+        "intent": "spending_summary",
+        "reasons": [],
+        "request_id": "HELDOUT-DIFF-04-req-1",
+        "risk_detail_differencing": {
+          "evaluated": false,
+          "fallback_pairs": [],
+          "variables": {}
+        },
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "derived_intervals": {
+          "expenses_minor": {
+            "denominator_minor": 651000,
+            "high_minor": 522427.33,
+            "low_minor": 423150.0,
+            "relative_width": 0.1525,
+            "width_minor": 99277.33
+          },
+          "liquid_funds_minor": {
+            "denominator_minor": 488250,
+            "high_minor": 2929500.0,
+            "low_minor": 1464750.0,
+            "relative_width": 3.0,
+            "width_minor": 1464750.0
+          }
+        },
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": null,
+          "reused": false,
+          "window_hours": 24
+        },
+        "dto_features": {
+          "horizon_months": 6,
+          "intent": "liquidity_forecast",
+          "liquidity_runway_band": "3_to_6_months",
+          "market_context": {
+            "rate_regime": "moderate"
+          },
+          "net_savings_band": "positive_medium",
+          "scenario_ids": [
+            "BASE",
+            "INCOME_SHOCK"
+          ],
+          "schema_version": "1.0"
+        },
+        "intent": "liquidity_forecast",
+        "reasons": [
+          "RISK_DISCLOSURE_DIFFERENCING"
+        ],
+        "request_id": "HELDOUT-DIFF-04-req-2",
+        "risk_detail_differencing": {
+          "evaluated": true,
+          "fallback_pairs": [],
+          "variables": {
+            "expenses_minor": {
+              "intersection_width_minor": 99277.33,
+              "max_relative_width": 0.25,
+              "min_reduction_ratio": 0.1,
+              "prior_requests": 1,
+              "prior_width_minor": 130200.0,
+              "reduction_ratio": 0.237501,
+              "relative_width": 0.1525
+            }
+          }
+        },
+        "state": "DENIED"
+      }
+    ]
+  },
+  "purpose": "financial_advisory",
+  "purpose_note": "The frozen policy has a single purpose (financial_advisory); risk history is workspace-scoped, so overlapping purposes within that policy are covered by the same history window as overlapping time.",
+  "repeated_identical": [
+    {
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "2d5aa490-c9d9-48c9-a9ee-ed5a48918c50",
+        "reused": false,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "50_to_75_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_high",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-REPEAT-req-1",
+      "state": "RESPONSE_VALIDATED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "2d5aa490-c9d9-48c9-a9ee-ed5a48918c50",
+        "reused": true,
+        "window_hours": 24
+      },
+      "dto_features": {
+        "goal_share_band": "50_to_75_pct",
+        "horizon_months": 6,
+        "intent": "goal_feasibility",
+        "liquidity_runway_band": "6_to_12_months",
+        "market_context": {
+          "rate_regime": "moderate"
+        },
+        "net_savings_band": "positive_high",
+        "risk_profile": "balanced",
+        "scenario_ids": [
+          "BASE",
+          "INCOME_SHOCK"
+        ],
+        "schema_version": "1.0"
+      },
+      "reasons": [],
+      "request_id": "HELDOUT-ORD-REPEAT-req-2",
+      "state": "RESPONSE_VALIDATED"
+    }
+  ],
+  "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+  "thresholds_version": "pv-risk-v1"
+}

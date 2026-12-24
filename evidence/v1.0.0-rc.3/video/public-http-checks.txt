@@ -1,0 +1,34 @@
+checked_at=2026-12-24T15:22:59Z
+/ status=200 text/html 3928
+/index.html status=200 text/html 3928
+/privatevault-cfo-60s.mp4 status=200 video/mp4 10688432
+/privatevault-cfo-60s-poster.png status=200 image/png 773058
+/privatevault-cfo-60s.vtt status=200 text/vtt; charset=utf-8 1281
+/privatevault-cfo-60s.srt status=200 application/x-subrip; charset=utf-8 1417
+--- mp4 HEAD
+HTTP/2 200 
+date: Thu, 24 Dec 2026 15:23:02 GMT
+content-type: video/mp4
+content-length: 10688432
+cf-ray: a6f09adaaf3f3344-FRA
+cf-cache-status: DYNAMIC
+accept-ranges: bytes
+cache-control: public, max-age=300
+server: cloudflare
+x-robots-tag: none
+x-robots-tag: none
+x-content-type-options: nosniff
+--- mp4 range
+HTTP/2 206 
+date: Thu, 24 Dec 2026 15:23:02 GMT
+content-type: video/mp4
+content-length: 1000
+content-range: bytes 1000-1999/10688432
+cf-ray: a6f09adc396f906c-FRA
+cf-cache-status: DYNAMIC
+accept-ranges: bytes
+cache-control: public, max-age=300
+server: cloudflare
+x-robots-tag: none
+x-robots-tag: none
+x-content-type-options: nosniff

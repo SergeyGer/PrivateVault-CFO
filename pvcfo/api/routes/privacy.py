@@ -130,12 +130,36 @@ async def privacy_decision_detail(
         capture = {k: data.get(k) for k in ("requested_at", "expires_at", "method", "url", "headers", "body", "body_raw", "body_sha256", "capture_digest", "available", "reason")}
     if settings.demo_mode:
         # Public demo: never expose raw outbound body or headers in the browser.
-        capture = {
-            "available": False,
-            "reason": "demo_restricted",
-            "capture_expired": (capture or {}).get("reason") == "capture_expired",
-            "expires_at": (capture or {}).get("expires_at"),
-        }
+        # For seeded mock/replay decisions only, show the already-masked typed DTO
+        # so reviewers can inspect the allowed payload; headers and body_raw are
+        # always dropped. Live captures and non-mock decisions stay restricted.
+        provider = str(decision.get("provider") or "").lower()
+        if (
+            provider == "mock"
+            and isinstance(capture, dict)
+            and capture.get("available", True)
+            and isinstance(capture.get("body"), dict)
+        ):
+            capture = {
+                "available": True,
+                "masked_replay": True,
+                "reason": "masked_replay",
+                "method": capture.get("method"),
+                "url": capture.get("url"),
+                "body": capture.get("body"),
+                "body_sha256": capture.get("body_sha256"),
+                "capture_digest": capture.get("capture_digest"),
+                "requested_at": capture.get("requested_at"),
+                "expires_at": capture.get("expires_at"),
+                "headers": {},
+            }
+        else:
+            capture = {
+                "available": False,
+                "reason": "demo_restricted",
+                "capture_expired": (capture or {}).get("reason") == "capture_expired",
+                "expires_at": (capture or {}).get("expires_at"),
+            }
     return {"decision": decision, "capture": capture, "gateway_available": True}
 
 

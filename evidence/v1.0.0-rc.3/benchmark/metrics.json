@@ -1,0 +1,22 @@
+{
+  "command": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "scripts/run_benchmark.py"
+    ]
+  ],
+  "description": "scripts/run_benchmark.py (deterministic A-F benchmark report)",
+  "duration_seconds": 794.655,
+  "exit_code": 0,
+  "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "skip_reason": null,
+  "status": "passed",
+  "suite": "benchmark",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  }
+}

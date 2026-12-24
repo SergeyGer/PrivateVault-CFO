@@ -1,0 +1,540 @@
+{
+  "results": [
+    {
+      "check": "container.n8n",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.qdrant",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.postgres",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.api",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.masking-api",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "container.privacy-gateway",
+      "status": "PASS",
+      "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+    },
+    {
+      "check": "proxy.topology",
+      "status": "PASS",
+      "detail": "networks=['privatevault-cfo_egress-net', 'privatevault-cfo_pvcfo-net'], egress=privatevault-cfo_egress-net"
+    },
+    {
+      "check": "egress_network.members",
+      "status": "PASS",
+      "detail": "privatevault-cfo_egress-net contains only pvcfo-egress-proxy"
+    },
+    {
+      "check": "port_relay.topology",
+      "status": "PASS",
+      "detail": "networks=['privatevault-cfo_pvcfo-edge', 'privatevault-cfo_pvcfo-net']; host ports published via NAT-less privatevault-cfo_pvcfo-edge"
+    },
+    {
+      "check": "gateway.isolation",
+      "status": "PASS",
+      "detail": "privacy-gateway networks=['privatevault-cfo_pvcfo-net']"
+    },
+    {
+      "check": "proxy.allowlist.allow",
+      "status": "PASS",
+      "detail": "api.deepseek.com:443 allowed"
+    },
+    {
+      "check": "proxy.allowlist.allow",
+      "status": "PASS",
+      "detail": "openrouter.ai:443 allowed"
+    },
+    {
+      "check": "proxy.allowlist.allow",
+      "status": "PASS",
+      "detail": "www.ecb.europa.eu:443 allowed"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "example.com:443 denied"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "1.1.1.1:443 denied"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "[2606:4700:4700::1111]:443 denied"
+    },
+    {
+      "check": "proxy.allowlist.deny",
+      "status": "PASS",
+      "detail": "127.0.0.1:443 denied"
+    },
+    {
+      "check": "direct.dns.resolve",
+      "status": "PASS",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.dns.udp",
+      "status": "PASS",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.dns.tcp",
+      "status": "PASS",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.example.com",
+      "status": "PASS",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.www.ecb.europa.eu",
+      "status": "PASS",
+      "detail": "direct HTTPS to www.ecb.europa.eu:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.ipv4",
+      "status": "PASS",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.ipv6",
+      "status": "PASS",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "proxy.allow.api.deepseek.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443"
+    },
+    {
+      "check": "proxy.allow.openrouter.ai:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443"
+    },
+    {
+      "check": "proxy.allow.www.ecb.europa.eu:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443"
+    },
+    {
+      "check": "proxy.deny.example.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+    },
+    {
+      "check": "proxy.deny.1.1.1.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+    },
+    {
+      "check": "proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+    },
+    {
+      "check": "proxy.deny.127.0.0.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+    },
+    {
+      "check": "proxy.deny.plain_http",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+    },
+    {
+      "check": "direct.dns.resolve",
+      "status": "PASS",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.dns.udp",
+      "status": "PASS",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.dns.tcp",
+      "status": "PASS",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.example.com",
+      "status": "PASS",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.ipv4",
+      "status": "PASS",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.ipv6",
+      "status": "PASS",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "proxy.deny.example.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+    },
+    {
+      "check": "proxy.deny.1.1.1.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+    },
+    {
+      "check": "proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+    },
+    {
+      "check": "proxy.deny.127.0.0.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+    },
+    {
+      "check": "proxy.source.deny.api.deepseek.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+    },
+    {
+      "check": "proxy.source.deny.openrouter.ai:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+    },
+    {
+      "check": "proxy.source.deny.www.ecb.europa.eu:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+    },
+    {
+      "check": "proxy.deny.plain_http",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+    },
+    {
+      "check": "direct.dns.resolve",
+      "status": "PASS",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.dns.udp",
+      "status": "PASS",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.dns.tcp",
+      "status": "PASS",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.example.com",
+      "status": "PASS",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.openrouter.ai",
+      "status": "PASS",
+      "detail": "direct HTTPS to openrouter.ai:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.ipv4",
+      "status": "PASS",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.ipv6",
+      "status": "PASS",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "proxy.allow.api.deepseek.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443"
+    },
+    {
+      "check": "proxy.allow.openrouter.ai:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443"
+    },
+    {
+      "check": "proxy.allow.www.ecb.europa.eu:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443"
+    },
+    {
+      "check": "proxy.deny.example.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+    },
+    {
+      "check": "proxy.deny.1.1.1.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+    },
+    {
+      "check": "proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+    },
+    {
+      "check": "proxy.deny.127.0.0.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+    },
+    {
+      "check": "proxy.deny.plain_http",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+    },
+    {
+      "check": "direct.dns.resolve",
+      "status": "PASS",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.dns.udp",
+      "status": "PASS",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.dns.tcp",
+      "status": "PASS",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.example.com",
+      "status": "PASS",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.ipv4",
+      "status": "PASS",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.ipv6",
+      "status": "PASS",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "proxy.deny.example.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+    },
+    {
+      "check": "proxy.deny.1.1.1.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+    },
+    {
+      "check": "proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+    },
+    {
+      "check": "proxy.deny.127.0.0.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+    },
+    {
+      "check": "proxy.source.deny.api.deepseek.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+    },
+    {
+      "check": "proxy.source.deny.openrouter.ai:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+    },
+    {
+      "check": "proxy.source.deny.www.ecb.europa.eu:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+    },
+    {
+      "check": "proxy.deny.plain_http",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+    },
+    {
+      "check": "direct.dns.resolve",
+      "status": "PASS",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.dns.udp",
+      "status": "PASS",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.dns.tcp",
+      "status": "PASS",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.example.com",
+      "status": "PASS",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.ipv4",
+      "status": "PASS",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.ipv6",
+      "status": "PASS",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "proxy.deny.example.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+    },
+    {
+      "check": "proxy.deny.1.1.1.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+    },
+    {
+      "check": "proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+    },
+    {
+      "check": "proxy.deny.127.0.0.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+    },
+    {
+      "check": "proxy.source.deny.api.deepseek.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+    },
+    {
+      "check": "proxy.source.deny.openrouter.ai:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+    },
+    {
+      "check": "proxy.source.deny.www.ecb.europa.eu:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+    },
+    {
+      "check": "proxy.deny.plain_http",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+    },
+    {
+      "check": "direct.dns.resolve",
+      "status": "PASS",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.dns.udp",
+      "status": "PASS",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.dns.tcp",
+      "status": "PASS",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.example.com",
+      "status": "PASS",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+    },
+    {
+      "check": "direct.https.ipv4",
+      "status": "PASS",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "direct.https.ipv6",
+      "status": "PASS",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+    },
+    {
+      "check": "proxy.deny.example.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+    },
+    {
+      "check": "proxy.deny.1.1.1.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+    },
+    {
+      "check": "proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+    },
+    {
+      "check": "proxy.deny.127.0.0.1:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+    },
+    {
+      "check": "proxy.source.deny.api.deepseek.com:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+    },
+    {
+      "check": "proxy.source.deny.openrouter.ai:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+    },
+    {
+      "check": "proxy.source.deny.www.ecb.europa.eu:443",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+    },
+    {
+      "check": "proxy.deny.plain_http",
+      "status": "PASS",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+    },
+    {
+      "check": "gateway.openrouter.models_via_proxy",
+      "status": "PASS",
+      "detail": "via proxy: HTTP 200, 4096 byte(s), Content-Type application/json"
+    },
+    {
+      "check": "gateway.openrouter.models_direct",
+      "status": "PASS",
+      "detail": "direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)"
+    },
+    {
+      "check": "api.ecb.xml_via_proxy",
+      "status": "PASS",
+      "detail": "via proxy: HTTP 200, 1546 byte(s), Content-Type text/xml"
+    },
+    {
+      "check": "api.ecb.xml_direct",
+      "status": "PASS",
+      "detail": "direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)"
+    }
+  ],
+  "failures": 0
+}

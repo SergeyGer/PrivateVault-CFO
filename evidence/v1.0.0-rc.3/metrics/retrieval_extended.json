@@ -1,0 +1,2165 @@
+{
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "generated_at": "2026-12-24T13:16:59.823579+00:00",
+  "limitations": [
+    "The base 120 frozen rc.2 questions are copied unchanged; the 60 v2 additions were authored from corpus_v1 labels plus real OCR text before any v2 retrieval run. No v2 retrieval results were used to tune queries, labels, thresholds or retriever configuration.",
+    "The v2 additions have no separate dev split because they were authored for the P09/P10 test profiles; this is an authoring-bias limitation, not a held-out tuning split.",
+    "Scanned statements are duplicate OCR copies of text statements. Both are indexed and eligible, so document expected-set recall may require both while per-kind scanned coverage is reported separately; the fixed Qdrant payload has no doc_kind field.",
+    "Unanswerable questions are scored structurally: abstention means both enabled retrieval tracks returned zero citations, and any returned citation is a false citation. The retrieval-only harness implements no answer-generation abstention policy.",
+    "OCR uses local Tesseract through the production extraction path; OCR runtime includes extraction for scanned/image documents and is reported per run. Text PDFs/receipts are not OCRed.",
+    "bge-m3 ran against a dedicated CPU-tuned local Ollama instance; MiniLM ran through fastembed and hashing is the deterministic offline baseline. Runtimes are not directly comparable.",
+    "No provider run was fabricated or inferred; missing per-provider files would be reported as NOT_RUN by the evidence builder."
+  ],
+  "providers": {
+    "bge_m3": {
+      "collection": "pvcfo_bench_rc3_bge_v2",
+      "cross_profile_isolation_ok": true,
+      "cross_profile_violations": 0,
+      "dim": 1024,
+      "document": {
+        "citation_precision": 0.841715,
+        "expected_recall_at_10": 0.991228,
+        "queries": 171,
+        "queries_attempted": 171,
+        "queries_failed": 0,
+        "recall_at_10": 0.994152,
+        "status": "RAN"
+      },
+      "failures": [],
+      "misses": {
+        "documents": [
+          "q-P09-0082"
+        ],
+        "transactions": [
+          "q-P09-0063",
+          "q-P09-0079"
+        ]
+      },
+      "model": "bge-m3",
+      "per_language": {
+        "documents": {
+          "de": {
+            "citation_precision": 0.471212,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 3,
+                "queries": 3
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 16,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 22,
+            "queries": 22,
+            "recall_at_10": 1.0
+          },
+          "en": {
+            "citation_precision": 0.962406,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 8,
+                "queries": 8
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 16,
+                "queries": 16
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 129,
+                "queries": 129
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 133,
+            "queries": 133,
+            "recall_at_10": 1.0
+          },
+          "fr": {
+            "citation_precision": 0.347917,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.75,
+                "hits": 3,
+                "queries": 4
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 12,
+                "queries": 12
+              }
+            },
+            "expected_recall_at_10": 0.90625,
+            "hits": 15,
+            "queries": 16,
+            "recall_at_10": 0.9375
+          }
+        },
+        "transactions": {
+          "de": {
+            "citation_precision": 0.467262,
+            "expected_recall_at_10": 0.954545,
+            "hits": 21,
+            "queries": 22,
+            "recall_at_10": 0.954545
+          },
+          "en": {
+            "citation_precision": 0.96203,
+            "expected_recall_at_10": 1.0,
+            "hits": 133,
+            "queries": 133,
+            "recall_at_10": 1.0
+          },
+          "fr": {
+            "citation_precision": 0.345833,
+            "expected_recall_at_10": 0.8125,
+            "hits": 15,
+            "queries": 16,
+            "recall_at_10": 0.9375
+          }
+        },
+        "unanswerable": {
+          "de": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          },
+          "en": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          },
+          "fr": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          }
+        }
+      },
+      "per_profile": {
+        "P09": {
+          "document": {
+            "citation_precision": 0.825388,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.909091,
+                "hits": 10,
+                "queries": 11
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 10,
+                "queries": 10
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 79,
+                "queries": 79
+              }
+            },
+            "expected_recall_at_10": 0.988372,
+            "mean_returned": 2.314,
+            "queries": 86,
+            "queries_attempted": 86,
+            "queries_failed": 0,
+            "recall_at_10": 0.988372,
+            "recall_at_10_observed": 0.988372,
+            "status": "RAN"
+          },
+          "transaction": {
+            "citation_precision": 0.821179,
+            "expected_recall_at_10": 0.97093,
+            "mean_returned": 3.186,
+            "queries": 86,
+            "queries_attempted": 86,
+            "queries_failed": 0,
+            "recall_at_10": 0.976744,
+            "recall_at_10_observed": 0.976744
+          },
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+            "false_citation_queries": 4,
+            "false_citation_rate": 1.0,
+            "false_positive_rate": 1.0,
+            "per_track": {
+              "document": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 4,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 4
+              },
+              "transaction": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 4,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 4
+              }
+            },
+            "queries": 4,
+            "queries_attempted": 4,
+            "queries_evaluated": 4,
+            "queries_failed": 0,
+            "status": "RAN"
+          }
+        },
+        "P10": {
+          "document": {
+            "citation_precision": 0.858235,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 7,
+                "queries": 7
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 9,
+                "queries": 9
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 78,
+                "queries": 78
+              }
+            },
+            "expected_recall_at_10": 0.994118,
+            "mean_returned": 2.047,
+            "queries": 85,
+            "queries_attempted": 85,
+            "queries_failed": 0,
+            "recall_at_10": 1.0,
+            "recall_at_10_observed": 1.0,
+            "status": "RAN"
+          },
+          "transaction": {
+            "citation_precision": 0.86049,
+            "expected_recall_at_10": 0.982353,
+            "mean_returned": 2.835,
+            "queries": 85,
+            "queries_attempted": 85,
+            "queries_failed": 0,
+            "recall_at_10": 1.0,
+            "recall_at_10_observed": 1.0
+          },
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+            "false_citation_queries": 5,
+            "false_citation_rate": 1.0,
+            "false_positive_rate": 1.0,
+            "per_track": {
+              "document": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 5,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 5
+              },
+              "transaction": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 5,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 5
+              }
+            },
+            "queries": 5,
+            "queries_attempted": 5,
+            "queries_evaluated": 5,
+            "queries_failed": 0,
+            "status": "RAN"
+          }
+        }
+      },
+      "per_query_set_origin": {
+        "documents": {
+          "extended_v2": {
+            "citation_precision": 0.469281,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.928571,
+                "hits": 13,
+                "queries": 14
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 37,
+                "queries": 37
+              }
+            },
+            "expected_recall_at_10": 0.970588,
+            "hits": 50,
+            "queries": 51,
+            "recall_at_10": 0.980392
+          },
+          "frozen_v1": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 4,
+                "queries": 4
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 14,
+                "queries": 14
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 120,
+                "queries": 120
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 120,
+            "queries": 120,
+            "recall_at_10": 1.0
+          }
+        },
+        "transactions": {
+          "extended_v2": {
+            "citation_precision": 0.465943,
+            "expected_recall_at_10": 0.921569,
+            "hits": 49,
+            "queries": 51,
+            "recall_at_10": 0.960784
+          },
+          "frozen_v1": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 120,
+            "queries": 120,
+            "recall_at_10": 1.0
+          }
+        },
+        "unanswerable": {
+          "extended_v2": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries": 9
+          }
+        }
+      },
+      "per_question_type": {
+        "documents": {
+          "category": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 48,
+                "queries": 48
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 48,
+                "queries": 48
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 24,
+                "queries": 24
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 24,
+            "queries": 24,
+            "recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "citation_precision": 0.473958,
+            "coverage_by_doc_kind": {
+              "text": {
+                "coverage": 1.0,
+                "hits": 16,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 16,
+            "queries": 16,
+            "recall_at_10": 1.0
+          },
+          "paraphrase": {
+            "citation_precision": 0.504167,
+            "coverage_by_doc_kind": {
+              "text": {
+                "coverage": 1.0,
+                "hits": 16,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.96875,
+            "hits": 16,
+            "queries": 16,
+            "recall_at_10": 1.0
+          },
+          "receipt": {
+            "citation_precision": 0.341667,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.928571,
+                "hits": 13,
+                "queries": 14
+              }
+            },
+            "expected_recall_at_10": 0.928571,
+            "hits": 13,
+            "queries": 14,
+            "recall_at_10": 0.928571
+          },
+          "scanned_statement": {
+            "citation_precision": 0.7,
+            "coverage_by_doc_kind": {
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 5,
+            "queries": 5,
+            "recall_at_10": 1.0
+          }
+        },
+        "transactions": {
+          "category": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 24,
+            "queries": 24,
+            "recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "citation_precision": 0.479613,
+            "expected_recall_at_10": 0.890625,
+            "hits": 15,
+            "queries": 16,
+            "recall_at_10": 0.9375
+          },
+          "paraphrase": {
+            "citation_precision": 0.454018,
+            "expected_recall_at_10": 0.921875,
+            "hits": 16,
+            "queries": 16,
+            "recall_at_10": 1.0
+          },
+          "receipt": {
+            "citation_precision": 0.410119,
+            "expected_recall_at_10": 1.0,
+            "hits": 14,
+            "queries": 14,
+            "recall_at_10": 1.0
+          },
+          "scanned_statement": {
+            "citation_precision": 0.616667,
+            "expected_recall_at_10": 0.8,
+            "hits": 4,
+            "queries": 5,
+            "recall_at_10": 0.8
+          }
+        },
+        "unanswerable": {
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries": 9
+          }
+        }
+      },
+      "provider": "ollama",
+      "retrieval_strategy": "hybrid_semantic_lexical_reranked",
+      "runtime_seconds": {
+        "elapsed": 646.248,
+        "evaluate_seconds": 366.674,
+        "index_seconds": 87.521,
+        "seed_seconds": 192.024
+      },
+      "scanned_receipt_coverage": {
+        "ocr_runtime_seconds": 154.4817,
+        "query_expected_coverage_by_kind": {
+          "receipt": {
+            "coverage": 0.944444,
+            "hits": 17,
+            "queries": 18
+          },
+          "scanned": {
+            "coverage": 1.0,
+            "hits": 19,
+            "queries": 19
+          },
+          "text": {
+            "coverage": 1.0,
+            "hits": 157,
+            "queries": 157
+          }
+        },
+        "seeded_by_kind": {
+          "csv": 4,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "statement": 180
+        },
+        "seeded_chunks_by_kind": {
+          "csv": 16,
+          "receipt": 14,
+          "scanned_statement": 13,
+          "statement": 405
+        }
+      },
+      "seed_extraction_failures": {
+        "P09": [],
+        "P10": []
+      },
+      "seeded_documents": {
+        "by_kind": {
+          "csv": 4,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "statement": 180
+        },
+        "chunks_by_kind": {
+          "csv": 16,
+          "receipt": 14,
+          "scanned_statement": 13,
+          "statement": 405
+        },
+        "chunks_seeded": 448,
+        "documents_seeded": 203,
+        "documents_skipped": 0,
+        "documents_total": 203,
+        "extraction_seconds": 155.3136,
+        "ocr_document_keys": [
+          "doc-P09-eur-checking-2025-03-scan",
+          "doc-P09-eur-checking-2026-10-scan",
+          "doc-P09-eur-credit-2026-06-scan",
+          "doc-P10-eur-checking-2026-10-scan",
+          "doc-P10-eur-credit-2026-06-scan",
+          "receipt-P09-02",
+          "receipt-P09-04",
+          "receipt-P09-06",
+          "receipt-P10-02",
+          "receipt-P10-04",
+          "receipt-P10-06"
+        ],
+        "ocr_documents": 11,
+        "ocr_pages": 11,
+        "ocr_runtime_seconds": 154.4817,
+        "page_methods": {
+          "csv": 4,
+          "ocr": 11,
+          "text": 188
+        },
+        "text_documents": 192
+      },
+      "status": "RAN",
+      "transaction": {
+        "citation_precision": 0.84072,
+        "expected_recall_at_10": 0.976608,
+        "queries": 171,
+        "queries_attempted": 171,
+        "queries_failed": 0,
+        "recall_at_10": 0.988304,
+        "recall_at_10_observed": 0.988304
+      },
+      "unanswerable": {
+        "abstained_queries": 0,
+        "abstention_rate": 0.0,
+        "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+        "false_citation_qids": [
+          "q-P09-0087",
+          "q-P09-0088",
+          "q-P09-0089",
+          "q-P09-0090",
+          "q-P10-0116",
+          "q-P10-0117",
+          "q-P10-0118",
+          "q-P10-0119",
+          "q-P10-0120"
+        ],
+        "false_citation_queries": 9,
+        "false_citation_rate": 1.0,
+        "false_positive_rate": 1.0,
+        "per_track": {
+          "document": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries_evaluated": 9
+          },
+          "transaction": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries_evaluated": 9
+          }
+        },
+        "queries": 9,
+        "queries_attempted": 9,
+        "queries_evaluated": 9,
+        "queries_failed": 0,
+        "status": "RAN"
+      }
+    },
+    "hashing": {
+      "collection": "pvcfo_bench_rc3_hashing_v2",
+      "cross_profile_isolation_ok": true,
+      "cross_profile_violations": 0,
+      "dim": 384,
+      "document": {
+        "citation_precision": 0.828655,
+        "expected_recall_at_10": 0.959064,
+        "queries": 171,
+        "queries_attempted": 171,
+        "queries_failed": 0,
+        "recall_at_10": 0.97076,
+        "status": "RAN"
+      },
+      "failures": [],
+      "misses": {
+        "documents": [
+          "q-P09-0065",
+          "q-P09-0076",
+          "q-P09-0082",
+          "q-P10-0093",
+          "q-P10-0101"
+        ],
+        "transactions": [
+          "q-P09-0061",
+          "q-P09-0062",
+          "q-P09-0064",
+          "q-P09-0065",
+          "q-P09-0067",
+          "q-P09-0070",
+          "q-P09-0071",
+          "q-P09-0072",
+          "q-P09-0073",
+          "q-P09-0075",
+          "q-P09-0076",
+          "q-P09-0078",
+          "q-P09-0079",
+          "q-P10-0092",
+          "q-P10-0093",
+          "q-P10-0095",
+          "q-P10-0099",
+          "q-P10-0100",
+          "q-P10-0101",
+          "q-P10-0103",
+          "q-P10-0105"
+        ]
+      },
+      "model": "hashing-blake2b-384",
+      "per_language": {
+        "documents": {
+          "de": {
+            "citation_precision": 0.418182,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 3,
+                "queries": 3
+              },
+              "text": {
+                "coverage": 0.875,
+                "hits": 14,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.886364,
+            "hits": 20,
+            "queries": 22,
+            "recall_at_10": 0.909091
+          },
+          "en": {
+            "citation_precision": 0.95614,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 8,
+                "queries": 8
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 16,
+                "queries": 16
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 129,
+                "queries": 129
+              }
+            },
+            "expected_recall_at_10": 0.996241,
+            "hits": 133,
+            "queries": 133,
+            "recall_at_10": 1.0
+          },
+          "fr": {
+            "citation_precision": 0.333333,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.75,
+                "hits": 3,
+                "queries": 4
+              },
+              "text": {
+                "coverage": 0.833333,
+                "hits": 10,
+                "queries": 12
+              }
+            },
+            "expected_recall_at_10": 0.75,
+            "hits": 13,
+            "queries": 16,
+            "recall_at_10": 0.8125
+          }
+        },
+        "transactions": {
+          "de": {
+            "citation_precision": 0.129978,
+            "expected_recall_at_10": 0.386364,
+            "hits": 9,
+            "queries": 22,
+            "recall_at_10": 0.409091
+          },
+          "en": {
+            "citation_precision": 0.953008,
+            "expected_recall_at_10": 0.969925,
+            "hits": 129,
+            "queries": 133,
+            "recall_at_10": 0.969925
+          },
+          "fr": {
+            "citation_precision": 0.302083,
+            "expected_recall_at_10": 0.621875,
+            "hits": 12,
+            "queries": 16,
+            "recall_at_10": 0.75
+          }
+        },
+        "unanswerable": {
+          "de": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          },
+          "en": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          },
+          "fr": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          }
+        }
+      },
+      "per_profile": {
+        "P09": {
+          "document": {
+            "citation_precision": 0.81531,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.909091,
+                "hits": 10,
+                "queries": 11
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 10,
+                "queries": 10
+              },
+              "text": {
+                "coverage": 0.974684,
+                "hits": 77,
+                "queries": 79
+              }
+            },
+            "expected_recall_at_10": 0.959302,
+            "mean_returned": 2.314,
+            "queries": 86,
+            "queries_attempted": 86,
+            "queries_failed": 0,
+            "recall_at_10": 0.965116,
+            "recall_at_10_observed": 0.965116,
+            "status": "RAN"
+          },
+          "transaction": {
+            "citation_precision": 0.754651,
+            "expected_recall_at_10": 0.843023,
+            "mean_returned": 2.953,
+            "queries": 86,
+            "queries_attempted": 86,
+            "queries_failed": 0,
+            "recall_at_10": 0.848837,
+            "recall_at_10_observed": 0.848837
+          },
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+            "false_citation_queries": 4,
+            "false_citation_rate": 1.0,
+            "false_positive_rate": 1.0,
+            "per_track": {
+              "document": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 4,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 4
+              },
+              "transaction": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 4,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 4
+              }
+            },
+            "queries": 4,
+            "queries_attempted": 4,
+            "queries_evaluated": 4,
+            "queries_failed": 0,
+            "status": "RAN"
+          }
+        },
+        "P10": {
+          "document": {
+            "citation_precision": 0.842157,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 7,
+                "queries": 7
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 9,
+                "queries": 9
+              },
+              "text": {
+                "coverage": 0.974359,
+                "hits": 76,
+                "queries": 78
+              }
+            },
+            "expected_recall_at_10": 0.958824,
+            "mean_returned": 2.035,
+            "queries": 85,
+            "queries_attempted": 85,
+            "queries_failed": 0,
+            "recall_at_10": 0.976471,
+            "recall_at_10_observed": 0.976471,
+            "status": "RAN"
+          },
+          "transaction": {
+            "citation_precision": 0.818151,
+            "expected_recall_at_10": 0.881765,
+            "mean_returned": 2.765,
+            "queries": 85,
+            "queries_attempted": 85,
+            "queries_failed": 0,
+            "recall_at_10": 0.905882,
+            "recall_at_10_observed": 0.905882
+          },
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+            "false_citation_queries": 5,
+            "false_citation_rate": 1.0,
+            "false_positive_rate": 1.0,
+            "per_track": {
+              "document": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 5,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 5
+              },
+              "transaction": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 5,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 5
+              }
+            },
+            "queries": 5,
+            "queries_attempted": 5,
+            "queries_evaluated": 5,
+            "queries_failed": 0,
+            "status": "RAN"
+          }
+        }
+      },
+      "per_query_set_origin": {
+        "documents": {
+          "extended_v2": {
+            "citation_precision": 0.42549,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.928571,
+                "hits": 13,
+                "queries": 14
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              },
+              "text": {
+                "coverage": 0.891892,
+                "hits": 33,
+                "queries": 37
+              }
+            },
+            "expected_recall_at_10": 0.862745,
+            "hits": 46,
+            "queries": 51,
+            "recall_at_10": 0.901961
+          },
+          "frozen_v1": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 4,
+                "queries": 4
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 14,
+                "queries": 14
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 120,
+                "queries": 120
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 120,
+            "queries": 120,
+            "recall_at_10": 1.0
+          }
+        },
+        "transactions": {
+          "extended_v2": {
+            "citation_precision": 0.283193,
+            "expected_recall_at_10": 0.538235,
+            "hits": 30,
+            "queries": 51,
+            "recall_at_10": 0.588235
+          },
+          "frozen_v1": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 120,
+            "queries": 120,
+            "recall_at_10": 1.0
+          }
+        },
+        "unanswerable": {
+          "extended_v2": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries": 9
+          }
+        }
+      },
+      "per_question_type": {
+        "documents": {
+          "category": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 48,
+                "queries": 48
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 48,
+                "queries": 48
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 24,
+                "queries": 24
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 24,
+            "queries": 24,
+            "recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "citation_precision": 0.419792,
+            "coverage_by_doc_kind": {
+              "text": {
+                "coverage": 0.875,
+                "hits": 14,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.78125,
+            "hits": 14,
+            "queries": 16,
+            "recall_at_10": 0.875
+          },
+          "paraphrase": {
+            "citation_precision": 0.41875,
+            "coverage_by_doc_kind": {
+              "text": {
+                "coverage": 0.875,
+                "hits": 14,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.84375,
+            "hits": 14,
+            "queries": 16,
+            "recall_at_10": 0.875
+          },
+          "receipt": {
+            "citation_precision": 0.341667,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.928571,
+                "hits": 13,
+                "queries": 14
+              }
+            },
+            "expected_recall_at_10": 0.928571,
+            "hits": 13,
+            "queries": 14,
+            "recall_at_10": 0.928571
+          },
+          "scanned_statement": {
+            "citation_precision": 0.7,
+            "coverage_by_doc_kind": {
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 5,
+            "queries": 5,
+            "recall_at_10": 1.0
+          }
+        },
+        "transactions": {
+          "category": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 24,
+            "queries": 24,
+            "recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "citation_precision": 0.233333,
+            "expected_recall_at_10": 0.340625,
+            "hits": 8,
+            "queries": 16,
+            "recall_at_10": 0.5
+          },
+          "paraphrase": {
+            "citation_precision": 0.140625,
+            "expected_recall_at_10": 0.3125,
+            "hits": 5,
+            "queries": 16,
+            "recall_at_10": 0.3125
+          },
+          "receipt": {
+            "citation_precision": 0.407823,
+            "expected_recall_at_10": 1.0,
+            "hits": 14,
+            "queries": 14,
+            "recall_at_10": 1.0
+          },
+          "scanned_statement": {
+            "citation_precision": 0.55,
+            "expected_recall_at_10": 0.6,
+            "hits": 3,
+            "queries": 5,
+            "recall_at_10": 0.6
+          }
+        },
+        "unanswerable": {
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries": 9
+          }
+        }
+      },
+      "provider": "hashing",
+      "retrieval_strategy": "hybrid_semantic_lexical_reranked",
+      "runtime_seconds": {
+        "elapsed": 758.666,
+        "evaluate_seconds": 525.65,
+        "index_seconds": 19.557,
+        "seed_seconds": 213.444
+      },
+      "scanned_receipt_coverage": {
+        "ocr_runtime_seconds": 163.5261,
+        "query_expected_coverage_by_kind": {
+          "receipt": {
+            "coverage": 0.944444,
+            "hits": 17,
+            "queries": 18
+          },
+          "scanned": {
+            "coverage": 1.0,
+            "hits": 19,
+            "queries": 19
+          },
+          "text": {
+            "coverage": 0.974522,
+            "hits": 153,
+            "queries": 157
+          }
+        },
+        "seeded_by_kind": {
+          "csv": 4,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "statement": 180
+        },
+        "seeded_chunks_by_kind": {
+          "csv": 16,
+          "receipt": 14,
+          "scanned_statement": 13,
+          "statement": 405
+        }
+      },
+      "seed_extraction_failures": {
+        "P09": [],
+        "P10": []
+      },
+      "seeded_documents": {
+        "by_kind": {
+          "csv": 4,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "statement": 180
+        },
+        "chunks_by_kind": {
+          "csv": 16,
+          "receipt": 14,
+          "scanned_statement": 13,
+          "statement": 405
+        },
+        "chunks_seeded": 448,
+        "documents_seeded": 203,
+        "documents_skipped": 0,
+        "documents_total": 203,
+        "extraction_seconds": 164.9342,
+        "ocr_document_keys": [
+          "doc-P09-eur-checking-2025-03-scan",
+          "doc-P09-eur-checking-2026-10-scan",
+          "doc-P09-eur-credit-2026-06-scan",
+          "doc-P10-eur-checking-2026-10-scan",
+          "doc-P10-eur-credit-2026-06-scan",
+          "receipt-P09-02",
+          "receipt-P09-04",
+          "receipt-P09-06",
+          "receipt-P10-02",
+          "receipt-P10-04",
+          "receipt-P10-06"
+        ],
+        "ocr_documents": 11,
+        "ocr_pages": 11,
+        "ocr_runtime_seconds": 163.5261,
+        "page_methods": {
+          "csv": 4,
+          "ocr": 11,
+          "text": 188
+        },
+        "text_documents": 192
+      },
+      "status": "RAN",
+      "transaction": {
+        "citation_precision": 0.786216,
+        "expected_recall_at_10": 0.862281,
+        "queries": 171,
+        "queries_attempted": 171,
+        "queries_failed": 0,
+        "recall_at_10": 0.877193,
+        "recall_at_10_observed": 0.877193
+      },
+      "unanswerable": {
+        "abstained_queries": 0,
+        "abstention_rate": 0.0,
+        "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+        "false_citation_qids": [
+          "q-P09-0087",
+          "q-P09-0088",
+          "q-P09-0089",
+          "q-P09-0090",
+          "q-P10-0116",
+          "q-P10-0117",
+          "q-P10-0118",
+          "q-P10-0119",
+          "q-P10-0120"
+        ],
+        "false_citation_queries": 9,
+        "false_citation_rate": 1.0,
+        "false_positive_rate": 1.0,
+        "per_track": {
+          "document": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries_evaluated": 9
+          },
+          "transaction": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries_evaluated": 9
+          }
+        },
+        "queries": 9,
+        "queries_attempted": 9,
+        "queries_evaluated": 9,
+        "queries_failed": 0,
+        "status": "RAN"
+      }
+    },
+    "minilm": {
+      "collection": "pvcfo_bench_rc3_minilm_v2",
+      "cross_profile_isolation_ok": true,
+      "cross_profile_violations": 0,
+      "dim": 384,
+      "document": {
+        "citation_precision": 0.819786,
+        "expected_recall_at_10": 0.947368,
+        "queries": 171,
+        "queries_attempted": 171,
+        "queries_failed": 0,
+        "recall_at_10": 0.959064,
+        "status": "RAN"
+      },
+      "failures": [],
+      "misses": {
+        "documents": [
+          "q-P09-0066",
+          "q-P09-0075",
+          "q-P09-0076",
+          "q-P09-0082",
+          "q-P10-0091",
+          "q-P10-0093",
+          "q-P10-0102"
+        ],
+        "transactions": [
+          "q-P09-0063",
+          "q-P09-0065",
+          "q-P09-0070",
+          "q-P09-0072",
+          "q-P09-0078",
+          "q-P09-0079",
+          "q-P10-0095",
+          "q-P10-0102",
+          "q-P10-0105"
+        ]
+      },
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "per_language": {
+        "documents": {
+          "de": {
+            "citation_precision": 0.399242,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 3,
+                "queries": 3
+              },
+              "text": {
+                "coverage": 0.9375,
+                "hits": 15,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.931818,
+            "hits": 21,
+            "queries": 22,
+            "recall_at_10": 0.954545
+          },
+          "en": {
+            "citation_precision": 0.949875,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 8,
+                "queries": 8
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 16,
+                "queries": 16
+              },
+              "text": {
+                "coverage": 0.984496,
+                "hits": 127,
+                "queries": 129
+              }
+            },
+            "expected_recall_at_10": 0.981203,
+            "hits": 131,
+            "queries": 133,
+            "recall_at_10": 0.984962
+          },
+          "fr": {
+            "citation_precision": 0.316667,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.75,
+                "hits": 3,
+                "queries": 4
+              },
+              "text": {
+                "coverage": 0.75,
+                "hits": 9,
+                "queries": 12
+              }
+            },
+            "expected_recall_at_10": 0.6875,
+            "hits": 12,
+            "queries": 16,
+            "recall_at_10": 0.75
+          }
+        },
+        "transactions": {
+          "de": {
+            "citation_precision": 0.368182,
+            "expected_recall_at_10": 0.586364,
+            "hits": 16,
+            "queries": 22,
+            "recall_at_10": 0.727273
+          },
+          "en": {
+            "citation_precision": 0.958271,
+            "expected_recall_at_10": 0.97995,
+            "hits": 131,
+            "queries": 133,
+            "recall_at_10": 0.984962
+          },
+          "fr": {
+            "citation_precision": 0.345833,
+            "expected_recall_at_10": 0.8125,
+            "hits": 15,
+            "queries": 16,
+            "recall_at_10": 0.9375
+          }
+        },
+        "unanswerable": {
+          "de": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          },
+          "en": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          },
+          "fr": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 3,
+            "false_citation_rate": 1.0,
+            "queries": 3
+          }
+        }
+      },
+      "per_profile": {
+        "P09": {
+          "document": {
+            "citation_precision": 0.81124,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.909091,
+                "hits": 10,
+                "queries": 11
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 10,
+                "queries": 10
+              },
+              "text": {
+                "coverage": 0.962025,
+                "hits": 76,
+                "queries": 79
+              }
+            },
+            "expected_recall_at_10": 0.947674,
+            "mean_returned": 2.337,
+            "queries": 86,
+            "queries_attempted": 86,
+            "queries_failed": 0,
+            "recall_at_10": 0.953488,
+            "recall_at_10_observed": 0.953488,
+            "status": "RAN"
+          },
+          "transaction": {
+            "citation_precision": 0.806008,
+            "expected_recall_at_10": 0.9,
+            "mean_returned": 2.884,
+            "queries": 86,
+            "queries_attempted": 86,
+            "queries_failed": 0,
+            "recall_at_10": 0.930233,
+            "recall_at_10_observed": 0.930233
+          },
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+            "false_citation_queries": 4,
+            "false_citation_rate": 1.0,
+            "false_positive_rate": 1.0,
+            "per_track": {
+              "document": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 4,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 4
+              },
+              "transaction": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 4,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 4
+              }
+            },
+            "queries": 4,
+            "queries_attempted": 4,
+            "queries_evaluated": 4,
+            "queries_failed": 0,
+            "status": "RAN"
+          }
+        },
+        "P10": {
+          "document": {
+            "citation_precision": 0.828431,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 7,
+                "queries": 7
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 9,
+                "queries": 9
+              },
+              "text": {
+                "coverage": 0.961538,
+                "hits": 75,
+                "queries": 78
+              }
+            },
+            "expected_recall_at_10": 0.947059,
+            "mean_returned": 2.035,
+            "queries": 85,
+            "queries_attempted": 85,
+            "queries_failed": 0,
+            "recall_at_10": 0.964706,
+            "recall_at_10_observed": 0.964706,
+            "status": "RAN"
+          },
+          "transaction": {
+            "citation_precision": 0.844314,
+            "expected_recall_at_10": 0.927451,
+            "mean_returned": 2.659,
+            "queries": 85,
+            "queries_attempted": 85,
+            "queries_failed": 0,
+            "recall_at_10": 0.964706,
+            "recall_at_10_observed": 0.964706
+          },
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+            "false_citation_queries": 5,
+            "false_citation_rate": 1.0,
+            "false_positive_rate": 1.0,
+            "per_track": {
+              "document": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 5,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 5
+              },
+              "transaction": {
+                "abstained_queries": 0,
+                "abstention_rate": 0.0,
+                "false_citation_queries": 5,
+                "false_citation_rate": 1.0,
+                "queries_evaluated": 5
+              }
+            },
+            "queries": 5,
+            "queries_attempted": 5,
+            "queries_evaluated": 5,
+            "queries_failed": 0,
+            "status": "RAN"
+          }
+        }
+      },
+      "per_query_set_origin": {
+        "documents": {
+          "extended_v2": {
+            "citation_precision": 0.395752,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.928571,
+                "hits": 13,
+                "queries": 14
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              },
+              "text": {
+                "coverage": 0.837838,
+                "hits": 31,
+                "queries": 37
+              }
+            },
+            "expected_recall_at_10": 0.823529,
+            "hits": 44,
+            "queries": 51,
+            "recall_at_10": 0.862745
+          },
+          "frozen_v1": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 4,
+                "queries": 4
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 14,
+                "queries": 14
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 120,
+                "queries": 120
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 120,
+            "queries": 120,
+            "recall_at_10": 1.0
+          }
+        },
+        "transactions": {
+          "extended_v2": {
+            "citation_precision": 0.413399,
+            "expected_recall_at_10": 0.710458,
+            "hits": 42,
+            "queries": 51,
+            "recall_at_10": 0.823529
+          },
+          "frozen_v1": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 120,
+            "queries": 120,
+            "recall_at_10": 1.0
+          }
+        },
+        "unanswerable": {
+          "extended_v2": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries": 9
+          }
+        }
+      },
+      "per_question_type": {
+        "documents": {
+          "category": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 48,
+                "queries": 48
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 6,
+                "queries": 6
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 48,
+                "queries": 48
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "citation_precision": 1.0,
+            "coverage_by_doc_kind": {
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 2,
+                "queries": 2
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 24,
+                "queries": 24
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 24,
+            "queries": 24,
+            "recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "citation_precision": 0.386458,
+            "coverage_by_doc_kind": {
+              "text": {
+                "coverage": 0.8125,
+                "hits": 13,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.75,
+            "hits": 13,
+            "queries": 16,
+            "recall_at_10": 0.8125
+          },
+          "paraphrase": {
+            "citation_precision": 0.357292,
+            "coverage_by_doc_kind": {
+              "text": {
+                "coverage": 0.8125,
+                "hits": 13,
+                "queries": 16
+              }
+            },
+            "expected_recall_at_10": 0.75,
+            "hits": 13,
+            "queries": 16,
+            "recall_at_10": 0.8125
+          },
+          "receipt": {
+            "citation_precision": 0.341667,
+            "coverage_by_doc_kind": {
+              "receipt": {
+                "coverage": 0.928571,
+                "hits": 13,
+                "queries": 14
+              }
+            },
+            "expected_recall_at_10": 0.928571,
+            "hits": 13,
+            "queries": 14,
+            "recall_at_10": 0.928571
+          },
+          "scanned_statement": {
+            "citation_precision": 0.7,
+            "coverage_by_doc_kind": {
+              "scanned": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              },
+              "text": {
+                "coverage": 1.0,
+                "hits": 5,
+                "queries": 5
+              }
+            },
+            "expected_recall_at_10": 1.0,
+            "hits": 5,
+            "queries": 5,
+            "recall_at_10": 1.0
+          }
+        },
+        "transactions": {
+          "category": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 48,
+            "queries": 48,
+            "recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "citation_precision": 1.0,
+            "expected_recall_at_10": 1.0,
+            "hits": 24,
+            "queries": 24,
+            "recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "citation_precision": 0.405208,
+            "expected_recall_at_10": 0.671875,
+            "hits": 13,
+            "queries": 16,
+            "recall_at_10": 0.8125
+          },
+          "paraphrase": {
+            "citation_precision": 0.379167,
+            "expected_recall_at_10": 0.530208,
+            "hits": 12,
+            "queries": 16,
+            "recall_at_10": 0.75
+          },
+          "receipt": {
+            "citation_precision": 0.413095,
+            "expected_recall_at_10": 1.0,
+            "hits": 14,
+            "queries": 14,
+            "recall_at_10": 1.0
+          },
+          "scanned_statement": {
+            "citation_precision": 0.55,
+            "expected_recall_at_10": 0.6,
+            "hits": 3,
+            "queries": 5,
+            "recall_at_10": 0.6
+          }
+        },
+        "unanswerable": {
+          "unanswerable": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries": 9
+          }
+        }
+      },
+      "provider": "fastembed",
+      "retrieval_strategy": "hybrid_semantic_lexical_reranked",
+      "runtime_seconds": {
+        "elapsed": 1372.653,
+        "evaluate_seconds": 582.047,
+        "index_seconds": 319.917,
+        "seed_seconds": 456.403
+      },
+      "scanned_receipt_coverage": {
+        "ocr_runtime_seconds": 416.1595,
+        "query_expected_coverage_by_kind": {
+          "receipt": {
+            "coverage": 0.944444,
+            "hits": 17,
+            "queries": 18
+          },
+          "scanned": {
+            "coverage": 1.0,
+            "hits": 19,
+            "queries": 19
+          },
+          "text": {
+            "coverage": 0.961783,
+            "hits": 151,
+            "queries": 157
+          }
+        },
+        "seeded_by_kind": {
+          "csv": 4,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "statement": 180
+        },
+        "seeded_chunks_by_kind": {
+          "csv": 16,
+          "receipt": 14,
+          "scanned_statement": 13,
+          "statement": 405
+        }
+      },
+      "seed_extraction_failures": {
+        "P09": [],
+        "P10": []
+      },
+      "seeded_documents": {
+        "by_kind": {
+          "csv": 4,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "statement": 180
+        },
+        "chunks_by_kind": {
+          "csv": 16,
+          "receipt": 14,
+          "scanned_statement": 13,
+          "statement": 405
+        },
+        "chunks_seeded": 448,
+        "documents_seeded": 203,
+        "documents_skipped": 0,
+        "documents_total": 203,
+        "extraction_seconds": 417.7793,
+        "ocr_document_keys": [
+          "doc-P09-eur-checking-2025-03-scan",
+          "doc-P09-eur-checking-2026-10-scan",
+          "doc-P09-eur-credit-2026-06-scan",
+          "doc-P10-eur-checking-2026-10-scan",
+          "doc-P10-eur-credit-2026-06-scan",
+          "receipt-P09-02",
+          "receipt-P09-04",
+          "receipt-P09-06",
+          "receipt-P10-02",
+          "receipt-P10-04",
+          "receipt-P10-06"
+        ],
+        "ocr_documents": 11,
+        "ocr_pages": 11,
+        "ocr_runtime_seconds": 416.1595,
+        "page_methods": {
+          "csv": 4,
+          "ocr": 11,
+          "text": 188
+        },
+        "text_documents": 192
+      },
+      "status": "RAN",
+      "transaction": {
+        "citation_precision": 0.825049,
+        "expected_recall_at_10": 0.913645,
+        "queries": 171,
+        "queries_attempted": 171,
+        "queries_failed": 0,
+        "recall_at_10": 0.947368,
+        "recall_at_10_observed": 0.947368
+      },
+      "unanswerable": {
+        "abstained_queries": 0,
+        "abstention_rate": 0.0,
+        "definition": "Unanswerable questions have no supporting evidence in the frozen corpus. They are excluded from recall/precision denominators. An unanswerable query abstains only when every enabled retrieval track returns zero citations; a false citation (false positive) is any returned citation in either track. No answer-generation abstention policy is implemented by this retrieval-only harness.",
+        "false_citation_qids": [
+          "q-P09-0087",
+          "q-P09-0088",
+          "q-P09-0089",
+          "q-P09-0090",
+          "q-P10-0116",
+          "q-P10-0117",
+          "q-P10-0118",
+          "q-P10-0119",
+          "q-P10-0120"
+        ],
+        "false_citation_queries": 9,
+        "false_citation_rate": 1.0,
+        "false_positive_rate": 1.0,
+        "per_track": {
+          "document": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries_evaluated": 9
+          },
+          "transaction": {
+            "abstained_queries": 0,
+            "abstention_rate": 0.0,
+            "false_citation_queries": 9,
+            "false_citation_rate": 1.0,
+            "queries_evaluated": 9
+          }
+        },
+        "queries": 9,
+        "queries_attempted": 9,
+        "queries_evaluated": 9,
+        "queries_failed": 0,
+        "status": "RAN"
+      }
+    }
+  },
+  "query_counts": {
+    "by_answerable": {
+      "answerable": 171,
+      "unanswerable": 9
+    },
+    "by_language": {
+      "de": 25,
+      "en": 136,
+      "fr": 19
+    },
+    "by_profile": {
+      "P09": 90,
+      "P10": 90
+    },
+    "by_query_set_origin": {
+      "extended_v2": 60,
+      "frozen_v1": 120
+    },
+    "by_question_type": {
+      "category": 48,
+      "merchant": 48,
+      "merchant_alias": 24,
+      "multilingual_semantic": 16,
+      "paraphrase": 16,
+      "receipt": 14,
+      "scanned_statement": 5,
+      "unanswerable": 9
+    },
+    "by_target_doc_kind": {
+      "none": 9,
+      "receipt": 14,
+      "scanned": 5,
+      "text": 152
+    },
+    "new_queries_by_profile_and_type": {
+      "P09:multilingual_semantic": 8,
+      "P09:paraphrase": 8,
+      "P09:receipt": 7,
+      "P09:scanned_statement": 3,
+      "P09:unanswerable": 4,
+      "P10:multilingual_semantic": 8,
+      "P10:paraphrase": 8,
+      "P10:receipt": 7,
+      "P10:scanned_statement": 2,
+      "P10:unanswerable": 5
+    },
+    "total": 180
+  },
+  "query_manifest_sha256": "81e224d4948975992df20fd8c8cb02bae905340de7eb2a30cc6b15c653fa3204",
+  "query_questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+  "query_set_version": "retrieval_queries_v2",
+  "working_tree_dirty": true
+}

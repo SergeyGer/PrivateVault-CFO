@@ -191,6 +191,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", help="print full plan/report JSON")
     parser.add_argument("--task-ids", default=None, help="explicit comma-separated frozen task ids (for smoke runs)")
     parser.add_argument("--max-paid-calls", type=int, default=600, help="paid call attempt limit (default 600)")
+    parser.add_argument(
+        "--projection-mode",
+        choices=["conservative", "observed"],
+        default="conservative",
+        help=(
+            "pre-run remaining-spend projection: conservative prompt-token worst case (default) "
+            "or observed per-task cost from prior live-* ledgers plus 25%% headroom; "
+            "the per-call worst-case guard and hard total cap remain enforced"
+        ),
+    )
     parser.add_argument("--max-output-tokens", type=int, default=400, help="per-call output token cap")
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=42)
@@ -202,10 +212,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--local-timeout-seconds", type=float, default=180.0)
     parser.add_argument("--local-max-output-tokens", type=int, default=400)
     parser.add_argument("--local-num-ctx", type=int, default=8192)
+    parser.add_argument("--local-num-thread", type=int, default=None,
+                        help="optional Ollama num_thread (CPU-only hosts; default: server default)")
+    parser.add_argument("--local-num-batch", type=int, default=None,
+                        help="optional Ollama num_batch (CPU-only hosts; default: server default)")
     parser.add_argument("--response-schema-mode", choices=["contract", "strict"], default="strict")
     parser.add_argument("--local-schema-mode", choices=["contract", "strict"], default="strict")
     parser.add_argument("--run-kind", choices=["full", "smoke", "custom"], default="full")
-    parser.add_argument("--no-evidence", action="store_true", help="do not update evidence/v1.0.0-rc.2/benchmark-live")
+    parser.add_argument("--no-evidence", action="store_true", help="do not update evidence/v1.0.0-rc.3/benchmark-live")
     parser.add_argument(
         "--retry-failed",
         action="store_true",
@@ -237,6 +251,7 @@ def main(argv: list[str] | None = None) -> int:
         task_ids=task_ids,
         max_cost_usd=args.max_cost_usd,
         max_paid_calls=args.max_paid_calls,
+        projection_mode=args.projection_mode,
         max_output_tokens=args.max_output_tokens,
         temperature=args.temperature,
         timeout_seconds=args.timeout_seconds,
@@ -248,6 +263,8 @@ def main(argv: list[str] | None = None) -> int:
         local_timeout_seconds=args.local_timeout_seconds,
         local_max_output_tokens=args.local_max_output_tokens,
         local_num_ctx=args.local_num_ctx,
+        local_num_thread=args.local_num_thread,
+        local_num_batch=args.local_num_batch,
         response_schema_mode=args.response_schema_mode,
         local_schema_mode=args.local_schema_mode,
         run_kind=args.run_kind,

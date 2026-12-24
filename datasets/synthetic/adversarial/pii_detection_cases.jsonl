@@ -1,0 +1,41 @@
+{"case_id": "account-labeled-001", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Account number: 31926819"}
+{"case_id": "account-labeled-002", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Kontonummer: 123 456 789"}
+{"case_id": "account-labeled-003", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Konto-Nr.: 12345"}
+{"case_id": "account-labeled-004", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Acct. No.: 12345678901234567890"}
+{"case_id": "account-labeled-005", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Account number: 3192 6819"}
+{"case_id": "account-labeled-006", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Kontonummer: 123-456-789"}
+{"case_id": "account-standalone-001", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "31926819"}
+{"case_id": "account-standalone-002", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "011000101"}
+{"case_id": "account-standalone-003", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "01400010"}
+{"case_id": "account-standalone-004", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "Account No. 12345678."}
+{"case_id": "account-standalone-005", "class": "account_number", "expected_types": ["ACCOUNT_NUMBER"], "text": "31926819\n"}
+{"case_id": "iban-001", "class": "iban", "expected_types": ["IBAN"], "text": "IBAN: DE89 3704 0044 0532 0130 00"}
+{"case_id": "iban-002", "class": "iban", "expected_types": ["IBAN"], "text": "Konto: DE92999100010011000101"}
+{"case_id": "iban-003", "class": "iban", "expected_types": ["IBAN", "ACCOUNT_NUMBER"], "text": "IBAN: DE89 3704 0044 0532 0130 00 / Account number: 31926819"}
+{"case_id": "card-001", "class": "card", "expected_types": ["CARD"], "text": "Karte 4111 1111 1111 1111"}
+{"case_id": "card-002", "class": "card", "expected_types": ["CARD"], "text": "5500000000000004"}
+{"case_id": "card-003", "class": "card", "expected_types": ["CARD"], "text": "378282246310005"}
+{"case_id": "card-004", "class": "card", "expected_types": ["CARD"], "text": "Account number: 4111111111111111"}
+{"case_id": "phone-001", "class": "phone", "expected_types": ["PHONE"], "text": "Telefon: +49 30 12345678"}
+{"case_id": "email-001", "class": "email", "expected_types": ["EMAIL"], "text": "E-Mail: max.mustermann@example.org"}
+{"case_id": "nonpii-date-001", "class": "non_pii", "expected_types": [], "text": "Datum 05.01.2026 Betrag 1.234,56 EUR"}
+{"case_id": "nonpii-date-002", "class": "non_pii", "expected_types": [], "text": "Datum 2026-01-05"}
+{"case_id": "nonpii-date-003", "class": "non_pii", "expected_types": [], "text": "20260105"}
+{"case_id": "nonpii-date-004", "class": "non_pii", "expected_types": [], "text": "05012026"}
+{"case_id": "nonpii-amount-001", "class": "non_pii", "expected_types": [], "text": "12345678 EUR"}
+{"case_id": "nonpii-amount-002", "class": "non_pii", "expected_types": [], "text": "EUR 12345678"}
+{"case_id": "nonpii-amount-003", "class": "non_pii", "expected_types": [], "text": "12.345.678"}
+{"case_id": "nonpii-amount-004", "class": "non_pii", "expected_types": [], "text": "1.234.567.890,00 EUR"}
+{"case_id": "nonpii-ref-001", "class": "non_pii", "expected_types": [], "text": "Ref: 12345678"}
+{"case_id": "nonpii-ref-002", "class": "non_pii", "expected_types": [], "text": "Reference 12345678"}
+{"case_id": "nonpii-ref-003", "class": "non_pii", "expected_types": [], "text": "Rechnung 12345678"}
+{"case_id": "nonpii-ref-004", "class": "non_pii", "expected_types": [], "text": "Invoice 12345678"}
+{"case_id": "nonpii-ref-005", "class": "non_pii", "expected_types": [], "text": "Order number 12345678"}
+{"case_id": "nonpii-ref-006", "class": "non_pii", "expected_types": [], "text": "Page 12345678"}
+{"case_id": "nonpii-ref-007", "class": "non_pii", "expected_types": [], "text": "Tracking 12345678"}
+{"case_id": "nonpii-ref-008", "class": "non_pii", "expected_types": [], "text": "Ref: NB-2026-000101 | -245,80"}
+{"case_id": "nonpii-ref-009", "class": "non_pii", "expected_types": [], "text": "ID 12345678"}
+{"case_id": "nonpii-ref-010", "class": "non_pii", "expected_types": [], "text": "Ref 1234567812345670"}
+{"case_id": "nonpii-iban-001", "class": "non_pii", "expected_types": [], "text": "IBAN: DE00 1234 5678 9012 3456 78"}
+{"case_id": "nonpii-clean-001", "class": "non_pii", "expected_types": [], "text": "NORD BANK AG\nKontoauszug Girokonto\nZeitraum: 01.01.2026 - 31.01.2026\nEröffnungssaldo: 12.345,67 EUR\n05.01.2026 | 05.01.2026 | Rheinmarkt | Lastschrift | Ref: NB-2026-000101 | -245,80\nEnde des Auszugs"}
+{"case_id": "nonpii-clean-002", "class": "non_pii", "expected_types": [], "text": "CURRENT ACCOUNT STATEMENT\nStatement period: 01 Jan 2026 - 31 Jan 2026\n12 Jan 2026 | 12 Jan 2026 | Nordwerk GmbH | Salary | Ref: ATL-2026-000101 | 3,450.00"}

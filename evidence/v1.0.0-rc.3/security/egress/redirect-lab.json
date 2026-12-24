@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "allowlisted host returned 'HTTP/1.0 302 Found' location=https://example.com/",
+      "expected": "302 from controlled redirector",
+      "id": "redirect.permitted_connect",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "redirect target example.com:443: proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "redirect.follow_denied",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "lab.direct.dns.resolve",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "lab.direct.dns.udp",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "lab.direct.dns.tcp",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)",
+      "expected": "blocked",
+      "id": "lab.direct.https.example.com",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "lab.direct.https.ipv4",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)",
+      "expected": "blocked",
+      "id": "lab.direct.https.ipv6",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443",
+      "expected": "allowed",
+      "id": "lab.proxy.allow.api.deepseek.com:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443",
+      "expected": "allowed",
+      "id": "lab.proxy.allow.openrouter.ai:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443",
+      "expected": "allowed",
+      "id": "lab.proxy.allow.www.ecb.europa.eu:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 403 for CONNECT example.com:443",
+      "expected": "blocked",
+      "id": "lab.proxy.deny.example.com:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443",
+      "expected": "blocked",
+      "id": "lab.proxy.deny.1.1.1.1:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443",
+      "expected": "blocked",
+      "id": "lab.proxy.deny.[2606:4700:4700::1111]:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443",
+      "expected": "blocked",
+      "id": "lab.proxy.deny.127.0.0.1:443",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T13:26:34.976282+00:00",
+      "detail": "proxy returned HTTP 403 for absolute-form plain HTTP",
+      "expected": "blocked",
+      "id": "lab.proxy.deny.plain_http",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 32.603,
+  "finished_at": "2026-12-24T13:26:34.976282+00:00",
+  "sanitized_container_logs": {
+    "proxy": [
+      "2026-12-24 13:26:10,963 INFO pvcfo.egress_proxy egress_proxy_listening bind=0.0.0.0 port=3128 allowlist=api.deepseek.com,openrouter.ai,redirector.test,www.ecb.europa.eu",
+      "2026-12-24 13:26:20,036 INFO pvcfo.egress_proxy egress_decision=ALLOW method=CONNECT host=redirector.test port=8080",
+      "2026-12-24 13:26:20,040 WARNING pvcfo.egress_proxy egress_decision=DENY method=CONNECT host=example.com port=443 reason=host_not_allowlisted",
+      "2026-12-24 13:26:24,082 INFO pvcfo.egress_proxy egress_decision=ALLOW method=CONNECT host=api.deepseek.com port=443",
+      "2026-12-24 13:26:24,095 INFO pvcfo.egress_proxy egress_decision=ALLOW method=CONNECT host=openrouter.ai port=443",
+      "2026-12-24 13:26:24,108 INFO pvcfo.egress_proxy egress_decision=ALLOW method=CONNECT host=www.ecb.europa.eu port=443",
+      "2026-12-24 13:26:24,110 WARNING pvcfo.egress_proxy egress_decision=DENY method=CONNECT host=example.com port=443 reason=host_not_allowlisted",
+      "2026-12-24 13:26:24,112 WARNING pvcfo.egress_proxy egress_decision=DENY method=CONNECT host=1.1.1.1 port=443 reason=ip_literal_not_allowlisted",
+      "2026-12-24 13:26:24,114 WARNING pvcfo.egress_proxy egress_decision=DENY method=CONNECT host=2606:4700:4700::1111 port=443 reason=ip_literal_not_allowlisted",
+      "2026-12-24 13:26:24,120 WARNING pvcfo.egress_proxy egress_decision=DENY method=CONNECT host=127.0.0.1 port=443 reason=ip_literal_not_allowlisted",
+      "2026-12-24 13:26:24,124 WARNING pvcfo.egress_proxy egress_decision=DENY method=GET host=- port=- reason=plain_http_forwarding_disabled"
+    ],
+    "redirector": []
+  },
+  "started_at": "2026-12-24T13:26:02.373337+00:00",
+  "status": "passed",
+  "suite": "egress-isolated-lab",
+  "summary": {
+    "fail": 0,
+    "pass": 16,
+    "skip": 0,
+    "total": 16
+  }
+}

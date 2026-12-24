@@ -9,6 +9,17 @@ retrieval evaluation and the **AC-07** forecast evaluation.
 > mock provider creates a utility ceiling effect and its proposal-validity
 > numbers must not be reported as live model quality.
 >
+> **rc.3 verification rerun (PV-1201/PV-1205):** `benchmarks/results/20261224T150626Z/`
+> (`latest.json`, release label `v1.0.0-rc.3`) reruns the mock/replay suite under
+> the rc.3 candidate tree: A–F utility 1.0, AC-09 mock gate passed; transaction
+> retrieval recall/precision 1.0/1.0 with 0 cross-profile violations; document
+> retrieval is still `NOT_RUN` in the base benchmark because the profile DB has
+> no Document/DocumentChunk rows (the OCR/scanned/receipt document evaluation is
+> the separate extended-retrieval v2 evidence in
+> [`docs/retrieval-extended.md`](retrieval-extended.md)). The rc.3 suite evidence
+> is `evidence/v1.0.0-rc.3/benchmark/`; this rerun does not replace the live
+> A–D/F repeats in [`docs/benchmark-live-repeats.md`](benchmark-live-repeats.md).
+>
 > **rc.2 live supplement (PV-1105):** a separate real-model run using OpenRouter
 > `openai/gpt-4.1-nano` (provider `azure`, ZDR/data-collection restriction) and
 > an attempted local Ollama arm is documented in
@@ -18,9 +29,22 @@ retrieval evaluation and the **AC-07** forecast evaluation.
 > LLM) is 0/120 and blocked by a local-model availability timeout (a prior E
 > attempt is preserved). Actual spend was **$1.400420 of
 > $5.00**. **AC-09 PASSES live** (D utility 1.0 vs A 0.9896; ratio 1.0105);
-> **AC-10 remains BLOCKED** by incomplete arm E. This live run does not replace
-> or alter the frozen mock/replay report below; the two evidence sets must not
-> be conflated.
+> **AC-10 was BLOCKED at the rc.2 live run** by incomplete arm E. This live run
+> does not replace or alter the frozen mock/replay report below; the two
+> evidence sets must not be conflated. rc.3's frozen risk gate later supplied
+> independent AC-10 evidence (latest matrix records AC-10 PASS), while the Arm E
+> repeat matrix remains incomplete (repeat 1 of 3 complete, 120/120).
+>
+> **rc.3 supplements (PV-1203/1204/1205):** three complete live A–D/F repeats
+> (`evidence/v1.0.0-rc.3/benchmark-repeats/`) pass AC-09 in all three (D 1.0 vs A
+> 0.9896/0.9917/0.9896; ratios 1.010527/1.008403/1.010527, mean 1.009819;
+> documented spend $4.15282928 of $5.00). Arm E repeat 1 is complete (120/120;
+> 3B selected on dev at utility 0.9167; held-out utility 0.8938, validity 0.575,
+> p50 55.6 s), but only 1/3 repeats and the 7B dev pilot is not completed. The frozen disclosure-risk gate (`docs/risk-evaluation.md`) denied
+> 16/16 held-out high-risk combinations and allowed 17/17 ordinary requests, but
+> it is a policy heuristic and does not replace the Arm E gate. Extended
+> retrieval v2 is documented in `docs/retrieval-extended.md`. None of these
+> changes the frozen mock/replay report below.
 
 ## 1. Frozen artifacts and splits
 
@@ -291,21 +315,23 @@ baseline where history was insufficient (`insufficient_history_for_ets`,
 ## 6. Limitations and consistency notes
 
 * Mock/replay ceiling: proposal validity, utility and incremental value vs F
-  are synthetic. The rc.2 live benchmark reports AC-09 PASS separately, but this
+  are synthetic. rc.2/rc.3 live runs report AC-09 PASS separately, but this
   frozen run remains mock/replay; only privacy leakage differences between
   constructed contexts and local calculation correctness are meaningful here.
 * No local LLM is configured in this frozen rc.1 run; arm E therefore coincides
-  with arm F. The rc.2 live run attempted arm E but its local-model availability
-  probe timed out (0/120; a prior E attempt is preserved), so no real local-LLM
-  result exists.
+  with arm F. The rc.2 live run attempted arm E (availability probe timeout); the
+  rc.3 12-task dev pilot selected `qwen2.5:3b-instruct-q4_K_M` (utility 0.9167)
+  but the full 120-task run has 1/3 repeats complete, so no complete real
+  local-LLM result exists.
 * Retrieval in this frozen run uses the deterministic hybrid lexical+metadata
   path with vector fallback and achieved recall@10 1.00 with citation precision
   ~0.56 on the frozen labelled questions. Citation precision remains the
   limiting metric in this run. Document retrieval was not run because the
   directly-seeded workspaces have no document chunks; no document numbers were
-  fabricated. The separate rc.2 retrieval-only supplement reached 1.0/1.0 for
-  both transactions and documents (text statements only; scanned/receipts not
-  seeded).
+  fabricated. The rc.2 retrieval-only supplement reached 1.0/1.0 on text
+  statements; rc.3 extended v2 seeds scans/receipts (203 docs/448 chunks) but
+  reports citation precision 0.8407/0.8417 for the best provider and 0/9
+  unanswerable abstention.
 * The frozen task expected allocation values use lowercase asset classes while
   the local answer emits uppercase; scoring normalizes casing. The underlying
   label inconsistency should be resolved in the advisor/API integration layer.
@@ -325,6 +351,14 @@ baseline where history was insufficient (`insufficient_history_for_ets`,
 * rc.2 live report: `benchmarks/results/live-20261223T085808Z/report.json`;
   pointer `benchmarks/results/live-latest.json` / `benchmarks/results/LIVE_LATEST`;
   evidence mirror `evidence/v1.0.0-rc.2/benchmark-live/`
+* rc.3 live repeats: `benchmarks/results/live-20261223T085808Z/`,
+  `live-20261224T121508Z/`, `live-20261224T124629Z/`; evidence mirror
+  `evidence/v1.0.0-rc.3/benchmark-repeats/`
+* rc.3 risk gate: `evidence/v1.0.0-rc.3/risk/`,
+  `evidence/v1.0.0-rc.3/metrics/reidentification.json`
+* rc.3 extended retrieval: `evidence/v1.0.0-rc.3/retrieval/`,
+  `evidence/v1.0.0-rc.3/metrics/retrieval_extended.json`
+* rc.3 Arm E: `benchmarks/results/arm-e-20261224T130500Z/`
 * rc.2 OCR/classification/routing/forecast reports: `evidence/v1.0.0-rc.2/metrics/`
 * Benchmark tests: `tests/benchmark/` (`pytest -m benchmark`)
 * Security testing matrix: `docs/security-testing.md`

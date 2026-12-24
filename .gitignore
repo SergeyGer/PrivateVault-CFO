@@ -17,6 +17,7 @@ data/captures/
 data/audit_checkpoints/
 data/token_vault*
 data/inbox/
+data/backups/
 .env.local
 .env.*.local
 

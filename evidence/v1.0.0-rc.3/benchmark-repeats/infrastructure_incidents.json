@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T12:56:48+00:00",
+  "release": "v1.0.0-rc.3",
+  "summary": "Pre-paid repeat #2 attempts failed before writing freeze/ledger because the new standalone ACCOUNT_NUMBER detector masked bare JSON numeric values in the arm-B serialized context, making json.loads(masked) fail. No paid calls or spend occurred. Fixed in pvcfo/benchmark/arms.py by masking only JSON string values recursively; confirmed by a local F-only smoke and by re-running mask_outbound_context.",
+  "root_cause": {
+    "stage": "pvcfo/benchmark/live.py prepare_run -> mask_outbound_context -> pvcfo/benchmark/arms.py mask_outbound_context -> json.loads(masked)",
+    "error": "JSONDecodeError: Expecting value: line 1 column 69051 (char 69050)",
+    "profiles": {
+      "P09": "char 69050",
+      "P10": "char 74166"
+    },
+    "example": "the serialized arm-B context contained \"quantity_scaled\":45000000 and masking rewrote it as \"quantity_scaled\":[ACCOUNT_...], which is not valid JSON",
+    "introduced_by": "standalone 8-9 digit ACCOUNT_NUMBER detector in pvcfo/masking/detectors.py (working-tree change during rc.3 work)"
+  },
+  "fix": {
+    "file": "pvcfo/benchmark/arms.py",
+    "description": "mask_outbound_context now masks only JSON string values recursively instead of masking the whole serialized JSON text; numeric JSON values remain numeric",
+    "observed_file_sha256": {
+      "pvcfo/benchmark/arms.py": "88cd7b4a809d355133f3140a4d7ddcb09064641f16a92ab322fa8e4f939da475",
+      "pvcfo/masking/detectors.py": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+      "pvcfo/benchmark/live.py": "4ed3d1eb1bf154b91401e64645649decceb3612811a26deb2bdd3d303e4bc45c",
+      "scripts/run_live_benchmark.py": "b1396cbea867db4a4ab10c78db57fecbae8c5979617e11d5a4a7c1e236ce33d7"
+    }
+  },
+  "failed_attempts": [
+    {
+      "run_dir": "benchmarks/results/live-20261224T123402Z",
+      "actor": "Lead repeat #2 attempt",
+      "outcome": "empty directory; failed before freeze/config/ledger",
+      "error": "JSONDecodeError in mask_outbound_context",
+      "paid_calls": 0,
+      "spend_usd": 0.0
+    },
+    {
+      "run_dir": "benchmarks/results/live-20261224T123447Z",
+      "actor": "cloud agent repeat #2 attempt",
+      "outcome": "empty directory; failed before freeze/config/ledger",
+      "error": "JSONDecodeError in mask_outbound_context",
+      "paid_calls": 0,
+      "spend_usd": 0.0
+    },
+    {
+      "run_dir": "benchmarks/results/live-20261224T124029Z",
+      "actor": "F-only smoke debug",
+      "outcome": "empty directory; failed before freeze/config/ledger",
+      "error": "JSONDecodeError in mask_outbound_context",
+      "paid_calls": 0,
+      "spend_usd": 0.0
+    },
+    {
+      "run_dir": "benchmarks/results/live-20261224T124037Z",
+      "actor": "cloud agent repeat #2 relaunch",
+      "outcome": "empty directory; failed before freeze/config/ledger",
+      "error": "JSONDecodeError in mask_outbound_context",
+      "paid_calls": 0,
+      "spend_usd": 0.0
+    },
+    {
+      "run_dir": "benchmarks/results/live-20261224T124236Z",
+      "actor": "F-only smoke debug with traceback",
+      "outcome": "empty directory; failed before freeze/config/ledger",
+      "error": "JSONDecodeError in mask_outbound_context",
+      "paid_calls": 0,
+      "spend_usd": 0.0
+    }
+  ],
+  "non_repeat_smokes": [
+    {
+      "run_dir": "benchmarks/results/live-20261224T124423Z",
+      "actor": "Lead F-only smoke after fix",
+      "run_kind": "smoke",
+      "arms": [
+        "F"
+      ],
+      "stop_reason": "COMPLETED",
+      "paid_calls": 0,
+      "spend_usd": 0.0,
+      "note": "Used only to confirm the JSON-masking fix; not a paid repeat and excluded from aggregation."
+    }
+  ],
+  "paid_call_impact": {
+    "paid_calls": 0,
+    "spend_usd": 0.0,
+    "account_usage_unchanged_through_incidents": true,
+    "account_usage_before_repeat1_usd": 1.40247962,
+    "account_usage_after_repeat2_launch_usd": null,
+    "note": "No paid calls or spend occurred in the five failed pre-paid attempts or the F-only smoke. Separately, repeat #1 originally had one failed arm-A task after the bounded retry policy; the Lead later performed one documented resume retry, which succeeded and added one paid call ($0.00537404). The original failed record is preserved in raw/retried_arm_A.jsonl.",
+    "account_usage_after_incidents_usd": 2.80817566,
+    "account_usage_after_incidents_checked_at": "2026-12-24T12:33:26+00:00"
+  },
+  "preservation": {
+    "failed_directories_initially_preserved": true,
+    "failed_directories_removed_by_another_workstream": true,
+    "note": "The empty failed-attempt directories were preserved when observed. Another workstream later removed them during cleanup. No paid calls or spend occurred in those attempts. Their run IDs, outcomes and timestamps are recorded here and in the coordination snapshot; the three valid repeat directories remain unchanged."
+  },
+  "coordination_file": {
+    "path": "benchmarks/results/RC3_REPEATS_COORDINATION.md",
+    "sha256": "ab80fad003edaeacddc7ccf60ca0e61199109576ace891853c0b1cba65b7dcfa"
+  },
+  "updated_at": "2026-12-24T13:21:48+00:00"
+}

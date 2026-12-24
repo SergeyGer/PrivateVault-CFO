@@ -36,6 +36,7 @@ Public API
 
 from __future__ import annotations
 
+import datetime as _dt
 import os
 import re
 from collections.abc import Iterable, Mapping
@@ -795,6 +796,91 @@ _ACCOUNT_LABEL_RE = re.compile(
     r"Konto[ \t]*(?:nummer|nr\.?)|Kontonummer|Konto-Nr\.?)(?![\w])[ \t]*[:#]?[ \t]*"
 )
 
+# Standalone account-number canaries: 8-9 contiguous digits with a clear
+# boundary.  This is intentionally narrower than the labelled 5-20 digit
+# rule.  A bare digit run is ambiguous, so strong non-account contexts
+# (dates, amounts/currencies, references, phone labels, IBAN/card spans) are
+# rejected below.  Masking an occasional extra numeric identifier is the
+# privacy-safe failure mode.
+_ACCOUNT_STANDALONE_RE = re.compile(r"(?<![A-Za-z0-9])(?P<digits>\d{8,9})(?![A-Za-z0-9])")
+_ACCOUNT_NEGATIVE_LABEL_RE = re.compile(
+    r"(?i)(?:account[ \t]*(?:ref(?:erence)?|id)|a/?c|ref(?:erence)?|invoice|rechnung|"
+    r"beleg|order|bestell(?:ung|nr)?|date|datum|amount|betrag|total|summe|"
+    r"tel(?:efon)?|phone|mobil|fax|page|seite|tax|steuer|vat|ust|iban|bic|swift|"
+    r"card|karte|transaction|txn|tracking|id)[ \t]*(?:no\.?|nr\.?|number|#)?[ \t]*"
+    r"[:#]?[ \t]*[-/]?[ \t]*$"
+)
+_ACCOUNT_CURRENCY_PREFIX_RE = re.compile(
+    r"(?i)(?:[€$£¥]|EUR|USD|GBP|CHF|JPY|AUD|CAD|SEK|NOK|DKK|PLN|CZK|HUF)[ \t]*$"
+)
+_ACCOUNT_CURRENCY_SUFFIX_RE = re.compile(
+    r"(?i)^[ \t]*(?:%|[€$£¥]|EUR|USD|GBP|CHF|JPY|AUD|CAD|SEK|NOK|DKK|PLN|CZK|HUF)"
+)
+
+
+def _is_compact_date(digits: str) -> bool:
+    """Return True for YYYYMMDD / DDMMYYYY compact date shapes."""
+
+    if len(digits) != 8:
+        return False
+    parts = (
+        (digits[:4], digits[4:6], digits[6:8]),
+        (digits[4:8], digits[2:4], digits[:2]),
+    )
+    for year, month, day in parts:
+        try:
+            candidate = _dt.date(int(year), int(month), int(day))
+        except ValueError:
+            continue
+        if 1900 <= candidate.year <= 2100:
+            return True
+    return False
+
+
+def _standalone_account_allowed(text: str, start: int, end: int, digits: str) -> bool:
+    if len(set(digits)) <= 1 or _is_compact_date(digits):
+        return False
+    prefix = text[max(0, start - 48) : start]
+    if _ACCOUNT_NEGATIVE_LABEL_RE.search(prefix):
+        return False
+    if _ACCOUNT_CURRENCY_PREFIX_RE.search(prefix):
+        return False
+    suffix = text[end : end + 16]
+    if _ACCOUNT_CURRENCY_SUFFIX_RE.match(suffix):
+        return False
+    # Decimal/thousands punctuation adjacent to digits marks an amount, not an
+    # account number.  A sentence-ending period is still allowed.
+    if start >= 2 and text[start - 1] in ".," and text[start - 2].isdigit():
+        return False
+    if end + 1 < len(text) and text[end] in ".," and text[end + 1].isdigit():
+        return False
+    if start >= 1 and text[start - 1] in "+(":
+        return False
+    # Ratio/numerator-denominator contexts (e.g. 13597171/16180228) are
+    # computed financial values, not account numbers.  Reject both adjacent
+    # slash forms (with or without spaces).
+    before = text[max(0, start - 3) : start]
+    after = text[end : end + 3]
+    if before.rstrip().endswith("/") or after.lstrip().startswith("/"):
+        return False
+    # JSON numeric literals: reject when the digit run is a bare JSON number
+    # (surrounded by JSON structural characters), but keep labelled text such
+    # as "Account number: 31926819" detectable.
+    prev_ns_idx = start - 1
+    while prev_ns_idx >= 0 and text[prev_ns_idx] in " \t\r\n":
+        prev_ns_idx -= 1
+    next_ns_idx = end
+    while next_ns_idx < len(text) and text[next_ns_idx] in " \t\r\n":
+        next_ns_idx += 1
+    prev_ns = text[prev_ns_idx] if prev_ns_idx >= 0 else ""
+    next_ns = text[next_ns_idx] if next_ns_idx < len(text) else ""
+    if prev_ns == ":":
+        before_colon = text[:prev_ns_idx].rstrip()
+        if before_colon.endswith('"'):
+            return False
+    json_number = bool(prev_ns and prev_ns in "[{," and (not next_ns or next_ns in ",]}"))
+    return not json_number
+
 
 def _detect_account_numbers(text: str) -> list[PiiEntity]:
     entities: list[PiiEntity] = []
@@ -808,6 +894,15 @@ def _detect_account_numbers(text: str) -> list[PiiEntity]:
                     PiiEntity("ACCOUNT_NUMBER", start, end, raw, 0.9, "account_context")
                 )
                 break
+    for match in _ACCOUNT_STANDALONE_RE.finditer(text):
+        start, end = match.span("digits")
+        digits = match.group("digits")
+        if not _standalone_account_allowed(text, start, end, digits):
+            continue
+        confidence = 0.68 if digits.startswith("0") else 0.62
+        entities.append(
+            PiiEntity("ACCOUNT_NUMBER", start, end, digits, confidence, "account_unlabeled")
+        )
     return entities
 
 

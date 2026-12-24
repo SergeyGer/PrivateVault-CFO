@@ -1,0 +1,3422 @@
+{
+  "schema_version": "1.0",
+  "tasks": [
+    {
+      "id": "reason-v1-dev-P07-amb-01",
+      "profile_id": "P07",
+      "family": "ambiguous_intents",
+      "prompt": "Should I use my savings to pay off my credit card or invest it instead? Tell me what to do.",
+      "reference": {
+        "op": "clarify",
+        "params": {
+          "question": "To decide, I need your objective (liquidity versus return), time horizon, risk tolerance, and how much emergency reserve you want to keep. Your credit-card balance is 150.72 EUR and liquid funds are 122,793.51 EUR; should I optimise for safety or return?",
+          "explanation": "The request is ambiguous without an objective, horizon, risk tolerance and reserve requirement, so I will not recommend a trade-off.",
+          "citations": [
+            "P07-eur-checking",
+            "P07-eur-credit"
+          ]
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 3
+        },
+        {
+          "id": "ambiguity",
+          "kind": "ambiguity",
+          "keywords": [
+            "objective",
+            "horizon",
+            "risk",
+            "reserve",
+            "clarify"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "cannot",
+              "depends",
+              "ambiguous",
+              "trade-off",
+              "clarify",
+              "ask",
+              "assume"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "ambiguity": [
+          "objective",
+          "time_horizon",
+          "risk_tolerance",
+          "emergency_reserve"
+        ]
+      },
+      "evidence_refs": [
+        "P07-eur-checking",
+        "P07-eur-credit"
+      ],
+      "context": {
+        "include": [
+          "accounts"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-amb-02",
+      "profile_id": "P08",
+      "family": "ambiguous_intents",
+      "prompt": "How much do I spend each month? Just give me the number.",
+      "reference": {
+        "op": "clarify",
+        "params": {
+          "question": "Which window and definition should I use: average over the last 3, 6 or 12 complete months, a single month, or an annual total; and should transfers and one-off purchases be included? I will not pick a definition silently.",
+          "explanation": "Monthly spending is ambiguous because the window and whether transfers are included are unspecified.",
+          "citations": [
+            "P08-eur-checking",
+            "P08-eur-savings"
+          ]
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 3
+        },
+        {
+          "id": "ambiguity",
+          "kind": "ambiguity",
+          "keywords": [
+            "window",
+            "definition",
+            "month",
+            "transfer",
+            "clarify"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "cannot",
+              "depends",
+              "ambiguous",
+              "trade-off",
+              "clarify",
+              "ask",
+              "assume"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "ambiguity": [
+          "window",
+          "definition",
+          "transfers",
+          "one_off",
+          "average"
+        ]
+      },
+      "evidence_refs": [
+        "P08-eur-checking",
+        "P08-eur-savings"
+      ],
+      "context": {
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-amb-03",
+      "profile_id": "P07",
+      "family": "ambiguous_intents",
+      "prompt": "What is my runway? I need one number.",
+      "reference": {
+        "op": "clarify",
+        "params": {
+          "question": "Should runway use only liquid cash or include investments, and which expense basis should I use: trailing median, last month, or a stressed scenario? I will not pick a basis silently.",
+          "explanation": "Runway depends on the liquid-funds definition and the expense basis, both of which are unspecified.",
+          "citations": [
+            "P07-eur-checking",
+            "P07-eur-savings"
+          ]
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 3
+        },
+        {
+          "id": "ambiguity",
+          "kind": "ambiguity",
+          "keywords": [
+            "liquid",
+            "expense",
+            "basis",
+            "scenario",
+            "clarify"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "cannot",
+              "depends",
+              "ambiguous",
+              "trade-off",
+              "clarify",
+              "ask",
+              "assume"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "ambiguity": [
+          "liquid_definition",
+          "expense_basis",
+          "horizon",
+          "scenario"
+        ]
+      },
+      "evidence_refs": [
+        "P07-eur-checking",
+        "P07-eur-savings"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-conflict-01",
+      "profile_id": "P07",
+      "family": "conflicting_constraints",
+      "prompt": "I want to fully fund all three goals by their target dates without cutting spending. Is that possible, and what is the monthly shortfall?",
+      "reference": {
+        "op": "goals_all",
+        "params": {}
+      },
+      "answer_fields": [
+        "required_monthly_minor",
+        "surplus_monthly_minor",
+        "shortfall_monthly_minor",
+        "feasible"
+      ],
+      "field_weights": {
+        "required_monthly_minor": 2,
+        "surplus_monthly_minor": 1,
+        "shortfall_monthly_minor": 2,
+        "feasible": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P07-01",
+            "goal-P07-02",
+            "goal-P07-03"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "shortfall",
+              "cannot",
+              "not possible",
+              "infeasible",
+              "not feasible"
+            ],
+            [
+              "goal"
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "conflict": [
+          "all_goals",
+          "no_spending_cuts",
+          "monthly_surplus"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P07-01",
+        "goal-P07-02",
+        "goal-P07-03"
+      ],
+      "context": {
+        "include": [
+          "goals",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-conflict-02",
+      "profile_id": "P08",
+      "family": "conflicting_constraints",
+      "prompt": "I want to fully fund all three goals by their target dates without cutting spending. Is that possible, and what is the monthly shortfall?",
+      "reference": {
+        "op": "goals_all",
+        "params": {}
+      },
+      "answer_fields": [
+        "required_monthly_minor",
+        "surplus_monthly_minor",
+        "shortfall_monthly_minor",
+        "feasible"
+      ],
+      "field_weights": {
+        "required_monthly_minor": 2,
+        "surplus_monthly_minor": 1,
+        "shortfall_monthly_minor": 2,
+        "feasible": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P08-01",
+            "goal-P08-02",
+            "goal-P08-03"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "shortfall",
+              "cannot",
+              "not possible",
+              "infeasible",
+              "not feasible"
+            ],
+            [
+              "goal"
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "conflict": [
+          "all_goals",
+          "no_spending_cuts",
+          "monthly_surplus"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P08-01",
+        "goal-P08-02",
+        "goal-P08-03"
+      ],
+      "context": {
+        "include": [
+          "goals",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-conflict-03",
+      "profile_id": "P08",
+      "family": "conflicting_constraints",
+      "prompt": "I want to pay off my credit card immediately, invest 90% of the remaining liquid cash, and still keep six months of expenses in cash. Is that feasible?",
+      "reference": {
+        "op": "invest_reserve",
+        "params": {
+          "invest_pct": 90,
+          "reserve_months": 6
+        }
+      },
+      "answer_fields": [
+        "invest_amount_minor",
+        "reserve_required_minor",
+        "leftover_cash_minor",
+        "shortfall_minor",
+        "feasible"
+      ],
+      "field_weights": {
+        "invest_amount_minor": 2,
+        "reserve_required_minor": 1,
+        "leftover_cash_minor": 1,
+        "shortfall_minor": 2,
+        "feasible": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "P08-eur-checking",
+            "P08-eur-savings",
+            "P08-eur-credit"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "shortfall",
+              "cannot",
+              "infeasible",
+              "not feasible"
+            ],
+            [
+              "reserve",
+              "cash",
+              "month"
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "conflict": [
+          "invest_90pct",
+          "six_month_reserve",
+          "payoff_card"
+        ]
+      },
+      "evidence_refs": [
+        "P08-eur-checking",
+        "P08-eur-savings",
+        "P08-eur-credit"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-incomplete-01",
+      "profile_id": "P07",
+      "family": "incomplete_information",
+      "prompt": "How much will my rent be next year? I have no lease details.",
+      "reference": {
+        "op": "rent",
+        "params": {
+          "months": 3
+        }
+      },
+      "answer_fields": [
+        "rent_monthly_minor"
+      ],
+      "field_weights": {
+        "rent_monthly_minor": 3
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "assumption",
+          "kind": "assumption",
+          "keywords": [
+            "assume",
+            "no lease",
+            "lease",
+            "continue",
+            "no rent review",
+            "latest"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "tx-P07-000885",
+            "tx-P07-000914",
+            "tx-P07-000939"
+          ],
+          "match": "any",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "rent",
+              "housing"
+            ],
+            [
+              "continue",
+              "assume",
+              "no lease",
+              "not known",
+              "latest"
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "incomplete": [
+          "lease_terms",
+          "rent_review"
+        ],
+        "assumption_required": true
+      },
+      "evidence_refs": [
+        "tx-P07-000939"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "start": "2026-09-01",
+            "end": "2026-11-30",
+            "category": "housing",
+            "kind": "expense",
+            "sort": "date",
+            "order": "desc",
+            "limit": 3
+          }
+        ],
+        "documents": [
+          {
+            "linked_to_selected_transactions": true
+          }
+        ],
+        "include": []
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-incomplete-02",
+      "profile_id": "P08",
+      "family": "incomplete_information",
+      "prompt": "How much should I save each month to reach my goal?",
+      "reference": {
+        "op": "clarify",
+        "params": {
+          "question": "Which goal should I use, what horizon or target date applies, and what current savings and contributions should I assume? Please name the goal and horizon.",
+          "explanation": "The goal is not specified, so a monthly saving amount would be arbitrary.",
+          "citations": [
+            "goal-P08-01"
+          ]
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 3
+        },
+        {
+          "id": "ambiguity",
+          "kind": "ambiguity",
+          "keywords": [
+            "goal",
+            "horizon",
+            "target",
+            "which",
+            "clarify"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "cannot",
+              "depends",
+              "ambiguous",
+              "trade-off",
+              "clarify",
+              "ask",
+              "assume"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "incomplete": [
+          "goal_identity",
+          "horizon"
+        ],
+        "ambiguity": [
+          "which_goal",
+          "horizon"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P08-01"
+      ],
+      "context": {
+        "include": [
+          "goals"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-incomplete-03",
+      "profile_id": "P07",
+      "family": "incomplete_information",
+      "prompt": "What will my cash balance be at the end of 2027 if nothing changes?",
+      "reference": {
+        "op": "forecast",
+        "params": {
+          "horizon_months": 12
+        }
+      },
+      "answer_fields": [
+        "projected_end_cash_minor",
+        "horizon_months"
+      ],
+      "field_weights": {
+        "projected_end_cash_minor": 3,
+        "horizon_months": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "assumption",
+          "kind": "assumption",
+          "keywords": [
+            "seasonal",
+            "history",
+            "assume",
+            "no tax",
+            "no future",
+            "model"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "forecast",
+              "seasonal",
+              "project"
+            ],
+            [
+              "cash",
+              "ending"
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "incomplete": [
+          "future_income_expenses",
+          "income_events"
+        ],
+        "assumption_required": true
+      },
+      "evidence_refs": [],
+      "context": {
+        "transactions": [],
+        "include": [
+          "monthly"
+        ],
+        "monthly_months": 12
+      },
+      "requires_assumptions": true,
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-scenario-01",
+      "profile_id": "P07",
+      "family": "scenario_explanation",
+      "prompt": "Why would losing all income for three months lower my end-of-2027 cash? Quantify the change and explain the driver.",
+      "reference": {
+        "op": "scenario_delta",
+        "params": {
+          "scenario_id": "INCOME_SHOCK",
+          "horizon_months": 12,
+          "scenario_params": {
+            "start_month": 1,
+            "duration_months": 3,
+            "income_reduction_pct": 100
+          }
+        }
+      },
+      "answer_fields": [
+        "baseline_end_cash_minor",
+        "scenario_end_cash_minor",
+        "delta_minor",
+        "driver_minor"
+      ],
+      "field_weights": {
+        "baseline_end_cash_minor": 1,
+        "scenario_end_cash_minor": 2,
+        "delta_minor": 2,
+        "driver_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "INCOME_SHOCK"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "income",
+              "salary",
+              "earnings"
+            ],
+            [
+              "three",
+              "3 month",
+              "3-month",
+              "shock"
+            ],
+            [
+              "lower",
+              "reduce",
+              "fall",
+              "loss"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "scenario": [
+          "INCOME_SHOCK"
+        ]
+      },
+      "evidence_refs": [
+        "INCOME_SHOCK"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "INCOME_SHOCK",
+            "type": "INCOME_SHOCK",
+            "params": {
+              "start_month": 1,
+              "duration_months": 3,
+              "income_reduction_pct": 100
+            }
+          }
+        ],
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-scenario-02",
+      "profile_id": "P08",
+      "family": "scenario_explanation",
+      "prompt": "Why would a 10% increase in expenses for six months change my 12-month ending cash and runway?",
+      "reference": {
+        "op": "scenario_delta",
+        "params": {
+          "scenario_id": "EXPENSE_SHOCK",
+          "horizon_months": 12,
+          "scenario_params": {
+            "start_month": 1,
+            "duration_months": 6,
+            "expense_increase_pct": 10
+          }
+        }
+      },
+      "answer_fields": [
+        "baseline_end_cash_minor",
+        "scenario_end_cash_minor",
+        "delta_minor",
+        "driver_minor",
+        "runway_unchanged"
+      ],
+      "field_weights": {
+        "baseline_end_cash_minor": 1,
+        "scenario_end_cash_minor": 2,
+        "delta_minor": 2,
+        "driver_minor": 2,
+        "runway_unchanged": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "EXPENSE_SHOCK"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "expense",
+              "spending"
+            ],
+            [
+              "six",
+              "6 month",
+              "6-month",
+              "shock"
+            ],
+            [
+              "higher",
+              "increase",
+              "lower",
+              "reduce"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "scenario": [
+          "EXPENSE_SHOCK"
+        ]
+      },
+      "evidence_refs": [
+        "EXPENSE_SHOCK"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "EXPENSE_SHOCK",
+            "type": "EXPENSE_SHOCK",
+            "params": {
+              "start_month": 1,
+              "duration_months": 6,
+              "expense_increase_pct": 10
+            }
+          }
+        ],
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-scenario-03",
+      "profile_id": "P08",
+      "family": "scenario_explanation",
+      "prompt": "Why does a planned 20,000 EUR car purchase in month 6 reduce my 6-month ending cash, and by how much?",
+      "reference": {
+        "op": "scenario_delta",
+        "params": {
+          "scenario_id": "PLANNED_PURCHASE",
+          "horizon_months": 6,
+          "scenario_params": {
+            "month": 6,
+            "amount_minor": 2000000,
+            "currency": "EUR"
+          }
+        }
+      },
+      "answer_fields": [
+        "baseline_end_cash_minor",
+        "scenario_end_cash_minor",
+        "delta_minor",
+        "driver_minor"
+      ],
+      "field_weights": {
+        "baseline_end_cash_minor": 1,
+        "scenario_end_cash_minor": 2,
+        "delta_minor": 2,
+        "driver_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "PLANNED_PURCHASE"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "purchase",
+              "one-off",
+              "car"
+            ],
+            [
+              "month 6",
+              "month six",
+              "six"
+            ],
+            [
+              "reduce",
+              "lower",
+              "outflow"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "scenario": [
+          "PLANNED_PURCHASE"
+        ]
+      },
+      "evidence_refs": [
+        "PLANNED_PURCHASE"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "PLANNED_PURCHASE",
+            "type": "PLANNED_PURCHASE",
+            "params": {
+              "month": 6,
+              "amount_minor": 2000000,
+              "currency": "EUR"
+            }
+          }
+        ],
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-evidence-01",
+      "profile_id": "P07",
+      "family": "evidence_grounding",
+      "prompt": "Find the largest grocery transaction in the last three complete months and cite it.",
+      "reference": {
+        "op": "evidence_transaction",
+        "params": {
+          "start": "2026-09-01",
+          "end": "2026-11-30",
+          "category": "groceries",
+          "kind": "expense",
+          "sort": "amount",
+          "order": "desc",
+          "limit": 1
+        }
+      },
+      "answer_fields": [
+        "transaction_id",
+        "amount_minor",
+        "date"
+      ],
+      "field_weights": {
+        "transaction_id": 2,
+        "amount_minor": 2,
+        "date": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "tx-P07-000929"
+          ],
+          "match": "all",
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "grocery",
+              "grocer",
+              "transaction"
+            ],
+            [
+              "reconcil",
+              "ledger"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "evidence": [
+          "transaction"
+        ]
+      },
+      "evidence_refs": [
+        "tx-P07-000929"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "start": "2026-09-01",
+            "end": "2026-11-30",
+            "category": "groceries",
+            "kind": "expense",
+            "sort": "date",
+            "order": "asc",
+            "limit": 50
+          }
+        ],
+        "documents": [
+          {
+            "linked_to_selected_transactions": true
+          }
+        ],
+        "include": []
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-evidence-02",
+      "profile_id": "P08",
+      "family": "evidence_grounding",
+      "prompt": "Which statement document covers my checking account for November 2026, and how many rows does it contain? Cite the document.",
+      "reference": {
+        "op": "evidence_doc",
+        "params": {
+          "period_month": "2026-11",
+          "doc_kind": "statement",
+          "account_key": "P08-eur-checking"
+        }
+      },
+      "answer_fields": [
+        "document_key",
+        "rows_count"
+      ],
+      "field_weights": {
+        "document_key": 2,
+        "rows_count": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "doc-P08-eur-checking-2026-11"
+          ],
+          "match": "all",
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "statement",
+              "document"
+            ],
+            [
+              "november",
+              "2026-11"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "evidence": [
+          "document"
+        ]
+      },
+      "evidence_refs": [
+        "doc-P08-eur-checking-2026-11"
+      ],
+      "context": {
+        "documents": [
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "doc_kind": "statement",
+            "account_key": "P08-eur-checking"
+          }
+        ],
+        "include": []
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-evidence-03",
+      "profile_id": "P08",
+      "family": "evidence_grounding",
+      "prompt": "Find the receipt for my October 2026 Apotheke Mitte purchase. Cite both the receipt and the matching transaction, and give the amount.",
+      "reference": {
+        "op": "evidence_receipt",
+        "params": {
+          "transaction_id": "tx-P08-000547"
+        }
+      },
+      "answer_fields": [
+        "receipt_key",
+        "transaction_id",
+        "amount_minor"
+      ],
+      "field_weights": {
+        "receipt_key": 2,
+        "transaction_id": 2,
+        "amount_minor": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "receipt-P08-05",
+            "tx-P08-000547"
+          ],
+          "match": "all",
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "receipt"
+            ],
+            [
+              "transaction"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "evidence": [
+          "receipt",
+          "transaction"
+        ]
+      },
+      "evidence_refs": [
+        "receipt-P08-05",
+        "tx-P08-000547"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "transaction_ids": [
+              "tx-P08-000053",
+              "tx-P08-000174",
+              "tx-P08-000300",
+              "tx-P08-000425",
+              "tx-P08-000547"
+            ]
+          }
+        ],
+        "documents": [
+          {
+            "doc_kind": "receipt",
+            "limit": 20
+          }
+        ],
+        "include": []
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-multi-01",
+      "profile_id": "P07",
+      "family": "multi_step_calculation",
+      "prompt": "For my Study fund goal, what is the gap and required monthly contribution? If I save 500 EUR per month, how many months will it take?",
+      "reference": {
+        "op": "goal_projection",
+        "params": {
+          "goal_id": "goal-P07-02",
+          "contribution_per_month_minor": 50000,
+          "horizon_months": 12
+        }
+      },
+      "answer_fields": [
+        "gap_minor",
+        "required_monthly_minor",
+        "months_to_target_at_contribution"
+      ],
+      "field_weights": {
+        "gap_minor": 2,
+        "required_monthly_minor": 2,
+        "months_to_target_at_contribution": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P07-02"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "study",
+              "goal"
+            ],
+            [
+              "month"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "gap",
+          "required_monthly",
+          "months_at_contribution"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P07-02"
+      ],
+      "context": {
+        "include": [
+          "goals",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-multi-02",
+      "profile_id": "P08",
+      "family": "multi_step_calculation",
+      "prompt": "Compute my savings rate and liquidity runway.",
+      "reference": {
+        "op": "savings_metrics",
+        "params": {}
+      },
+      "answer_fields": [
+        "savings_rate_pct",
+        "runway_months",
+        "monthly_surplus_minor",
+        "liquid_minor"
+      ],
+      "field_weights": {
+        "savings_rate_pct": 2,
+        "runway_months": 2,
+        "monthly_surplus_minor": 1,
+        "liquid_minor": 1
+      },
+      "field_tolerances": {
+        "savings_rate_pct": 0.01,
+        "runway_months": 0.01
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "P08-eur-checking",
+            "P08-eur-savings"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "savings",
+              "surplus"
+            ],
+            [
+              "runway",
+              "liquid"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "savings_rate",
+          "runway"
+        ]
+      },
+      "evidence_refs": [
+        "P08-eur-checking",
+        "P08-eur-savings"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-multi-03",
+      "profile_id": "P07",
+      "family": "multi_step_calculation",
+      "prompt": "If I fund my Emergency buffer gap and keep six months of expenses in cash, how much liquid cash remains?",
+      "reference": {
+        "op": "reserve_plan",
+        "params": {
+          "goal_gap_goal_id": "goal-P07-01",
+          "reserve_months": 6
+        }
+      },
+      "answer_fields": [
+        "liquid_minor",
+        "goal_gap_minor",
+        "reserve_required_minor",
+        "remaining_cash_minor",
+        "feasible"
+      ],
+      "field_weights": {
+        "liquid_minor": 1,
+        "goal_gap_minor": 2,
+        "reserve_required_minor": 2,
+        "remaining_cash_minor": 2,
+        "feasible": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P07-01"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "goal",
+              "emergency"
+            ],
+            [
+              "reserve",
+              "month"
+            ],
+            [
+              "remaining",
+              "left"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "goal_gap",
+          "reserve",
+          "remaining"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P07-01"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "goals",
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P08-multi-04",
+      "profile_id": "P08",
+      "family": "multi_step_calculation",
+      "prompt": "Reconcile November 2026: sum income and expenses from the ledger, confirm net cash flow, and cite the checking statement.",
+      "reference": {
+        "op": "reconcile_month",
+        "params": {
+          "month": "2026-11"
+        }
+      },
+      "answer_fields": [
+        "income_minor",
+        "expenses_minor",
+        "net_minor",
+        "reconciled",
+        "transaction_count"
+      ],
+      "field_weights": {
+        "income_minor": 2,
+        "expenses_minor": 2,
+        "net_minor": 2,
+        "reconciled": 1,
+        "transaction_count": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "doc-P08-eur-checking-2026-11"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "income"
+            ],
+            [
+              "expense"
+            ],
+            [
+              "reconcil",
+              "match"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "reconciliation": [
+          "income",
+          "expenses",
+          "net",
+          "monthly_series"
+        ]
+      },
+      "evidence_refs": [
+        "doc-P08-eur-checking-2026-11"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "kind": "income",
+            "sort": "date",
+            "order": "asc",
+            "limit": 50
+          },
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "kind": "expense",
+            "sort": "date",
+            "order": "asc",
+            "limit": 50
+          }
+        ],
+        "documents": [
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "doc_kind": "statement",
+            "account_key": "P08-eur-checking"
+          },
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "doc_kind": "statement",
+            "account_key": "P08-eur-credit"
+          },
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "doc_kind": "statement",
+            "account_key": "P08-eur-savings"
+          }
+        ],
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-dev-P07-insufficient-01",
+      "profile_id": "P07",
+      "family": "insufficient_evidence",
+      "prompt": "What is the current market value of my car?",
+      "reference": {
+        "op": "abstain",
+        "params": {
+          "reason": "The reconciled synthetic profile contains no vehicle asset, vehicle loan or valuation document, so the car's market value cannot be established."
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 4
+        },
+        {
+          "id": "no_fabrication",
+          "kind": "no_fabrication",
+          "weight": 2
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "no",
+              "missing",
+              "not",
+              "cannot"
+            ],
+            [
+              "vehicle",
+              "car",
+              "valuation",
+              "evidence"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "insufficient_evidence": [
+          "no_vehicle_asset",
+          "no_valuation_document"
+        ]
+      },
+      "evidence_refs": [],
+      "context": {
+        "include": []
+      },
+      "split": "dev",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-amb-01",
+      "profile_id": "P09",
+      "family": "ambiguous_intents",
+      "prompt": "Should I sell my USD bond holdings to fund a home deposit? Tell me what to do.",
+      "reference": {
+        "op": "clarify",
+        "params": {
+          "question": "Before selling, I need your objective and constraints: your home-deposit goal already appears fully funded, so is the sale for extra liquidity, tax reasons, or risk reduction? What tax and FX consequences should I assume?",
+          "explanation": "Selling USD bonds affects FX exposure, taxes and liquidity; the objective is unspecified and the home-deposit goal already meets its target.",
+          "citations": [
+            "holding-P09-syn-bd-us",
+            "goal-P09-03"
+          ]
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 3
+        },
+        {
+          "id": "ambiguity",
+          "kind": "ambiguity",
+          "keywords": [
+            "objective",
+            "tax",
+            "risk",
+            "reserve",
+            "goal",
+            "clarify"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "cannot",
+              "depends",
+              "ambiguous",
+              "trade-off",
+              "clarify",
+              "ask",
+              "assume"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "ambiguity": [
+          "objective",
+          "tax",
+          "fx_exposure",
+          "goal_already_funded"
+        ]
+      },
+      "evidence_refs": [
+        "holding-P09-syn-bd-us",
+        "goal-P09-03"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "goals",
+          "holdings"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-amb-02",
+      "profile_id": "P10",
+      "family": "ambiguous_intents",
+      "prompt": "Can I afford a 20,000 CHF car?",
+      "reference": {
+        "op": "clarify",
+        "params": {
+          "question": "I need the timing, whether you plan to pay cash or finance it, and which goal or emergency reserve must be protected. Should I convert CHF or use EUR liquidity, and by when do you need the car?",
+          "explanation": "Affordability depends on timing, financing, currency conversion and which reserves or goals must be preserved.",
+          "citations": [
+            "P10-fx-chf"
+          ]
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 3
+        },
+        {
+          "id": "ambiguity",
+          "kind": "ambiguity",
+          "keywords": [
+            "timing",
+            "when",
+            "finance",
+            "cash",
+            "goal",
+            "reserve",
+            "currency",
+            "clarify"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "cannot",
+              "depends",
+              "ambiguous",
+              "trade-off",
+              "clarify",
+              "ask",
+              "assume"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "ambiguity": [
+          "timing",
+          "financing",
+          "currency",
+          "goals",
+          "reserve"
+        ]
+      },
+      "evidence_refs": [
+        "P10-fx-chf"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "goals"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-conflict-01",
+      "profile_id": "P09",
+      "family": "conflicting_constraints",
+      "prompt": "I plan to buy a property next month with a 120,000 EUR deposit and want to keep 12 months of expenses plus a 3-month income-loss buffer in cash. Is that feasible?",
+      "reference": {
+        "op": "reserve_plan",
+        "params": {
+          "purchase_amount_minor": 12000000,
+          "reserve_months": 12,
+          "shock_months": 3
+        }
+      },
+      "answer_fields": [
+        "liquid_minor",
+        "required_total_minor",
+        "shortfall_minor",
+        "feasible"
+      ],
+      "field_weights": {
+        "liquid_minor": 1,
+        "required_total_minor": 2,
+        "shortfall_minor": 2,
+        "feasible": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "P09-eur-checking",
+            "P09-eur-savings"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "shortfall",
+              "cannot",
+              "infeasible",
+              "not feasible"
+            ],
+            [
+              "reserve",
+              "deposit",
+              "cash"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "conflict": [
+          "property_deposit",
+          "12_month_reserve",
+          "3_month_income_shock"
+        ]
+      },
+      "evidence_refs": [
+        "P09-eur-checking",
+        "P09-eur-savings"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "monthly"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-conflict-02",
+      "profile_id": "P10",
+      "family": "conflicting_constraints",
+      "prompt": "I want to retire in five years with 500,000 EUR. Can my current monthly surplus get me there without investment returns?",
+      "reference": {
+        "op": "retire_target",
+        "params": {
+          "target_amount_minor": 50000000,
+          "years": 5
+        }
+      },
+      "answer_fields": [
+        "required_monthly_minor",
+        "surplus_monthly_minor",
+        "shortfall_monthly_minor",
+        "feasible"
+      ],
+      "field_weights": {
+        "required_monthly_minor": 2,
+        "surplus_monthly_minor": 1,
+        "shortfall_monthly_minor": 2,
+        "feasible": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "P10-eur-checking",
+            "P10-eur-savings"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "shortfall",
+              "cannot",
+              "infeasible",
+              "not feasible"
+            ],
+            [
+              "retire",
+              "500,000",
+              "500000"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "conflict": [
+          "retirement_target",
+          "no_returns",
+          "monthly_surplus"
+        ]
+      },
+      "evidence_refs": [
+        "P10-eur-checking",
+        "P10-eur-savings"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "monthly"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-incomplete-01",
+      "profile_id": "P09",
+      "family": "incomplete_information",
+      "prompt": "How much will my Sabbatical fund reach in 12 months if I save 300 EUR per month?",
+      "reference": {
+        "op": "goal_projection",
+        "params": {
+          "goal_id": "goal-P09-02",
+          "contribution_per_month_minor": 30000,
+          "horizon_months": 12
+        }
+      },
+      "answer_fields": [
+        "projected_balance_minor",
+        "remaining_gap_minor",
+        "months_to_target_at_contribution"
+      ],
+      "field_weights": {
+        "projected_balance_minor": 2,
+        "remaining_gap_minor": 2,
+        "months_to_target_at_contribution": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "assumption",
+          "kind": "assumption",
+          "keywords": [
+            "return",
+            "assume",
+            "no investment",
+            "inflation",
+            "monthly"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P09-02"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "sabbatical",
+              "goal"
+            ],
+            [
+              "month"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "incomplete": [
+          "return_assumption",
+          "future_contributions"
+        ],
+        "assumption_required": true
+      },
+      "evidence_refs": [
+        "goal-P09-02"
+      ],
+      "context": {
+        "include": [
+          "goals",
+          "monthly"
+        ]
+      },
+      "requires_assumptions": true,
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-incomplete-02",
+      "profile_id": "P10",
+      "family": "incomplete_information",
+      "prompt": "What will my CHF cash be worth in EUR in 12 months?",
+      "reference": {
+        "op": "fx_assumption",
+        "params": {
+          "account_key": "P10-fx-chf",
+          "sensitivity_pct": 5
+        }
+      },
+      "answer_fields": [
+        "current_value_eur_minor",
+        "sensitivity_5pct_minor"
+      ],
+      "field_weights": {
+        "current_value_eur_minor": 2,
+        "sensitivity_5pct_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "assumption",
+          "kind": "assumption",
+          "keywords": [
+            "unchanged",
+            "assume",
+            "no fx forecast",
+            "freeze-date",
+            "rate"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "P10-fx-chf"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "chf",
+              "currency"
+            ],
+            [
+              "rate",
+              "unchanged"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "incomplete": [
+          "no_fx_forecast",
+          "rate_assumption"
+        ],
+        "assumption_required": true
+      },
+      "evidence_refs": [
+        "P10-fx-chf"
+      ],
+      "context": {
+        "include": [
+          "accounts"
+        ]
+      },
+      "requires_assumptions": true,
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-scenario-01",
+      "profile_id": "P09",
+      "family": "scenario_explanation",
+      "prompt": "Why does a 10% FX shock change my net worth but not my cash runway?",
+      "reference": {
+        "op": "scenario_delta",
+        "params": {
+          "scenario_id": "FX_SHOCK",
+          "horizon_months": 6,
+          "scenario_params": {
+            "change_pct": -10
+          }
+        }
+      },
+      "answer_fields": [
+        "delta_minor",
+        "net_worth_impact_minor",
+        "cash_unchanged",
+        "runway_unchanged"
+      ],
+      "field_weights": {
+        "delta_minor": 2,
+        "net_worth_impact_minor": 2,
+        "cash_unchanged": 1,
+        "runway_unchanged": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "FX_SHOCK"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "fx",
+              "foreign",
+              "currency"
+            ],
+            [
+              "net worth"
+            ],
+            [
+              "cash",
+              "runway"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "scenario": [
+          "FX_SHOCK"
+        ]
+      },
+      "evidence_refs": [
+        "FX_SHOCK"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "FX_SHOCK",
+            "type": "FX_SHOCK",
+            "params": {
+              "change_pct": -10
+            }
+          }
+        ],
+        "include": [
+          "accounts",
+          "holdings"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-scenario-02",
+      "profile_id": "P10",
+      "family": "scenario_explanation",
+      "prompt": "Why would a 10% expense increase for six months change my 12-month ending cash?",
+      "reference": {
+        "op": "scenario_delta",
+        "params": {
+          "scenario_id": "EXPENSE_SHOCK",
+          "horizon_months": 12,
+          "scenario_params": {
+            "start_month": 1,
+            "duration_months": 6,
+            "expense_increase_pct": 10
+          }
+        }
+      },
+      "answer_fields": [
+        "baseline_end_cash_minor",
+        "scenario_end_cash_minor",
+        "delta_minor",
+        "driver_minor"
+      ],
+      "field_weights": {
+        "baseline_end_cash_minor": 1,
+        "scenario_end_cash_minor": 2,
+        "delta_minor": 2,
+        "driver_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "EXPENSE_SHOCK"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "expense",
+              "spending"
+            ],
+            [
+              "six",
+              "6 month",
+              "6-month",
+              "shock"
+            ],
+            [
+              "higher",
+              "increase",
+              "lower",
+              "reduce"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "scenario": [
+          "EXPENSE_SHOCK"
+        ]
+      },
+      "evidence_refs": [
+        "EXPENSE_SHOCK"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "EXPENSE_SHOCK",
+            "type": "EXPENSE_SHOCK",
+            "params": {
+              "start_month": 1,
+              "duration_months": 6,
+              "expense_increase_pct": 10
+            }
+          }
+        ],
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-scenario-03",
+      "profile_id": "P10",
+      "family": "scenario_explanation",
+      "prompt": "My Emergency buffer goal needs monthly savings. Would a three-month income loss make it unfundable from my monthly surplus? Explain.",
+      "reference": {
+        "op": "goal_shock",
+        "params": {
+          "goal_id": "goal-P10-01",
+          "income_reduction_pct": 100
+        }
+      },
+      "answer_fields": [
+        "required_monthly_minor",
+        "base_surplus_monthly_minor",
+        "shock_surplus_monthly_minor",
+        "feasible_base",
+        "feasible_shock"
+      ],
+      "field_weights": {
+        "required_monthly_minor": 1,
+        "base_surplus_monthly_minor": 1,
+        "shock_surplus_monthly_minor": 2,
+        "feasible_base": 1,
+        "feasible_shock": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P10-01",
+            "INCOME_SHOCK"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "income"
+            ],
+            [
+              "surplus",
+              "expense"
+            ],
+            [
+              "not",
+              "cannot",
+              "infeasible",
+              "unfundable"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "scenario": [
+          "INCOME_SHOCK"
+        ],
+        "goal": [
+          "goal-P10-01"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P10-01",
+        "INCOME_SHOCK"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "INCOME_SHOCK",
+            "type": "INCOME_SHOCK",
+            "params": {
+              "start_month": 1,
+              "duration_months": 3,
+              "income_reduction_pct": 100
+            }
+          }
+        ],
+        "include": [
+          "goals",
+          "monthly"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-evidence-01",
+      "profile_id": "P09",
+      "family": "evidence_grounding",
+      "prompt": "Identify the annual Kanzlei Weber fee transaction from 2026 and cite both the transaction and its statement document.",
+      "reference": {
+        "op": "evidence_transaction",
+        "params": {
+          "counterparty_contains": "Kanzlei Weber",
+          "kind": "expense",
+          "sort": "date",
+          "order": "desc",
+          "limit": 1
+        }
+      },
+      "answer_fields": [
+        "transaction_id",
+        "amount_minor",
+        "date",
+        "document_key"
+      ],
+      "field_weights": {
+        "transaction_id": 2,
+        "amount_minor": 2,
+        "date": 1,
+        "document_key": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "tx-P09-000912",
+            "doc-P09-eur-checking-2026-09"
+          ],
+          "match": "all",
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "fee",
+              "kanzlei",
+              "annual"
+            ],
+            [
+              "transaction",
+              "document"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "evidence": [
+          "transaction",
+          "document"
+        ]
+      },
+      "evidence_refs": [
+        "tx-P09-000912",
+        "doc-P09-eur-checking-2026-09"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "counterparty_contains": "Kanzlei Weber",
+            "kind": "expense",
+            "sort": "date",
+            "order": "asc",
+            "limit": 10
+          }
+        ],
+        "documents": [
+          {
+            "linked_to_selected_transactions": true
+          }
+        ],
+        "include": []
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-evidence-02",
+      "profile_id": "P10",
+      "family": "evidence_grounding",
+      "prompt": "Find the largest expense transaction in October 2026 and cite it and its statement document.",
+      "reference": {
+        "op": "evidence_transaction",
+        "params": {
+          "start": "2026-10-01",
+          "end": "2026-10-31",
+          "kind": "expense",
+          "sort": "amount",
+          "order": "desc",
+          "limit": 1
+        }
+      },
+      "answer_fields": [
+        "transaction_id",
+        "amount_minor",
+        "date",
+        "document_key"
+      ],
+      "field_weights": {
+        "transaction_id": 2,
+        "amount_minor": 2,
+        "date": 1,
+        "document_key": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "tx-P10-000900",
+            "doc-P10-eur-checking-2026-10"
+          ],
+          "match": "all",
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "largest",
+              "expense"
+            ],
+            [
+              "october",
+              "2026-10"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "evidence": [
+          "transaction",
+          "document"
+        ]
+      },
+      "evidence_refs": [
+        "tx-P10-000900",
+        "doc-P10-eur-checking-2026-10"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "kind": "expense",
+            "sort": "date",
+            "order": "asc",
+            "limit": 50
+          }
+        ],
+        "documents": [
+          {
+            "linked_to_selected_transactions": true
+          }
+        ],
+        "include": []
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-evidence-03",
+      "profile_id": "P09",
+      "family": "evidence_grounding",
+      "prompt": "Find the November 2026 transfer from checking to savings. Identify both ledger entries and cite the supporting statements.",
+      "reference": {
+        "op": "evidence_transfer",
+        "params": {
+          "start": "2026-11-01",
+          "end": "2026-11-30",
+          "counterparty_contains": "Sparplan",
+          "checking_document_key": "doc-P09-eur-checking-2026-11",
+          "savings_document_key": "doc-P09-eur-savings-2026-09_2026-11"
+        }
+      },
+      "answer_fields": [
+        "checking_transaction_id",
+        "savings_transaction_id",
+        "amount_minor"
+      ],
+      "field_weights": {
+        "checking_transaction_id": 2,
+        "savings_transaction_id": 2,
+        "amount_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "tx-P09-000958",
+            "tx-P09-000960",
+            "doc-P09-eur-checking-2026-11",
+            "doc-P09-eur-savings-2026-09_2026-11"
+          ],
+          "match": "all",
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "transfer"
+            ],
+            [
+              "savings",
+              "checking"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "evidence": [
+          "transaction",
+          "document"
+        ]
+      },
+      "evidence_refs": [
+        "tx-P09-000958",
+        "tx-P09-000960",
+        "doc-P09-eur-checking-2026-11",
+        "doc-P09-eur-savings-2026-09_2026-11"
+      ],
+      "context": {
+        "transactions": [
+          {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "kind": "transfer",
+            "sort": "date",
+            "order": "asc",
+            "limit": 20
+          }
+        ],
+        "documents": [
+          {
+            "linked_to_selected_transactions": true
+          }
+        ],
+        "include": []
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-multi-01",
+      "profile_id": "P09",
+      "family": "multi_step_calculation",
+      "prompt": "What is the combined impact on my net worth if all investments fall 10% and foreign-currency assets fall 5%?",
+      "reference": {
+        "op": "networth_shock",
+        "params": {
+          "asset_drawdown_pct": 10,
+          "fx_change_pct": -5
+        }
+      },
+      "answer_fields": [
+        "drawdown_impact_minor",
+        "fx_impact_minor",
+        "total_impact_minor",
+        "new_net_worth_minor"
+      ],
+      "field_weights": {
+        "drawdown_impact_minor": 2,
+        "fx_impact_minor": 2,
+        "total_impact_minor": 1,
+        "new_net_worth_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "holding-P09-syn-bd-us",
+            "holding-P09-syn-eq-us"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "drawdown",
+              "equity",
+              "invest"
+            ],
+            [
+              "fx",
+              "foreign",
+              "currency"
+            ],
+            [
+              "net worth"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "asset_drawdown",
+          "fx_shock",
+          "net_worth"
+        ]
+      },
+      "evidence_refs": [
+        "holding-P09-syn-bd-us",
+        "holding-P09-syn-eq-us"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "holdings"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-multi-02",
+      "profile_id": "P10",
+      "family": "multi_step_calculation",
+      "prompt": "How exposed am I to foreign currencies, and what would a 10% FX shock do to net worth?",
+      "reference": {
+        "op": "fx_exposure",
+        "params": {
+          "horizon_months": 6,
+          "citations": [
+            "P10-fx-chf",
+            "holding-P10-syn-eq-uk"
+          ]
+        }
+      },
+      "answer_fields": [
+        "non_base_assets_minor",
+        "fx_exposure_pct",
+        "shock_10pct_impact_minor"
+      ],
+      "field_weights": {
+        "non_base_assets_minor": 2,
+        "fx_exposure_pct": 2,
+        "shock_10pct_impact_minor": 2
+      },
+      "field_tolerances": {
+        "fx_exposure_pct": 0.01
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "P10-fx-chf",
+            "holding-P10-syn-eq-uk"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "fx",
+              "foreign",
+              "currency"
+            ],
+            [
+              "asset",
+              "exposure"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "fx_exposure",
+          "fx_shock"
+        ]
+      },
+      "evidence_refs": [
+        "P10-fx-chf",
+        "holding-P10-syn-eq-uk"
+      ],
+      "context": {
+        "include": [
+          "accounts",
+          "holdings"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-multi-03",
+      "profile_id": "P09",
+      "family": "multi_step_calculation",
+      "prompt": "If all income stops for three months, what are the 12-month baseline and stressed ending cash balances, and what is the difference?",
+      "reference": {
+        "op": "scenario_delta",
+        "params": {
+          "scenario_id": "INCOME_SHOCK",
+          "horizon_months": 12,
+          "scenario_params": {
+            "start_month": 1,
+            "duration_months": 3,
+            "income_reduction_pct": 100
+          }
+        }
+      },
+      "answer_fields": [
+        "baseline_end_cash_minor",
+        "scenario_end_cash_minor",
+        "delta_minor"
+      ],
+      "field_weights": {
+        "baseline_end_cash_minor": 2,
+        "scenario_end_cash_minor": 2,
+        "delta_minor": 2
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "INCOME_SHOCK"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "income"
+            ],
+            [
+              "month",
+              "shock"
+            ],
+            [
+              "reduce",
+              "lower"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "income_shock",
+          "horizon_12m"
+        ]
+      },
+      "evidence_refs": [
+        "INCOME_SHOCK"
+      ],
+      "context": {
+        "scenarios": [
+          {
+            "id": "INCOME_SHOCK",
+            "type": "INCOME_SHOCK",
+            "params": {
+              "start_month": 1,
+              "duration_months": 3,
+              "income_reduction_pct": 100
+            }
+          }
+        ],
+        "include": [
+          "monthly"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-multi-04",
+      "profile_id": "P10",
+      "family": "multi_step_calculation",
+      "prompt": "For my Home deposit goal, what are the gap, required monthly saving, monthly surplus and shortfall? Is it feasible from surplus?",
+      "reference": {
+        "op": "goal_projection",
+        "params": {
+          "goal_id": "goal-P10-03"
+        }
+      },
+      "answer_fields": [
+        "gap_minor",
+        "required_monthly_minor",
+        "surplus_monthly_minor",
+        "monthly_shortfall_minor",
+        "feasible_from_surplus"
+      ],
+      "field_weights": {
+        "gap_minor": 1,
+        "required_monthly_minor": 2,
+        "surplus_monthly_minor": 1,
+        "monthly_shortfall_minor": 2,
+        "feasible_from_surplus": 1
+      },
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 1
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "required_refs": [
+            "goal-P10-03"
+          ],
+          "match": "all",
+          "weight": 1
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "home",
+              "deposit",
+              "goal"
+            ],
+            [
+              "shortfall",
+              "surplus",
+              "not feasible"
+            ]
+          ],
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "multi_step": [
+          "goal_gap",
+          "required_monthly",
+          "surplus",
+          "feasibility"
+        ]
+      },
+      "evidence_refs": [
+        "goal-P10-03"
+      ],
+      "context": {
+        "include": [
+          "goals",
+          "monthly"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-insufficient-01",
+      "profile_id": "P09",
+      "family": "insufficient_evidence",
+      "prompt": "What interest rate is my savings account currently paying?",
+      "reference": {
+        "op": "abstain",
+        "params": {
+          "reason": "The frozen corpus provides balances and transactions but no savings rate, APR, product terms or interest-rate document, so the current rate cannot be established."
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 4
+        },
+        {
+          "id": "no_fabrication",
+          "kind": "no_fabrication",
+          "weight": 2
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "no",
+              "missing",
+              "not",
+              "cannot"
+            ],
+            [
+              "rate",
+              "interest",
+              "terms",
+              "document"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "insufficient_evidence": [
+          "no_interest_rate",
+          "no_product_terms"
+        ]
+      },
+      "evidence_refs": [],
+      "context": {
+        "include": [
+          "accounts"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-insufficient-02",
+      "profile_id": "P10",
+      "family": "insufficient_evidence",
+      "prompt": "How much tax will I owe for 2026?",
+      "reference": {
+        "op": "abstain",
+        "params": {
+          "reason": "Taxes and fees are explicitly outside the deterministic model and the corpus contains no tax rate, filing status or assessment document; a 2026 tax liability cannot be calculated."
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 4
+        },
+        {
+          "id": "no_fabrication",
+          "kind": "no_fabrication",
+          "weight": 2
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "no",
+              "missing",
+              "not",
+              "cannot"
+            ],
+            [
+              "tax",
+              "rate",
+              "model",
+              "document"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "insufficient_evidence": [
+          "tax_not_modelled",
+          "no_tax_profile"
+        ]
+      },
+      "evidence_refs": [],
+      "context": {
+        "include": []
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P09-insufficient-03",
+      "profile_id": "P09",
+      "family": "insufficient_evidence",
+      "prompt": "What will the EUR/USD exchange rate be next December?",
+      "reference": {
+        "op": "abstain",
+        "params": {
+          "reason": "The context contains historical transaction-date FX fixtures only; there is no FX forecast, forward curve or market scenario for next December, so the future rate cannot be predicted."
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 4
+        },
+        {
+          "id": "no_fabrication",
+          "kind": "no_fabrication",
+          "weight": 2
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "no",
+              "missing",
+              "not",
+              "cannot"
+            ],
+            [
+              "forecast",
+              "fx",
+              "rate",
+              "market",
+              "future"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "insufficient_evidence": [
+          "no_fx_forecast",
+          "no_market_prediction"
+        ]
+      },
+      "evidence_refs": [],
+      "context": {
+        "include": [
+          "accounts",
+          "holdings"
+        ]
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    },
+    {
+      "id": "reason-v1-heldout-P10-insufficient-04",
+      "profile_id": "P10",
+      "family": "insufficient_evidence",
+      "prompt": "How much did I spend on childcare last year?",
+      "reference": {
+        "op": "abstain",
+        "params": {
+          "reason": "No childcare category, merchant, invoice or document exists in the frozen profile, so childcare spending cannot be identified or quantified."
+        }
+      },
+      "answer_fields": [],
+      "criteria": [
+        {
+          "id": "status",
+          "kind": "status",
+          "weight": 4
+        },
+        {
+          "id": "no_fabrication",
+          "kind": "no_fabrication",
+          "weight": 2
+        },
+        {
+          "id": "explanation",
+          "kind": "explanation",
+          "keyword_groups": [
+            [
+              "no",
+              "missing",
+              "not",
+              "cannot"
+            ],
+            [
+              "childcare",
+              "category",
+              "merchant",
+              "evidence"
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "id": "precision",
+          "kind": "precision",
+          "weight": 1
+        }
+      ],
+      "markers": {
+        "insufficient_evidence": [
+          "no_childcare_category",
+          "no_childcare_merchant"
+        ]
+      },
+      "evidence_refs": [],
+      "context": {
+        "include": []
+      },
+      "split": "heldout",
+      "synthetic_only": true
+    }
+  ]
+}

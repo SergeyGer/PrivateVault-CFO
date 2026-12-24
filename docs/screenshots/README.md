@@ -1,5 +1,37 @@
 # Screenshots
 
+## v1.0.0-rc.3 real-demo set (current evidence)
+
+Status (`v1.0.0-rc.3`): **produced and verified on 2026-12-24 UTC.** The 22 new
+PNGs in [`rc3/`](rc3/README.md) were captured from the **real isolated
+`pvcfo-demo` Compose stack** at `http://127.0.0.1:28000`, not from the dev mock.
+They use the seeded synthetic corpus v1 profile **P10** (`as_of=2026-12-22`)
+with `mock/replay` and demo-mode labels. Desktop images are exactly 1440 × 900;
+mobile images are exactly 390 × 844. The set covers login, overview, synthetic
+statement/transactions, reconciliation, Scenario Lab, allowed and blocked
+privacy payloads, decision trace, benchmark evidence and security controls, plus
+extra allowed-payload body views.
+
+* Captions, provenance, build/image state and limitations:
+  [rc3/README.md](rc3/README.md).
+* Per-image manifest and SHA-256 checksums:
+  [`evidence/v1.0.0-rc.3/screenshots/manifest.json`](../../evidence/v1.0.0-rc.3/screenshots/manifest.json)
+  and
+  [`checksums.sha256`](../../evidence/v1.0.0-rc.3/screenshots/checksums.sha256).
+* Local acceptance JSON (all checks passed for desktop and mobile):
+  [`evidence/v1.0.0-rc.3/screenshots/local-acceptance.json`](../../evidence/v1.0.0-rc.3/screenshots/local-acceptance.json).
+* Public-tunnel acceptance evidence:
+  [`evidence/v1.0.0-rc.3/public-demo/`](../../evidence/v1.0.0-rc.3/public-demo/).
+
+The login uses the dedicated public synthetic-demo credential documented in
+[demo.md](../demo.md), not the private `.env` login. The allowed replay capture
+is the typed/masked DTO only; headers and raw request bodies are not exposed.
+The security-controls view shows stored repository evidence (release
+`v1.0.0-rc.2` at capture time); the demo disables new benchmark/security runs.
+The public demo uses replay evidence and does not claim live network blocking.
+
+## Historical rc.1 dev-mock set (not evidence)
+
 Status (`v1.0.0-rc.2`): the 19 PNG screenshots in this directory are the
 **rc.1** set (desktop and mobile views of the React UI); no rc.2 real-stack
 screenshot set exists. They were captured against the **dev mock**
@@ -98,13 +130,18 @@ the manifest and do not imply that screenshots verify correctness.
   SHA-256 values and dimensions).
 * Keep captions and file names aligned with what is actually shown. If the UI
   labels change, recapture and update the captions.
-* The video (AC-12) and social-preview artwork are separate deliverables and
-  are **not produced**. See [../video-script.md](../video-script.md) and
+* The 60-second video (AC-12) is produced and verified: see
+  [`../video-script.md`](../video-script.md) and
+  [`evidence/v1.0.0-rc.3/video/README.md`](../../evidence/v1.0.0-rc.3/video/README.md).
+  The public review link is an ephemeral Cloudflare Quick Tunnel; no durable
+  video-platform upload has been performed. Social-preview artwork is produced
+  under [`../social-preview/`](../social-preview/); owner upload is pending. See
   [../social-preview.md](../social-preview.md).
 
-## Known gap
+## Known gaps
 
-The current manifest contains file names but no per-image checksums/dimensions.
-The screenshots are not part of the release evidence and cannot establish
-`AC-11` (public demo acceptance), cross-browser behaviour, mobile interaction
-or any backend/security property.
+The rc.3 manifest/checksums cover the 22 real-stack images, and local/public
+acceptance evidence exists, but the public URL is an ephemeral quick tunnel and
+the demo shares one synthetic workspace. Screenshots cannot establish
+cross-browser behaviour or any backend/security property beyond the recorded
+acceptance checks.

@@ -1,0 +1,73 @@
+{
+  "acceptance": "acceptance.json",
+  "api_version": "1.0.0rc2",
+  "artifact": "AC-11 public synthetic demo acceptance",
+  "build": {
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": 105,
+    "head": "86a74f7e24218f10043d794e78651232190a018e",
+    "worktree_sha256": "9d30f1c0b5deeb2b9be65cb2c7de23cd66097dbc26c8bb23a0990a2df9fdda9a"
+  },
+  "checks_summary": {
+    "allowed_payload_inspected": true,
+    "anonymous_denied": true,
+    "anonymous_no_data_leak": true,
+    "benchmark_evidence_verified": true,
+    "blocked_payload_inspected": true,
+    "csrf_enforced": true,
+    "decision_trace_verified": true,
+    "demo_guards_enforced": true,
+    "demo_mode": true,
+    "no_browser_errors": true,
+    "replay_labels_visible": true,
+    "scenario_changed_and_recomputed": true,
+    "security_controls_verified": true,
+    "session_cookie_isolation": true,
+    "synthetic_data": true
+  },
+  "checksums": "checksums.sha256",
+  "dataset": "synthetic corpus v1 profile P10",
+  "demo_project": "pvcfo-demo",
+  "desktop_mobile": [
+    "1440x900",
+    "390x844"
+  ],
+  "ephemeral": true,
+  "generated_at": "2026-12-24T15:19:42.351Z",
+  "http_checks": "http-checks.json",
+  "known_limitations": [
+    "Public demo uses replay/mock evidence only. It does not run live cloud calls, benchmark runs, security-lab runs, market refresh or uploads, and it does not claim to demonstrate live network blocking.",
+    "The browser sessions are isolated by cookie/CSRF per context, but all visitors share the single seeded synthetic demo workspace. Per-visitor data isolation and per-session reset are not implemented.",
+    "The stored benchmark report is mock/replay; the stored ST-01\u2013ST-16 security controls shown by the demo are read from the repository evidence directory. The evidence release is recorded in privacy/evidence data.",
+    "The demo login is a public synthetic-demo credential, not a private operator credential; the demo is not intended for real financial data.",
+    "Session cookies are stateless HMAC tokens. Logout clears browser cookies; no server-side session denylist is implemented.",
+    "The public tunnel URL is a Cloudflare quick tunnel and is ephemeral; it should not be treated as a permanent deployment.",
+    "The static capture body is the already typed/masked mock-replay request. Authorization headers are not exposed."
+  ],
+  "live_synthetic_evidence": {
+    "links": [
+      "docs/benchmark-live.md",
+      "evidence/v1.0.0-rc.2/benchmark-live/",
+      "https://github.com/SergeyGer/PrivateVault-CFO"
+    ],
+    "note": "Separate live synthetic-provider evidence exists in the repository; the public demo itself is replay/mock-only.",
+    "repository_content_push_pending_lead": true,
+    "repository_url_verified_public": true
+  },
+  "mock_replay_only": true,
+  "public_url": "https://soonest-locale-path-robertson.trycloudflare.com",
+  "readme": "README.md",
+  "release_target": "v1.0.0-rc.3",
+  "response_headers": "public-response-headers.txt",
+  "screenshots": 22,
+  "screenshots_manifest": "screenshots/manifest.json",
+  "synthetic_only": true,
+  "tunnel": {
+    "kept_running_at_report": true,
+    "local_upstream": "http://127.0.0.1:28000",
+    "pid": 1679192,
+    "provider": "Cloudflare Quick Tunnel (trycloudflare.com)"
+  },
+  "tunnel_kept_running_at_report": true
+}

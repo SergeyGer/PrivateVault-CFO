@@ -20,7 +20,7 @@ Privacy gateway and API (market adapter) additionally verify that CONNECT to
 
 Usage:
     python scripts/active_egress_tests.py
-    python scripts/active_egress_tests.py --json --evidence-dir evidence/v1.0.0-rc.2/egress
+    python scripts/active_egress_tests.py --json --evidence-dir evidence/v1.0.0-rc.3/egress
 """
 
 from __future__ import annotations
@@ -341,7 +341,7 @@ def _metadata(
     return {
         "prefix": prefix,
         "project": project,
-        "release": os.environ.get("PVC_FO_RELEASE", "v1.0.0-rc.2"),
+        "release": os.environ.get("PVC_FO_RELEASE", "v1.0.0-rc.3"),
         "probe_image": probe_image,
         "probe_method": (
             "temporary container sharing each service network namespace; "

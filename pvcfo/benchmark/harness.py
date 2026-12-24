@@ -58,7 +58,7 @@ from pvcfo.ledger.snapshot import build_financial_snapshot
 from pvcfo.privacy.compiler import compile_outbound
 from pvcfo.rag.index import RagIndex
 
-RELEASE = "v1.0.0-rc.1"
+RELEASE = "v1.0.0-rc.3"
 TEST_PROFILES = ("P09", "P10")
 BOOTSTRAP_SEED = 20261222
 

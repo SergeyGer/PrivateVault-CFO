@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-24T12:12:41+00:00",
+  "purpose": "Pre-repeat account usage checkpoint for the two approved PV-1205 repeats. No paid calls were made to produce this file.",
+  "openrouter_key": {
+    "limit": 100,
+    "limit_remaining": 98.59752038,
+    "usage": 1.40247962,
+    "usage_daily": 0,
+    "usage_weekly": 1.40247962,
+    "usage_monthly": 1.40247962,
+    "is_free_tier": false
+  },
+  "openrouter_credits": {
+    "total_credits": 30,
+    "total_usage": 1.40247962
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "after": {
+    "ac09": {
+      "full_context_utility": 1.0,
+      "gate": "strict arm utility >= 90% of full-context arm utility (A > 0)",
+      "live_evidence": "BLOCKED",
+      "note": "Mock/replay only; not release evidence for live AC-09.",
+      "passed_under_mock": true,
+      "ratio_strict_to_full": 1.0,
+      "strict_utility": 1.0
+    },
+    "arm_utilities": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "E": 1.0,
+      "F": 1.0
+    },
+    "label": "mock/replay"
+  },
+  "arm_d_after": 1.0,
+  "arm_d_before": 1.0,
+  "before": {
+    "ac09": {
+      "full_context_utility": 1.0,
+      "gate": "strict arm utility >= 90% of full-context arm utility (A > 0)",
+      "live_evidence": "BLOCKED",
+      "note": "Mock/replay only; not release evidence for live AC-09.",
+      "passed_under_mock": true,
+      "ratio_strict_to_full": 1.0,
+      "strict_utility": 1.0
+    },
+    "arm_utilities": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "E": 1.0,
+      "F": 1.0
+    },
+    "label": "mock/replay"
+  },
+  "command": "scripts/run_benchmark.py --no-retrieval",
+  "generated_at": "2026-12-24T13:06:43+00:00",
+  "no_degradation": true,
+  "note": "Deterministic mock/replay benchmark; no live provider and no Arm E dependency."
+}

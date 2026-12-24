@@ -1,0 +1,70 @@
+{
+  "freeze": {
+    "config_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+    "dev_split_sha256": "a07089b7e597f078a1c409467edced79383badde8c367bd5c08817cb6e55cd8b",
+    "dev_thresholds_sha256": "3f3278509bc6465ae7de70762aa095de9c32ee00b140cfef14f4e08a5140b6ae",
+    "frozen_at": "2026-12-24T12:46:10+00:00",
+    "note": "Frozen on DEV before the held-out evaluation; see dev_calibration.json."
+  },
+  "thresholds": {
+    "differencing": {
+      "fallback_pairs": [
+        [
+          "net_savings_band",
+          "liquidity_runway_band"
+        ]
+      ],
+      "max_expense_interval_width_ratio": 0.25,
+      "min_interval_reduction_ratio": 0.1,
+      "min_prior_requests": 1,
+      "variables": [
+        "expenses_minor"
+      ],
+      "window_hours": 24
+    },
+    "known_anchor": {
+      "max_band_width_pp": 10.0,
+      "max_error_pp": 2.0,
+      "min_narrow_closed_bands": 2,
+      "min_resolved_fields": 2
+    },
+    "linkability": {
+      "distinctive_fields": [
+        "dominant_category",
+        "concentration_band",
+        "fx_exposure_band",
+        "allocation_bands",
+        "recurring_share_band"
+      ],
+      "field_weights": {
+        "allocation_bands": 0.6,
+        "concentration_band": 0.6,
+        "debt_service_band": 0.3,
+        "dominant_category": 0.7,
+        "fx_exposure_band": 0.5,
+        "goal_share_band": 0.4,
+        "horizon_months": 0.05,
+        "liquidity_runway_band": 0.3,
+        "market_context": 0.05,
+        "net_savings_band": 0.3,
+        "recurring_share_band": 0.5,
+        "risk_profile": 0.4,
+        "scenario_ids": 0.1,
+        "spending_pace_band": 0.3
+      },
+      "min_distinctive_fields": 2,
+      "score_threshold": 2.0,
+      "window_hours": 24
+    },
+    "narrow_band_anchor_combo": {
+      "max_band_width_pp": 10.0,
+      "pairs": [
+        [
+          "fx_exposure_band",
+          "allocation_bands"
+        ]
+      ]
+    }
+  },
+  "version": "pv-risk-v1"
+}

@@ -1,12 +1,13 @@
 # Threat model
 
-Scope: PrivateVault CFO `v1.0.0-rc.1` (implementation snapshot 2026-12-22),
+Scope: PrivateVault CFO `v1.0.0-rc.3` (implementation snapshot 2026-12-24),
 single-user local deployment plus the optional synthetic demo. Requirements and
 threat identifiers (`T01`–`T16`, `ST-01`–`ST-16`) follow the technical
 specification v1.0. This is an engineering threat model, not a penetration-test
 report, certification or guarantee. "Implemented" means code exists; "covered"
 means unit tests exercise the behaviour; it does not mean an independent
-security test or release evidence exists.
+security test or release evidence exists. rc.3 updated the evidence and residual
+notes below; explicit risk acceptance/sign-off is still pending.
 
 ## 1. Assets, actors and trust assumptions
 
@@ -59,14 +60,19 @@ missing tests are visible.
 * **Owners**: the project maintainer/local operator owns remediation and
   acceptance. No acceptance sign-off has been recorded in the repository.
 * **Evidence policy**: the ST-01–ST-16 control laboratory records 16 PASS
-  (`evidence/v1.0.0-rc.2/security/`); a pytest wrapper exists at
+  (`evidence/v1.0.0-rc.3/security/`); a pytest wrapper exists at
   `tests/security/test_security_controls.py`. Most controls use temporary
   SQLite, TestClient and fake clocks; ST-09 runs the **active** egress matrix
-  (107/107). Host firewall rules are not applied, and additional host/DNS
-  channels remain residual. Live OpenRouter smoke and benchmark evidence now
-  exist separately from the control lab; DeepSeek direct and the real local-LLM
-  arm E were not completed. An active allowlist probe is not proof that every
-  possible egress path is blocked.
+  (107/107; redirect 16/16; isolated netns 8/8). Host firewall rules are **not
+  applied**, and additional host/DNS channels remain residual. Live OpenRouter
+  evidence exists (rc.2 smoke/benchmark and rc.3 repeats), but the account/ZDR
+  verification is FAIL/BLOCKED; DeepSeek direct and the full real local-LLM arm
+  run are incomplete. An active allowlist probe is not proof that every possible
+  egress path is blocked.
+* **rc.3 risk gate**: frozen `pv-risk-v1` thresholds detect known-anchor,
+  narrow-band+anchor, differencing and linkability risk before budget/provider
+  calls; held-out 16/16 high-risk combinations were denied and 17/17 ordinary
+  requests allowed. This is a policy heuristic, not an anonymity/DP proof.
 * A high residual rating must be remediated before `v1.0`; lower residual risk
   requires explicit owner sign-off, which is still pending.
 
@@ -102,7 +108,9 @@ the assumption that qualifies it, mitigations and verification mapping.
   append evidence and revision; receipts never create cash movements.
 * Verification: `test_ingestion_parsing.py`, `test_ingestion_pipeline.py`,
   `test_ingestion_receipts_csv.py`, `test_core_money.py`; ST-02 PASS in the
-  in-process lab. No held-out OCR/field-accuracy report (`AC-02` pending).
+  in-process lab. rc.2 OCR report covers 23 scanned statements/306 rows and
+  rc.3 ingestion acceptance covers 23/23 scans; receipt field accuracy remains
+  unmeasured.
 * Residual: OCR errors can still be accepted when they are internally
   consistent with a statement; human review is assumed.
 
@@ -187,11 +195,12 @@ the assumption that qualifies it, mitigations and verification mapping.
   document flow.
 * Verification: CSP/security headers in `pvcfo/api/middleware.py`; UI source
   review; ST-07 PASS in the in-process lab (local assets, no telemetry domains,
-  CSP headers). rc.1 Playwright E2E passed 10/10 locally; public-demo browser
-  acceptance remains pending. No screenshot is evidence of network behaviour.
+  CSP headers). rc.1 Playwright E2E passed 10/10 locally; rc.3 local and public
+  quick-tunnel acceptance passed (AC-11). Public browser-network inspection
+  remains pending; no screenshot alone is evidence of network behaviour.
 * Residual: a user-run dev mock or browser extension can bypass application
-  controls; CSP allows inline styles but not inline scripts; public-demo
-  browser-network inspection and rc.2 E2E are pending.
+  controls; CSP allows inline styles but not inline scripts; public-tunnel
+  browser-network inspection is pending.
 
 ### T08 — Secret theft or dependency risk (Spoofing / information disclosure)
 
@@ -203,9 +212,13 @@ the assumption that qualifies it, mitigations and verification mapping.
   should be checked; images build from this repository (except n8n/Qdrant base
   images); runtime containers read-only, `cap_drop: ALL`,
   `no-new-privileges`, non-root users.
-* Verification: source review; no CI secret scan, dependency audit, SBOM or
-  image scan exists at this snapshot; n8n and Qdrant are tag-pinned but not
+* Verification: source review; rc.3 final secret scan classified 126 findings
+  as placeholder/test/synthetic and 0 real/suspected; `.env`/`.git-token` are
+  ignored, untracked and absent from history. No dependency audit, SBOM or image
+  scan exists at this snapshot; n8n and Qdrant are tag-pinned but not
   digest-pinned; ST-08 PASS covers secret patterns and Compose least privilege.
+  `MASKING_SALT` was rotated in rc.3; one active `N8N_OWNER_PASSWORD` was found
+  in an ignored rc.2 stdout log (redacted, not in git) and should be rotated.
 * Residual: images are tag-pinned but not digest-pinned, no automated
   supply-chain gate, optional Python dependencies (Presidio, fastembed,
   statsmodels) not in the runtime image, dependencies without a Python
@@ -227,17 +240,14 @@ the assumption that qualifies it, mitigations and verification mapping.
   retry, redirects and no target metadata; egress-proxy allow/deny integration
   test in `tests/integration/test_egress_proxy.py`; `pvcfo/benchmark/security_lab.py`
   ST-09 invokes `infra/scripts/verify_egress_matrix.py` against the live stack.
-  The latest run passed 14 read-only checks (backend internal-only networks,
-  egress-proxy-only attachment, NAT-less edge, gateway isolation, allow/deny
-  decisions); no active direct-egress probes or firewall rules were applied, so
-  AC-05 remains partial.
-* Residual: host firewall is optional; proxy allowlisting is by hostname
-  (DNS rebinding/poisoning not checked); active direct-egress tests (direct IP,
-  DNS exfiltration, IPv6, redirects) were not run; a compromised proxy or a
-  container accidentally attached to a non-internal network bypasses the
-  intended boundary. Residual is Medium after the topology/allowlist check but
-  increases for high-assurance deployments until those probes and host controls
-  are exercised.
+  The rc.3 run passed 107/107 checks (17 read-only + 90 active), redirect 16/16
+  and isolated nftables netns 8/8; the host firewall is still not applied, so
+  host-level containment remains a residual.
+* Residual: host firewall is optional and not applied; proxy allowlisting is by
+  hostname (DNS rebinding/poisoning not checked); direct-egress probes now exist
+  but a compromised proxy, a container accidentally attached to a non-internal
+  network or a host-level path remain risks. Residual is Medium until host
+  controls and high-assurance review are completed.
 
 ### T10 — PII or exact-money leakage in an outbound request (Information disclosure)
 
@@ -270,13 +280,15 @@ the assumption that qualifies it, mitigations and verification mapping.
   and per-run snapshot binding; disclosure history. No formal anonymity or
   differential-privacy claim.
 * Verification: compiler tests (`test_privacy_compiler.py`), gateway budget
-  tests (`test_gateway.py` disclosure tests), policy limits. ST-11 PASS:
-  the benchmark records a known-anchor reconstruction baseline (mean 4.56 pp
-  over all bands) and the distinct-DTO budget probe. High-risk thresholds are
-  not frozen; AC-10 pending.
-* Residual: band combinations and repeated queries can still narrow values;
-  thresholds have not been frozen against a dev-set inference test; no
-  held-out high-risk denial/threshold freeze is pending.
+  tests (`test_gateway.py` disclosure tests), policy limits. rc.3 froze
+  `pv-risk-v1` thresholds on the DEV split and denied 16/16 held-out high-risk
+  combinations (4/4 per class) while allowing 17/17 ordinary requests;
+  known-anchor mean error 3.0087 pp vs ST-11 baseline 3.7589 pp; budget
+  concurrency 5/5 with overspend 0; mock arm D utility 1.0 before/after. The
+  latest matrix records AC-10 PASS on this evidence; Arm E repeat 1/3 complete (120/120); the 7B pilot did not complete.
+* Residual: band combinations and repeated queries can still narrow values; the
+  gate is a policy heuristic with a small synthetic held-out suite (N=16), not
+  an anonymity/DP proof.
 
 ### T12 — Malicious cloud response (Tampering)
 
@@ -356,13 +368,14 @@ the assumption that qualifies it, mitigations and verification mapping.
   fixed synthetic chat intents; no user-provided text reaches a cloud provider;
   separate project/volumes expected; no egress proxy in demo override.
 * Verification: demo compose override, seed code and route guards exist;
-  ST-16 PASS in the in-process lab (uploads/hybrid/market refresh blocked,
-  quota enforced, wrong-workspace session rejected). No public deployment or
-  browser isolation test; benchmark/security API routes exist, and the demo is
-  blocked from starting them. The dev-mock screenshots are **not** evidence.
-* Residual: an unauthenticated public demo has no separate session/account
-  isolation implementation; rate limiting is in-process and resets on restart;
-  demo has not been operated on a VPS. AC-11 not run.
+  ST-16 PASS in the in-process lab. rc.3 local and public quick-tunnel
+  acceptance passed (15/15 checks, 22 screenshots each, 14 curl checks):
+  anonymous denial, CSRF and session-cookie isolation, demo guards and replay
+  labels. The dev-mock screenshots are **not** evidence.
+* Residual: the public demo used an ephemeral Cloudflare quick tunnel, not a
+  durable deployment; all visitors share one synthetic workspace; rate limiting
+  is in-process and resets on restart; per-visitor isolation/reset is not
+  implemented. AC-11 PASS does not remove these limits.
 
 ## 4. Network test matrix
 
@@ -397,19 +410,19 @@ digest recorded in the evidence manifest.
 
 | Threat | Residual score | Classification | Acceptance / next action |
 | --- | --- | --- | --- |
-| T09 gateway bypass / SSRF | 10 | Medium | ST-09 read-only topology/proxy checks passed; run active direct-egress/DNS/IPv6/redirect probes, apply and verify host firewall where used, and document accepted host-network risk. |
+| T09 gateway bypass / SSRF | 10 | Medium | ST-09 active 107/107, redirect 16/16, netns 8/8; host firewall still not applied, so acceptable only with documented host-network risk. |
 | T06 sensitive logs/backups | 12 | Medium | Add encrypted backup procedure and retention; extend the ST-06 canary scan to real volume/backup/restore evidence. |
-| T08 secret theft / dependency risk | 12 | Medium | Add SCA/SBOM/image scans, digest pinning, Python lockfile; rotate defaults. |
-| T11 re-identification | 12 | Medium | ST-11 baseline exists; freeze thresholds from dev-set inference tests, add held-out denial and sign off or tighten budgets. |
-| T04 unauthorized local access | 10 | Medium | ST-04 in-process checks pass; add browser/E2E coverage, review localhost port exposure, TLS for any non-localhost access. |
-| T16 public demo abuse | 9 | Medium | ST-16 in-process checks pass; deploy isolated, test browser quotas/isolation and complete AC-11. |
-| T02 OCR/locale error | 9 | Medium | Produce held-out OCR field report (AC-02); keep review gates. |
+| T08 secret theft / dependency risk | 12 | Medium | rc.3 secret scan is clean (0 real/suspected) and salt rotated; still add SCA/SBOM/image scans, digest pinning and a Python lockfile; rotate defaults. |
+| T11 re-identification | 12 | Medium | rc.3 frozen risk gate: 16/16 held-out high-risk denied, 17/17 ordinary allowed; policy heuristic, not anonymity/DP proof; sign off or tighten budgets. |
+| T04 unauthorized local access | 10 | Medium | ST-04 in-process checks and rc.3 local/public acceptance pass; review localhost port exposure and TLS for any non-localhost access. |
+| T16 public demo abuse | 9 | Medium | ST-16 pass; local/public quick-tunnel acceptance passed, but tunnel is ephemeral and workspace shared; implement per-visitor isolation/reset for a durable deployment. |
+| T02 OCR/locale error | 9 | Medium | rc.2 OCR report covers scanned statements; receipt field accuracy remains open; keep review gates. |
 | T10 PII/exact-money leakage | 8 | Medium | Run actual capture/canary tests across live path when live is enabled; keep ST-10 evidence. |
-| T07 UI exfiltration | 8 | Medium | ST-07 CSP/local-asset check passes in-process; add browser network inspection and Playwright E2E. |
+| T07 UI exfiltration | 8 | Medium | ST-07 CSP/local-asset check passes; rc.3 local/public acceptance passed; add browser network inspection. |
 | T15 policy/audit tampering | 8 | Medium | ST-15 in-process checks pass; add external/signed checkpoints and restricted DB writer role. |
 | T01 malicious PDF/image | 8 | Medium | ST-01 in-process checks pass; consider sandboxing the parser worker. |
 | T05 prompt injection | 6 | Low | ST-05 in-process checks pass; maintain the no-tools/no-free-text design. |
-| T13 provider outage | 4 | Low | ST-13 in-process fault checks pass; add end-to-end outage evidence for AC-08. |
+| T13 provider outage | 4 | Low | ST-13 in-process checks and rc.3 fault-injection acceptance pass (10/10 cases, 126/126 policy-relaxation checks). |
 | T14 market data | 4 | Low | Test ECB path if enabled. |
 | T03 duplicate/replay | 3 | Low | Keep fingerprint/idempotency tests and evidence. |
 | T12 malicious response | 3 | Low | Keep validator/schema tests; consider provider live negative tests. |
@@ -427,9 +440,10 @@ before any high-assurance use.
   a normal networked host with a browser and Docker.
 * Host administrator compromise defeats local controls, including the audit
   chain and capture TTLs. Container isolation is not a host-security boundary.
-* Security tests in this snapshot are mostly unit/in-process checks mapped to
-  threats. The ST-01–ST-16 control lab recorded 16 PASS; ST-09 is a read-only
-  Docker/proxy verifier check. Active direct-egress probes, host firewall
-  application, a passing browser E2E, live-provider capture, backup restore and
-  secret/dependency/image scans are not present as executed evidence. See
-  [testing.md](testing.md) and [traceability.md](traceability.md).
+* Security tests in this snapshot combine unit/in-process checks with active
+  egress probes. The ST-01–ST-16 control lab recorded 16 PASS; ST-09 active
+  passed 107/107 (redirect 16/16, netns 8/8), and rc.3 ran local/public demo
+  acceptance and a clean secret scan. The host firewall is still not applied;
+  DeepSeek direct, a complete Arm E local-LLM run, backup restore, dependency/
+  SBOM/image scans and formal penetration testing are not present as executed
+  evidence. See [testing.md](testing.md) and [traceability.md](traceability.md).

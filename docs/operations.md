@@ -1,7 +1,7 @@
 # Operations: backup, restore, retention, deletion, keys and incidents
 
-Scope: operating the reference Compose stack for `v1.0.0-rc.2` (snapshot
-2026-12-23). Deployment details live in [deployment.md](deployment.md) and the
+Scope: operating the reference Compose stack for `v1.0.0-rc.3` (snapshot
+2026-12-24). Deployment details live in [deployment.md](deployment.md) and the
 day-to-day operator playbook is [runbook.md](runbook.md). This document
 integrates the requirements that are easy to miss: what is backed up, what is
 retained or deletable, how secrets can be rotated safely, how to rebuild the
@@ -190,14 +190,14 @@ Change values in `.env`, then recreate the affected services. Never commit
 | `PVC_FO_UI_PASSWORD`, `PVC_FO_SESSION_SECRET` | API browser sessions | Recreate API. Rotating session secret invalidates all browser sessions; the password should be changed if exposure is suspected. |
 | `PVC_FO_GATEWAY_SERVICE_TOKEN` | API ↔ gateway | Update both, recreate both; pending requests fail closed. |
 | `PVC_FO_CONSENT_SECRET` | API ↔ gateway | Update both, recreate both. Outstanding consent tokens are invalid (expected). Revoke active consents before/after. |
-| `MASKING_SALT` | Masking tokens, account identifier matching, deterministic fingerprints; falls back as vault key if `PVC_FO_ENCRYPTION_KEY` is unset | **Do not rotate casually.** New tokens/hashes will not match existing data; token-vault ciphertext may become unreadable. Plan a re-mask/account re-link/re-index and test on a scratch copy. **rc.2 hygiene:** the value was transiently visible in one tool output (not evidence); rotate before public release. |
+| `MASKING_SALT` | Masking tokens, account identifier matching, deterministic fingerprints; falls back as vault key if `PVC_FO_ENCRYPTION_KEY` is unset | **Do not rotate casually.** New tokens/hashes will not match existing data; token-vault ciphertext may become unreadable. Plan a re-mask/account re-link/re-index and test on a scratch copy. **rc.3 status:** already rotated in production (fingerprints `033db5b2b7c5d3d8` -> `50205bab5ed7b0dd`; mode-0600 ignored backup retained), services recreated, 101 docs/210 chunks remasked, Qdrant 1,165 points verified, audit chain 403->405. See `evidence/v1.0.0-rc.3/security/salt_rotation.json`; the old-salt backup remains a residual and the demo stack uses its own salt. |
 | `PVC_FO_ENCRYPTION_KEY` (if set) | Token vault encryption | Changing it makes entries written under the old key unreadable unless re-encrypted; old and new keys are not both supported by the vault API. Expire/allow TTL expiry before rotation. |
 | `DEEPSEEK_API_KEY` | Gateway (DeepSeek direct; API provider label) | Revoke at the provider, update `.env`, recreate gateway/API. Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until verified. |
-| `OPENROUTER_API_KEY` | Gateway only | Revoke at OpenRouter, update `.env`, recreate only `privacy-gateway` (the API must not receive it). Confirm account ZDR-only/Safety Retention excluded and keep live disabled until verified. |
+| `OPENROUTER_API_KEY` | Gateway only | Revoke at OpenRouter, update `.env`, recreate only `privacy-gateway` (the API must not receive it). rc.3 account verification is **FAIL/BLOCKED**: add `OPENROUTER_MANAGEMENT_KEY`, require ZDR for all account groups, confirm both Safety Retention flags are false, confirm the exact model allowlist/provider, disable prompt training and attest prompt logging is off. Keep live disabled until verified. |
 | `QDRANT_API_KEY` | Qdrant, API, integration tests | Update `.env`, recreate Qdrant and API; check the key in scripts/CI uses a placeholder only. |
 | `POSTGRES_PASSWORD` | PostgreSQL, API, gateway | Change with `ALTER USER ... PASSWORD ...` (or re-init) and `.env`, then recreate API/gateway. Init scripts set it only on first volume creation. |
 | `N8N_ENCRYPTION_KEY` | n8n data volume | Losing it loses encrypted n8n credentials/state. Do not rotate without a full n8n migration/backup. |
-| `N8N_OWNER_PASSWORD` / `N8N_API_KEY` | n8n | Change owner in the UI first; bootstrap creates a scoped API key only when needed and never resets the owner. Old API keys are not auto-revoked. |
+| `N8N_OWNER_PASSWORD` / `N8N_API_KEY` | n8n | Change owner in the UI first; bootstrap creates a scoped API key only when needed and never resets the owner. Old API keys are not auto-revoked. **rc.3:** rotate the owner password because an active value appeared in an ignored rc.2 stdout log (redacted, not in git). |
 | TLS private key / reverse-proxy certificate | If an operator adds a reverse proxy | Outside this repository; rotate at the proxy and, if the cookie is enabled, set `PVC_FO_COOKIE_SECURE=true` behind TLS. |
 
 After any rotation: recreate affected containers, check `/health/ready` and
@@ -244,15 +244,17 @@ Notes:
   Qdrant `verify_index` compares stored payloads to authoritative rows.
 * If you change `MASKING_SALT`, the masked text/token values and thus point
   payloads change; re-index after the re-mask plan. Do not mix embedding spaces.
-* The rc.2 semantic path uses fastembed ONNX multilingual MiniLM (384-d) and a
+  The rc.3 production rotation used the documented remask/reindex path and
+  recreated the affected services (`restart` kept the old env).
+* The semantic path uses fastembed ONNX multilingual MiniLM (384-d) and a
   separate collection; the default hashing collection remains untouched. Ollama
-  embedding is still selectable but CPU inference was measured as impractical
-  for bulk re-indexing on the reference VPS. A collection vector-size mismatch
-  fails rather than silently mixing providers.
-* Retrieval evidence is produced by `scripts/run_retrieval_eval.py`; its
-  `--skip-scanned`/`--skip-receipts` flags were used for the rc.2 text-statement
-  evaluation. A full corpus rebuild would need to include those documents and
-  re-measure recall/precision.
+  embedding is still selectable but CPU inference is slow on the reference VPS.
+  A collection vector-size mismatch fails rather than silently mixing providers.
+* rc.3 extended retrieval seeded all P09/P10 documents, including scans and
+  receipts (203 docs/448 chunks), but hard-query citation precision is below 0.90
+  and unanswerable questions fail. Re-measure recall/precision after any index
+  or corpus change; do not treat the rc.2 text-only 1.0/1.0 figures as current
+  full-corpus quality.
 
 The integration test `tests/integration/test_rag_qdrant.py` covers rebuild and
 workspace filtering against a real Qdrant when one is available; it is skipped
@@ -352,15 +354,17 @@ captures (24 h), and Qdrant only with the rebuild plan. Do not delete
 
 * `evidence/` contains release-specific artifacts with manifests, JUnit XML,
   logs and checksums. Use the checksums to verify integrity; never place raw
-  private data in evidence. rc.2 evidence includes:
-  `evidence/v1.0.0-rc.2/security/` (16/16, ST-09 active 107/107),
-  `benchmark-live/` (live A–D/F complete, E blocked; AC-09 PASS),
-  `live-smoke/` (6/6), `egress/`, `metrics/` (OCR/classification/routing/forecast),
-  `retrieval/` (fastembed + hashing), and `local-ai/` (environment only).
-  The frozen mock/replay benchmark remains under `benchmarks/results/`; rc.1
-  evidence remains valid where not superseded. rc.2 suite bundles/aggregate are
-  being finalized; the acceptance matrix may be regenerated again after final
-  suites. Treat the latest generated artifacts as current rather than these
-  prose summaries.
+  private data in evidence. rc.3 evidence includes:
+  `evidence/v1.0.0-rc.3/acceptance/` (ingestion/traceability/fault-injection and
+  the latest generated matrix), `security/` (16/16, ST-09 active 107/107, salt
+  rotation, secret scan, OpenRouter privacy), `benchmark-repeats/` (three live
+  A–D/F repeats, AC-09 PASS), `retrieval/` (extended v2), `risk/` and
+  `screenshots/`/`public-demo/`. The frozen mock/replay benchmark remains under
+  `benchmarks/results/`; rc.1/rc.2 evidence remains valid where not superseded.
+  rc.3 suite bundles/aggregate are being finalized; the acceptance matrix may be
+  regenerated again. Treat the latest generated artifacts as current rather than
+  these prose summaries.
 * There is no automated backup, retention purge, workspace deletion/export,
-  restore test or key-rotation test. These remain known operational gaps.
+  restore test or key-rotation test. These remain known operational gaps. The
+  host firewall is not applied, and the old-salt backup plus
+  `N8N_OWNER_PASSWORD` rotation remain owner actions.

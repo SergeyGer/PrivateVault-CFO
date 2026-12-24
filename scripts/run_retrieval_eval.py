@@ -1,17 +1,28 @@
 #!/usr/bin/env python3
-"""Run the PV-1104 retrieval-only evaluation for P09/P10.
+"""Run the PV-1104/PV-1205 retrieval-only evaluation for P09/P10.
 
 This seeds both benchmark profiles (transactions plus faithful Document /
-DocumentChunk rows derived from the frozen corpus files), rebuilds one Qdrant
-collection with the configured local embedding provider, and runs the 120
-frozen retrieval questions (transaction and document retrieval independently).
-It does not run the full A-F benchmark.
+DocumentChunk rows derived from the frozen corpus files, including OCR
+scanned statements and receipts), rebuilds one Qdrant collection with the
+configured local embedding provider, and runs either the 120 frozen rc.2 test
+questions (``--query-set frozen_v1``) or the 180-question extended v2 set
+(``--query-set extended_v2``). Transaction and document retrieval run
+independently; v2 unanswerable questions are scored for abstention and false
+citations. It does not run the full A-F benchmark.
 
 Example (local bge-m3, no cloud):
   PVC_FO_EMBEDDING_PROVIDER=ollama PVC_FO_EMBEDDING_MODEL=bge-m3 \
   PVC_FO_EMBEDDING_DIM=1024 PVC_FO_QDRANT_COLLECTION=pvcfo_chunks_bge_v1 \
   .venv/bin/python scripts/run_retrieval_eval.py \
       --output evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json
+
+Extended rc.3 example (all document kinds, v2 queries, dedicated Ollama):
+  PVC_FO_EMBEDDING_PROVIDER=ollama PVC_FO_EMBEDDING_MODEL=bge-m3 \
+  PVC_FO_EMBEDDING_DIM=1024 PVC_FO_QDRANT_COLLECTION=pvcfo_bench_rc3_bge_v2 \
+  .venv/bin/python scripts/run_retrieval_eval.py \
+      --query-set extended_v2 --collection pvcfo_bench_rc3_bge_v2 \
+      --seed-log evidence/v1.0.0-rc.3/retrieval/seed_bge_m3.json \
+      --output evidence/v1.0.0-rc.3/retrieval/retrieval_eval_bge_m3.json
 """
 
 from __future__ import annotations
@@ -36,7 +47,12 @@ if str(ROOT) not in sys.path:
 
 from sqlalchemy import update  # noqa: E402
 
-from pvcfo.benchmark.corpus import load_corpus  # noqa: E402
+from pvcfo.benchmark.corpus import (  # noqa: E402
+    file_sha256,
+    load_corpus,
+    load_retrieval_query_set,
+    query_counts,
+)
 from pvcfo.benchmark.harness import _seed_profile  # noqa: E402
 from pvcfo.benchmark.retrieval import (  # noqa: E402
     evaluate_retrieval,
@@ -202,6 +218,15 @@ def main(argv: list[str] | None = None) -> int:
         help="retrieval strategy name (default: hybrid_semantic_lexical_reranked)",
     )
     parser.add_argument(
+        "--query-set",
+        choices=("frozen_v1", "extended_v2"),
+        default="frozen_v1",
+        help=(
+            "frozen_v1 keeps the 120 rc.2 test questions; extended_v2 loads the "
+            "self-contained 180-question P09/P10 set under datasets/synthetic/retrieval_queries_v2"
+        ),
+    )
+    parser.add_argument(
         "--no-documents",
         action="store_true",
         help="skip faithful Document/DocumentChunk seeding (transactions only)",
@@ -249,6 +274,11 @@ def main(argv: list[str] | None = None) -> int:
         "--ollama-pool-urls",
         default=None,
         help="optional comma-separated local Ollama base URLs used in parallel",
+    )
+    parser.add_argument(
+        "--seed-log",
+        default=None,
+        help="optional JSON path for the per-document OCR/seed log",
     )
     args = parser.parse_args(argv)
 
@@ -314,12 +344,35 @@ def main(argv: list[str] | None = None) -> int:
             )
 
     corpus = load_corpus(settings)
-    questions = corpus.questions(split="test")
+    if args.query_set == "extended_v2":
+        query_set = load_retrieval_query_set(settings)
+        questions = query_set["queries"]
+        query_set_payload = {
+            "query_set_version": query_set["query_set_version"],
+            "query_manifest_sha256": query_set["manifest_sha256"],
+            "query_questions_sha256": query_set["questions_sha256"],
+            "query_manifest_path": str(query_set["manifest_path"]),
+            "query_questions_path": str(query_set["questions_path"]),
+            "query_counts": query_set["counts"],
+        }
+    else:
+        questions = corpus.questions(split="test")
+        query_set_payload = {
+            "query_set_version": "frozen_v1",
+            "query_manifest_sha256": None,
+            "query_questions_sha256": file_sha256(
+                corpus.root / "retrieval_questions.jsonl"
+            ),
+            "query_manifest_path": None,
+            "query_questions_path": str(corpus.root / "retrieval_questions.jsonl"),
+            "query_counts": query_counts(questions),
+        }
     temp_root = Path(tempfile.mkdtemp(prefix="pvcfo-retrieval-eval-"))
     started = time.perf_counter()
     profiles: dict[str, dict] = {}
     index: RagIndex | None = None
     try:
+        seed_started = time.perf_counter()
         for profile_id in ("P09", "P10"):
             info = _seed_profile(
                 corpus,
@@ -332,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
                 include_receipts=not args.skip_receipts,
             )
             profiles[profile_id] = info
+        seed_seconds = round(time.perf_counter() - seed_started, 3)
         for info in profiles.values():
             info["session"] = info["factory"]()
         first = profiles["P09"]
@@ -341,6 +395,7 @@ def main(argv: list[str] | None = None) -> int:
             timeout=30.0,
             embedder=embedder_override,
         )
+        index_started = time.perf_counter()
         for position, (profile_id, info) in enumerate(profiles.items()):
             rebuild_index_for_workspace(
                 info["session"],
@@ -355,6 +410,8 @@ def main(argv: list[str] | None = None) -> int:
                 .values(status="INDEXED")
             )
             info["session"].commit()
+        index_seconds = round(time.perf_counter() - index_started, 3)
+        evaluate_started = time.perf_counter()
         result = evaluate_retrieval(
             corpus,
             profiles={
@@ -370,12 +427,13 @@ def main(argv: list[str] | None = None) -> int:
             top_k=args.top_k,
             strategy=args.strategy,
         )
+        evaluate_seconds = round(time.perf_counter() - evaluate_started, 3)
         result["status"] = "RAN"
         result["seeded_documents"] = {
             profile_id: {
                 key: value
                 for key, value in (info.get("documents") or {}).items()
-                if key != "extraction_failures"
+                if key not in {"extraction_failures", "document_log", "documents_skipped_details"}
             }
             for profile_id, info in profiles.items()
         }
@@ -383,6 +441,24 @@ def main(argv: list[str] | None = None) -> int:
             profile_id: (info.get("documents") or {}).get("extraction_failures", [])
             for profile_id, info in profiles.items()
         }
+        seed_log = {
+            "generated_at": datetime.now(UTC).isoformat(),
+            "profiles": {
+                profile_id: {
+                    "seed_seconds": info.get("seed_seconds"),
+                    "transactions": info.get("seeded"),
+                    "documents": info.get("documents"),
+                }
+                for profile_id, info in profiles.items()
+            },
+        }
+        if args.seed_log:
+            seed_log_path = Path(args.seed_log)
+            seed_log_path.parent.mkdir(parents=True, exist_ok=True)
+            seed_log_path.write_text(
+                json.dumps(seed_log, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+        result["seed"] = seed_log
         payload = {
             "generated_at": datetime.now(UTC).isoformat(),
             "corpus_manifest_sha256": corpus.manifest_file_sha256,
@@ -391,6 +467,12 @@ def main(argv: list[str] | None = None) -> int:
                 "provider": getattr(index.embedder, "provider", None),
                 "model": getattr(index.embedder, "model", None),
                 "dim": getattr(index.embedder, "dim", None),
+            },
+            "query_set": query_set_payload,
+            "timings": {
+                "seed_seconds": seed_seconds,
+                "index_seconds": index_seconds,
+                "evaluate_seconds": evaluate_seconds,
             },
             "settings": {
                 "embedding_provider": settings.embedding_provider,
@@ -418,11 +500,19 @@ def main(argv: list[str] | None = None) -> int:
             "output": str(output),
             "collection": collection,
             "embedding": payload["embedding"],
+            "query_set_version": query_set_payload["query_set_version"],
             "transaction_recall_at_10": result.get("transaction_recall_at_10"),
             "transaction_citation_precision": result.get("transaction_citation_precision"),
             "document_status": result.get("document_status"),
             "document_recall_at_10": result.get("document_recall_at_10"),
+            "document_expected_recall_at_10": result.get("document_expected_recall_at_10"),
             "document_citation_precision": result.get("document_citation_precision"),
+            "unanswerable_abstention_rate": (result.get("unanswerable") or {}).get(
+                "abstention_rate"
+            ),
+            "unanswerable_false_citation_rate": (result.get("unanswerable") or {}).get(
+                "false_citation_rate"
+            ),
             "cross_profile_violations": result.get("cross_profile_violations"),
             "elapsed_seconds": payload["elapsed_seconds"],
         }

@@ -1,0 +1,30 @@
+import { chromium } from '@playwright/test';
+import fs from 'node:fs';
+const BASE='http://127.0.0.1:28000';
+const browser = await chromium.launch({ headless: true });
+// login once and save storage state
+const loginCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, locale: 'en-GB' });
+const loginPage = await loginCtx.newPage();
+await loginPage.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+await loginPage.getByRole('button', { name: /Unlock vault/i }).waitFor({ timeout: 30000 });
+await loginPage.locator('input[name="username"]').fill('demo');
+await loginPage.locator('input[name="password"]').fill('synthetic-demo-2026');
+await loginPage.getByRole('button', { name: /Unlock vault/i }).click();
+await loginPage.getByRole('heading', { level: 1, name: /Your financial position/i }).waitFor({ timeout: 30000 });
+await loginCtx.storageState({ path: '/tmp/pvcfo-video-state.json' });
+await loginCtx.close();
+// probe recording context
+fs.rmSync('/tmp/video-probe', { recursive: true, force: true });
+const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir: '/tmp/video-probe', size: { width: 1920, height: 1080 } }, storageState: '/tmp/pvcfo-video-state.json', locale: 'en-GB' });
+const page = await ctx.newPage();
+const t0 = Date.now();
+await page.goto(BASE + '/#/overview', { waitUntil: 'domcontentloaded' });
+await page.getByRole('heading', { level: 1, name: /Your financial position/i }).waitFor({ timeout: 30000 });
+const tReady = Date.now();
+await page.waitForTimeout(2500);
+const video = page.video();
+await ctx.close();
+const videoPath = await video.path();
+console.log(JSON.stringify({ t0, tReady, readyOffsetMs: tReady - t0, videoPath }));
+fs.writeFileSync('/tmp/video-probe/path.txt', videoPath);
+await browser.close();

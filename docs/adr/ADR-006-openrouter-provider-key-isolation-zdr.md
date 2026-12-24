@@ -1,8 +1,9 @@
 # ADR-006: OpenRouter provider, key isolation and ZDR routing
 
 - **Status:** Accepted for `v1.0.0-rc.2` (remediation baseline; date 2026-12-23).
-  Live smoke and benchmark evidence exist for OpenRouter; the local-LLM arm and
-  AC-10 remain open.
+  rc.3 update: three live repeats pass AC-09, but OpenRouter account/ZDR
+  verification is **FAIL/BLOCKED** (management key absent; observed flags not
+  ZDR-only). The full local-LLM arm remains incomplete.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-12`, `FR-13`, `FR-19`, `FR-21`, `SEC-01`,
   `SEC-04`, `SEC-05`, `SEC-08`, `SEC-09`, `NFR-01`, `T05`, `T12`, `T13`,

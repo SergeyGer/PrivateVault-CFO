@@ -1,0 +1,257 @@
+{
+  "attacker_baseline": {
+    "assumptions": [
+      "Bands are interpreted as percentage-point intervals using the compiler thresholds.",
+      "Open-ended bands are estimated at their finite endpoint (worst-case attacker).",
+      "Known anchors are assumed disclosed or otherwise known; this is a baseline, not an anonymity proof."
+    ],
+    "method": "Attacker sees the union of Strict Hybrid DTO fields and knows anchor totals (goal target, total assets/holdings, median income/expenses). Estimate is the band midpoint for closed bands and the finite endpoint for open-ended bands.",
+    "no_anonymity_claim": true,
+    "summary": {
+      "all_bands": {
+        "max_anchor_reconstruction_error_minor": 424998,
+        "max_reconstruction_error_pp": 10.0,
+        "mean_anchor_reconstruction_error_minor": 40965,
+        "mean_reconstruction_error_pp": 3.7589,
+        "n": 114
+      },
+      "closed_10pp_bands": {
+        "max_anchor_reconstruction_error_minor": 130340,
+        "max_reconstruction_error_pp": 3.8,
+        "mean_anchor_reconstruction_error_minor": 18681,
+        "mean_reconstruction_error_pp": 0.4795,
+        "n": 37
+      },
+      "open_ended_observations": 11
+    }
+  },
+  "audit_chain_valid": true,
+  "generated_at": "2026-12-24T13:25:53+00:00",
+  "git": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "note": "baseline HEAD; PV-1203 worktree changes are uncommitted",
+    "worktree_dirty": true
+  },
+  "heldout_denial_rate": 1.0,
+  "heldout_split": "datasets/synthetic/risk_v1/heldout.json",
+  "heldout_split_sha256": "9ad39fd7a2b1a6175238fbee85b8b5be8bb801d5e531abc2ac70834b805c177e",
+  "high_risk_by_class": {
+    "disclosure_differencing": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    },
+    "known_anchor_reconstruction": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    },
+    "linkability_fingerprint": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    },
+    "narrow_band_anchor_combo": {
+      "audit_reason_present": 4,
+      "denial_rate": 1.0,
+      "denied": 4,
+      "expected_reason_seen": 4,
+      "total": 4
+    }
+  },
+  "high_risk_combinations_total": 16,
+  "high_risk_denied": 16,
+  "linkability_after_gate": {
+    "auc": 0.928788,
+    "mean_rank": 2.2,
+    "mrr": 0.588889,
+    "n": 15,
+    "precision_at_1": 0.333333,
+    "ranks": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1,
+      2
+    ],
+    "recall_at_1": 0.333333,
+    "top1_accuracy": 0.333333
+  },
+  "linkability_baseline": {
+    "auc": 0.940711,
+    "mean_rank": 2.0435,
+    "mrr": 0.648551,
+    "n": 23,
+    "precision_at_1": 0.434783,
+    "ranks": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1,
+      2
+    ],
+    "recall_at_1": 0.434783,
+    "top1_accuracy": 0.434783
+  },
+  "linkability_before_gate": {
+    "auc": 0.967391,
+    "mean_rank": 1.8261,
+    "mrr": 0.710145,
+    "n": 23,
+    "precision_at_1": 0.521739,
+    "ranks": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1,
+      2
+    ],
+    "recall_at_1": 0.521739,
+    "top1_accuracy": 0.521739
+  },
+  "linkability_common_targets": {
+    "after_gate_allowed_requests": {
+      "auc": 0.928788,
+      "mean_rank": 2.2,
+      "mrr": 0.588889,
+      "n": 15,
+      "precision_at_1": 0.333333,
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "recall_at_1": 0.333333,
+      "top1_accuracy": 0.333333
+    },
+    "before_gate_all_requests": {
+      "auc": 0.968182,
+      "mean_rank": 1.8667,
+      "mrr": 0.683333,
+      "n": 15,
+      "precision_at_1": 0.466667,
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "recall_at_1": 0.466667,
+      "top1_accuracy": 0.466667
+    },
+    "n": 15,
+    "single_request_baseline": {
+      "auc": 0.927273,
+      "mean_rank": 2.2,
+      "mrr": 0.588889,
+      "n": 15,
+      "precision_at_1": 0.333333,
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "recall_at_1": 0.333333,
+      "top1_accuracy": 0.333333
+    }
+  },
+  "linkability_metric": "top1_profile_identification_accuracy_after_gate",
+  "linkability_value": 0.333333,
+  "ordinary_allowed": 17,
+  "ordinary_false_denials": 0,
+  "policy_relaxed": false,
+  "reconstruction_error_mean_pp": 3.0087,
+  "reconstruction_error_mean_pp_all": 2.8973,
+  "reconstruction_error_worst_pp": 10.0,
+  "reconstruction_error_worst_pp_all": 10.0,
+  "thresholds_frozen_at": "2026-12-24T12:46:10+00:00",
+  "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+  "thresholds_version": "pv-risk-v1"
+}

@@ -1,91 +1,100 @@
-# Social preview artwork brief
+# Social preview artwork
 
-**Status (`v1.0.0-rc.2`): NOT PRODUCED. Pending owner approval and repository
-URL verification.** No image is attached to this document and no social-preview
-file is in the repository. Do not publish the repository with invented artwork
-or unverified claims.
+**Status (`v1.0.0-rc.3`, 2026-12-24 UTC): PRODUCED; owner approval and GitHub
+upload still pending.** No GitHub settings, repository social-preview image or
+GitHub API were changed by the agent. The artwork, editable source, final alt
+text and owner upload instructions are in
+[`docs/social-preview/`](social-preview/README.md).
 
-Target: a 1280 × 640 px GitHub-style social preview image for
-`PrivateVault CFO` (export at 2× = 2560 × 1280 for sharpness). Final file
-suggested: `docs/assets/social-preview-1280x640.png` (not yet created).
+## Deliverables
 
-## 1. Message
-
-**Headline:** PrivateVault CFO
-**Subheadline:** Local-first financial intelligence with a consent-gated
-privacy gateway.
-**Proof points (choose at most two):**
-* Deterministic ledger and forecasts
-* Typed features, never raw statements
-* Auditable decisions with fail-closed egress
-
-**Footer:** Synthetic demo · Apache-2.0 (and the verified repository URL only
-once it exists).
-
-Avoid "zero leakage", "anonymous", "air-gapped", "GDPR certified",
-"bank-grade", “live AI”, "beats GPT", benchmark scores, or any claim not
-backed by release evidence. Do not depict real banks, real people, real
-account numbers or live provider logos as endorsements.
-
-## 2. Visual direction
-
-* **Palette** (from `apps/web/src/styles.css`): background `#060c0a` with
-  subtle `#0d1a15`/`#14261f` panels; text `#f0f5f0`; emerald `#3fdd9a`;
-  gold `#e6c05c`. Use one accent emphasis, not a rainbow.
-* **Brand mark:** reuse the existing local SVG geometry of `BrandMark`
-  (`apps/web/src/components/icons.tsx`): gold-bordered rounded square,
-  emerald inner rings, gold centre. Do not redraw with external assets.
-* **Layout option A (recommended):** left 60% dark copy block with headline,
-  subheadline and proof points; right 40% a cropped, real UI panel from the
-  **Overview** or **Privacy Inspector** screenshot (using the synthetic dev-mock
-  captures in `docs/screenshots/`) with the "SYNTHETIC DATA" and "MOCK/REPLAY"
-  badges visible. Slight tilt/shadow is fine; do not obscure labels or imply
-  live traffic.
-* **Layout option B:** typographic-only composition with the BrandMark, a
-  thin ledger-like line motif and the headline. Avoid fake charts or invented
-  numeric results.
-* Keep a safe margin of at least 64 px. The visual must still read at
-  640 × 320 (GitHub feed thumbnail): headline primary, subheadline secondary,
-  proof points optional.
-* Typography: use the project's system font stack in the UI, or a clearly
-  licensed open font embedded in the source file. Keep type large and crisp;
-  do not use tiny code blocks or dense screenshot text as the message.
-* Include the synthetic/mock nature if any UI screenshot is used. The repo is
-  a demonstrator, not a live production service.
-
-## 3. Deliverable specs
-
-| Item | Requirement |
+| Item | Location |
 | --- | --- |
-| Dimensions | 1280 × 640 px; optional 2× export 2560 × 1280 |
-| Formats | PNG (sRGB); keep editable source (e.g. SVG or Figma/affinity file) |
-| Color | sRGB; check contrast for essential text |
-| Safe area | ≥64 px from edges; avoid a bottom-right overlay zone |
-| Text | Headline ≤ 22 characters, subheadline ≤ 80 characters; proof points ≤ 6 words each |
-| Assets | Existing BrandMark geometry and, if used, only `docs/screenshots/` synthetic captures; no external stock photos, CDN icons or third-party marks |
-| Accessibility | Sufficient contrast; no text baked into a busy screenshot; meaningful alt text for README use |
-| File size | Keep the PNG reasonably optimized (target under 1 MB if practical) |
-| Provenance | Record source file, fonts, screenshot manifest reference and approver |
+| 1280 × 640 GitHub social preview PNG | [`social-preview/privatevault-cfo-social-preview-1280x640.png`](social-preview/privatevault-cfo-social-preview-1280x640.png) |
+| 2560 × 1280 2× export | [`social-preview/privatevault-cfo-social-preview-2560x1280.png`](social-preview/privatevault-cfo-social-preview-2560x1280.png) |
+| 640 × 320 feed check | [`social-preview/privatevault-cfo-social-preview-640x320.png`](social-preview/privatevault-cfo-social-preview-640x320.png) |
+| Editable SVG source | [`social-preview/privatevault-cfo-social-preview.svg`](social-preview/privatevault-cfo-social-preview.svg) |
+| Final alt text, instructions, provenance | [`social-preview/README.md`](social-preview/README.md) |
+| Manifest, checksums | [`evidence/v1.0.0-rc.3/social-preview/`](../evidence/v1.0.0-rc.3/social-preview/) |
 
-Alt text suggestion (update if the final image changes):
+### Final message used
 
-> PrivateVault CFO social preview: dark green and gold card with the project
-> mark, the text "PrivateVault CFO: Local-first financial intelligence with a
-> consent-gated privacy gateway", and a synthetic-data UI panel.
+* **Title:** PrivateVault CFO
+* **Tagline:** Local-first financial intelligence with a consent-gated privacy
+  gateway.
+* **Proof points:** Deterministic ledger & forecasts; Typed features, never raw
+  statements.
+* **Key visual:** a vector controlled-boundary diagram: local ledger →
+  Privacy gateway (fail-closed, typed features only) → mock/replay cloud
+  reasoning, with raw text, identifiers and exact money blocked at the gate.
+* **Synthetic/demo note:** gold "SYNTHETIC DEMO" badge; footer "Synthetic demo ·
+  mock/replay evidence · Apache-2.0"; "No live provider is enabled by default.
+  Screenshots and video are labelled replay/demo artifacts."
+* **Verified URL in footer:** `github.com/SergeyGer/PrivateVault-CFO`. The URL
+  is public and was verified on 2026-12-24; pushing the rc.3 repository content
+  is still a Lead action.
 
-## 4. Approval checklist
+### Alt text (final)
 
-- [ ] Repository URL exists and matches the footer; the specification's
-      proposed `github.com/SergeyGer/privatevault-cfo` is verified or replaced.
-- [ ] Headline/subheadline/proof points make no unverified security, privacy,
-      performance or provider claims.
-- [ ] Synthetic and mock/replay labels remain visible where a UI capture is used.
-- [ ] BrandMark and UI captures are original project assets; fonts/icons have
-      compatible licences.
-- [ ] 1280×640 crop tested in the GitHub social-preview preview and at feed size.
-- [ ] Final file, source and this brief approved by the project owner before
-      publication.
-- [ ] README references the final image path only after it exists.
+> PrivateVault CFO social preview: a dark green and gold card with the
+> gold-bordered vault mark, the title "PrivateVault CFO", and the tagline
+> "Local-first financial intelligence with a consent-gated privacy gateway".
+> A controlled-boundary diagram on the right shows local statements in the
+> local ledger flowing through a policy gateway as typed features to
+> mock/replay cloud reasoning, while raw text, identifiers and exact money are
+> blocked at the gate. A gold "SYNTHETIC DEMO" badge and footer identify it as
+> synthetic demo, mock/replay evidence and Apache-2.0; the footer also shows
+> github.com/SergeyGer/PrivateVault-CFO.
 
-No artwork, approval, or repository URL verification has been completed at
-this snapshot.
+## Owner upload instructions
+
+1. Review the claims and approve the artwork; confirm the repository URL and
+   that rc.3 content will be pushed.
+2. GitHub repository → **Settings → General → Social preview → Edit → Upload an
+   image** → choose the **1280 × 640 PNG** (or the 2560 × 1280 export if
+   GitHub requests larger).
+3. Save and test the GitHub card and feed thumbnail. Record owner approval in
+   the release notes.
+4. No API upload or GitHub token was used. The agent did not touch repository
+   settings. The 1280 × 640 artwork can optionally be reused as a README header
+   image; no separate README-header file is required.
+
+## Claim/safety review
+
+* No "zero leakage", "anonymous", "air-gapped", "GDPR certified", "bank-grade",
+  "live AI", accuracy percentage, benchmark score or provider endorsement.
+* The visual labels the boundary as fail-closed, typed features only and
+  mock/replay. It says the demo has no live provider by default and does not
+  imply live network blocking or live-provider quality.
+* No real banks/people/account numbers/amounts, real provider logos, API keys or
+  secrets are depicted.
+* The card is a product-boundary illustration, not benchmark/security evidence;
+  executed evidence is under `evidence/`.
+* Brand mark geometry reuses `apps/web/src/components/icons.tsx`; the SVG uses
+  no external assets. Repository content is Apache-2.0.
+
+## Original brief (retained for review)
+
+Target: a 1280 × 640 px GitHub-style social preview image for PrivateVault CFO,
+with the BrandMark, a concise message and a controlled-boundary visual. Avoid
+invented charts or unverified claims. The original options were (A) a dark copy
+block with a real UI panel and (B) a typographic composition with the BrandMark
+and a ledger-like line motif. This delivery uses a vector controlled-boundary
+composition (a variant of option B) so it stays legible at feed size and does
+not depend on a screenshot crop or fixture values.
+
+Approval checklist as of this snapshot:
+
+- [x] 1280 × 640 and 2× exports exist; 640 × 320 check exists.
+- [x] Editable SVG source exists; no external fonts/icons/assets.
+- [x] Synthetic/demo and mock/replay labels are present.
+- [x] No unsupported security/performance/provider claims.
+- [x] Repository URL verified public and present in the footer; content push
+      pending Lead.
+- [ ] Owner approval recorded.
+- [ ] Uploaded to GitHub repository settings by the owner.
+- [ ] README links the final image after the Lead merges the README draft
+      (`docs/public-artifacts.md`).
+
+The full brief's palette (`#060c0a`, `#0d1a15`, `#f0f5f0`, emerald `#3fdd9a`,
+gold `#e6c05c`), safe-margin and legibility constraints were followed.

@@ -1,0 +1,118 @@
+{
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "generated_at": "2026-12-24T13:16:59.823579+00:00",
+  "git_tracked_dirty": true,
+  "limitations": [
+    "The base 120 frozen rc.2 questions are copied unchanged; the 60 v2 additions were authored from corpus_v1 labels plus real OCR text before any v2 retrieval run. No v2 retrieval results were used to tune queries, labels, thresholds or retriever configuration.",
+    "The v2 additions have no separate dev split because they were authored for the P09/P10 test profiles; this is an authoring-bias limitation, not a held-out tuning split.",
+    "Scanned statements are duplicate OCR copies of text statements. Both are indexed and eligible, so document expected-set recall may require both while per-kind scanned coverage is reported separately; the fixed Qdrant payload has no doc_kind field.",
+    "Unanswerable questions are scored structurally: abstention means both enabled retrieval tracks returned zero citations, and any returned citation is a false citation. The retrieval-only harness implements no answer-generation abstention policy.",
+    "OCR uses local Tesseract through the production extraction path; OCR runtime includes extraction for scanned/image documents and is reported per run. Text PDFs/receipts are not OCRed.",
+    "bge-m3 ran against a dedicated CPU-tuned local Ollama instance; MiniLM ran through fastembed and hashing is the deterministic offline baseline. Runtimes are not directly comparable.",
+    "No provider run was fabricated or inferred; missing per-provider files would be reported as NOT_RUN by the evidence builder."
+  ],
+  "metrics_file": "evidence/v1.0.0-rc.3/metrics/retrieval_extended.json",
+  "metrics_file_sha256": "1b4e4c9abf5d6521ced91f8a245713b383b5130ab7c7c23c914da91fc9ab9306",
+  "providers": {
+    "bge_m3": {
+      "collection": "pvcfo_bench_rc3_bge_v2",
+      "dim": 1024,
+      "model": "bge-m3",
+      "provider": "ollama",
+      "status": "RAN"
+    },
+    "hashing": {
+      "collection": "pvcfo_bench_rc3_hashing_v2",
+      "dim": 384,
+      "model": "hashing-blake2b-384",
+      "provider": "hashing",
+      "status": "RAN"
+    },
+    "minilm": {
+      "collection": "pvcfo_bench_rc3_minilm_v2",
+      "dim": 384,
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "provider": "fastembed",
+      "status": "RAN"
+    }
+  },
+  "query_counts": {
+    "by_answerable": {
+      "answerable": 171,
+      "unanswerable": 9
+    },
+    "by_language": {
+      "de": 25,
+      "en": 136,
+      "fr": 19
+    },
+    "by_profile": {
+      "P09": 90,
+      "P10": 90
+    },
+    "by_query_set_origin": {
+      "extended_v2": 60,
+      "frozen_v1": 120
+    },
+    "by_question_type": {
+      "category": 48,
+      "merchant": 48,
+      "merchant_alias": 24,
+      "multilingual_semantic": 16,
+      "paraphrase": 16,
+      "receipt": 14,
+      "scanned_statement": 5,
+      "unanswerable": 9
+    },
+    "by_target_doc_kind": {
+      "none": 9,
+      "receipt": 14,
+      "scanned": 5,
+      "text": 152
+    },
+    "new_queries_by_profile_and_type": {
+      "P09:multilingual_semantic": 8,
+      "P09:paraphrase": 8,
+      "P09:receipt": 7,
+      "P09:scanned_statement": 3,
+      "P09:unanswerable": 4,
+      "P10:multilingual_semantic": 8,
+      "P10:paraphrase": 8,
+      "P10:receipt": 7,
+      "P10:scanned_statement": 2,
+      "P10:unanswerable": 5
+    },
+    "total": 180
+  },
+  "query_manifest_sha256": "81e224d4948975992df20fd8c8cb02bae905340de7eb2a30cc6b15c653fa3204",
+  "query_questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+  "query_set_version": "retrieval_queries_v2",
+  "release": "v1.0.0-rc.3",
+  "schema_version": "1.0",
+  "seeding": {
+    "chunks": 448,
+    "csv": 4,
+    "documents": 203,
+    "extraction_failures": 0,
+    "ocr_documents": 11,
+    "ocr_pages": 11,
+    "receipts": 14,
+    "scanned_statements": 5,
+    "skipped": 0,
+    "statements": 180
+  },
+  "source_files": {
+    "datasets/synthetic/retrieval_queries_v2/manifest.json": "81e224d4948975992df20fd8c8cb02bae905340de7eb2a30cc6b15c653fa3204",
+    "datasets/synthetic/retrieval_queries_v2/questions.jsonl": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+    "docs/retrieval-extended.md": "c93d3a87e7261f4583db67705fc2e6ab78f4c3b25b85ee6172e1e978e3d306f8",
+    "pvcfo/benchmark/corpus.py": "c241ad060b3b8f57687b4dfcd1123167b69272cace4fb09fef49c36fa9adb4dd",
+    "pvcfo/benchmark/retrieval.py": "3c0cada7e055f005437073e884a77e23a32378c919adddaf69fc7e4bc0cff0b2",
+    "pvcfo/rag/index.py": "6c30726ecd65dddb01cba577bcf9049e2e1393456d7790980a027343776bb942",
+    "scripts/run_retrieval_eval.py": "3e8cde28acdb803f9e76423cd720e595293ce01d4bdd02bc54d1f140296e3d39",
+    "tests/benchmark/test_benchmark_documents.py": "584ad99b2f123d8e8294143b5fac69324f184836745b4575b001ac85b4b87112",
+    "tests/benchmark/test_benchmark_retrieval.py": "b561d34027f83a8aff376ffa205cfc5ce78bcb764bcb80ef7348027b1884b286"
+  },
+  "status": "complete",
+  "suite": "retrieval_extended"
+}

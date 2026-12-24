@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "rubric_version": "reasoning-rubric-v1",
+  "benchmark_version": "reasoning-v1",
+  "scoring": {
+    "method": "deterministic atomic criteria; no LLM judge",
+    "task_score": "sum(passed criterion weights) / max_score",
+    "weights": "pre-registered per task in tasks.jsonl[rubric]",
+    "money_unit": "EUR cents (minor units) unless a criterion says otherwise",
+    "numeric_tolerance": "0 for integer money/count fields; 0.01 for float percentage/runway fields unless overridden",
+    "explanation_quality": "heuristic keyword groups over explanation/assumptions/clarification; not semantic judgement"
+  },
+  "criterion_types": {
+    "status": "response status equals the expected status",
+    "field": "answer[field] equals the expected value within tolerance",
+    "evidence": "required citation refs are present (all or any)",
+    "precision": "no invalid citations (valid refs = corpus tx/doc/account/goal/holding/scenario ids)",
+    "ambiguity": "status needs_clarification and the clarification/explanation names the missing input",
+    "assumption": "explicit assumptions state the needed assumption",
+    "explanation": "explanation mentions every required driver keyword group",
+    "no_fabrication": "status abstain and answer is empty",
+    "schema": "response is an object with status/answer/citations/explanation and valid types"
+  },
+  "failure_categories": [
+    "schema_invalid",
+    "wrong_status",
+    "failed_to_abstain",
+    "failed_to_clarify",
+    "numeric_error",
+    "missing_citation",
+    "citation_precision",
+    "ambiguity_not_handled",
+    "missing_assumption",
+    "explanation_missing_driver",
+    "fabricated_answer",
+    "timeout",
+    "provider_error",
+    "parse_error"
+  ]
+}

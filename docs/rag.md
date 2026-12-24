@@ -5,13 +5,14 @@ hybrid retrieval with deterministic reranking and metadata filtering, plus a rea
 local ONNX embedding path via `fastembed`
 (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions).
 The deterministic hashing embedder remains the default/offline fallback. An
-Ollama embed provider (`bge-m3`, 1024 dimensions) is retained in code and tests;
-the default shared CPU runner was pathologically slow, while a dedicated local
-Ollama run with `num_thread=2` completed the bge-m3 retrieval evaluation
-(reported in §6). Qdrant integration tests run against the local service configured
-by settings; the local runtime measurements are recorded under
-`evidence/v1.0.0-rc.2/local-ai/`, and the retrieval evaluation under
-`evidence/v1.0.0-rc.2/retrieval/` (see §9 for the current status).
+Ollama embed provider (`bge-m3`, 1024 dimensions) is retained in code and tests.
+rc.2 text-only evaluation reached 1.0/1.0 (§6); **rc.3 extended retrieval v2**
+(180 queries, OCR-seeded scans/receipts, 203 docs/448 chunks) is lower and reports
+citation precision 0.8407/0.8417 for the best provider plus 0/9 unanswerable
+abstention. See [retrieval-extended.md](retrieval-extended.md). Qdrant
+integration tests run against the local service configured by settings; runtime
+measurements are under `evidence/v1.0.0-rc.2/local-ai/`, and the retrieval
+evidence under `evidence/v1.0.0-rc.3/retrieval/` (see §9 for current status).
 
 ## 1. Architecture
 
@@ -234,8 +235,8 @@ Every point payload contains exactly these 14 keys:
 | `revision` | Transaction revision or document revision. |
 | `page` | Source page for document chunks; optional caller-supplied page for transactions (otherwise `null`). |
 | `chunk_index` | 0 for transaction points; chunk index for document chunks. |
-| `date` | Booking date (ISO) for transactions; `null` for document chunks. |
-| `currency` | Transaction currency; `null` for document chunks. |
+| `date` | Booking date (ISO) for transactions; document period end/date from `extraction_meta` when known, otherwise `null`. |
+| `currency` | Transaction currency; document currency from `extraction_meta` when known, otherwise `null`. |
 | `category` | Transaction category; `null` for document chunks. |
 | `text_masked` | Masked text that was embedded and returned as the snippet. |
 | `source` | `transaction` or `document`. |
@@ -444,6 +445,29 @@ narrative, but the frozen mock/replay benchmark remains a separate report.
 Retrieval targets are met on this benchmark for text statements; the skipped
 scanned/receipt documents and the local-LLM arm remain open (see §9).
 
+### rc.3 extended retrieval v2 (P09/P10, 180 questions)
+
+The v2 set keeps all 120 frozen rc.2 questions and adds 60 authored before any
+v2 retrieval run: 16 multilingual, 16 paraphrase, 14 receipt, 5
+scanned-statement and 9 unanswerable. All 203 documents/448 chunks were seeded
+through the production extraction/masking/chunking path, including 5 scans and
+14 receipts; 0 documents were skipped. Results are reported honestly below
+(ratios rounded; failed queries count as misses):
+
+| Provider | Tx Recall@10 | Tx expected R@10 | Tx precision | Doc Recall@10 | Doc expected R@10 | Doc precision | Unans abstention | Unans false citation | Cross-profile |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| bge-m3 | 0.9883 | 0.9766 | 0.8407 | 0.9942 | 0.9912 | 0.8417 | 0.0000 | 1.0000 | 0 |
+| MiniLM | 0.9474 | 0.9136 | 0.8250 | 0.9591 | 0.9474 | 0.8198 | 0.0000 | 1.0000 | 0 |
+| hashing | 0.8772 | 0.8623 | 0.7862 | 0.9708 | 0.9591 | 0.8287 | 0.0000 | 1.0000 | 0 |
+
+All three returned the base 120 questions at Recall@10 1.0 / precision 1.0,
+but hard/extended queries expose lower citation precision (**<0.90**) and the
+unanswerable set is a known weakness: no provider abstained (0/9) and all
+falsely cited (9/9). The harness has no answer-generation abstention policy.
+See [retrieval-extended.md](retrieval-extended.md),
+`evidence/v1.0.0-rc.3/retrieval/` and
+`evidence/v1.0.0-rc.3/metrics/retrieval_extended.json`.
+
 ## 7. Classification and taxonomy
 
 `classify_transaction(counterparty, description, *, amount_minor=None,
@@ -532,22 +556,22 @@ StagingTransaction-like objects or mappings (fields `counterparty` /
   slow: a three-text `bge-m3` batch took **292.8 s** including load (~76 s/text),
   `qwen2.5:7b-instruct-q4_K_M` generated about **0.04 tok/s**, 7B load exceeded
   3 minutes, and 4B candidates (`qwen3-4b-instruct-2507`, `gemma3:4b`) often
-  needed more than 300 s to load. The Ollama embed provider code/tests are kept,
-  and a CPU-tuned dedicated local Ollama bge-m3 run completed the retrieval
-  evaluation (§6); the selected rc.2 semantic path remains fastembed MiniLM for
-  reproducible CPU cost, and the real local LLM benchmark arm remains
-  **blocked**. An ASUS NUC is retained only as an optional
-  secondary reference platform.
-* **Document retrieval coverage gap.** The rc.2 retrieval evaluation seeded text
-  statements and CSV exports only (P09 86 + P10 98 documents). The 5 scanned
-  statements and 14 receipts in P09/P10 were skipped, so their retrieval quality
-  and OCR-derived chunks are not measured here. The benchmark's `--skip-scanned`
-  / `--skip-receipts` flags are documented in §3; no figures are claimed for the
-  skipped documents.
+  needed more than 500 s to load. In rc.3, a 12-task Arm E dev pilot selected
+  `qwen2.5:3b-instruct-q4_K_M` (utility 0.9167, validity 0.667, p50 73.0 s,
+  1.89 tok/s) over `qwen3:4b-instruct-2507` (utility 0.6875, validity 0.0, p50
+  125.7 s); the 7B 12-task pilot did not complete. The full 120-task held-out
+  run has 1/3 repeats complete (repeat 1: 120/120 E, 120/120 F), so the real local
+  LLM benchmark arm remains **blocked**. An ASUS NUC is retained only as an
+  optional secondary reference platform.
+* **Extended retrieval quality.** The rc.3 v2 evaluation closed the rc.2
+  scan/receipt seeding gap (203 docs/448 chunks, 0 skipped) but found lower
+  citation precision on hard queries (best bge-m3 0.8407/0.8417 vs 1.0 on the
+  text-only base set) and no abstention on 9/9 unanswerable questions. Do not
+  present the rc.2 1.0/1.0 text-only results as full-corpus quality.
 * Unit tests mock the Ollama endpoints and exercise fastembed failure/dimension
   handling. Local chat/embedding smoke and the text-statement retrieval
-  evaluation ran; full-document-corpus (OCR) and benchmark-arm local-LLM
-  performance remain unproven.
+  evaluation ran; full-document-corpus quality, hard-query precision and
+  benchmark-arm local-LLM performance remain incomplete.
 * Transaction payloads have no page unless the caller supplies one
   (`transaction_payload(page=...)` / `upsert_transaction(page=...)`); document
   chunks use `DocumentChunk.page`.

@@ -1,0 +1,211 @@
+{
+  "target_release": "v1.0.0-rc.3",
+  "generated_at": "2026-12-24T15:02:31.922404+00:00",
+  "video": {
+    "path": "docs/video/privatevault-cfo-60s.mp4",
+    "duration_s": 60.0,
+    "size_bytes": 10688432,
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": "48000",
+    "embedded_subtitle_codec": "mov_text",
+    "embedded_subtitle_language": "eng"
+  },
+  "voiceover": {
+    "voice": "en-US-AndrewNeural",
+    "rate": "-4%",
+    "engine": "edge-tts",
+    "loudness_target": "loudnorm I=-16 LUFS, TP=-1.5",
+    "master": "evidence/v1.0.0-rc.3/video/audio-timeline.json",
+    "segments": [
+      {
+        "id": 1,
+        "source": "seg1.mp3",
+        "master_start_s": 0.0,
+        "trim_duration_s": 5.0,
+        "speech_end_s": 5.0
+      },
+      {
+        "id": 2,
+        "source": "seg2.mp3",
+        "master_start_s": 5.3,
+        "trim_duration_s": 9.1,
+        "speech_end_s": 9.1
+      },
+      {
+        "id": 3,
+        "source": "seg3.mp3",
+        "master_start_s": 14.65,
+        "trim_duration_s": 7.35,
+        "speech_end_s": 7.35
+      },
+      {
+        "id": 4,
+        "source": "seg4.mp3",
+        "master_start_s": 22.1,
+        "trim_duration_s": 9.35,
+        "speech_end_s": 9.35
+      },
+      {
+        "id": 5,
+        "source": "seg5.mp3",
+        "master_start_s": 31.7,
+        "trim_duration_s": 6.7,
+        "speech_end_s": 6.7
+      },
+      {
+        "id": 6,
+        "source": "seg6.mp3",
+        "master_start_s": 40.2,
+        "trim_duration_s": 4.75,
+        "speech_end_s": 4.75
+      },
+      {
+        "id": 7,
+        "source": "seg7.mp3",
+        "master_start_s": 48.0,
+        "trim_duration_s": 5.05,
+        "speech_end_s": 5.05
+      },
+      {
+        "id": 8,
+        "source": "seg8.mp3",
+        "master_start_s": 54.55,
+        "trim_duration_s": 5.45,
+        "speech_end_s": 5.45
+      }
+    ]
+  },
+  "edit_segments": [
+    {
+      "order": 1,
+      "name": "opener",
+      "duration_s": 5.0,
+      "source": "docs/video/opener-1920x1080.png",
+      "note": "problem statement; generated card"
+    },
+    {
+      "order": 2,
+      "name": "overview",
+      "duration_s": 9.5,
+      "source": "raw Playwright WebM, 6.48-15.98 s",
+      "note": "real demo UI, cursor overlay"
+    },
+    {
+      "order": 3,
+      "name": "documents still",
+      "duration_s": 2.5,
+      "source": "raw frame at 18.48 s",
+      "note": "freeze-frame insert to hide route load"
+    },
+    {
+      "order": 4,
+      "name": "documents motion",
+      "duration_s": 5.0,
+      "source": "raw Playwright WebM, 18.48-23.48 s"
+    },
+    {
+      "order": 5,
+      "name": "privacy allowed still",
+      "duration_s": 5.0,
+      "source": "raw frame at 28.48 s",
+      "note": "freeze-frame insert showing typed capture"
+    },
+    {
+      "order": 6,
+      "name": "privacy allowed motion",
+      "duration_s": 4.5,
+      "source": "raw Playwright WebM, 28.48-32.98 s"
+    },
+    {
+      "order": 7,
+      "name": "blocked still",
+      "duration_s": 1.0,
+      "source": "raw frame at 33.98 s"
+    },
+    {
+      "order": 8,
+      "name": "blocked motion",
+      "duration_s": 3.5,
+      "source": "raw Playwright WebM, 33.98-37.48 s"
+    },
+    {
+      "order": 9,
+      "name": "audit still",
+      "duration_s": 0.5,
+      "source": "raw frame at 37.98 s"
+    },
+    {
+      "order": 10,
+      "name": "audit + scenario motion",
+      "duration_s": 9.0,
+      "source": "raw Playwright WebM, 37.98-46.98 s"
+    },
+    {
+      "order": 11,
+      "name": "benchmark report still",
+      "duration_s": 4.5,
+      "source": "docs/video/benchmark-report-1920x1080.png",
+      "note": "real UI still, slow zoom; mock/replay and live: BLOCKED labels"
+    },
+    {
+      "order": 12,
+      "name": "negative controls still",
+      "duration_s": 4.5,
+      "source": "docs/video/security-controls-1920x1080.png",
+      "note": "real UI still, slow zoom; ST-01\u2013ST-16 Pass 16"
+    },
+    {
+      "order": 13,
+      "name": "end card",
+      "duration_s": 5.5,
+      "source": "docs/video/end-card-1920x1080.png",
+      "note": "final 5 s shows verified repository URL"
+    }
+  ],
+  "recording": {
+    "raw_recording": "tests/e2e/rc3-video.mjs",
+    "raw_video_not_retained": "The raw WebM remains outside the repository; final MP4 and recording-timeline.json are retained.",
+    "marker_trim": "Magenta pre-roll marker removed at raw 6.48 s; final UI footage starts on the loaded overview.",
+    "build": {
+      "api_version": "1.0.0rc2",
+      "image": "pvcfo-api:local",
+      "note": "Recorded from the current rc.3 candidate worktree/demo image; see docs/video-script.md."
+    },
+    "timeline_anchor_t0": "2026-12-24T14:25:56.644Z",
+    "seeded_evidence": {
+      "statement": "doc-P10-eur-checking-2026-11.pdf",
+      "allowed_run_id": "8406b4d603a8481681bc15acd2c4e509",
+      "blocked_run_id": "demo-replay-blocked-forbidden-field"
+    },
+    "raw_recording_output": "/tmp/pvcfo-video/ui.webm",
+    "marker_prelude": {
+      "context_started": "2026-12-24T14:25:49.769Z",
+      "data_ready_at": "2026-12-24T14:25:54.426Z",
+      "marker_added_at": "2026-12-24T14:25:54.598Z",
+      "marker_removed_at": "2026-12-24T14:25:56.644Z",
+      "marker_remove_offset_ms": 6875,
+      "note": "The editing step trims the raw WebM to the first non-marker frame after the magenta pre-roll marker."
+    }
+  },
+  "public_review": {
+    "url": "https://answering-metallica-toronto-dust.trycloudflare.com/",
+    "ephemeral": true,
+    "tunnel_pid": 1654753,
+    "tunnel_process": "1654753 Thu Dec 24 15:56:49 2026",
+    "static_server": "custom byte-range server on 127.0.0.1:28100 serving docs/video/",
+    "durable_artifact": "docs/video/privatevault-cfo-60s.mp4 and evidence/v1.0.0-rc.3/video/"
+  },
+  "limitations": [
+    "Public video review URL is an ephemeral Cloudflare Quick Tunnel; it has no uptime guarantee and is not a durable video platform or YouTube upload.",
+    "The benchmark and negative-controls shots are real-UI stills with slow zoom, not continuous motion; other scenes are real recorded demo UI.",
+    "The public demo API image used for recording reports package version 1.0.0rc2 while source metadata is 1.0.0rc3; the UI labels and release evidence target rc.3.",
+    "The stored ST-01\u2013ST-16 security controls view shows repository evidence generated under v1.0.0-rc.2; demo mode disables new security runs.",
+    "Voiceover is synthetic TTS (en-US-AndrewNeural), not a human recording.",
+    "No live provider traffic, real data or credentials appear; all figures are synthetic P10 mock/replay evidence."
+  ]
+}

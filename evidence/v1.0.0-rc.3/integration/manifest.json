@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 7084,
+      "path": "junit.xml",
+      "sha256": "b9462db8835f15e3a8e05b5942d8db458c744b94c43ce93d348ec694213bca3f"
+    },
+    {
+      "bytes": 528,
+      "path": "metrics.json",
+      "sha256": "ab8d6faa55d638586ed3da05a490ab165bf159b678bebcaf1efa61e7872bf708"
+    },
+    {
+      "bytes": 2892,
+      "path": "logs/stdout.log",
+      "sha256": "b0845e8ad8b2249e65d0e55b3e2f80996c32b037665e6f793a4ba7d0cd519d53"
+    },
+    {
+      "bytes": 0,
+      "path": "logs/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "command": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "/root/projects/PrivateVault-CFO/tests/integration",
+      "-q"
+    ]
+  ],
+  "duration_seconds": 89.431,
+  "exit_code": 0,
+  "finished_at": "2026-12-24T14:14:08+00:00",
+  "release": "v1.0.0-rc.3",
+  "skip_reason": null,
+  "started_at": "2026-12-24T14:12:38+00:00",
+  "status": "passed",
+  "suite": "integration"
+}

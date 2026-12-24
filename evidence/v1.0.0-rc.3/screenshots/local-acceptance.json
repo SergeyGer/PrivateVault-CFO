@@ -1,0 +1,1028 @@
+{
+  "release_target": "v1.0.0-rc.3",
+  "artifact": "AC-11 public demo acceptance",
+  "mode": "local",
+  "base_url": "http://127.0.0.1:28000",
+  "ephemeral": false,
+  "started_at": "2026-12-24T13:48:00.003Z",
+  "completed_at": "2026-12-24T13:49:24.785Z",
+  "build": {
+    "head": "86a74f7e24218f10043d794e78651232190a018e",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": 102,
+    "worktree_sha256": "1bac5677bcedbc663dd2a5238d26b4b5c1bffca0737a59c8e874e3a5d991d8a5"
+  },
+  "browser": {
+    "name": "Chromium (Playwright)",
+    "version": "161.0.8219.4"
+  },
+  "principal": {
+    "username": "demo",
+    "password_source": "documented synthetic demo default",
+    "synthetic_only": true
+  },
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "viewport_size": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "generated_at": "2026-12-24T13:48:48.190Z",
+      "ui": {
+        "login": {
+          "synthetic_notice": true,
+          "demo_mode_badge": true,
+          "synthetic_data_badge": true,
+          "replay_badge": true,
+          "no_default_credentials_shown": true,
+          "external_asset_claim": true
+        },
+        "after_login": {
+          "overview_heading": true,
+          "synthetic_data_badge": true,
+          "demo_mode_badge": true,
+          "replay_badge": true,
+          "provider_label": "mock/replay"
+        },
+        "statement": {
+          "statement_filename": "doc-P10-eur-checking-2026-11.pdf",
+          "balanced": true,
+          "difference_zero": true,
+          "extracted_rows_visible": true,
+          "masked_identifiers": true,
+          "row_count_text": "15"
+        },
+        "scenario": {
+          "baseline_vs_stress": true,
+          "golden_ending_cash_baseline": true,
+          "golden_ending_cash_stress": true,
+          "cash_positive": true
+        },
+        "allowed": {
+          "headings": [
+            "Gateway decision",
+            "DISCLOSURE USAGE",
+            "Actual outbound body"
+          ],
+          "mock_replay_capture_badge": true,
+          "demo_masked_only_badge": true,
+          "masked_replay_alert": true,
+          "raw_body_not_exposed": true
+        },
+        "blocked": {
+          "state_visible": true,
+          "reason_visible": true,
+          "capture_unavailable": true
+        },
+        "audit": {
+          "correlation_trace_heading": true,
+          "advice_run_section": true,
+          "gateway_decision_section": true,
+          "chain_valid_visible": true,
+          "run_id_visible": true
+        },
+        "evidence": {
+          "benchmark_mock_replay_label": true,
+          "benchmark_live_blocked_label": true,
+          "arm_labels_visible": true,
+          "controls_summary_visible": true,
+          "controls_run_buttons_disabled": true
+        }
+      },
+      "checks": {
+        "viewport": "desktop",
+        "generated_at": "2026-12-24T13:48:14.547Z",
+        "health": {
+          "live": {
+            "status": 200
+          },
+          "ready": {
+            "status": 200,
+            "service": "pvcfo-api",
+            "version": "1.0.0rc2",
+            "mode": "local_only",
+            "provider": "mock",
+            "demo_mode": true
+          }
+        },
+        "public_root": {
+          "status": 200
+        },
+        "anonymous": {
+          "overview": {
+            "status": 401,
+            "code": "AUTH_REQUIRED",
+            "ledger_data_present": false
+          },
+          "privacy_decisions": {
+            "status": 401,
+            "code": "AUTH_REQUIRED",
+            "data_present": false
+          },
+          "auth_session": {
+            "authenticated": false,
+            "hasWorkspace": false
+          }
+        },
+        "authenticated": {
+          "session": {
+            "status": 200,
+            "authenticated": true,
+            "demo_mode": true,
+            "provider_label": "mock/replay",
+            "mode": "local_only",
+            "effective_mode": "local_only",
+            "as_of": "2026-12-22",
+            "synthetic_data": true,
+            "workspace_is_demo": true
+          },
+          "overview": {
+            "status": 200
+          },
+          "demo_status": {
+            "status": 200,
+            "demo_mode": true,
+            "synthetic_data": true,
+            "restrictions": [
+              "uploads_disabled",
+              "live_cloud_disabled",
+              "benchmark_runs_disabled",
+              "security_lab_runs_disabled",
+              "market_refresh_disabled",
+              "read_only_evidence"
+            ],
+            "provider_label": "mock/replay"
+          },
+          "privacy_status": {
+            "status": 200,
+            "mode": "local_only",
+            "effective_mode": "local_only",
+            "provider": {
+              "name": "mock",
+              "label": "mock/replay",
+              "live": false,
+              "configured": "mock",
+              "cloud_model": "deepseek-chat"
+            },
+            "hybrid_enabled": false,
+            "gateway_available": true
+          },
+          "cookies": {
+            "session_present": true,
+            "session_http_only": true,
+            "session_secure": false,
+            "session_same_site": "Lax",
+            "csrf_present": true,
+            "csrf_http_only": false,
+            "cookie_names": [
+              "pvcfo_csrf",
+              "pvcfo_session"
+            ]
+          },
+          "csrf_missing": {
+            "status": 403,
+            "code": "CSRF_INVALID"
+          },
+          "demo_guards": {
+            "benchmark_run": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            },
+            "upload": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            },
+            "market_refresh": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            },
+            "hybrid_advice": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            }
+          }
+        }
+      },
+      "privacy": {
+        "decision_counts": {
+          "DENIED": 2,
+          "RESPONSE_VALIDATED": 1
+        },
+        "allowed": {
+          "run_id": "8406b4d603a8481681bc15acd2c4e509",
+          "state": "RESPONSE_VALIDATED",
+          "provider": "mock",
+          "intent": "spending_summary",
+          "decision_at": "2026-12-24T13:31:32Z",
+          "capture": {
+            "available": true,
+            "masked_replay": true,
+            "headers_exposed": 0,
+            "body_keys": [
+              "max_tokens",
+              "messages",
+              "model",
+              "response_format",
+              "temperature"
+            ],
+            "message_count": 2,
+            "typed_dto": {
+              "dominant_category": "housing",
+              "horizon_months": 3,
+              "intent": "spending_summary",
+              "net_savings_band": "positive_high",
+              "schema_version": "1.0",
+              "spending_pace_band": "above"
+            },
+            "typed_dto_fields": [
+              "dominant_category",
+              "horizon_months",
+              "intent",
+              "net_savings_band",
+              "schema_version",
+              "spending_pace_band"
+            ],
+            "forbidden_keys_present": [],
+            "body_sha256": "5e54e36fbf019a5c932eaab4b9f5f73911d99c17b195709e00bcc77e38fc52d5",
+            "capture_digest": "89aa16bed8f4a44cbc2e1d4b2ca1d0d970e3a3b542e551eb59d55bae74c126fa"
+          }
+        },
+        "blocked": {
+          "run_id": "demo-replay-blocked-forbidden-field",
+          "state": "DENIED",
+          "reasons": [
+            "FORBIDDEN_FIELD"
+          ],
+          "capture_available": false,
+          "capture_reason": "demo_restricted",
+          "seeded_attempt": {
+            "forbidden_field_name": "merchant",
+            "expected_reason": "FORBIDDEN_FIELD"
+          }
+        },
+        "decision_trace": {
+          "status": 200,
+          "chain_valid": true,
+          "chain_events": 309,
+          "run_state": "RESPONSE_VALIDATED",
+          "run_status": "completed",
+          "run_mode": "strict_hybrid",
+          "gateway_state": "RESPONSE_VALIDATED",
+          "gateway_reasons": [],
+          "event_types": [
+            "advice.run_started",
+            "advice.gateway_decision",
+            "advice.run_completed"
+          ]
+        }
+      },
+      "evidence": {
+        "benchmark": {
+          "status": 200,
+          "available": true,
+          "label": "mock/replay",
+          "live_status": "BLOCKED",
+          "generated_at": "2026-12-24T13:06:13Z",
+          "arms": 6,
+          "metrics": [
+            "forecast",
+            "privacy",
+            "retrieval"
+          ]
+        },
+        "security_controls": {
+          "status": 200,
+          "available": true,
+          "release": "v1.0.0-rc.2",
+          "generated_at": "2026-12-23T09:43:20Z",
+          "summary": {
+            "pass": 16,
+            "fail": 0,
+            "not_run": 0,
+            "blocked": 0
+          },
+          "evidence_path": "/app/evidence/v1.0.0-rc.2/security/controls.json"
+        }
+      },
+      "console_errors": [],
+      "page_errors": []
+    },
+    {
+      "viewport": "mobile",
+      "viewport_size": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "generated_at": "2026-12-24T13:49:24.062Z",
+      "ui": {
+        "login": {
+          "synthetic_notice": true,
+          "demo_mode_badge": true,
+          "synthetic_data_badge": true,
+          "replay_badge": true,
+          "no_default_credentials_shown": true,
+          "external_asset_claim": true
+        },
+        "after_login": {
+          "overview_heading": true,
+          "synthetic_data_badge": true,
+          "demo_mode_badge": true,
+          "replay_badge": true,
+          "provider_label": "mock/replay"
+        },
+        "statement": {
+          "statement_filename": "doc-P10-eur-checking-2026-11.pdf",
+          "balanced": true,
+          "difference_zero": true,
+          "extracted_rows_visible": true,
+          "masked_identifiers": true,
+          "row_count_text": "15"
+        },
+        "scenario": {
+          "baseline_vs_stress": true,
+          "golden_ending_cash_baseline": true,
+          "golden_ending_cash_stress": true,
+          "cash_positive": true
+        },
+        "allowed": {
+          "headings": [
+            "Gateway decision",
+            "DISCLOSURE USAGE",
+            "Actual outbound body"
+          ],
+          "mock_replay_capture_badge": true,
+          "demo_masked_only_badge": true,
+          "masked_replay_alert": true,
+          "raw_body_not_exposed": true
+        },
+        "blocked": {
+          "state_visible": true,
+          "reason_visible": true,
+          "capture_unavailable": true
+        },
+        "audit": {
+          "correlation_trace_heading": true,
+          "advice_run_section": true,
+          "gateway_decision_section": true,
+          "chain_valid_visible": true,
+          "run_id_visible": true
+        },
+        "evidence": {
+          "benchmark_mock_replay_label": true,
+          "benchmark_live_blocked_label": true,
+          "arm_labels_visible": true,
+          "controls_summary_visible": true,
+          "controls_run_buttons_disabled": true
+        }
+      },
+      "checks": {
+        "viewport": "mobile",
+        "generated_at": "2026-12-24T13:48:58.769Z",
+        "health": {
+          "live": {
+            "status": 200
+          },
+          "ready": {
+            "status": 200,
+            "service": "pvcfo-api",
+            "version": "1.0.0rc2",
+            "mode": "local_only",
+            "provider": "mock",
+            "demo_mode": true
+          }
+        },
+        "public_root": {
+          "status": 200
+        },
+        "anonymous": {
+          "overview": {
+            "status": 401,
+            "code": "AUTH_REQUIRED",
+            "ledger_data_present": false
+          },
+          "privacy_decisions": {
+            "status": 401,
+            "code": "AUTH_REQUIRED",
+            "data_present": false
+          },
+          "auth_session": {
+            "authenticated": false,
+            "hasWorkspace": false
+          }
+        },
+        "authenticated": {
+          "session": {
+            "status": 200,
+            "authenticated": true,
+            "demo_mode": true,
+            "provider_label": "mock/replay",
+            "mode": "local_only",
+            "effective_mode": "local_only",
+            "as_of": "2026-12-22",
+            "synthetic_data": true,
+            "workspace_is_demo": true
+          },
+          "overview": {
+            "status": 200
+          },
+          "demo_status": {
+            "status": 200,
+            "demo_mode": true,
+            "synthetic_data": true,
+            "restrictions": [
+              "uploads_disabled",
+              "live_cloud_disabled",
+              "benchmark_runs_disabled",
+              "security_lab_runs_disabled",
+              "market_refresh_disabled",
+              "read_only_evidence"
+            ],
+            "provider_label": "mock/replay"
+          },
+          "privacy_status": {
+            "status": 200,
+            "mode": "local_only",
+            "effective_mode": "local_only",
+            "provider": {
+              "name": "mock",
+              "label": "mock/replay",
+              "live": false,
+              "configured": "mock",
+              "cloud_model": "deepseek-chat"
+            },
+            "hybrid_enabled": false,
+            "gateway_available": true
+          },
+          "cookies": {
+            "session_present": true,
+            "session_http_only": true,
+            "session_secure": false,
+            "session_same_site": "Lax",
+            "csrf_present": true,
+            "csrf_http_only": false,
+            "cookie_names": [
+              "pvcfo_csrf",
+              "pvcfo_session"
+            ]
+          },
+          "csrf_missing": {
+            "status": 403,
+            "code": "CSRF_INVALID"
+          },
+          "demo_guards": {
+            "benchmark_run": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            },
+            "upload": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            },
+            "market_refresh": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            },
+            "hybrid_advice": {
+              "status": 403,
+              "code": "DEMO_RESTRICTED"
+            }
+          }
+        }
+      },
+      "privacy": {
+        "decision_counts": {
+          "DENIED": 2,
+          "RESPONSE_VALIDATED": 1
+        },
+        "allowed": {
+          "run_id": "8406b4d603a8481681bc15acd2c4e509",
+          "state": "RESPONSE_VALIDATED",
+          "provider": "mock",
+          "intent": "spending_summary",
+          "decision_at": "2026-12-24T13:31:32Z",
+          "capture": {
+            "available": true,
+            "masked_replay": true,
+            "headers_exposed": 0,
+            "body_keys": [
+              "max_tokens",
+              "messages",
+              "model",
+              "response_format",
+              "temperature"
+            ],
+            "message_count": 2,
+            "typed_dto": {
+              "dominant_category": "housing",
+              "horizon_months": 3,
+              "intent": "spending_summary",
+              "net_savings_band": "positive_high",
+              "schema_version": "1.0",
+              "spending_pace_band": "above"
+            },
+            "typed_dto_fields": [
+              "dominant_category",
+              "horizon_months",
+              "intent",
+              "net_savings_band",
+              "schema_version",
+              "spending_pace_band"
+            ],
+            "forbidden_keys_present": [],
+            "body_sha256": "5e54e36fbf019a5c932eaab4b9f5f73911d99c17b195709e00bcc77e38fc52d5",
+            "capture_digest": "89aa16bed8f4a44cbc2e1d4b2ca1d0d970e3a3b542e551eb59d55bae74c126fa"
+          }
+        },
+        "blocked": {
+          "run_id": "demo-replay-blocked-forbidden-field",
+          "state": "DENIED",
+          "reasons": [
+            "FORBIDDEN_FIELD"
+          ],
+          "capture_available": false,
+          "capture_reason": "demo_restricted",
+          "seeded_attempt": {
+            "forbidden_field_name": "merchant",
+            "expected_reason": "FORBIDDEN_FIELD"
+          }
+        },
+        "decision_trace": {
+          "status": 200,
+          "chain_valid": true,
+          "chain_events": 309,
+          "run_state": "RESPONSE_VALIDATED",
+          "run_status": "completed",
+          "run_mode": "strict_hybrid",
+          "gateway_state": "RESPONSE_VALIDATED",
+          "gateway_reasons": [],
+          "event_types": [
+            "advice.run_started",
+            "advice.gateway_decision",
+            "advice.run_completed"
+          ]
+        }
+      },
+      "evidence": {
+        "benchmark": {
+          "status": 200,
+          "available": true,
+          "label": "mock/replay",
+          "live_status": "BLOCKED",
+          "generated_at": "2026-12-24T13:06:13Z",
+          "arms": 6,
+          "metrics": [
+            "forecast",
+            "privacy",
+            "retrieval"
+          ]
+        },
+        "security_controls": {
+          "status": 200,
+          "available": true,
+          "release": "v1.0.0-rc.2",
+          "generated_at": "2026-12-23T09:43:20Z",
+          "summary": {
+            "pass": 16,
+            "fail": 0,
+            "not_run": 0,
+            "blocked": 0
+          },
+          "evidence_path": "/app/evidence/v1.0.0-rc.2/security/controls.json"
+        }
+      },
+      "console_errors": [],
+      "page_errors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-login-desktop.png",
+      "relative_path": "docs/screenshots/rc3/01-login-desktop.png",
+      "caption": "Desktop sign-in screen at 1440×900: local-vault framing, synthetic-demo notice and demo-mode / synthetic-data / mock-replay badges. No credentials are shown or pre-filled.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 609244,
+      "sha256": "677ca062cdbd2845d2f0280ac223c300f2016b4b4e10f123d839052c6e68fe33",
+      "captured_at": "2026-12-24T13:48:06.379Z"
+    },
+    {
+      "file": "02-overview-desktop.png",
+      "relative_path": "docs/screenshots/rc3/02-overview-desktop.png",
+      "caption": "Overview of the seeded P10 synthetic workspace: net worth, cash flow, liquidity runway, accounts and freshness strip, with synthetic-data, demo-mode and mock/replay badges.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 563675,
+      "sha256": "53511cb91203afc3bae6f3581cca47ad691f929fae5c7e47c6902cb4ea284758",
+      "captured_at": "2026-12-24T13:48:17.617Z"
+    },
+    {
+      "file": "04-reconciliation-desktop.png",
+      "relative_path": "docs/screenshots/rc3/04-reconciliation-desktop.png",
+      "caption": "Reconciliation panel for the same synthetic statement: balanced opening/closing arithmetic, 15 rows reconciled and committed.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 484387,
+      "sha256": "5be59db78bdb01442b170a778c0d66dc4c2111805c11f74d65af96068015b722",
+      "captured_at": "2026-12-24T13:48:23.129Z"
+    },
+    {
+      "file": "03-statement-desktop.png",
+      "relative_path": "docs/screenshots/rc3/03-statement-desktop.png",
+      "caption": "Synthetic checking statement (doc-P10-eur-checking-2026-11.pdf) in Documents: extracted statement rows with masked identifiers and page-evidence actions.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 507649,
+      "sha256": "bb84d2a3f892a5ed77a274724dca0b4107295e1b3d63c3d3ea900bc888cc7d19",
+      "captured_at": "2026-12-24T13:48:24.547Z"
+    },
+    {
+      "file": "05-scenario-desktop.png",
+      "relative_path": "docs/screenshots/rc3/05-scenario-desktop.png",
+      "caption": "Scenario Lab after loading the golden preset and running the stress test: baseline vs income-shock comparison, locally calculated metrics and cash path.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 520381,
+      "sha256": "ccf31fc2171739bda8b7b75bcaa127f46a433e4f362c2c2213f323ec97bef392",
+      "captured_at": "2026-12-24T13:48:28.932Z"
+    },
+    {
+      "file": "06-privacy-allowed-desktop.png",
+      "relative_path": "docs/screenshots/rc3/06-privacy-allowed-desktop.png",
+      "caption": "Privacy Inspector allowed mock/replay decision: decision metadata, provider/destination and the masked-replay capture panel with its demo/replay labels.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 452421,
+      "sha256": "2575d4334711ebdec76a0d7cf950c675edbdc0b329763fca9c5c0508de8ba3b8",
+      "captured_at": "2026-12-24T13:48:33.059Z"
+    },
+    {
+      "file": "06b-privacy-allowed-body-desktop.png",
+      "relative_path": "docs/screenshots/rc3/06b-privacy-allowed-body-desktop.png",
+      "caption": "Allowed outbound body of the seeded mock/replay decision: fixed request template with typed DTO bands only; no raw identifiers, names, exact balances or free text, and no headers exposed.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 326451,
+      "sha256": "d6b95131469def0d6e7b2f7b75d6da85d8cf96bcf412c7b0de882a34a0f31438",
+      "captured_at": "2026-12-24T13:48:34.542Z"
+    },
+    {
+      "file": "07-privacy-blocked-desktop.png",
+      "relative_path": "docs/screenshots/rc3/07-privacy-blocked-desktop.png",
+      "caption": "Privacy Inspector blocked mock/replay decision: FORBIDDEN_FIELD denial recorded before any provider call; no capture exists.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 551116,
+      "sha256": "0f7234f62054bac26680b86454440fbc1371b4961cf8e5744a43c763d62d0b28",
+      "captured_at": "2026-12-24T13:48:36.624Z"
+    },
+    {
+      "file": "08-audit-trace-desktop.png",
+      "relative_path": "docs/screenshots/rc3/08-audit-trace-desktop.png",
+      "caption": "Audit Trail correlation trace for the allowed replay run: chain-valid evidence, advice run and gateway decision sections.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 531384,
+      "sha256": "6ae0d84f6e257a3f2218562f76455cf14c93458e49c4915106ddf51303912693",
+      "captured_at": "2026-12-24T13:48:42.673Z"
+    },
+    {
+      "file": "09-benchmark-evidence-desktop.png",
+      "relative_path": "docs/screenshots/rc3/09-benchmark-evidence-desktop.png",
+      "caption": "Benchmark & Security Lab: stored frozen arms A–F report, labelled mock/replay with live: BLOCKED. This is stored replay evidence, not a live-provider or network-blocking test.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 434529,
+      "sha256": "f38b21e9a33ee6716cf8411fa84a84a1042d42d36498bef0135931e7bc3fe4e7",
+      "captured_at": "2026-12-24T13:48:46.427Z"
+    },
+    {
+      "file": "10-security-controls-desktop.png",
+      "relative_path": "docs/screenshots/rc3/10-security-controls-desktop.png",
+      "caption": "Benchmark & Security Lab negative controls: stored ST-01–ST-16 matrix and summary; demo mode disables new runs.",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 496678,
+      "sha256": "c33a148b0a7a3a4a2bfe756f4144b9fceb5409538da55065ae0cb82c2f569dd1",
+      "captured_at": "2026-12-24T13:48:48.129Z"
+    },
+    {
+      "file": "11-login-mobile.png",
+      "relative_path": "docs/screenshots/rc3/11-login-mobile.png",
+      "caption": "Mobile sign-in screen at 390×844: synthetic-demo notice, demo/synthetic/mock-replay badges and the login form.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 184182,
+      "sha256": "7a5da0fe5dc7c2649463a1287c75b49f13957278a79f294b547004a671449ece",
+      "captured_at": "2026-12-24T13:48:51.862Z"
+    },
+    {
+      "file": "12-overview-mobile.png",
+      "relative_path": "docs/screenshots/rc3/12-overview-mobile.png",
+      "caption": "Mobile Overview at 390×844: reconciled synthetic position, cash flow and persistent demo/replay badges.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 203136,
+      "sha256": "1dc8a55c8897f54c2b2dfa9621aeabd00d0b40b87866c0763aa89a09550f831c",
+      "captured_at": "2026-12-24T13:49:00.100Z"
+    },
+    {
+      "file": "14-reconciliation-mobile.png",
+      "relative_path": "docs/screenshots/rc3/14-reconciliation-mobile.png",
+      "caption": "Mobile reconciliation card: synthetic statement balances, stated vs computed closing and zero difference.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 146286,
+      "sha256": "faab650fc9a5a98bb8516b134acee0f543fae2dbcfece28c21e250f93e645292",
+      "captured_at": "2026-12-24T13:49:03.584Z"
+    },
+    {
+      "file": "13-statement-mobile.png",
+      "relative_path": "docs/screenshots/rc3/13-statement-mobile.png",
+      "caption": "Mobile Documents: extracted rows for the synthetic checking statement.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 162735,
+      "sha256": "68154a1b9e935229bf36a661f153a357ad8e34c30460dbd8594da9333e8ca0a6",
+      "captured_at": "2026-12-24T13:49:04.924Z"
+    },
+    {
+      "file": "15-scenario-mobile.png",
+      "relative_path": "docs/screenshots/rc3/15-scenario-mobile.png",
+      "caption": "Mobile Scenario Lab result after the golden-preset stress run.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 175884,
+      "sha256": "7033611102132a24631d51cb720e126590bae03d59e06ddc92123a7f57d6925a",
+      "captured_at": "2026-12-24T13:49:09.387Z"
+    },
+    {
+      "file": "16-privacy-allowed-mobile.png",
+      "relative_path": "docs/screenshots/rc3/16-privacy-allowed-mobile.png",
+      "caption": "Mobile Privacy Inspector allowed decision: mock/replay badges, decision metadata and capture availability.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 172670,
+      "sha256": "88849607e9ea531a5cede1f46c7cc31d6531657529f2f868580aea6602e180da",
+      "captured_at": "2026-12-24T13:49:12.350Z"
+    },
+    {
+      "file": "16b-privacy-allowed-body-mobile.png",
+      "relative_path": "docs/screenshots/rc3/16b-privacy-allowed-body-mobile.png",
+      "caption": "Mobile allowed outbound body: typed DTO only, with no headers or raw body exposed.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 117089,
+      "sha256": "48350e4c2290d0b84c277199c5c2daad2e6d597444bb177c938e9b40d2b2a71a",
+      "captured_at": "2026-12-24T13:49:13.575Z"
+    },
+    {
+      "file": "17-privacy-blocked-mobile.png",
+      "relative_path": "docs/screenshots/rc3/17-privacy-blocked-mobile.png",
+      "caption": "Mobile Privacy Inspector blocked decision: FORBIDDEN_FIELD reason and no capture.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 142891,
+      "sha256": "e1a0966ada9b76c2967bc87ef8b72fa7aef5aa433fa1951314702e65a3a2d5d9",
+      "captured_at": "2026-12-24T13:49:15.581Z"
+    },
+    {
+      "file": "18-audit-trace-mobile.png",
+      "relative_path": "docs/screenshots/rc3/18-audit-trace-mobile.png",
+      "caption": "Mobile Audit Trail correlation trace for the allowed replay run.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 146489,
+      "sha256": "cc396e9ffe619c4f3548fe46ef2a6701452d531e96a97563c68f2ac2ed37da2e",
+      "captured_at": "2026-12-24T13:49:19.231Z"
+    },
+    {
+      "file": "19-benchmark-evidence-mobile.png",
+      "relative_path": "docs/screenshots/rc3/19-benchmark-evidence-mobile.png",
+      "caption": "Mobile Benchmark & Security Lab: stored mock/replay arms evidence with live: BLOCKED labels.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 168100,
+      "sha256": "43d2d04326419e4e8a14dae435422b71398fff475d62943ced9b2d4c9f24bead",
+      "captured_at": "2026-12-24T13:49:22.321Z"
+    },
+    {
+      "file": "20-security-controls-mobile.png",
+      "relative_path": "docs/screenshots/rc3/20-security-controls-mobile.png",
+      "caption": "Mobile stored ST-01–ST-16 negative-control matrix; demo mode disables new runs.",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 120332,
+      "sha256": "25aead115070dbd4fb3f6db31eb7509d3056e7351890e95268a8ce20abd2dcc1",
+      "captured_at": "2026-12-24T13:49:24.002Z"
+    }
+  ],
+  "checks_summary": {
+    "demo_mode": true,
+    "synthetic_data": true,
+    "anonymous_denied": true,
+    "anonymous_no_data_leak": true,
+    "session_cookie_isolation": true,
+    "csrf_enforced": true,
+    "demo_guards_enforced": true,
+    "replay_labels_visible": true,
+    "allowed_payload_inspected": true,
+    "blocked_payload_inspected": true,
+    "decision_trace_verified": true,
+    "benchmark_evidence_verified": true,
+    "security_controls_verified": true,
+    "scenario_changed_and_recomputed": true,
+    "no_browser_errors": true
+  },
+  "limitations": [
+    "Public demo uses replay/mock evidence only. It does not run live cloud calls, benchmark runs, security-lab runs, market refresh or uploads, and it does not claim to demonstrate live network blocking.",
+    "The browser sessions are isolated by cookie/CSRF per context, but all visitors share the single seeded synthetic demo workspace. Per-visitor data isolation and per-session reset are not implemented.",
+    "The stored benchmark report is mock/replay; the stored ST-01–ST-16 security controls shown by the demo are read from the repository evidence directory. The evidence release is recorded in privacy/evidence data.",
+    "The demo login is a public synthetic-demo credential, not a private operator credential; the demo is not intended for real financial data.",
+    "Session cookies are stateless HMAC tokens. Logout clears browser cookies; no server-side session denylist is implemented.",
+    "The public tunnel URL is a Cloudflare quick tunnel and is ephemeral; it should not be treated as a permanent deployment.",
+    "The static capture body is the already typed/masked mock-replay request. Authorization headers are not exposed."
+  ],
+  "public_artifact_note": "This is the local isolated pvcfo-demo acceptance run. The public tunnel acceptance JSON is stored separately under evidence/v1.0.0-rc.3/public-demo/."
+}

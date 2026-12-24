@@ -1,0 +1,9 @@
+{
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "quantization": "Q4_K_M",
+  "parameter_size": "3.1B",
+  "source": "Ollama /api/tags via OllamaClient.verify_model",
+  "base_url": "http://127.0.0.1:11435",
+  "generated_at": "2026-12-24T15:59:25Z"
+}

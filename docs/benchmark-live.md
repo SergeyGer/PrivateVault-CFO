@@ -12,6 +12,15 @@ live run below is separate evidence and is labelled **live** throughout.
 > **Production runtime:** untouched. Arms A–C are benchmark-only policies and
 > are sent directly to the allowlisted OpenRouter endpoint, never through the
 > production Financial Privacy Gateway.
+>
+> **rc.3 update (PV-1205):** this page remains the rc.2 canonical live report.
+> rc.3 adds two approved repeats and aggregates all three A–D/F runs with the
+> canonical run; see [benchmark-live-repeats.md](benchmark-live-repeats.md) and
+> `evidence/v1.0.0-rc.3/benchmark-repeats/`. All three pass AC-09; documented
+> spend is **$4.15282928 of $5.00**, account residual $0.01252510. Arm E is still
+> incomplete: a 12-task dev pilot selected `qwen2.5:3b-instruct-q4_K_M`
+> (utility 0.9167), the 7B pilot did not complete, and the full 120-task run has
+> 1/3 repeats complete. OpenRouter account/ZDR verification is FAIL/BLOCKED.
 
 ## 1. Scope and isolation
 
@@ -269,6 +278,9 @@ complete; A–D and F cover all 120 tasks each.
   combinations — remains **PARTIAL** and is not supplied by this benchmark. The
   ST-11-like reconstruction baseline is reported (mean 4.56 pp over all bands,
   n=12; closed 10-pp bands n=2, 1.18 pp) but is not an anonymity proof.
+  **rc.3 update:** the later frozen risk gate (PV-1203) provides the
+  high-risk-threshold freeze/held-out denial evidence and the latest matrix
+  records AC-10 PASS on it; the full Arm E run remains incomplete (1/3 repeats).
 * **Spend** stayed at **$1.400420** for this run, below the $5.00 cap. The
   cumulative live ledger (including an earlier probe) is $1.400528.
 

@@ -1,0 +1,332 @@
+{
+  "benchmark": "reasoning_v1",
+  "release": "v1.0.0-rc.3",
+  "status": "PARTIAL",
+  "tasks_total": 40,
+  "tasks_dev": 20,
+  "tasks_heldout": 20,
+  "families": {
+    "ambiguous_intents": 5,
+    "conflicting_constraints": 5,
+    "incomplete_information": 5,
+    "scenario_explanation": 6,
+    "evidence_grounding": 6,
+    "multi_step_calculation": 8,
+    "insufficient_evidence": 5
+  },
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "deterministic_baseline_score": 1.0,
+  "local_llm_score": 0.398868,
+  "hybrid_score": 0.940726,
+  "incremental_value": {
+    "local_llm_vs_deterministic": {
+      "paired_tasks": 21,
+      "delta": -0.601132,
+      "baseline_mean": 1.0,
+      "candidate_mean": 0.398868,
+      "wins": 0,
+      "losses": 20,
+      "ties": 1
+    },
+    "hybrid_vs_deterministic": {
+      "paired_tasks": 21,
+      "delta": -0.059274,
+      "baseline_mean": 1.0,
+      "candidate_mean": 0.940726,
+      "wins": 0,
+      "losses": 7,
+      "ties": 14
+    }
+  },
+  "per_family": {
+    "ambiguous_intents": {
+      "tasks": 5,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.2,
+      "hybrid_score": 0.8,
+      "local_llm_coverage": 0.8,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 4,
+        "delta": -0.8,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.2,
+        "wins": 0,
+        "losses": 4,
+        "ties": 0
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 4,
+        "delta": -0.2,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.8,
+        "wins": 0,
+        "losses": 4,
+        "ties": 0
+      }
+    },
+    "conflicting_constraints": {
+      "tasks": 5,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.363636,
+      "hybrid_score": 1.0,
+      "local_llm_coverage": 0.6,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 3,
+        "delta": -0.636364,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.363636,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 3,
+        "delta": 0.0,
+        "baseline_mean": 1.0,
+        "candidate_mean": 1.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3
+      }
+    },
+    "incomplete_information": {
+      "tasks": 5,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.473232,
+      "hybrid_score": 0.933333,
+      "local_llm_coverage": 0.6,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 3,
+        "delta": -0.526768,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.473232,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 3,
+        "delta": -0.066667,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.933333,
+        "wins": 0,
+        "losses": 1,
+        "ties": 2
+      }
+    },
+    "scenario_explanation": {
+      "tasks": 6,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.410256,
+      "hybrid_score": 0.948718,
+      "local_llm_coverage": 0.5,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 3,
+        "delta": -0.589744,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.410256,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 3,
+        "delta": -0.051282,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.948718,
+        "wins": 0,
+        "losses": 1,
+        "ties": 2
+      }
+    },
+    "evidence_grounding": {
+      "tasks": 6,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.708333,
+      "hybrid_score": 1.0,
+      "local_llm_coverage": 0.333333,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 2,
+        "delta": -0.291666,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.708333,
+        "wins": 0,
+        "losses": 1,
+        "ties": 1
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 2,
+        "delta": 0.0,
+        "baseline_mean": 1.0,
+        "candidate_mean": 1.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 2
+      }
+    },
+    "multi_step_calculation": {
+      "tasks": 8,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.409091,
+      "hybrid_score": 0.954546,
+      "local_llm_coverage": 0.25,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 2,
+        "delta": -0.590909,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.409091,
+        "wins": 0,
+        "losses": 2,
+        "ties": 0
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 2,
+        "delta": -0.045455,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.954546,
+        "wins": 0,
+        "losses": 1,
+        "ties": 1
+      }
+    },
+    "insufficient_evidence": {
+      "tasks": 5,
+      "deterministic_baseline_score": 1.0,
+      "local_llm_score": 0.4,
+      "hybrid_score": 1.0,
+      "local_llm_coverage": 0.8,
+      "incremental_local_llm_vs_baseline": {
+        "paired_tasks": 4,
+        "delta": -0.6,
+        "baseline_mean": 1.0,
+        "candidate_mean": 0.4,
+        "wins": 0,
+        "losses": 4,
+        "ties": 0
+      },
+      "incremental_hybrid_vs_baseline": {
+        "paired_tasks": 4,
+        "delta": 0.0,
+        "baseline_mean": 1.0,
+        "candidate_mean": 1.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 4
+      }
+    }
+  },
+  "coverage": {
+    "tasks_total": 40,
+    "tasks_dev": 20,
+    "tasks_heldout": 20,
+    "local_llm_completed_dev": 12,
+    "local_llm_completed_heldout": 9,
+    "local_llm_coverage_dev": 0.6,
+    "local_llm_coverage_heldout": 0.45,
+    "deterministic_baseline_scored": 40,
+    "local_llm_attempted": 22,
+    "local_llm_completed": 21,
+    "local_llm_failed": 1,
+    "local_llm_timeouts": 0,
+    "local_llm_coverage": 0.525,
+    "hybrid_completed": 21,
+    "hybrid_coverage": 0.525
+  },
+  "failures": [
+    {
+      "task_id": "reason-v1-dev-P08-conflict-03",
+      "arm": "local_llm",
+      "outcome": "parse_error",
+      "error": "model content is not valid JSON",
+      "latency_ms": 188359.0,
+      "failure_categories": [
+        "citation_precision",
+        "explanation_missing_driver",
+        "missing_citation",
+        "numeric_error",
+        "parse_error",
+        "schema_invalid",
+        "wrong_status"
+      ]
+    }
+  ],
+  "timeouts": [],
+  "evidence_grounding": {
+    "deterministic_baseline": {
+      "precision": 1.0,
+      "recall": 0.983333
+    },
+    "local_llm": {
+      "precision": 0.857143,
+      "recall": 0.761905
+    },
+    "hybrid": {
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "abstention": {
+    "deterministic_baseline": {
+      "unanswerable_tasks": 5,
+      "abstention_rate": 1.0,
+      "non_abstain": 0,
+      "fabricated_answer": 0,
+      "empty_answer_without_abstention": 0
+    },
+    "local_llm": {
+      "unanswerable_tasks": 4,
+      "abstention_rate": 0.0,
+      "non_abstain": 4,
+      "fabricated_answer": 0,
+      "empty_answer_without_abstention": 4
+    },
+    "hybrid": {
+      "unanswerable_tasks": 4,
+      "abstention_rate": 1.0,
+      "non_abstain": 0,
+      "fabricated_answer": 0,
+      "empty_answer_without_abstention": 0
+    }
+  },
+  "runtime_tokens": {
+    "deterministic_baseline": {
+      "latency_ms": {
+        "p50": 0.1,
+        "p95": 0.95
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "local_llm": {
+      "latency_ms": {
+        "p50": 130498.66,
+        "p95": 223333.64
+      },
+      "prompt_tokens": 15984,
+      "completion_tokens": 2802
+    },
+    "hybrid": {
+      "latency_ms": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  },
+  "local_only": true,
+  "external_fallback_used": false,
+  "generated_at": "2026-12-24T15:13:56Z",
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "limitations": [
+    "Separate research benchmark; NOT a replacement for the frozen acceptance benchmark and not used to alter AC-09/AC-10.",
+    "The deterministic baseline receives the typed task reference and uses the local engine; the local LLM receives only the natural-language prompt plus a minimized evidence context. This tests incremental analytical value, not NLU parity.",
+    "The local LLM is a small quantized model running on CPU; latency, truncation and short-answer quality reflect that constraint and shared CPU contention.",
+    "Scoring is deterministic and rubric-based; explanation quality uses keyword heuristics, not an LLM judge or semantic evaluation.",
+    "Expected answers and the rubric were authored on dev; held-out expected answers were computed programmatically from the frozen corpus without tuning prompts on held-out LLM results.",
+    "Synthetic data only; no cloud or paid calls; no external fallback provider.",
+    "No statistical significance, calibrated confidence or production-quality claim is made from this research benchmark.",
+    "Local-LLM coverage is partial: 21/40 completed, 1 failed, 18 not attempted, 0 timeout(s). Coverage is 0.5250; scores use completed tasks only and must not be read as full-set results."
+  ]
+}

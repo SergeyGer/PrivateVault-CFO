@@ -225,9 +225,9 @@ container; if none is running it seeds the local `.env` database.
 ## 7. Evidence and release gate
 
 ```bash
-make evidence RELEASE=1.0.0rc1
-make verify-release RELEASE=1.0.0rc1
-cd evidence/1.0.0rc1 && sha256sum -c checksums.sha256
+make evidence RELEASE=v1.0.0-rc.3
+make verify-release RELEASE=v1.0.0-rc.3
+cd evidence/v1.0.0-rc.3 && sha256sum -c checksums.sha256
 ```
 
 `make evidence` runs available suites and records skipped suites as SKIPPED;

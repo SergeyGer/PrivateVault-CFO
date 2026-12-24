@@ -1,0 +1,332 @@
+{
+  "app_config": {
+    "cloud_model": "openai/gpt-4.1-mini",
+    "cloud_provider": "openrouter",
+    "openrouter_base_url": "https://openrouter.ai/api/v1",
+    "openrouter_data_collection": "deny",
+    "openrouter_model_allowlist": [
+      "openai/gpt-4.1-mini",
+      "openai/gpt-4.1-nano"
+    ],
+    "openrouter_prompt_logging": false,
+    "openrouter_provider_allowlist": [
+      "azure"
+    ],
+    "openrouter_safety_retention": false,
+    "openrouter_structured_outputs": true,
+    "openrouter_zdr": true,
+    "source": "docker:pvcfo-privacy-gateway"
+  },
+  "app_request_config": {
+    "approved_allowlists": true,
+    "expected_request": {
+      "model": "openai/gpt-4.1-mini",
+      "prompt_logging": false,
+      "provider": "openrouter",
+      "provider_routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "safety_retention": false
+    },
+    "observed_request": {
+      "model": "openai/gpt-4.1-mini",
+      "prompt_logging": false,
+      "provider": "openrouter",
+      "provider_routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "safety_retention": false
+    },
+    "resolve_error": null,
+    "resolve_status": "pass",
+    "resolved_config": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "openai/gpt-4.1-mini",
+      "model_allowlist": [
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4.1-nano"
+      ],
+      "prompt_logging": false,
+      "provider_allowlist": [
+        "azure"
+      ],
+      "provider_routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "safety_retention": false,
+      "structured_output_mode": "json_schema",
+      "structured_outputs": true
+    },
+    "status": "pass"
+  },
+  "checks": {
+    "allowlist_matches_app_config": {
+      "reason": "management key absent",
+      "status": "blocked"
+    },
+    "app_request_config": {
+      "approved_allowlists": true,
+      "expected_request": {
+        "model": "openai/gpt-4.1-mini",
+        "prompt_logging": false,
+        "provider": "openrouter",
+        "provider_routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "safety_retention": false
+      },
+      "observed_request": {
+        "model": "openai/gpt-4.1-mini",
+        "prompt_logging": false,
+        "provider": "openrouter",
+        "provider_routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "safety_retention": false
+      },
+      "resolve_error": null,
+      "resolve_status": "pass",
+      "resolved_config": {
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-4.1-mini",
+        "model_allowlist": [
+          "openai/gpt-4.1-mini",
+          "openai/gpt-4.1-nano"
+        ],
+        "prompt_logging": false,
+        "provider_allowlist": [
+          "azure"
+        ],
+        "provider_routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "safety_retention": false,
+        "structured_output_mode": "json_schema",
+        "structured_outputs": true
+      },
+      "status": "pass"
+    },
+    "guardrails_assigned": {
+      "reason": "management key absent",
+      "status": "blocked"
+    },
+    "management_credits": {
+      "reason": "management key absent",
+      "status": "blocked"
+    },
+    "management_key": {
+      "present": false,
+      "status": "blocked"
+    },
+    "non_management_key_info": {
+      "error": null,
+      "http_status": 200,
+      "present": true,
+      "status": "pass"
+    },
+    "prompt_logging_disabled": {
+      "observed": [],
+      "observed_training_policy": [
+        {
+          "path": "[0].data[0].data.data_policy.free_model_training_disabled",
+          "value": false
+        },
+        {
+          "path": "[0].data[0].data.data_policy.paid_model_training_disabled",
+          "value": true
+        }
+      ],
+      "reason": "the API responses do not expose a prompt-logging setting; no separate observability API was supplied",
+      "status": "not_verifiable"
+    },
+    "safety_retention_disabled": {
+      "observed": [],
+      "reason": "missing safety-retention fields: allow_safety_retention_google, allow_safety_retention_other",
+      "status": "blocked"
+    },
+    "zdr_required_all_groups": {
+      "observed": [
+        {
+          "group": "anthropic",
+          "path": "data.data_policy.zdr_required.anthropic",
+          "value": false
+        },
+        {
+          "group": "openai",
+          "path": "data.data_policy.zdr_required.openai",
+          "value": false
+        },
+        {
+          "group": "google",
+          "path": "data.data_policy.zdr_required.google",
+          "value": false
+        },
+        {
+          "group": "xai",
+          "path": "data.data_policy.zdr_required.xai",
+          "value": false
+        },
+        {
+          "group": "other",
+          "path": "data.data_policy.zdr_required.other",
+          "value": false
+        }
+      ],
+      "reason": "at least one account/guardrail ZDR flag is not required",
+      "status": "fail"
+    }
+  },
+  "generated_at": "2026-12-24T13:34:42.543803+00:00",
+  "keys": {
+    "management": {
+      "fingerprint": null,
+      "present": false
+    },
+    "non_management": {
+      "fingerprint": "sha256:33b83cae96d67710",
+      "present": true
+    }
+  },
+  "limitations": [
+    "Prompt logging could not be verified through the management API. The application sends no prompt-logging field, sets prompt_logging=false in its config, and still requires an owner attestation that account-level prompt logging/observability is disabled."
+  ],
+  "management_api_base": "https://openrouter.ai/api/v1",
+  "notes": [
+    "No API key is stored or printed; key fields are SHA-256 fingerprints only.",
+    "The app-side check mirrors the request-level fields enforced by privacy-gateway.",
+    "A missing management key is reported as BLOCKED, never as a pass."
+  ],
+  "observed_api_fields": {
+    "credits": null,
+    "guardrails": null,
+    "key_info": {
+      "data": {
+        "allowed_data_regions": [
+          "global"
+        ],
+        "budgets": [
+          {
+            "budget_id": null,
+            "guardrail_id": null,
+            "include_byok": false,
+            "limit_usd": 100,
+            "remaining_usd": 95.83454262,
+            "reset_interval": null,
+            "resets_at": null,
+            "scope": "key_limit",
+            "spend_usd": 4.16545738
+          }
+        ],
+        "byok_usage": 0,
+        "byok_usage_daily": 0,
+        "byok_usage_monthly": 0,
+        "byok_usage_weekly": 0,
+        "creator_user_id": "user_3NbnTJeYutMCBJp1Xw7wmBwO04R",
+        "data_policy": {
+          "free_model_training_disabled": false,
+          "paid_model_training_disabled": true,
+          "zdr_required": {
+            "anthropic": false,
+            "google": false,
+            "openai": false,
+            "other": false,
+            "xai": false
+          }
+        },
+        "effective_budget": {
+          "budget_id": null,
+          "guardrail_id": null,
+          "include_byok": false,
+          "limit_usd": 100,
+          "remaining_usd": 95.83454262,
+          "reset_interval": null,
+          "resets_at": null,
+          "scope": "key_limit",
+          "spend_usd": 4.16545738
+        },
+        "expires_at": "2027-06-15T16:25:01.027Z",
+        "free_model_daily_requests": {
+          "limit": 1000,
+          "remaining": 1000,
+          "used": 0
+        },
+        "include_byok_in_limit": false,
+        "is_free_tier": false,
+        "is_management_key": false,
+        "is_provisioning_key": false,
+        "label": "sha256:61ff0f581fb8a1b9",
+        "limit": 100,
+        "limit_remaining": 95.83454262,
+        "limit_reset": null,
+        "organization_id": null,
+        "rate_limit": {
+          "interval": "10s",
+          "note": "This field is deprecated and safe to ignore.",
+          "requests": -1
+        },
+        "usage": 4.16545738,
+        "usage_daily": 2.76297776,
+        "usage_monthly": 4.16545738,
+        "usage_weekly": 4.16545738,
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+      }
+    },
+    "management_key_info": null
+  },
+  "owner_actions": [
+    "Add OPENROUTER_MANAGEMENT_KEY to .env (empty placeholder exists in .env.example) and rerun this script.",
+    "Set OpenRouter account/guardrail privacy to ZDR required for all groups; currently not required for: anthropic, openai, google, xai, other.",
+    "Confirm the guardrail assigned to the key/workspace has allow_safety_retention_google=false and allow_safety_retention_other=false, with no Safety Retention exceptions.",
+    "Confirm the guardrail/key/workspace allowlist is exactly models openai/gpt-4.1-mini, openai/gpt-4.1-nano and provider azure.",
+    "Provide an owner attestation and/or observability export showing account-level prompt logging/observability is disabled.",
+    "Account data policy still reports a training-disabled flag as false (observed in the key info response); disable model training for prompt data or document why paid-only routing makes it inapplicable."
+  ],
+  "owner_attestations": {
+    "openrouter_account_zdr_only": "not supplied",
+    "prompt_logging_disabled": "not supplied",
+    "safety_retention_excluded": "not supplied"
+  },
+  "release": "v1.0.0-rc.3",
+  "schema_version": "1.0",
+  "verdict": "fail",
+  "verdict_reasons": [
+    "OPENROUTER_MANAGEMENT_KEY is absent from .env and the process environment; guardrail, ZDR, Safety Retention, allowlist, credits and prompt-logging settings could not be verified.",
+    "zdr_required_all_groups: at least one account/guardrail ZDR flag is not required"
+  ]
+}

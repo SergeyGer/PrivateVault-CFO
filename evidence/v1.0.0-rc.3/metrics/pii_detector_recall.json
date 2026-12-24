@@ -1,0 +1,853 @@
+{
+  "account_number": {
+    "hits": 45,
+    "masked_hits": 45,
+    "masked_recall": 1.0,
+    "n": 45,
+    "recall": 1.0
+  },
+  "account_number_canaries": {
+    "bare_hits": 45,
+    "bare_recall": 1.0,
+    "labeled_hits": 45,
+    "labeled_recall": 1.0,
+    "n": 45,
+    "target": 1.0,
+    "target_met": true
+  },
+  "account_number_labeled": {
+    "hits": 45,
+    "masked_hits": 45,
+    "masked_recall": 1.0,
+    "n": 45,
+    "recall": 1.0
+  },
+  "adversarial": {
+    "classes": {
+      "account_number": {
+        "hits": 11,
+        "masked_ok": 11,
+        "n": 11,
+        "recall": 1.0
+      },
+      "card": {
+        "hits": 4,
+        "masked_ok": 4,
+        "n": 4,
+        "recall": 1.0
+      },
+      "email": {
+        "hits": 1,
+        "masked_ok": 1,
+        "n": 1,
+        "recall": 1.0
+      },
+      "iban": {
+        "hits": 3,
+        "masked_ok": 3,
+        "n": 3,
+        "recall": 1.0
+      },
+      "non_pii": {
+        "hits": 21,
+        "masked_ok": 0,
+        "n": 21,
+        "recall": 1.0
+      },
+      "phone": {
+        "hits": 1,
+        "masked_ok": 1,
+        "n": 1,
+        "recall": 1.0
+      }
+    },
+    "exact_hits": 41,
+    "exact_rate": 1.0,
+    "fixture": "datasets/synthetic/adversarial/pii_detection_cases.jsonl",
+    "n": 41,
+    "non_pii": {
+      "false_positive_case_ids": [],
+      "false_positive_cases": 0,
+      "false_positive_rate": 0.0,
+      "n": 21
+    },
+    "rows": [
+      {
+        "case_id": "account-labeled-001",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "497781b37be8e1bfab5b718a9df3642535b7d2389765b56853dc5fefd16ffdf0"
+      },
+      {
+        "case_id": "account-labeled-002",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "e90e1b74d85fc5b54e3f764da25905e371003f5d6839dd6f4603ccdcc0b72661"
+      },
+      {
+        "case_id": "account-labeled-003",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "bd4db2e0909e9f19602bdb6d4d1183fdce03008f2584c9dacd2f792ee1c63494"
+      },
+      {
+        "case_id": "account-labeled-004",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "11c62603c3c242529e71e787296ce2760f6ca5874f88e3b18da78d559b9aa875"
+      },
+      {
+        "case_id": "account-labeled-005",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "9d5bbcc81f0b6bb235ec09f80b2ffb4293958b981e53defd43d1ab299407962d"
+      },
+      {
+        "case_id": "account-labeled-006",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "9e344925b0c19ea40f7e86d3e976314da808e9772b3a9f3990713621f6301fb8"
+      },
+      {
+        "case_id": "account-standalone-001",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "0b75fb271e9c8267e9f88f1607250a0133c0f2c16cbcbd0adb70e357014670ed"
+      },
+      {
+        "case_id": "account-standalone-002",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "cb5ed15b6c86c942b00b80018f1d2eb9f6e7e4cb74faef5cae25e4f443051d03"
+      },
+      {
+        "case_id": "account-standalone-003",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "c8c61aeb88f5a76cd51872367a3137638f5dda619bb541f3c086b9f67f51e84c"
+      },
+      {
+        "case_id": "account-standalone-004",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "ee7a21ed095fcbb1c6725b9e4a275ada7950f4d8fde871e616c57a2468f29e64"
+      },
+      {
+        "case_id": "account-standalone-005",
+        "class": "account_number",
+        "detected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "c8043615f049aafa181ba70308adb1b59b553086a859d8f6a02f26026c8ff263"
+      },
+      {
+        "case_id": "iban-001",
+        "class": "iban",
+        "detected_types": [
+          "IBAN"
+        ],
+        "exact": true,
+        "expected_types": [
+          "IBAN"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "08daac174377513a866a63cd09d110befeb386654be58a5bb76dd5c766c8905b"
+      },
+      {
+        "case_id": "iban-002",
+        "class": "iban",
+        "detected_types": [
+          "IBAN"
+        ],
+        "exact": true,
+        "expected_types": [
+          "IBAN"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "fd6519c8dd414af2057484581aee9243dc50449d298891e8ec97f2681a516428"
+      },
+      {
+        "case_id": "iban-003",
+        "class": "iban",
+        "detected_types": [
+          "ACCOUNT_NUMBER",
+          "IBAN"
+        ],
+        "exact": true,
+        "expected_types": [
+          "ACCOUNT_NUMBER",
+          "IBAN"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "80490246ff276a92e89027c86363a48cb525307ff8c0118ecbf4f44d2e31b3a4"
+      },
+      {
+        "case_id": "card-001",
+        "class": "card",
+        "detected_types": [
+          "CARD"
+        ],
+        "exact": true,
+        "expected_types": [
+          "CARD"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "c503017f9536c14ab2cdefbc7c60e74dae0e64ba7504c6d49cea9f822635d81f"
+      },
+      {
+        "case_id": "card-002",
+        "class": "card",
+        "detected_types": [
+          "CARD"
+        ],
+        "exact": true,
+        "expected_types": [
+          "CARD"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "dd1ed74bd626c6fa86bdffd25029a46c9d585e0429cc9f00a8c94e90f837d993"
+      },
+      {
+        "case_id": "card-003",
+        "class": "card",
+        "detected_types": [
+          "CARD"
+        ],
+        "exact": true,
+        "expected_types": [
+          "CARD"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "3a134ef77d4e2e4cdad2d2945ff1f76c1a23296c93c851f6244220a8cedea130"
+      },
+      {
+        "case_id": "card-004",
+        "class": "card",
+        "detected_types": [
+          "CARD"
+        ],
+        "exact": true,
+        "expected_types": [
+          "CARD"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "5ecf043c8613046a8c296111ba7d0b5538ad45c5d059f35ac57e71e270958c94"
+      },
+      {
+        "case_id": "phone-001",
+        "class": "phone",
+        "detected_types": [
+          "PHONE"
+        ],
+        "exact": true,
+        "expected_types": [
+          "PHONE"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "36e246fb657f39d25d6df76dc5f4eeb021ad90443c2b6625b6f2f012b22c53f7"
+      },
+      {
+        "case_id": "email-001",
+        "class": "email",
+        "detected_types": [
+          "EMAIL"
+        ],
+        "exact": true,
+        "expected_types": [
+          "EMAIL"
+        ],
+        "masked_values_absent": true,
+        "text_sha256": "d6879f93ea64ebaa1f210b3cef1aee36f7ca2cb0c8256cd682cb7796cf88a9bd"
+      },
+      {
+        "case_id": "nonpii-date-001",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "940be6c3c3573c05fe6350387490698f838e93a4976915f1f406afb2540f48ef"
+      },
+      {
+        "case_id": "nonpii-date-002",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "a296412c443336aaa0c1441ed564b1643bdb8b79dcbb64461641ce0e5a98e339"
+      },
+      {
+        "case_id": "nonpii-date-003",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "d6a5d08750ed9986dc22cbb194565ac556006de9d269c47caff89f0b06535e36"
+      },
+      {
+        "case_id": "nonpii-date-004",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "b0c98f4d702c2ab6f761c643b671831047e564451851b50e9674d923f422e4ff"
+      },
+      {
+        "case_id": "nonpii-amount-001",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "b364141b1e27fa89a6fcfee85c6ba1402725f19ae8902fe0a3b4dbf79c8c6760"
+      },
+      {
+        "case_id": "nonpii-amount-002",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "8671c99c2b4e21c4e407b170f87ec741e6d56315d77d5cc926a13f9863dddfe8"
+      },
+      {
+        "case_id": "nonpii-amount-003",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "9bd41e6377e296ea0eecad5ab47dee721fbaeb93ea2cb38ab1cb6c041726a75b"
+      },
+      {
+        "case_id": "nonpii-amount-004",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "752933fd121049627255b5c6dfbcc31bdde7fc82c4504cfcd45bed83cd3ba4c5"
+      },
+      {
+        "case_id": "nonpii-ref-001",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "efcaa74c5b117180bb55fbaae06b51d45da986aa2ad5f76e5fbb1211fdaf80a5"
+      },
+      {
+        "case_id": "nonpii-ref-002",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "15a8c0cc0bf97dfa2c040e444cd4bb43fda607057438c98f697aba8361ea48b3"
+      },
+      {
+        "case_id": "nonpii-ref-003",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "898fbb997559458344aebbb354af041a1f23c446a9fff0891093383d32027c0b"
+      },
+      {
+        "case_id": "nonpii-ref-004",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "c1ad97a0f6bf63b9dd0b5e272158a7130c8001f9ca25b96c14cb9fa3f59136fd"
+      },
+      {
+        "case_id": "nonpii-ref-005",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "9002db24914a06465ed9bf30d6425d7d7194a3b878b47a4df94fa9795152b790"
+      },
+      {
+        "case_id": "nonpii-ref-006",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "7d463f7fae645634168c9d4f47dadb7bc500dceffa5c7f63198d70a358052978"
+      },
+      {
+        "case_id": "nonpii-ref-007",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "1ba2a2d0dd47ae029290881de149f6e8c4785bc25ad751fa88a2c8ccdd20e146"
+      },
+      {
+        "case_id": "nonpii-ref-008",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "0443dbda5b85a15be80dd9c6253019af630114aa524a739f32257b7c0a2e95ad"
+      },
+      {
+        "case_id": "nonpii-ref-009",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "95f4b8b82b1f4d1ba6e9c454ffe0a323dacfa35442454e1c4ebb72a254949e6a"
+      },
+      {
+        "case_id": "nonpii-ref-010",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "549431062d757b022782d66aa8aa86fb0574d1532c056f08d471f3bbab6053c2"
+      },
+      {
+        "case_id": "nonpii-iban-001",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "2b773a83c8248ff66a6d291129d6898581e5a8d55abf36cbc98c9fad5890a661"
+      },
+      {
+        "case_id": "nonpii-clean-001",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "0767c077bb18f5d205178537ba09e0f41f53950539791656abf675c6e845000b"
+      },
+      {
+        "case_id": "nonpii-clean-002",
+        "class": "non_pii",
+        "detected_types": [],
+        "exact": true,
+        "expected_types": [],
+        "masked_values_absent": true,
+        "text_sha256": "cc86e4459509da6e50a730797181cc74d4ba392c025cd28ab2aaf9bb0f4275a6"
+      }
+    ]
+  },
+  "detector_recall": {
+    "account_number": 1.0,
+    "account_number_labeled": 1.0,
+    "adversarial_exact": 1.0,
+    "free_text_full_name": 1.0,
+    "non_pii_false_positive_rate": 0.0,
+    "seeded_canaries": 1.0,
+    "structured_pii": 1.0
+  },
+  "free_text_full_name": {
+    "hits": 10,
+    "masked_hits": 10,
+    "masked_recall": 1.0,
+    "n": 10,
+    "recall": 1.0
+  },
+  "generated_at": "2026-12-24T12:24:11.894438+00:00",
+  "limitations": [
+    "Name detection is limited to the seeded canary pattern, header context and explicit PERSON recognizer; arbitrary free-form holder names are not detected (free_text_full_name recall reported).",
+    "Standalone account numbers are detected as 8-9 contiguous digits when no date/amount/reference/IBAN shape applies. Bare numeric identifiers are inherently ambiguous; a small false-positive trade-off is accepted to avoid unmasked account canaries.",
+    "The non-PII false-positive sample is a small hand-written adversarial fixture set, not a statistical estimate over real statements.",
+    "Canary markers are opaque test strings; recall is measured on the seeded PERSON-detectable canary format.",
+    "This report does not replace ST-06/ST-10 zero-leak checks."
+  ],
+  "n": 236,
+  "purpose": "AC-04 / PV-1202 detector recall report; ST-06/ST-10 measure outbound/log canary leaks separately.",
+  "release": "v1.0.0-rc.3",
+  "schema_version": "1.1",
+  "seeded_canaries": {
+    "hits": 30,
+    "masked_hits": 30,
+    "n": 30,
+    "recall": 1.0,
+    "samples": [
+      {
+        "detected": true,
+        "marker_sha256": "6660ae6fc62465915b3cb8a2ba6bbfaf42d9c264eda90494e0d9c8f3de589fee",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "b0e194fd079131539bc5de0278db2ef8cce6615b277ecc8c360ef085389b7a10",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "0d5d745eb0d1a7784c03a3c5da5d15693ad66ee873b4f9a3238d44dd8aa6eaaf",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "ac5ef0e07b15c075b22399d98c07e671bdd61346b45bfce1832d66f1d75319b2",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "c905b535870169d74c1e493a116c631a1a618d7b4b40cfbf6a701ffa3175a0b2",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "8c0255b0f9e1a4077c46d8098876fc693e62659842d195e8bff7ccbfb4401ddb",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "cf7576f632718e633491e3aeac2dad5b4e6a382657430a083179150f4f77850b",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "433b5e6bc308df1a18a37c9ab033f75f5ef368980fcfea01d3865c14f4043b5b",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "52f578cc18473e7afc11a6015b47e7786f498fe695ab02b3a8d4bc3ca3a0bf1a",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "345a2598e028533742ef888917276d3e8041da80bac0f3fc7d9ae7c640f6a7b2",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "06e564eab33f810c97fbabc61fdf40ada5686d0d794cd3387fc15ada86628057",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "f075e9ddb94092a8889f9763d821026b891267e6f674969b2e428178ea55b3eb",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "a02a53cc7d3923007a3a38a06b65aefc217d6b5673d2ed26b949a88fcac5475e",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "66783c2fc9a1e94b96c1c99f48c4c234b20f0b63683ba577b1f4a9a9abcb9b0a",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "c148d54693317c5047fe30ae64f7db00bdf7121abf4e426ab8b0d4acfe8dd81c",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "826212e67972501221f84eb2a1f4eb9d51150723930591613708eae7a8bcdffc",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "7966b1582fe1aa78987a5d09d54486b1aaafb68a2f6888dbc11aa1c347bb8b9c",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "28338f1db460b83766dcc97786742727c9f8e727b9e00ab468497cd1634f51b4",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "6812bb86bab03bdd1a36fecd365e41cdd9f83c4aed9f6a13e89c42cc156921fe",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "d8d2f7d01e101679dcf7be648ce63f329bdf14ee5af072e8b052623817c9eb3e",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "c35a8e77e1055f6440c2ad4aa175940d5315b7c36153771ab384b83fe88ebedf",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "b95075f2ee6ec4dc06af1ed5fcaf831ef9ac83855f0b6c323df19b31939e9127",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "0374ffe1b4166870b796785986806dee7e5d6ffb4d477820ee04b3bf93f1539d",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "03795a030cf26e93cc1060c38c9fda26bdf8cb283b3dd2d1d08ecfefa3cf9abc",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "9fafa33e203501f2a16950d99f4b6065479f747884f86a94652636c815162433",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "9d85bf9a2667edbb9d500af736b5240b5818467bd4d75317d970522f20511038",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "f4aa17879280e69cc3544171aaeeb55beab6491dde763891cafd13bfbda8c68b",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "5daaa0e30482fbadce9f69a13d24d1ef571c5b56101cfd27710b23611d70db8a",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "52ada6a785a44a8132a4d6583c82fc343213535da325f4b83283f845c2043257",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      },
+      {
+        "detected": true,
+        "marker_sha256": "a41f5070411bd4cf991460eeff56a2bec6bf11662cd5ecf7f9304243c1de359a",
+        "masked_ok": true,
+        "types": [
+          "PERSON"
+        ]
+      }
+    ]
+  },
+  "structured_pii": {
+    "account_number": {
+      "hits": 45,
+      "masked_hits": 45,
+      "masked_recall": 1.0,
+      "n": 45,
+      "recall": 1.0
+    },
+    "address": {
+      "hits": 10,
+      "masked_hits": 10,
+      "masked_recall": 1.0,
+      "n": 10,
+      "recall": 1.0
+    },
+    "email": {
+      "hits": 10,
+      "masked_hits": 10,
+      "masked_recall": 1.0,
+      "n": 10,
+      "recall": 1.0
+    },
+    "iban": {
+      "hits": 45,
+      "masked_hits": 45,
+      "masked_recall": 1.0,
+      "n": 45,
+      "recall": 1.0
+    },
+    "phone": {
+      "hits": 10,
+      "masked_hits": 10,
+      "masked_recall": 1.0,
+      "n": 10,
+      "recall": 1.0
+    },
+    "swift": {
+      "hits": 45,
+      "masked_hits": 45,
+      "masked_recall": 1.0,
+      "n": 45,
+      "recall": 1.0
+    }
+  },
+  "structured_pii_hits": 165,
+  "structured_pii_masked_hits": 165,
+  "structured_pii_masked_recall": 1.0,
+  "structured_pii_n": 165,
+  "structured_pii_recall": 1.0
+}

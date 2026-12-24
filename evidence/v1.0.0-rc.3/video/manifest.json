@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-24T15:06:21.253654+00:00",
+  "release_target": "v1.0.0-rc.3",
+  "artifact_set": "AC-12 60-second product video evidence",
+  "status": "produced and verified",
+  "video": {
+    "path": "docs/video/privatevault-cfo-60s.mp4",
+    "duration_s": 60.0,
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "embedded_subtitle": "mov_text (English)",
+    "sidecar_captions": [
+      "privatevault-cfo-60s.srt",
+      "privatevault-cfo-60s.vtt"
+    ],
+    "poster": "privatevault-cfo-60s-poster.png"
+  },
+  "verification": {
+    "ffprobe": "ffprobe.json",
+    "public_acceptance": "public-acceptance.json",
+    "recording_timeline": "recording-timeline.json",
+    "final_edit_timeline": "final-timeline.json",
+    "mobile_playback": "public-video-mobile.json",
+    "public_http_checks": "public-http-checks.txt",
+    "public_mobile_screenshot": "public-mobile.png"
+  },
+  "public_review": {
+    "url": "https://answering-metallica-toronto-dust.trycloudflare.com/",
+    "ephemeral": true,
+    "tunnel_pid": 1654753,
+    "note": "Quick Tunnel to localhost byte-range review server; not a durable video platform or YouTube upload."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 8982,
+      "sha256": "c254033b6e8393a8449af68bc9e876bd529ad2ee19d745f96cf1bfa3a6efd582"
+    },
+    {
+      "path": "audio-timeline.json",
+      "size_bytes": 1479,
+      "sha256": "d9e0eeddbacbf84065cbbdb0a66b9fa424b0a168db6afe0682884260a89087a0"
+    },
+    {
+      "path": "audit-still-1920x1080.png",
+      "size_bytes": 694931,
+      "sha256": "aa18c34dc13d416d1b89a1266d5e40bd04a54e9c52809a84160337b9daf529f3"
+    },
+    {
+      "path": "benchmark-report-1920x1080.png",
+      "size_bytes": 541601,
+      "sha256": "adad67ec883a39615cc3be1d2dbccb4082271a935562c883e5b783ef055f02f7"
+    },
+    {
+      "path": "blocked-still-1920x1080.png",
+      "size_bytes": 765223,
+      "sha256": "d75784a06c96cfcc5823f5589d360b4caf925667cd64618eee47a8c67db276c9"
+    },
+    {
+      "path": "documents-still-1920x1080.png",
+      "size_bytes": 760602,
+      "sha256": "ec89b316d5b40887ad40c5d3c0ace540db51b494fd40f6767c65a26d9ca5a44d"
+    },
+    {
+      "path": "end-card-1920x1080.png",
+      "size_bytes": 1074101,
+      "sha256": "0b0744d43a8817bc96ad01769cefdc5859662dd68eec660d33d945d9f39012a4"
+    },
+    {
+      "path": "ffprobe.json",
+      "size_bytes": 5966,
+      "sha256": "7c947cc89523a2ed94b87a179ae95a5abc88f691ec0a8f2a8f39f8563354b76f"
+    },
+    {
+      "path": "final-timeline.json",
+      "size_bytes": 6676,
+      "sha256": "dc91a577d9c24cffbcc911611bc0c8cf7041f68c82da61a330b42383fad76ab5"
+    },
+    {
+      "path": "opener-1920x1080.png",
+      "size_bytes": 1091913,
+      "sha256": "329bf99d27f9e7ce649c7d92b71fc23b4b5aa4cbd136a32c5ef1ac4505fcab77"
+    },
+    {
+      "path": "privacy-allowed-still-1920x1080.png",
+      "size_bytes": 592026,
+      "sha256": "69ad5a83e42d363b25f062609a3d4f1a28870fc107ef13b0fcfb26713ae6b0ee"
+    },
+    {
+      "path": "privatevault-cfo-60s-poster.png",
+      "size_bytes": 773058,
+      "sha256": "6f64fd276de088c5ca68f1c33fea3b37e26c59db38950b9efd038e3670c77353"
+    },
+    {
+      "path": "privatevault-cfo-60s.mp4",
+      "size_bytes": 10688432,
+      "sha256": "7de7cb0f4e0da69d71a8360f3c1bb3d93022f83c44c6b858c9309406ed9cd366"
+    },
+    {
+      "path": "privatevault-cfo-60s.srt",
+      "size_bytes": 1417,
+      "sha256": "cb362567456b3a4dc1c84c1205495d9d19b1a3f69277537a1a148498aefc4805"
+    },
+    {
+      "path": "privatevault-cfo-60s.vtt",
+      "size_bytes": 1281,
+      "sha256": "191a78c65318057ed64d7481dc449f8316904398a0585b3b1388def26ddcc6f2"
+    },
+    {
+      "path": "public-acceptance.json",
+      "size_bytes": 4511,
+      "sha256": "71d2e23c0c85c702ffa0408e72602c03515f36ef4265f81bbfd492f1d147e400"
+    },
+    {
+      "path": "public-http-checks.txt",
+      "size_bytes": 721,
+      "sha256": "160f6e349d528a359581b72e5dcf4f485f8f882bec60d7b4066f91503b3788c9"
+    },
+    {
+      "path": "public-mobile.png",
+      "size_bytes": 368288,
+      "sha256": "30966fd96aed6c4312b89f848f92e7a73f8426ecd46e055857d485bfaa56b293"
+    },
+    {
+      "path": "public-video-mobile.json",
+      "size_bytes": 1437,
+      "sha256": "cfbbefdbd2df4c3d6d0d1d8d6aaaf8de18840bbe931775d4c64bd190321baa42"
+    },
+    {
+      "path": "range-server.py",
+      "size_bytes": 3655,
+      "sha256": "312eb1a47efb4498983173a6d028d5e9288b8d19de9aabddeff67e321631e815"
+    },
+    {
+      "path": "recording-timeline.json",
+      "size_bytes": 2170,
+      "sha256": "fe78495606a3184698b25f4ba52ce02aeda7d4798db693a47deb3b0b5dca1f28"
+    },
+    {
+      "path": "review-page.html",
+      "size_bytes": 3928,
+      "sha256": "3b91641062c0dfa8dda3c73d269e7433559becfb555b11054b5381249752c731"
+    },
+    {
+      "path": "security-controls-1920x1080.png",
+      "size_bytes": 662565,
+      "sha256": "48cebeb532ea25c75c0e51aef94f615985b31514ff0ef904e243a70a1c373c10"
+    }
+  ],
+  "notes": [
+    "manifest.json excludes itself and checksums.sha256 from the files list; checksums.sha256 covers all files except itself, including this manifest.",
+    "Raw Playwright WebM and intermediate TTS segments are build inputs and are not retained; the final MP4, captions, stills and timelines are retained.",
+    "See README.md for provenance, limitations and reproduction."
+  ]
+}

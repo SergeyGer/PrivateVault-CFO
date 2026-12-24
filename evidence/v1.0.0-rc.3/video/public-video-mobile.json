@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-24T15:22:30.596Z",
+  "started_at": "2026-12-24T15:22:20.383Z",
+  "url": "https://answering-metallica-toronto-dust.trycloudflare.com/",
+  "http_status": 200,
+  "viewport": "390x844@2x",
+  "mobile": true,
+  "info": {
+    "before": {
+      "readyState": 4,
+      "networkState": 1,
+      "duration": 60,
+      "videoWidth": 1920,
+      "videoHeight": 1080,
+      "error": null,
+      "src": "privatevault-cfo-60s.mp4",
+      "track": "privatevault-cfo-60s.vtt",
+      "canPlay": "probably"
+    },
+    "play": {
+      "currentTime": 0.36,
+      "paused": false,
+      "readyState": 4,
+      "networkState": 1,
+      "error": null
+    },
+    "title": "PrivateVault CFO — 60-second product demo",
+    "h1": "Local by default.\nHybrid by consent.",
+    "bodyText": "PRIVATEVAULT CFO · V1.0.0-RC.3\nLocal by default.\nHybrid by consent.\n\nA 60-second product demo recorded from the real isolated synthetic demo stack. Statements stay local; a separate privacy gateway permits only typed, coarse features for a mock/replay provider. No live provider traffic, no real data.\n\nSYNTHETIC DATA\nDEMO MODE\nMOCK/REPLAY\nLIVE PROVIDER: BLOCKED\n1920 × 1080 · 30 fps · H.264/AAC\n60.0 s\nEnglish voiceover + English captions\nRecorded 2026-12-24\nDownload MP4\nSRT captions\nWebVTT captions\nPoster\nSource script\nGitHub repository\n\nThis is a review page for the synthetic demo. The recordin"
+  },
+  "page_errors": []
+}

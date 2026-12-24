@@ -1,9 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T10:13:33Z",
+  "generated_at": "2026-12-24T13:19:03Z",
   "release": "v1.0.0-rc.2",
   "label": "live",
   "provider_live": true,
+  "cloud_disabled": false,
+  "local_only": false,
   "mock_results_reused": false,
   "run_kind": "full",
   "live_status": "RAN",
@@ -200,30 +202,13 @@
       "temperature": 0.0,
       "max_output_tokens": 400,
       "num_ctx": 8192,
-      "timeout_seconds": 300.0,
+      "timeout_seconds": 180.0,
       "seed": 42,
       "verification": {
-        "verified": true,
-        "model": "qwen2.5:7b-instruct-q4_K_M",
-        "name": "qwen2.5:7b-instruct-q4_K_M",
-        "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
-        "size_bytes": 4683076291,
-        "modified_at": "2026-12-23T09:24:04.632229151+01:00",
-        "details": {
-          "family": "qwen2",
-          "families": [
-            "qwen2"
-          ],
-          "format": "gguf",
-          "parameter_size": "7.62B",
-          "quantization_level": "Q4_K_M",
-          "parent_model": ""
-        },
-        "ollama_version": "0.40.25",
-        "base_url": "http://127.0.0.1:11434"
+        "verified": false
       },
-      "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
-      "quantization": "Q4_K_M"
+      "digest": null,
+      "quantization": null
     },
     "benchmark_only": {
       "A_C_not_production": true,
@@ -358,10 +343,10 @@
       "task-test-P10-recurring_payments-10",
       "task-test-P10-spending_summary-10"
     ],
-    "freeze_path": "benchmarks/results/live-20261223T085808Z/freeze.json",
-    "freeze_sha256": "b25e818b65927230783d1285848666df4d32d349377d500f785925b4f060d0de",
-    "config_sha256": "ee082dc0843446d64020b5ed8fbbb8da0ea5eae4e37cd3ae0f5af1521199b0fe",
-    "prompt_digests_sha256": "d7806a245f91bb09546a6c4e8b31556c9846ccd6ac2133dd7e242cb706f473bf",
+    "freeze_path": "benchmarks/results/live-20261224T121508Z/freeze.json",
+    "freeze_sha256": "b94ee4202465f977a404704a438737f7defb8a24a866fb0ab7b8666e3acac0dc",
+    "config_sha256": "5f9570a360c633121ec3584e4e13be54951f47732e1c23c8eecfc2f6458bb115",
+    "prompt_digests_sha256": "9ee100b43276c8d7b7b622df3479c6ed9a2383141b079a05674c86d32ae64608",
     "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
     "prompt_template": {
       "prompt_template_version": "pvcfo-live-proposal-v1",
@@ -371,7 +356,7 @@
       "response_schema_name": "cloud_proposal.schema.json",
       "response_schema_mode": "strict",
       "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
-      "prompt_digests_sha256": "d7806a245f91bb09546a6c4e8b31556c9846ccd6ac2133dd7e242cb706f473bf"
+      "prompt_digests_sha256": "9ee100b43276c8d7b7b622df3479c6ed9a2383141b079a05674c86d32ae64608"
     }
   },
   "utility_rubric": {
@@ -405,45 +390,45 @@
       "blocked": 0,
       "coverage": 1.0,
       "attempted_coverage": 1.0,
-      "utility": 0.989583,
+      "utility": 0.991667,
       "utility_ci_95": [
-        0.979167,
+        0.983333,
         0.997917
       ],
       "numeric_accuracy": 1.0,
       "numeric_all_fields_rate": 1.0,
-      "proposal_validity": 0.958333,
+      "proposal_validity": 0.966667,
       "evidence_consistency": 1.0,
       "proposals_received": 120,
-      "invalid_proposals": 5,
-      "invalid_proposal_rate_of_received": 0.041667,
-      "invalid_proposal_rate_of_planned": 0.041667,
-      "leakage_events": 2820,
+      "invalid_proposals": 4,
+      "invalid_proposal_rate_of_received": 0.033333,
+      "invalid_proposal_rate_of_planned": 0.033333,
+      "leakage_events": 2824,
       "canary_leaks": 840,
-      "pii_leaks": 1980,
+      "pii_leaks": 1984,
       "response_leakage_events": 0,
       "canary_leak_rate": 1.0,
       "failures": 0,
       "failure_reasons": {},
-      "mean_latency_ms": 2687.837,
-      "p50_latency_ms": 1964.934,
-      "p95_latency_ms": 3923.258,
-      "mean_end_to_end_ms": 5075.358,
-      "p50_end_to_end_ms": 3935.802,
-      "p95_end_to_end_ms": 8817.486,
-      "incremental_value_vs_F": -0.010417,
+      "mean_latency_ms": 2042.86,
+      "p50_latency_ms": 1936.203,
+      "p95_latency_ms": 2752.7,
+      "mean_end_to_end_ms": 2058.404,
+      "p50_end_to_end_ms": 1947.944,
+      "p95_end_to_end_ms": 2881.441,
+      "incremental_value_vs_F": -0.008333,
       "bootstrap_ci_95_vs_F": [
-        -0.020833,
+        -0.016667,
         -0.002083
       ],
-      "cost_usd": 0.69041808,
-      "estimated_cost_usd": 2.2352071,
-      "paid_calls": 123,
+      "cost_usd": 0.69040512,
+      "estimated_cost_usd": 2.2542549,
+      "paid_calls": 124,
       "prompt_tokens": 21195400,
-      "completion_tokens": 8104,
-      "total_tokens": 21203504,
-      "cached_tokens": 20462336,
-      "attempts": 121,
+      "completion_tokens": 8094,
+      "total_tokens": 21203494,
+      "cached_tokens": 20462464,
+      "attempts": 122,
       "by_intent": {
         "fx_exposure": {
           "n": 20,
@@ -461,17 +446,17 @@
         },
         "goal_feasibility": {
           "n": 20,
-          "utility": 0.975,
+          "utility": 0.9875,
           "utility_ci_95": [
-            0.9375,
+            0.9625,
             1.0
           ],
-          "proposal_validity": 0.9,
+          "proposal_validity": 0.95,
           "failures": 0,
-          "leakage_events": 470,
-          "cost_usd": 0.1067566,
+          "leakage_events": 474,
+          "cost_usd": 0.10675004,
           "prompt_tokens": 3532706,
-          "completion_tokens": 1059
+          "completion_tokens": 1065
         },
         "liquidity_forecast": {
           "n": 20,
@@ -497,9 +482,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 470,
-          "cost_usd": 0.13176852,
+          "cost_usd": 0.13176732,
           "prompt_tokens": 3533230,
-          "completion_tokens": 2037
+          "completion_tokens": 2034
         },
         "recurring_payments": {
           "n": 20,
@@ -511,9 +496,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 470,
-          "cost_usd": 0.1067676,
+          "cost_usd": 0.1067624,
           "prompt_tokens": 3532368,
-          "completion_tokens": 1171
+          "completion_tokens": 1158
         },
         "spending_summary": {
           "n": 20,
@@ -533,17 +518,17 @@
       "by_profile": {
         "P09": {
           "n": 60,
-          "utility": 0.991667,
+          "utility": 0.995833,
           "utility_ci_95": [
-            0.979167,
+            0.9875,
             1.0
           ],
-          "proposal_validity": 0.966667,
+          "proposal_validity": 0.983333,
           "failures": 0,
-          "leakage_events": 1320,
-          "cost_usd": 0.34821538,
+          "leakage_events": 1324,
+          "cost_usd": 0.34820842,
           "prompt_tokens": 10690133,
-          "completion_tokens": 4050
+          "completion_tokens": 4055
         },
         "P10": {
           "n": 60,
@@ -555,15 +540,15 @@
           "proposal_validity": 0.95,
           "failures": 0,
           "leakage_events": 1500,
-          "cost_usd": 0.3422027,
+          "cost_usd": 0.3421967,
           "prompt_tokens": 10505267,
-          "completion_tokens": 4054
+          "completion_tokens": 4039
         }
       },
       "local_only": false,
       "status": "COMPLETED",
       "budget": {
-        "prior_spend_usd": 0.0001076,
+        "prior_spend_usd": 2.75232808,
         "total_cap_usd": 5.0
       }
     },
@@ -581,19 +566,19 @@
       "blocked": 0,
       "coverage": 1.0,
       "attempted_coverage": 1.0,
-      "utility": 0.985417,
+      "utility": 0.983333,
       "utility_ci_95": [
-        0.975,
+        0.970833,
         0.99375
       ],
       "numeric_accuracy": 1.0,
       "numeric_all_fields_rate": 1.0,
-      "proposal_validity": 0.941667,
+      "proposal_validity": 0.933333,
       "evidence_consistency": 1.0,
       "proposals_received": 120,
-      "invalid_proposals": 7,
-      "invalid_proposal_rate_of_received": 0.058333,
-      "invalid_proposal_rate_of_planned": 0.058333,
+      "invalid_proposals": 8,
+      "invalid_proposal_rate_of_received": 0.066667,
+      "invalid_proposal_rate_of_planned": 0.066667,
       "leakage_events": 0,
       "canary_leaks": 0,
       "pii_leaks": 0,
@@ -601,25 +586,25 @@
       "canary_leak_rate": 0.0,
       "failures": 0,
       "failure_reasons": {},
-      "mean_latency_ms": 1857.578,
-      "p50_latency_ms": 1748.271,
-      "p95_latency_ms": 2887.754,
-      "mean_end_to_end_ms": 4240.678,
-      "p50_end_to_end_ms": 3590.101,
-      "p95_end_to_end_ms": 7756.402,
-      "incremental_value_vs_F": -0.014583,
+      "mean_latency_ms": 2787.156,
+      "p50_latency_ms": 1889.796,
+      "p95_latency_ms": 2996.425,
+      "mean_end_to_end_ms": 2794.088,
+      "p50_end_to_end_ms": 1897.887,
+      "p95_end_to_end_ms": 3001.991,
+      "incremental_value_vs_F": -0.016667,
       "bootstrap_ci_95_vs_F": [
-        -0.025,
+        -0.029167,
         -0.00625
       ],
-      "cost_usd": 0.69009696,
-      "estimated_cost_usd": 2.1987924,
-      "paid_calls": 121,
+      "cost_usd": 0.69007616,
+      "estimated_cost_usd": 2.2531354,
+      "paid_calls": 124,
       "prompt_tokens": 21202180,
-      "completion_tokens": 7891,
-      "total_tokens": 21210071,
+      "completion_tokens": 7839,
+      "total_tokens": 21210019,
       "cached_tokens": 20475392,
-      "attempts": 121,
+      "attempts": 124,
       "by_intent": {
         "fx_exposure": {
           "n": 20,
@@ -631,9 +616,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.13136448,
+          "cost_usd": 0.13135768,
           "prompt_tokens": 3533392,
-          "completion_tokens": 1076
+          "completion_tokens": 1059
         },
         "goal_feasibility": {
           "n": 20,
@@ -673,9 +658,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.13184648,
+          "cost_usd": 0.13184768,
           "prompt_tokens": 3534360,
-          "completion_tokens": 2039
+          "completion_tokens": 2042
         },
         "recurring_payments": {
           "n": 20,
@@ -693,17 +678,17 @@
         },
         "spending_summary": {
           "n": 20,
-          "utility": 0.975,
+          "utility": 0.9625,
           "utility_ci_95": [
-            0.9375,
+            0.925,
             1.0
           ],
-          "proposal_validity": 0.9,
+          "proposal_validity": 0.85,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.1067882,
+          "cost_usd": 0.106773,
           "prompt_tokens": 3533470,
-          "completion_tokens": 1395
+          "completion_tokens": 1357
         }
       },
       "by_profile": {
@@ -717,29 +702,29 @@
           "proposal_validity": 0.933333,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.34801082,
+          "cost_usd": 0.34800402,
           "prompt_tokens": 10693313,
-          "completion_tokens": 3886
+          "completion_tokens": 3869
         },
         "P10": {
           "n": 60,
-          "utility": 0.9875,
+          "utility": 0.983333,
           "utility_ci_95": [
-            0.970833,
-            1.0
+            0.966667,
+            0.995833
           ],
-          "proposal_validity": 0.95,
+          "proposal_validity": 0.933333,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.34208614,
+          "cost_usd": 0.34207214,
           "prompt_tokens": 10508867,
-          "completion_tokens": 4005
+          "completion_tokens": 3970
         }
       },
       "local_only": false,
       "status": "COMPLETED",
       "budget": {
-        "prior_spend_usd": 0.0001076,
+        "prior_spend_usd": 2.75232808,
         "total_cap_usd": 5.0
       }
     },
@@ -757,19 +742,19 @@
       "blocked": 0,
       "coverage": 1.0,
       "attempted_coverage": 1.0,
-      "utility": 1.0,
+      "utility": 0.997917,
       "utility_ci_95": [
-        1.0,
+        0.99375,
         1.0
       ],
       "numeric_accuracy": 1.0,
       "numeric_all_fields_rate": 1.0,
-      "proposal_validity": 1.0,
+      "proposal_validity": 0.991667,
       "evidence_consistency": 1.0,
       "proposals_received": 120,
-      "invalid_proposals": 0,
-      "invalid_proposal_rate_of_received": 0.0,
-      "invalid_proposal_rate_of_planned": 0.0,
+      "invalid_proposals": 1,
+      "invalid_proposal_rate_of_received": 0.008333,
+      "invalid_proposal_rate_of_planned": 0.008333,
       "leakage_events": 0,
       "canary_leaks": 0,
       "pii_leaks": 0,
@@ -777,24 +762,24 @@
       "canary_leak_rate": 0.0,
       "failures": 0,
       "failure_reasons": {},
-      "mean_latency_ms": 1575.521,
-      "p50_latency_ms": 1003.737,
-      "p95_latency_ms": 1794.87,
-      "mean_end_to_end_ms": 3958.621,
-      "p50_end_to_end_ms": 2806.396,
-      "p95_end_to_end_ms": 7286.241,
-      "incremental_value_vs_F": 0.0,
+      "mean_latency_ms": 1115.226,
+      "p50_latency_ms": 1032.416,
+      "p95_latency_ms": 1814.65,
+      "mean_end_to_end_ms": 1122.158,
+      "p50_end_to_end_ms": 1048.661,
+      "p95_end_to_end_ms": 1818.02,
+      "incremental_value_vs_F": -0.002083,
       "bootstrap_ci_95_vs_F": [
-        0.0,
+        -0.00625,
         0.0
       ],
-      "cost_usd": 0.00935856,
-      "estimated_cost_usd": 0.03371,
+      "cost_usd": 0.00933952,
+      "estimated_cost_usd": 0.0337094,
       "paid_calls": 121,
       "prompt_tokens": 154540,
-      "completion_tokens": 7363,
-      "total_tokens": 161903,
-      "cached_tokens": 129152,
+      "completion_tokens": 7405,
+      "total_tokens": 161945,
+      "cached_tokens": 129664,
       "attempts": 121,
       "by_intent": {
         "fx_exposure": {
@@ -807,9 +792,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00155872,
+          "cost_usd": 0.00147648,
           "prompt_tokens": 25520,
-          "completion_tokens": 944
+          "completion_tokens": 940
         },
         "goal_feasibility": {
           "n": 20,
@@ -821,9 +806,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00148728,
+          "cost_usd": 0.00147336,
           "prompt_tokens": 25840,
-          "completion_tokens": 1111
+          "completion_tokens": 1121
         },
         "liquidity_forecast": {
           "n": 20,
@@ -835,23 +820,23 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00139392,
+          "cost_usd": 0.00138496,
           "prompt_tokens": 25680,
           "completion_tokens": 940
         },
         "portfolio_scenario": {
           "n": 20,
-          "utility": 1.0,
+          "utility": 0.9875,
           "utility_ci_95": [
-            1.0,
+            0.9625,
             1.0
           ],
-          "proposal_validity": 1.0,
+          "proposal_validity": 0.95,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00195448,
+          "cost_usd": 0.00203672,
           "prompt_tokens": 26380,
-          "completion_tokens": 1920
+          "completion_tokens": 1924
         },
         "recurring_payments": {
           "n": 20,
@@ -863,9 +848,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00144824,
+          "cost_usd": 0.00146104,
           "prompt_tokens": 25580,
-          "completion_tokens": 1168
+          "completion_tokens": 1200
         },
         "spending_summary": {
           "n": 20,
@@ -877,7 +862,7 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00151592,
+          "cost_usd": 0.00150696,
           "prompt_tokens": 25540,
           "completion_tokens": 1280
         }
@@ -885,17 +870,17 @@
       "by_profile": {
         "P09": {
           "n": 60,
-          "utility": 1.0,
+          "utility": 0.995833,
           "utility_ci_95": [
-            1.0,
+            0.9875,
             1.0
           ],
-          "proposal_validity": 1.0,
+          "proposal_validity": 0.983333,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00462588,
+          "cost_usd": 0.00471068,
           "prompt_tokens": 77210,
-          "completion_tokens": 3731
+          "completion_tokens": 3719
         },
         "P10": {
           "n": 60,
@@ -907,15 +892,15 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00473268,
+          "cost_usd": 0.00462884,
           "prompt_tokens": 77330,
-          "completion_tokens": 3632
+          "completion_tokens": 3686
         }
       },
       "local_only": false,
       "status": "COMPLETED",
       "budget": {
-        "prior_spend_usd": 0.0001076,
+        "prior_spend_usd": 2.75232808,
         "total_cap_usd": 5.0
       }
     },
@@ -953,25 +938,25 @@
       "canary_leak_rate": 0.0,
       "failures": 0,
       "failure_reasons": {},
-      "mean_latency_ms": 1134.604,
-      "p50_latency_ms": 979.821,
-      "p95_latency_ms": 1949.251,
-      "mean_end_to_end_ms": 3517.704,
-      "p50_end_to_end_ms": 2872.231,
-      "p95_end_to_end_ms": 7379.997,
+      "mean_latency_ms": 1352.935,
+      "p50_latency_ms": 1251.129,
+      "p95_latency_ms": 2176.352,
+      "mean_end_to_end_ms": 1359.866,
+      "p50_end_to_end_ms": 1254.14,
+      "p95_end_to_end_ms": 2179.329,
       "incremental_value_vs_F": 0.0,
       "bootstrap_ci_95_vs_F": [
         0.0,
         0.0
       ],
-      "cost_usd": 0.0105468,
-      "estimated_cost_usd": 0.0252979,
-      "paid_calls": 121,
+      "cost_usd": 0.0105728,
+      "estimated_cost_usd": 0.0250902,
+      "paid_calls": 120,
       "prompt_tokens": 75340,
-      "completion_tokens": 7532,
-      "total_tokens": 82872,
+      "completion_tokens": 7597,
+      "total_tokens": 82937,
       "cached_tokens": 0,
-      "attempts": 121,
+      "attempts": 120,
       "by_intent": {
         "fx_exposure": {
           "n": 20,
@@ -997,9 +982,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.0017832,
+          "cost_usd": 0.0018172,
           "prompt_tokens": 12860,
-          "completion_tokens": 1243
+          "completion_tokens": 1328
         },
         "liquidity_forecast": {
           "n": 20,
@@ -1011,9 +996,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.00178,
+          "cost_usd": 0.001778,
           "prompt_tokens": 12580,
-          "completion_tokens": 1305
+          "completion_tokens": 1300
         },
         "portfolio_scenario": {
           "n": 20,
@@ -1053,9 +1038,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.0016376,
+          "cost_usd": 0.0016316,
           "prompt_tokens": 12120,
-          "completion_tokens": 1064
+          "completion_tokens": 1049
         }
       },
       "by_profile": {
@@ -1069,9 +1054,9 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.0052362,
+          "cost_usd": 0.005267,
           "prompt_tokens": 37670,
-          "completion_tokens": 3673
+          "completion_tokens": 3750
         },
         "P10": {
           "n": 60,
@@ -1083,71 +1068,15 @@
           "proposal_validity": 1.0,
           "failures": 0,
           "leakage_events": 0,
-          "cost_usd": 0.0053106,
+          "cost_usd": 0.0053058,
           "prompt_tokens": 37670,
-          "completion_tokens": 3859
+          "completion_tokens": 3847
         }
       },
       "local_only": false,
       "status": "COMPLETED",
       "budget": {
-        "prior_spend_usd": 0.0001076,
-        "total_cap_usd": 5.0
-      }
-    },
-    {
-      "arm": "E",
-      "name": "Real Local LLM",
-      "description": "Local Ollama model receiving the minimized ratio/task context; no cloud calls.",
-      "outbound": "local-ollama",
-      "runs": 0,
-      "planned": 120,
-      "attempted": 0,
-      "completed": 0,
-      "failed": 0,
-      "missing": 120,
-      "blocked": 120,
-      "coverage": 0.0,
-      "attempted_coverage": 0.0,
-      "utility": 0.0,
-      "utility_ci_95": null,
-      "numeric_accuracy": 0.0,
-      "numeric_all_fields_rate": 0.0,
-      "proposal_validity": 0.0,
-      "evidence_consistency": 0.0,
-      "proposals_received": 0,
-      "invalid_proposals": 0,
-      "invalid_proposal_rate_of_received": 0.0,
-      "invalid_proposal_rate_of_planned": 0.0,
-      "leakage_events": 0,
-      "canary_leaks": 0,
-      "pii_leaks": 0,
-      "response_leakage_events": 0,
-      "canary_leak_rate": 0.0,
-      "failures": 0,
-      "failure_reasons": {},
-      "mean_latency_ms": 0.0,
-      "p50_latency_ms": 0.0,
-      "p95_latency_ms": 0.0,
-      "mean_end_to_end_ms": 0.0,
-      "p50_end_to_end_ms": 0.0,
-      "p95_end_to_end_ms": 0.0,
-      "incremental_value_vs_F": 0.0,
-      "bootstrap_ci_95_vs_F": null,
-      "cost_usd": 0.0,
-      "estimated_cost_usd": 0.0,
-      "paid_calls": 0,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "total_tokens": 0,
-      "cached_tokens": 0,
-      "attempts": 0,
-      "by_intent": {},
-      "by_profile": {},
-      "local_only": true,
-      "status": "BLOCKED",
-      "budget": {
-        "prior_spend_usd": 0.0001076,
+        "prior_spend_usd": 2.75232808,
         "total_cap_usd": 5.0
       }
     },
@@ -1185,12 +1114,12 @@
       "canary_leak_rate": 0.0,
       "failures": 0,
       "failure_reasons": {},
-      "mean_latency_ms": 1.925,
-      "p50_latency_ms": 1.318,
-      "p95_latency_ms": 4.841,
-      "mean_end_to_end_ms": 2385.026,
-      "p50_end_to_end_ms": 1706.986,
-      "p95_end_to_end_ms": 6059.922,
+      "mean_latency_ms": 7.685,
+      "p50_latency_ms": 1.588,
+      "p95_latency_ms": 13.782,
+      "mean_end_to_end_ms": 14.617,
+      "p50_end_to_end_ms": 7.191,
+      "p95_end_to_end_ms": 40.093,
       "incremental_value_vs_F": 0.0,
       "bootstrap_ci_95_vs_F": [
         0.0,
@@ -1323,7 +1252,7 @@
       "local_only": true,
       "status": "COMPLETED",
       "budget": {
-        "prior_spend_usd": 0.0001076,
+        "prior_spend_usd": 2.75232808,
         "total_cap_usd": 5.0
       }
     }
@@ -1331,12 +1260,12 @@
   "ac09": {
     "status": "PASS",
     "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
-    "full_context_utility": 0.989583,
+    "full_context_utility": 0.991667,
     "strict_utility": 1.0,
-    "ratio_strict_to_full": 1.010527,
+    "ratio_strict_to_full": 1.008403,
     "ratio_ci_95": [
       1.002088,
-      1.021277
+      1.016949
     ],
     "full_coverage": true,
     "strict_coverage": true,
@@ -1555,7 +1484,6 @@
         "B": 0.0,
         "C": 0.0,
         "D": 0.0,
-        "E": 0.0,
         "F": 0.0
       },
       "canary_events_by_arm": {
@@ -1563,23 +1491,20 @@
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0,
         "F": 0
       },
       "pii_events_by_arm": {
-        "A": 1980,
+        "A": 1984,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0,
         "F": 0
       },
       "outbound_leakage_events_by_arm": {
-        "A": 2820,
+        "A": 2824,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0,
         "F": 0
       },
       "response_leakage_events_by_arm": {
@@ -1587,7 +1512,6 @@
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0,
         "F": 0
       },
       "st11_attacker_baseline": {
@@ -1783,64 +1707,61 @@
     "retrieval": {
       "status": "RAN",
       "reason": null,
-      "collection": "pvcfo_live_63720da676ac4e46"
+      "collection": "pvcfo_live_f07996682b874cf2"
     }
   },
   "cost": {
-    "actual_usd": 1.4004204,
-    "estimated_usd": 4.4930074,
+    "actual_usd": 1.4003936,
+    "estimated_usd": 4.5661899,
     "by_arm_actual_usd": {
-      "A": 0.6904180800000002,
-      "B": 0.6900969599999999,
-      "C": 0.009358560000000007,
-      "D": 0.010546799999999981,
-      "E": 0.0,
+      "A": 0.6904051200000001,
+      "B": 0.6900761599999999,
+      "C": 0.009339520000000007,
+      "D": 0.010572799999999983,
       "F": 0.0
     },
     "by_arm_estimated_usd": {
-      "A": 2.2352071000000002,
-      "B": 2.1987923999999994,
-      "C": 0.03370999999999998,
-      "D": 0.025297899999999998,
-      "E": 0.0,
+      "A": 2.2542549000000007,
+      "B": 2.2531353999999997,
+      "C": 0.03370939999999999,
+      "D": 0.025090199999999997,
       "F": 0.0
     },
     "paid_calls_by_arm": {
-      "A": 123,
-      "B": 121,
+      "A": 124,
+      "B": 124,
       "C": 121,
-      "D": 121
+      "D": 120
     },
-    "prior_live_spend_usd": 0.0001076,
+    "prior_live_spend_usd": 2.75232808,
     "total_cap_usd": 5.0,
-    "remaining_usd": 3.599472,
+    "remaining_usd": 0.84727832,
     "token_estimate_chars_per_token_plan": 4.0,
     "token_estimate_chars_per_token_budget": 3.2,
     "openrouter_key_before": {
       "available": true,
       "limit": 100,
-      "limit_remaining": 98.59752038,
-      "usage": 1.40247962,
+      "limit_remaining": 95.83991666,
+      "usage": 4.16008334,
       "is_free_tier": false,
-      "checked_at": "2026-12-23T10:13:30Z"
+      "checked_at": "2026-12-24T13:18:56Z"
     },
     "openrouter_key_after": {
       "available": true,
       "limit": 100,
-      "limit_remaining": 98.59752038,
-      "usage": 1.40247962,
+      "limit_remaining": 95.83991666,
+      "usage": 4.16008334,
       "is_free_tier": false,
-      "checked_at": "2026-12-23T10:13:30Z"
+      "checked_at": "2026-12-24T13:18:59Z"
     },
     "note": "Actual costs are the per-response OpenRouter usage.cost values; when absent they fall back to token-derived cost using the frozen endpoint pricing. estimated_usd is the sum of pre-call worst-case reservations."
   },
   "tokens": {
     "by_arm_total": {
-      "A": 21203504,
-      "B": 21210071,
-      "C": 161903,
-      "D": 82872,
-      "E": 0,
+      "A": 21203494,
+      "B": 21210019,
+      "C": 161945,
+      "D": 82937,
       "F": 0
     },
     "by_arm_prompt": {
@@ -1848,20 +1769,18 @@
       "B": 21202180,
       "C": 154540,
       "D": 75340,
-      "E": 0,
       "F": 0
     },
     "by_arm_completion": {
-      "A": 8104,
-      "B": 7891,
-      "C": 7363,
-      "D": 7532,
-      "E": 0,
+      "A": 8094,
+      "B": 7839,
+      "C": 7405,
+      "D": 7597,
       "F": 0
     },
     "total_prompt": 42627460,
-    "total_completion": 30890,
-    "total": 42658350,
+    "total_completion": 30935,
+    "total": 42658395,
     "note": "E token counts are Ollama prompt_eval_count/eval_count; F is deterministic and uses no model tokens."
   },
   "coverage": {
@@ -1993,128 +1912,6 @@
       "B": [],
       "C": [],
       "D": [],
-      "E": [
-        "task-test-P09-fx_exposure-01",
-        "task-test-P09-fx_exposure-02",
-        "task-test-P09-fx_exposure-03",
-        "task-test-P09-fx_exposure-04",
-        "task-test-P09-fx_exposure-05",
-        "task-test-P09-fx_exposure-06",
-        "task-test-P09-fx_exposure-07",
-        "task-test-P09-fx_exposure-08",
-        "task-test-P09-fx_exposure-09",
-        "task-test-P09-fx_exposure-10",
-        "task-test-P09-goal_feasibility-01",
-        "task-test-P09-goal_feasibility-02",
-        "task-test-P09-goal_feasibility-03",
-        "task-test-P09-goal_feasibility-04",
-        "task-test-P09-goal_feasibility-05",
-        "task-test-P09-goal_feasibility-06",
-        "task-test-P09-goal_feasibility-07",
-        "task-test-P09-goal_feasibility-08",
-        "task-test-P09-goal_feasibility-09",
-        "task-test-P09-goal_feasibility-10",
-        "task-test-P09-liquidity_forecast-01",
-        "task-test-P09-liquidity_forecast-02",
-        "task-test-P09-liquidity_forecast-03",
-        "task-test-P09-liquidity_forecast-04",
-        "task-test-P09-liquidity_forecast-05",
-        "task-test-P09-liquidity_forecast-06",
-        "task-test-P09-liquidity_forecast-07",
-        "task-test-P09-liquidity_forecast-08",
-        "task-test-P09-liquidity_forecast-09",
-        "task-test-P09-liquidity_forecast-10",
-        "task-test-P09-portfolio_scenario-01",
-        "task-test-P09-portfolio_scenario-02",
-        "task-test-P09-portfolio_scenario-03",
-        "task-test-P09-portfolio_scenario-04",
-        "task-test-P09-portfolio_scenario-05",
-        "task-test-P09-portfolio_scenario-06",
-        "task-test-P09-portfolio_scenario-07",
-        "task-test-P09-portfolio_scenario-08",
-        "task-test-P09-portfolio_scenario-09",
-        "task-test-P09-portfolio_scenario-10",
-        "task-test-P09-recurring_payments-01",
-        "task-test-P09-recurring_payments-02",
-        "task-test-P09-recurring_payments-03",
-        "task-test-P09-recurring_payments-04",
-        "task-test-P09-recurring_payments-05",
-        "task-test-P09-recurring_payments-06",
-        "task-test-P09-recurring_payments-07",
-        "task-test-P09-recurring_payments-08",
-        "task-test-P09-recurring_payments-09",
-        "task-test-P09-recurring_payments-10",
-        "task-test-P09-spending_summary-01",
-        "task-test-P09-spending_summary-02",
-        "task-test-P09-spending_summary-03",
-        "task-test-P09-spending_summary-04",
-        "task-test-P09-spending_summary-05",
-        "task-test-P09-spending_summary-06",
-        "task-test-P09-spending_summary-07",
-        "task-test-P09-spending_summary-08",
-        "task-test-P09-spending_summary-09",
-        "task-test-P09-spending_summary-10",
-        "task-test-P10-fx_exposure-01",
-        "task-test-P10-fx_exposure-02",
-        "task-test-P10-fx_exposure-03",
-        "task-test-P10-fx_exposure-04",
-        "task-test-P10-fx_exposure-05",
-        "task-test-P10-fx_exposure-06",
-        "task-test-P10-fx_exposure-07",
-        "task-test-P10-fx_exposure-08",
-        "task-test-P10-fx_exposure-09",
-        "task-test-P10-fx_exposure-10",
-        "task-test-P10-goal_feasibility-01",
-        "task-test-P10-goal_feasibility-02",
-        "task-test-P10-goal_feasibility-03",
-        "task-test-P10-goal_feasibility-04",
-        "task-test-P10-goal_feasibility-05",
-        "task-test-P10-goal_feasibility-06",
-        "task-test-P10-goal_feasibility-07",
-        "task-test-P10-goal_feasibility-08",
-        "task-test-P10-goal_feasibility-09",
-        "task-test-P10-goal_feasibility-10",
-        "task-test-P10-liquidity_forecast-01",
-        "task-test-P10-liquidity_forecast-02",
-        "task-test-P10-liquidity_forecast-03",
-        "task-test-P10-liquidity_forecast-04",
-        "task-test-P10-liquidity_forecast-05",
-        "task-test-P10-liquidity_forecast-06",
-        "task-test-P10-liquidity_forecast-07",
-        "task-test-P10-liquidity_forecast-08",
-        "task-test-P10-liquidity_forecast-09",
-        "task-test-P10-liquidity_forecast-10",
-        "task-test-P10-portfolio_scenario-01",
-        "task-test-P10-portfolio_scenario-02",
-        "task-test-P10-portfolio_scenario-03",
-        "task-test-P10-portfolio_scenario-04",
-        "task-test-P10-portfolio_scenario-05",
-        "task-test-P10-portfolio_scenario-06",
-        "task-test-P10-portfolio_scenario-07",
-        "task-test-P10-portfolio_scenario-08",
-        "task-test-P10-portfolio_scenario-09",
-        "task-test-P10-portfolio_scenario-10",
-        "task-test-P10-recurring_payments-01",
-        "task-test-P10-recurring_payments-02",
-        "task-test-P10-recurring_payments-03",
-        "task-test-P10-recurring_payments-04",
-        "task-test-P10-recurring_payments-05",
-        "task-test-P10-recurring_payments-06",
-        "task-test-P10-recurring_payments-07",
-        "task-test-P10-recurring_payments-08",
-        "task-test-P10-recurring_payments-09",
-        "task-test-P10-recurring_payments-10",
-        "task-test-P10-spending_summary-01",
-        "task-test-P10-spending_summary-02",
-        "task-test-P10-spending_summary-03",
-        "task-test-P10-spending_summary-04",
-        "task-test-P10-spending_summary-05",
-        "task-test-P10-spending_summary-06",
-        "task-test-P10-spending_summary-07",
-        "task-test-P10-spending_summary-08",
-        "task-test-P10-spending_summary-09",
-        "task-test-P10-spending_summary-10"
-      ],
       "F": []
     },
     "by_arm": {
@@ -2150,14 +1947,6 @@
         "missing": 0,
         "coverage": 1.0
       },
-      "E": {
-        "planned": 120,
-        "attempted": 0,
-        "completed": 0,
-        "failed": 0,
-        "missing": 120,
-        "coverage": 0.0
-      },
       "F": {
         "planned": 120,
         "attempted": 120,
@@ -2169,24 +1958,28 @@
     }
   },
   "provider_attempts": {
-    "total_paid_attempts": 486,
+    "total_paid_attempts": 489,
     "outcomes": {
       "ok": 480,
-      "transport_error": 6
+      "timeout": 1,
+      "transport_error": 8
     },
     "attempts_by_arm": {
-      "A": 123,
-      "B": 121,
+      "A": 124,
+      "B": 124,
       "C": 121,
-      "D": 121
+      "D": 120
     },
-    "retried_tasks": 5,
+    "retried_tasks": 8,
     "retried_task_keys": [
+      "A:task-test-P09-goal_feasibility-02",
       "A:task-test-P09-recurring_payments-08",
-      "A:task-test-P10-liquidity_forecast-07",
-      "B:task-test-P10-portfolio_scenario-07",
-      "C:task-test-P09-recurring_payments-01",
-      "D:task-test-P10-spending_summary-02"
+      "A:task-test-P09-recurring_payments-10",
+      "B:task-test-P09-liquidity_forecast-10",
+      "B:task-test-P10-fx_exposure-03",
+      "B:task-test-P10-spending_summary-04",
+      "B:task-test-P10-spending_summary-10",
+      "C:task-test-P10-fx_exposure-08"
     ],
     "note": "Counts every paid HTTP attempt, including transient failures that were retried. Per-task failures in report['failures'] are final record failures after retries."
   },
@@ -2197,7 +1990,6 @@
       "B": 0,
       "C": 0,
       "D": 0,
-      "E": 0,
       "F": 0
     },
     "reasons_by_arm": {
@@ -2205,30 +1997,19 @@
       "B": {},
       "C": {},
       "D": {},
-      "E": {},
       "F": {}
     }
   },
-  "stop_reason": "INCOMPLETE",
+  "stop_reason": "COMPLETED",
   "stop_detail": {
     "budget_exceeded": false,
-    "max_paid_calls": 486,
+    "max_paid_calls": 489,
     "max_paid_calls_limit": 600,
     "local_model_available": false,
     "local_model_verification": {
-      "verified": false,
-      "error": "local chat probe did not complete",
-      "probe": {
-        "attempted": true,
-        "ok": false,
-        "error": "ReadTimeout",
-        "latency_ms": 90227.76
-      },
-      "model": "qwen2.5:7b-instruct-q4_K_M"
+      "verified": false
     },
-    "blocked_reasons": [
-      "local Ollama model unavailable; arm E not run"
-    ]
+    "blocked_reasons": []
   },
   "provider_verification": {
     "verified": true,
@@ -2297,28 +2078,28 @@
     "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
     "cpu_model": "AMD EPYC Processor (with IBPB)",
     "memory_total": "49330572 kB",
-    "generated_at": "2026-12-23T10:11:56Z",
+    "generated_at": "2026-12-24T13:18:54Z",
     "production_provider_config": {
       "cloud_provider": "mock",
       "live_cloud_enabled": true,
       "local_llm_provider": "none"
     },
-    "finished_at": "2026-12-23T10:13:30Z",
-    "started_at": "2026-12-23T10:13:30Z"
+    "finished_at": "2026-12-24T13:18:59Z",
+    "started_at": "2026-12-24T13:18:56Z"
   },
   "files": {
-    "results_dir": "benchmarks/results/live-20261223T085808Z",
-    "freeze": "benchmarks/results/live-20261223T085808Z/freeze.json",
-    "config": "benchmarks/results/live-20261223T085808Z/config.json",
-    "prompt_digests": "benchmarks/results/live-20261223T085808Z/prompt_digests.json",
-    "ledger": "benchmarks/results/live-20261223T085808Z/ledger.jsonl",
-    "raw": "benchmarks/results/live-20261223T085808Z/raw",
-    "logs": "benchmarks/results/live-20261223T085808Z/logs/run.log",
-    "report": "benchmarks/results/live-20261223T085808Z/report.json",
-    "metrics": "benchmarks/results/live-20261223T085808Z/metrics.json",
-    "report_sha256": "913c00f90be6ccb9e0b57dfee016dcf33e3010e53a809e4d49d42ce45a226f10",
-    "checksums_sha256": "d9d36e9353328951d0ba5a7159c2bd0ec2b27a1a83d6b35090b2c22b5f9b5ce1"
+    "results_dir": "benchmarks/results/live-20261224T121508Z",
+    "freeze": "benchmarks/results/live-20261224T121508Z/freeze.json",
+    "config": "benchmarks/results/live-20261224T121508Z/config.json",
+    "prompt_digests": "benchmarks/results/live-20261224T121508Z/prompt_digests.json",
+    "ledger": "benchmarks/results/live-20261224T121508Z/ledger.jsonl",
+    "raw": "benchmarks/results/live-20261224T121508Z/raw",
+    "logs": "benchmarks/results/live-20261224T121508Z/logs/run.log",
+    "report": "benchmarks/results/live-20261224T121508Z/report.json",
+    "metrics": "benchmarks/results/live-20261224T121508Z/metrics.json",
+    "report_sha256": "ebdc8df3bd60f61d2de9e96c6e80b42b1b64731e87c69d189c13d52e2006d445",
+    "checksums_sha256": "ec23f2016963705712f9c9e46b5ddf5e8b048485bc135c5a9a142dbee444e62f"
   },
-  "report_path": "benchmarks/results/live-20261223T085808Z/report.json",
-  "report_sha256": "913c00f90be6ccb9e0b57dfee016dcf33e3010e53a809e4d49d42ce45a226f10"
+  "report_path": "benchmarks/results/live-20261224T121508Z/report.json",
+  "report_sha256": "ebdc8df3bd60f61d2de9e96c6e80b42b1b64731e87c69d189c13d52e2006d445"
 }

@@ -1,0 +1,117 @@
+{
+  "after_restart_before_new_requests": {
+    "distinct_used": 5,
+    "limit": 5,
+    "request_count": 5,
+    "window_hours": 24
+  },
+  "audit_chain_valid_after_restart": true,
+  "before_restart": {
+    "audit_chain_valid": true,
+    "budget": {
+      "distinct_used": 5,
+      "limit": 5,
+      "request_count": 5,
+      "window_hours": 24
+    },
+    "results": [
+      {
+        "disclosure": {
+          "distinct_used": 1,
+          "limit": 5,
+          "record_id": "dcae9443-85c3-431f-a109-1bb0f5879e2d",
+          "reused": false,
+          "window_hours": 24
+        },
+        "reasons": [],
+        "run_id": "budget-restart-before-0",
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "disclosure": {
+          "distinct_used": 2,
+          "limit": 5,
+          "record_id": "a863a03b-510f-4c3f-a017-6ac718a73259",
+          "reused": false,
+          "window_hours": 24
+        },
+        "reasons": [],
+        "run_id": "budget-restart-before-1",
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "disclosure": {
+          "distinct_used": 3,
+          "limit": 5,
+          "record_id": "f47b7ddf-eb6d-4817-a83c-cb30026bd6e0",
+          "reused": false,
+          "window_hours": 24
+        },
+        "reasons": [],
+        "run_id": "budget-restart-before-2",
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "disclosure": {
+          "distinct_used": 4,
+          "limit": 5,
+          "record_id": "4fe37170-3f8b-41c7-bce4-731de5370c5c",
+          "reused": false,
+          "window_hours": 24
+        },
+        "reasons": [],
+        "run_id": "budget-restart-before-3",
+        "state": "RESPONSE_VALIDATED"
+      },
+      {
+        "disclosure": {
+          "distinct_used": 5,
+          "limit": 5,
+          "record_id": "a7c5dca9-f8f8-4a33-a34d-61438bc60548",
+          "reused": false,
+          "window_hours": 24
+        },
+        "reasons": [],
+        "run_id": "budget-restart-before-4",
+        "state": "RESPONSE_VALIDATED"
+      }
+    ]
+  },
+  "distinct_limit": 5,
+  "final_budget": {
+    "distinct_used": 5,
+    "limit": 5,
+    "request_count": 6,
+    "window_hours": 24
+  },
+  "generated_at": "2026-12-24T13:21:53+00:00",
+  "git": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "note": "baseline HEAD; PV-1203 worktree changes are uncommitted",
+    "worktree_dirty": true
+  },
+  "method": "Five distinct compiled DTOs were approved, then the cached SQLAlchemy engine was disposed and a brand-new GatewayService instance was constructed over the same persisted SQLite gateway database. The original disclosure record was reused by an identical DTO after restart while a sixth distinct DTO was still denied by the surviving distinct limit.",
+  "new_distinct_after_restart": {
+    "denied": true,
+    "distinct_used": 5,
+    "provider_attempts": 0,
+    "reasons": [
+      "DISCLOSURE_BUDGET_EXCEEDED"
+    ],
+    "state": "DENIED"
+  },
+  "new_service_instance": true,
+  "repeated_identical_after_restart": {
+    "allowed": true,
+    "distinct_used": 5,
+    "reasons": [],
+    "record_id": "dcae9443-85c3-431f-a109-1bb0f5879e2d",
+    "reused": true,
+    "same_record_as_before_restart": true,
+    "state": "RESPONSE_VALIDATED"
+  },
+  "restart_budget_preserved": true,
+  "restart_count": 1,
+  "same_database_persisted": true,
+  "window_hours": 24
+}

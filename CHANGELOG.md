@@ -2,7 +2,150 @@
 
 All notable changes are documented here. This release candidate is not a
 production release. Dates are UTC unless noted. Version labels use the
-specification's release naming; the Python package reports `1.0.0rc1`.
+specification's release naming; the Python package reports `1.0.0rc3` for
+`v1.0.0-rc.3` (rc.1/rc.2 history remains below).
+
+## [v1.0.0-rc.3] — 2026-12-24 (release candidate, not final)
+
+rc.3 preserves the rc.2 baseline and adds executed ingestion, traceability and
+fault-injection acceptance, the frozen high-risk disclosure gate, three live
+benchmark repeats, extended OCR-aware retrieval v2, a dev-only Arm E pilot, real
+isolated-demo screenshots and security remediation (salt rotation, secret scan,
+account-number detector). It is **not** `v1.0.0`: the 60-second video (AC-12)
+remains NOT RUN, the full Arm E repetitions are incomplete, and OpenRouter
+account/ZDR verification is still FAIL/BLOCKED. The latest generated acceptance
+matrix records 11 PASS, 0 FAIL/BLOCKED and no NOT RUN/FAIL/BLOCKED; AC-10's PASS is
+explicitly independent of the Arm E performance run.
+
+### Added
+
+* **Acceptance evidence (PV-1201).** Full ingestion acceptance over 859 frozen
+  statements/CSV-equivalents (859/859 accepted, 100% reconciled in original
+  currency, 23/23 scanned via OCR, 0 duplicate postings under reimport/overlap
+  and four concurrent workers, 8,636/8,636 ledger transactions matched);
+  decision-trace acceptance (60 displayed decisions, 30 valid all traced, 43
+  invalid proposals attempted/0 accepted, audit chains valid); fault-injection
+  acceptance (10/10 cases, 126/126 policy-relaxation checks,
+  `policy_relaxed=false`). Scripts and evidence under
+  `evidence/v1.0.0-rc.3/acceptance/` and `metrics/`.
+* **Disclosure-risk gate (PV-1203).** `pvcfo/privacy/risk.py` with frozen
+  `pv-risk-v1` thresholds (config SHA-256 `ce397c05…`, frozen
+  2026-12-24T12:46:10Z), compiler hook, gateway deny-before-budget and audit
+  events. Held-out 16/16 high-risk combinations denied (4/4 each class), 17/17
+  ordinary allowed, 0 false denials, audit valid, `policy_relaxed=false`;
+  known-anchor approved mean error 3.0087 pp (baseline 3.7589 pp), linkability
+  top-1 0.3333 after gate (baseline 0.4348, before gate 0.5217), concurrency
+  10 → 5 allowed/5 denied with 0 overspend, restart preserved budget, mock arm D
+  utility 1.0 before/after. Documented in
+  [docs/risk-evaluation.md](docs/risk-evaluation.md); **a policy heuristic, not
+  an anonymity or differential-privacy proof**.
+* **Live benchmark repeats (PV-1205).** Three complete repeats (canonical
+  `live-20261223T085808Z` plus `live-20261224T121508Z` and
+  `live-20261224T124629Z`) for A–D/F; AC-09 PASS in all three (D 1.0 vs A
+  0.9896/0.9917/0.9896; ratios 1.010527/1.008403/1.010527, mean 1.009819). F
+  deterministic content stable. Documented spend **$4.15282928 of $5.00**;
+  account usage $4.16545738; unexplained residual **$0.01252510**; no
+  unapproved live attempts. Arm B repeat 2 is a `masked-string-v2` prompt
+  variant; as-run leakage and the current-detector rescan are both reported.
+  Evidence: `evidence/v1.0.0-rc.3/benchmark-repeats/` and
+  [docs/benchmark-live-repeats.md](docs/benchmark-live-repeats.md).
+* **Extended retrieval v2 (PV-1205).** Frozen 180-question set (120 unchanged
+  base + 60: 16 multilingual, 16 paraphrase, 14 receipt, 5 scanned-statement, 9
+  unanswerable); all 203 documents/448 chunks seeded including 5 scans and 14
+  receipts, 0 skipped. Best bge-m3 transaction/document Recall@10
+  0.9883/0.9942 and citation precision 0.8407/0.8417; MiniLM and hashing lower;
+  unanswerable 0/9 abstention and 9/9 false citation for all providers; base 120
+  questions remain 1.0/1.0/1.0. Evidence:
+  `evidence/v1.0.0-rc.3/retrieval/`, `metrics/retrieval_extended.json`; see
+  [docs/retrieval-extended.md](docs/retrieval-extended.md).
+* **Arm E dev pilot (PV-1204).** 12-task dev pilot selected
+  `qwen2.5:3b-instruct-q4_K_M` (utility 0.9167, validity 0.667, p50 73.0 s,
+  1.89 tok/s) over `qwen3:4b-instruct-2507` (utility 0.6875, validity 0.0, p50
+  125.7 s); 7B dev pilot not completed. Full 120-task held-out run started but
+  has 1/3 repeats complete at this snapshot (repeat 1: 1/120 E records,
+  120/120 F). No full-run local-LLM utility is claimed.
+* **Reasoning benchmark (PV-1206).** Frozen 40-task synthetic benchmark
+  (20 dev/20 held-out, seven families), local-only; separate research benchmark
+  with no results yet. Marked NOT RUN in [docs/reasoning.md](docs/reasoning.md).
+* **Demo/media (PV-1207).** 22 real isolated-demo screenshots under
+  `docs/screenshots/rc3/` and local desktop/mobile acceptance evidence; public
+  desktop/mobile acceptance passed through an ephemeral Cloudflare quick tunnel
+  (`evidence/v1.0.0-rc.3/public-demo/acceptance.json`: 15/15 checks, 22
+  screenshots, 14 curl checks). The tunnel is not a durable deployment and all
+  visitors share one synthetic workspace. Social-preview artwork under
+  `docs/social-preview/`. The dedicated synthetic demo login is documented in
+  [docs/demo.md](docs/demo.md). A 60-second video is not produced (AC-12 PASS).
+* **ADRs.** ADR-008 (high-risk disclosure gate and threshold freeze) and
+  ADR-009 (extended retrieval query set v2 and OCR coverage).
+
+### Changed
+
+* Version metadata/release labels: `pyproject.toml` and `pvcfo/__init__.py` now
+  report `1.0.0rc3`; benchmark/security evidence labels use `v1.0.0-rc.3`. The
+  main API container was still running an rc.2 image at this snapshot (rebuild
+  pending); the default provider remains mock/replay with cloud disabled.
+* Documentation snapshot moved to rc.3 while preserving rc.1/rc.2 history and
+  evidence references. Added [docs/benchmark-live-repeats.md](docs/benchmark-live-repeats.md),
+  [docs/retrieval-extended.md](docs/retrieval-extended.md),
+  [docs/risk-evaluation.md](docs/risk-evaluation.md),
+  [docs/reasoning.md](docs/reasoning.md), rc.3 screenshot docs and wiki drafts.
+* Security evidence refreshed: ST-01–ST-16 16/16 PASS, active egress 107/107,
+  redirect 16/16, isolated firewall netns 8/8. The host firewall remains
+  **not applied**.
+
+### Fixed
+
+* **Standalone account-number detection.** The 8–9 digit detector now rejects
+  ratio numerators/denominators and bare JSON number literals while retaining
+  labelled/string account numbers; frozen-corpus bare and labelled recall
+  45/45, masking 45/45, 41 adversarial fixtures exact, non-PII false positives
+  0/21. This also explains the as-run repeat-2 `ACCOUNT_NUMBER` false positives
+  that the current-detector rescan reports as zero.
+* **Masking-salt remediation.** Production `MASKING_SALT` rotated
+  (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); services recreated
+  (Compose restart retains old env), live tokens differ 4/4, default workspace
+  101 docs/210 chunks remasked, Qdrant 1,165 points verified, audit chain
+  403→405 valid, 4/4 IBAN identifier hashes updated. Old-salt backup remains
+  under the ignored mode-0600 path.
+* **Secret scan remediation.** Final scan classified 126 findings as
+  placeholders/tests/synthetic and 0 real/suspected; `.env`/`.git-token` are
+  ignored, untracked and absent from history. One active `N8N_OWNER_PASSWORD`
+  was found in an ignored rc.2 stdout log, redacted and not in git; the owner
+  should rotate it.
+
+### Evidence
+
+* `evidence/v1.0.0-rc.3/acceptance/` and
+  `metrics/{ingestion,decision_trace,fault_injection}_acceptance.json`.
+* `evidence/v1.0.0-rc.3/risk/` and `metrics/reidentification.json`.
+* `evidence/v1.0.0-rc.3/benchmark-repeats/` and `metrics/benchmark_repeats.json`.
+* `evidence/v1.0.0-rc.3/retrieval/` and `metrics/retrieval_extended.json`.
+* `evidence/v1.0.0-rc.3/security/` (controls, salt rotation, secret scan,
+  egress, OpenRouter privacy) and `metrics/pii_detector_recall.json`.
+* `evidence/v1.0.0-rc.3/screenshots/`, `public-demo/` (acceptance, 22
+  screenshots, 14 curl checks), `docs/screenshots/rc3/`; `docs/social-preview/`
+  with manifest/checksums under `evidence/v1.0.0-rc.3/social-preview/`.
+* `benchmarks/results/arm-e-20261224T130500Z/` (dev pilot and partial full run);
+  `evidence/v1.0.0-rc.3/reasoning/` (frozen only).
+
+### Known gaps
+
+* **Arm E:** full 120-task run incomplete (1/3 repeats); 7B dev pilot not
+  completed; no local-LLM full-run utility claim. The latest matrix records
+  AC-10 PASS on the independent risk gate, not on Arm E.
+* **OpenRouter account/ZDR:** management key absent; observed
+  `zdr_required=false` and `free_model_training_disabled=false`; no ZDR-only
+  claim. Owner actions are listed in [docs/security-testing.md](docs/security-testing.md).
+* **AC-12 / public deployment:** the 60-second video is not produced. AC-11
+  public acceptance passed through an ephemeral quick tunnel; there is no
+  durable public deployment, per-visitor isolation or per-session reset.
+* **Retrieval quality:** extended/hard query citation precision <0.90 and
+  unanswerable abstention 0/9 for all providers.
+* **Reasoning benchmark:** frozen/config only, no results (NOT RUN).
+* **Host firewall:** not applied; docs/evidence must not imply otherwise.
+* **Owner hygiene:** rotate `N8N_OWNER_PASSWORD`; old-salt backup remains.
+* **Release:** no `v1.0.0`; rc.3 final suite aggregate/strict verify-release
+  pending; NFR-02/NFR-03 unmeasured; the main API image rebuild is pending.
 
 ## [v1.0.0-rc.2] — 2026-12-23 (release candidate, not final)
 

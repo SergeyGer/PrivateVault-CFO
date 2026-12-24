@@ -1,0 +1,65 @@
+# Privacy
+
+PrivateVault CFO is designed so that raw statements, identifiers, merchant text
+and exact balances never go to a cloud provider. Only typed, coarse features
+constructed by the compiler may cross the gateway.
+
+## Privacy pipeline
+
+1. **Local ingestion.** PDFs/scans/receipts/CSV are parsed and OCRed locally;
+   deterministic masking tokens replace identifiers.
+2. **Compiler.** Builds a fresh DTO from an allowlist of typed fields (bands,
+   enums, scenario IDs). It never redacts a document and never forwards free
+   text, names, account numbers or exact amounts.
+3. **Consent.** The user sees the exact preview (features, destination, policy
+   digest, budget) and grants a short-lived consent bound to the DTO, snapshot
+   and policy digests.
+4. **Gateway.** Separately validates schema, policy, consent, TTL, destination,
+   disclosure budget and the rc.3 risk gate; fails closed on any failure.
+5. **Local validation.** Any returned proposal is schema-checked and recalculated
+   locally; no external action is possible.
+
+## rc.3 risk gate (PV-1203)
+
+Frozen `pv-risk-v1` thresholds (config SHA-256 `ce397c05…`, frozen
+2026-12-24T12:46:10Z) detect known-anchor reconstruction, narrow-band+anchor
+combinations, differencing and cross-request linkability before budget/provider
+calls. Held-out evidence: 16/16 high-risk combinations denied (4/4 per class),
+17/17 ordinary requests allowed, 0 false denials, `policy_relaxed=false`, audit
+chain valid. Known-anchor approved mean error 3.0087 pp vs the ST-11 baseline
+3.7589 pp; linkability top-1 0.3333 after gate. Budget concurrency: 10 requests
+→ 5 allowed/5 denied, overspend 0; restart preserved the budget; mock arm D
+utility unchanged.
+
+**This is a calibrated policy heuristic, not an anonymity, unlinkability or
+differential-privacy proof.** The held-out suite is synthetic and small (N=16).
+
+## Disclosure budget and retention
+
+* 5 distinct DTOs per profile/purpose per rolling 24 h; repeated identical DTOs
+  reuse the record; requests are atomically reserved.
+* Captures are local, 24 h TTL, mode 0600, redacted headers; not
+  application-encrypted.
+* Audit chains are tamper-evident, not immutable against a host administrator.
+* Masking salt was rotated in rc.3 (fingerprints
+  `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); old-salt backup remains ignored and
+  mode 0600.
+
+## OpenRouter account caveat
+
+The application-side request config passes (allowlist
+`openai/gpt-4.1-mini, openai/gpt-4.1-nano`, provider `azure`, `zdr=true`,
+`data_collection=deny`, `allow_fallbacks=false`, `prompt_logging=false`,
+`safety_retention=false`). But account verification is **FAIL/BLOCKED**:
+`OPENROUTER_MANAGEMENT_KEY` is absent and the account key info reports
+`zdr_required=false` and `free_model_training_disabled=false`. The owner must add
+the management key, enable ZDR for all account groups, confirm Safety Retention
+flags are false, confirm the allowlist/provider, disable prompt training and
+attest prompt logging is off. Do not claim ZDR-only until then.
+
+## References
+
+* [docs/privacy.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/privacy.md)
+* [docs/privacy-gateway.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/privacy-gateway.md)
+* [docs/risk-evaluation.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/risk-evaluation.md)
+* [OpenRouter privacy evidence](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/evidence/v1.0.0-rc.3/security/openrouter_privacy.json)

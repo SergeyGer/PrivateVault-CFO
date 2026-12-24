@@ -1,0 +1,175 @@
+{
+  "allowed_disclosure_distinct_used": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "audit_chain_valid": true,
+  "budget_after": {
+    "distinct_used": 5,
+    "limit": 5,
+    "request_count": 5,
+    "window_hours": 24
+  },
+  "concurrent_allowed": 5,
+  "concurrent_denied": 5,
+  "concurrent_requests": 10,
+  "denied_provider_attempts": 0,
+  "denied_reasons": [
+    "DISCLOSURE_BUDGET_EXCEEDED"
+  ],
+  "distinct_limit": 5,
+  "generated_at": "2026-12-24T13:21:49+00:00",
+  "git": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "note": "baseline HEAD; PV-1203 worktree changes are uncommitted",
+    "worktree_dirty": true
+  },
+  "method": "10 distinct compiled DTOs were pre-registered with valid consents and submitted concurrently by 10 threads to the real GatewayService. The gateway store uses one atomic reserve_disclosure transaction per request (row lock + unique constraint + in-process write lock) and only successful reservations consume budget.",
+  "overspend": 0,
+  "results": [
+    {
+      "disclosure": {
+        "distinct_used": 2,
+        "limit": 5,
+        "record_id": "f0cb24f6-320d-4882-bece-d8919284f14a",
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 1,
+      "reasons": [],
+      "run_id": "budget-concurrent-0",
+      "state": "RESPONSE_VALIDATED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 1,
+        "limit": 5,
+        "record_id": "bd6fc334-22e6-423b-94fe-c1426ced0791",
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 1,
+      "reasons": [],
+      "run_id": "budget-concurrent-1",
+      "state": "RESPONSE_VALIDATED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 5,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 0,
+      "reasons": [
+        "DISCLOSURE_BUDGET_EXCEEDED"
+      ],
+      "run_id": "budget-concurrent-2",
+      "state": "DENIED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 5,
+        "limit": 5,
+        "record_id": "a3b582eb-5bca-4555-b7c4-fc663e537ef6",
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 1,
+      "reasons": [],
+      "run_id": "budget-concurrent-3",
+      "state": "RESPONSE_VALIDATED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 4,
+        "limit": 5,
+        "record_id": "8767a696-b9b0-40cb-be71-74cfcdc87d06",
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 1,
+      "reasons": [],
+      "run_id": "budget-concurrent-4",
+      "state": "RESPONSE_VALIDATED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 3,
+        "limit": 5,
+        "record_id": "63af436c-f7a3-441d-8c42-37a6856dd492",
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 1,
+      "reasons": [],
+      "run_id": "budget-concurrent-5",
+      "state": "RESPONSE_VALIDATED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 5,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 0,
+      "reasons": [
+        "DISCLOSURE_BUDGET_EXCEEDED"
+      ],
+      "run_id": "budget-concurrent-6",
+      "state": "DENIED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 5,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 0,
+      "reasons": [
+        "DISCLOSURE_BUDGET_EXCEEDED"
+      ],
+      "run_id": "budget-concurrent-7",
+      "state": "DENIED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 5,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 0,
+      "reasons": [
+        "DISCLOSURE_BUDGET_EXCEEDED"
+      ],
+      "run_id": "budget-concurrent-8",
+      "state": "DENIED"
+    },
+    {
+      "disclosure": {
+        "distinct_used": 5,
+        "limit": 5,
+        "record_id": null,
+        "reused": false,
+        "window_hours": 24
+      },
+      "provider_attempts": 0,
+      "reasons": [
+        "DISCLOSURE_BUDGET_EXCEEDED"
+      ],
+      "run_id": "budget-concurrent-9",
+      "state": "DENIED"
+    }
+  ],
+  "window_hours": 24
+}

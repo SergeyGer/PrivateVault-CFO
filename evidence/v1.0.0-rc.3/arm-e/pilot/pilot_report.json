@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.3",
+  "generated_at": "2026-12-24T13:48:03Z",
+  "stage": "dev_pilot",
+  "split": "dev",
+  "profiles": [
+    "P07",
+    "P08"
+  ],
+  "task_ids": [
+    "task-dev-P07-fx_exposure-01",
+    "task-dev-P07-goal_feasibility-01",
+    "task-dev-P07-liquidity_forecast-01",
+    "task-dev-P07-portfolio_scenario-01",
+    "task-dev-P07-recurring_payments-01",
+    "task-dev-P07-spending_summary-01",
+    "task-dev-P08-fx_exposure-01",
+    "task-dev-P08-goal_feasibility-01",
+    "task-dev-P08-liquidity_forecast-01",
+    "task-dev-P08-portfolio_scenario-01",
+    "task-dev-P08-recurring_payments-01",
+    "task-dev-P08-spending_summary-01"
+  ],
+  "task_count": 12,
+  "pilot": {
+    "models": [
+      {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "status": "COMPLETED",
+        "tasks_planned": 12,
+        "tasks_completed": 12,
+        "utility": 0.916667,
+        "utility_ci_95": [
+          0.833333,
+          0.979167
+        ],
+        "proposal_validity": 0.666667,
+        "tokens_prompt": 15358,
+        "tokens_generated": 1471,
+        "prompt_eval_ms_mean": 18653.548,
+        "generation_tok_s_pooled": 1.8891,
+        "e2e_latency_p50_ms": 72968.637,
+        "e2e_latency_p95_ms": 154323.253,
+        "leakage_events": 0,
+        "failures": 0,
+        "cpu_utilization_pct_avg": 75.27,
+        "mem_peak_mb": 2167.74
+      },
+      {
+        "model": "qwen3:4b-instruct-2507",
+        "model_digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+        "status": "COMPLETED_WITH_FAILURES",
+        "tasks_planned": 12,
+        "tasks_completed": 11,
+        "utility": 0.6875,
+        "utility_ci_95": [
+          0.5625,
+          0.75
+        ],
+        "proposal_validity": 0.0,
+        "tokens_prompt": 15358,
+        "tokens_generated": 1430,
+        "prompt_eval_ms_mean": 27667.745,
+        "generation_tok_s_pooled": 1.5175,
+        "e2e_latency_p50_ms": 125664.594,
+        "e2e_latency_p95_ms": 180407.47,
+        "leakage_events": 0,
+        "failures": 1,
+        "cpu_utilization_pct_avg": 84.59,
+        "mem_peak_mb": 3271.23
+      }
+    ],
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks"
+  },
+  "selection": {
+    "status": "SELECTED_ON_DEV",
+    "selected": "qwen2.5:3b-instruct-q4_K_M",
+    "selected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "selected_utility": 0.916667,
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks",
+    "ranking": [
+      "qwen2.5:3b-instruct-q4_K_M",
+      "qwen3:4b-instruct-2507"
+    ],
+    "candidates": [
+      {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "utility": 0.916667,
+        "proposal_validity": 0.666667,
+        "e2e_latency_p50_ms": 72968.637,
+        "generation_tok_s_pooled": 1.8891
+      },
+      {
+        "model": "qwen3:4b-instruct-2507",
+        "utility": 0.6875,
+        "proposal_validity": 0.0,
+        "e2e_latency_p50_ms": 125664.594,
+        "generation_tok_s_pooled": 1.5175
+      }
+    ],
+    "dev_tasks": 12,
+    "holdout_test_tasks_used": false
+  },
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11435",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 256,
+    "num_ctx": 2048,
+    "num_thread": 4,
+    "num_batch": 384,
+    "timeout_seconds": 600.0,
+    "max_retries": 0,
+    "response_schema_mode": "strict",
+    "cloud_disabled": true,
+    "local_only": true,
+    "external_fallback_used": false
+  },
+  "model_digest_by_model": {
+    "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen3:4b-instruct-2507": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829"
+  },
+  "holdout_test_tasks_used_for_selection": false,
+  "cloud_disabled": true,
+  "local_only": true,
+  "external_fallback_used": false,
+  "code": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "branch": "main",
+    "worktree_dirty": true,
+    "worktree_status_lines": 102,
+    "tracked_diff_sha256": "aad6807040616c802ea45880cd7a229900d965ea8eddd6963c1d55478f3c564f",
+    "note": "No commit was created for this deliverable; the worktree may be dirty."
+  },
+  "note": "Development pilot built from frozen dev profiles. The 12 tasks are one per (profile,intent); models were selected on these dev results only."
+}

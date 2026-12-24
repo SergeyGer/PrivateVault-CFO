@@ -19,5 +19,5 @@ Thin deployable entrypoints live in ``services/`` and the React UI in
 ``apps/web``.  See ``docs/architecture.md`` for the mapping.
 """
 
-__version__ = "1.0.0rc2"
+__version__ = "1.0.0rc3"
 APP_NAME = "PrivateVault CFO"

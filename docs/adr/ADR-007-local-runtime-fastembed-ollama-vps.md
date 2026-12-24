@@ -1,7 +1,9 @@
 # ADR-007: CPU-only local runtime — fastembed for embeddings, Ollama measured
 
 - **Status:** Accepted for `v1.0.0-rc.2` (remediation baseline; date 2026-12-23).
-  The real local-LLM benchmark arm remains blocked.
+  rc.3 update: the 12-task dev pilot selected a 3B model, but the 7B pilot did
+  not complete and the full 120-task run is incomplete (0/3 repeats). The real
+  local-LLM benchmark arm remains open.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-08`, `FR-09`, `FR-12`, `FR-19`, `NFR-01`,
   `SEC-02`, `AC-09`, `AC-10`

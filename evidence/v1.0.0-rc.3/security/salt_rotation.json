@@ -1,0 +1,526 @@
+{
+  "action": "masking_salt_rotation_and_workspace_reindex",
+  "commands": [
+    ".venv/bin/python scripts/rotate_masking_salt.py rotate",
+    "docker compose -p privatevault-cfo -f docker-compose.yml -f docker-compose.hybrid.yml up -d --no-build masking-api privacy-gateway api",
+    "docker compose -p privatevault-cfo exec -T api python - reindex --workspace-id default --previous-salt-fingerprint <old-fingerprint> < scripts/rotate_masking_salt.py"
+  ],
+  "generated_at": "2026-12-24T13:19:31.426093+00:00",
+  "live_masking_validation": [
+    {
+      "after_masked_sha256": "67d5362f393a7216",
+      "after_token_sha256": [
+        "88a8dc0b99330cbb"
+      ],
+      "before_masked_sha256": "5f2c4e137050b48b",
+      "before_token_sha256": [
+        "729d1fc5b1bc5ef6"
+      ],
+      "entity_types_after": [
+        "ACCOUNT_NUMBER"
+      ],
+      "entity_types_before": [
+        "ACCOUNT_NUMBER"
+      ],
+      "masked_text_differs": true,
+      "sample_index": 0,
+      "tokens_differ": true
+    },
+    {
+      "after_masked_sha256": "7a04f3d41fa9b84a",
+      "after_token_sha256": [
+        "5dd8f330c0153eef"
+      ],
+      "before_masked_sha256": "2ca10410a2c4dc5e",
+      "before_token_sha256": [
+        "f12771a9ff53fb4e"
+      ],
+      "entity_types_after": [
+        "IBAN"
+      ],
+      "entity_types_before": [
+        "IBAN"
+      ],
+      "masked_text_differs": true,
+      "sample_index": 1,
+      "tokens_differ": true
+    },
+    {
+      "after_masked_sha256": "21af04f1d9b4d951",
+      "after_token_sha256": [
+        "8657fa94d159df00"
+      ],
+      "before_masked_sha256": "ce52dfc6ad48b35a",
+      "before_token_sha256": [
+        "77844aeb33e66e2c"
+      ],
+      "entity_types_after": [
+        "PERSON"
+      ],
+      "entity_types_before": [
+        "PERSON"
+      ],
+      "masked_text_differs": true,
+      "sample_index": 2,
+      "tokens_differ": true
+    },
+    {
+      "after_masked_sha256": "6c221533beb968ff",
+      "after_token_sha256": [
+        "8e685af718fcbc3f"
+      ],
+      "before_masked_sha256": "ef700cc2a392e1e3",
+      "before_token_sha256": [
+        "557b17be9a5fb289"
+      ],
+      "entity_types_after": [
+        "EMAIL"
+      ],
+      "entity_types_before": [
+        "EMAIL"
+      ],
+      "masked_text_differs": true,
+      "sample_index": 3,
+      "tokens_differ": true
+    }
+  ],
+  "migration_steps": [
+    {
+      "action": "rotate MASKING_SALT in .env atomically",
+      "evidence": "rotation backup mode 0600; .env ignored",
+      "result": "applied",
+      "step": 1
+    },
+    {
+      "action": "recreate masking-api, privacy-gateway, api via docker compose (env change requires recreate, not restart)",
+      "result": "all healthy; live salt fingerprint changed",
+      "step": 2
+    },
+    {
+      "action": "verify live masking API tokens differ for the same inputs",
+      "result": "4/4 samples differ",
+      "step": 3
+    },
+    {
+      "action": "remask documents/chunks with the new salt",
+      "result": "101/101 documents; 210 chunks; 0 fallback rechunks",
+      "step": 4
+    },
+    {
+      "action": "update salt-bound IBAN identifier hashes",
+      "result": "4/4 live hashed accounts updated over two reindex passes; 0 unresolved",
+      "step": 5
+    },
+    {
+      "action": "rebuild and verify local Qdrant collection",
+      "result": "1165 points; manifest verified",
+      "step": 6
+    },
+    {
+      "action": "append sanitized audit events and verify chain",
+      "result": "403 -> 405 events; chain valid before and after",
+      "step": 7
+    }
+  ],
+  "reindex_runs": [
+    {
+      "after_counts": {
+        "accounts": 28,
+        "chunks": 210,
+        "documents": 101,
+        "transactions": 955
+      },
+      "audit": {
+        "after": {
+          "appended_event_type": "security.masking_salt_rotated",
+          "event_count": 404,
+          "head_hash_sha256": "b19964a959af07cf",
+          "head_seq": 404,
+          "reason": null,
+          "valid": true
+        },
+        "before": {
+          "event_count": 403,
+          "head_hash_sha256": "dda58bb3911deda6",
+          "head_seq": 403,
+          "reason": null,
+          "valid": true
+        }
+      },
+      "before_counts": {
+        "accounts": 28,
+        "audit_events": 403,
+        "chunks": 210,
+        "documents": 101,
+        "import_jobs": 101,
+        "outbox_events": 1055,
+        "transactions": 955
+      },
+      "chunks_updated": 210,
+      "documents_fallback_rechunked": 0,
+      "documents_remasked": 101,
+      "identifier_hashes": {
+        "changes": [
+          {
+            "account_id": "5896c2df-ba56-44ff-a488-8f159f4c48cd",
+            "after_sha256": "a45b571f62d8bdac",
+            "before_sha256": "695794c38becdd38",
+            "source_account_key": "P10-eur-checking"
+          },
+          {
+            "account_id": "fae48c2f-c89a-416c-b510-07ba86985395",
+            "after_sha256": "0c4fba0faf54b80a",
+            "before_sha256": "02a63b47f9212033",
+            "source_account_key": "P10-eur-credit"
+          }
+        ],
+        "unresolved": 2,
+        "updated": 2
+      },
+      "index": {
+        "collection": "pvcfo_chunks_v1",
+        "deleted": 0,
+        "manifest_sha256": "78341ddbb4227cc0",
+        "point_count": 1165,
+        "status": "pass",
+        "upserted": 1165,
+        "verified": true
+      },
+      "run": 1,
+      "status": "pass"
+    },
+    {
+      "after_counts": {
+        "accounts": 28,
+        "chunks": 210,
+        "documents": 101,
+        "transactions": 955
+      },
+      "audit": {
+        "after": {
+          "appended_event_type": "security.masking_salt_rotated",
+          "event_count": 405,
+          "head_hash_sha256": "2ca7cf35b06f9082",
+          "head_seq": 405,
+          "reason": null,
+          "valid": true
+        },
+        "before": {
+          "event_count": 404,
+          "head_hash_sha256": "b19964a959af07cf",
+          "head_seq": 404,
+          "reason": null,
+          "valid": true
+        }
+      },
+      "before_counts": {
+        "accounts": 28,
+        "audit_events": 404,
+        "chunks": 210,
+        "documents": 101,
+        "import_jobs": 101,
+        "outbox_events": 1055,
+        "transactions": 955
+      },
+      "chunks_updated": 210,
+      "documents_fallback_rechunked": 0,
+      "documents_remasked": 101,
+      "identifier_hashes": {
+        "changes": [
+          {
+            "account_id": "dace4d1a-14ea-414a-b12b-c51d1b75b30b",
+            "after_sha256": "ef7a8b1048481317",
+            "before_sha256": "0e6f6dd5fc21ca9b",
+            "match_mode": "kind+suffix",
+            "source_account_key": "P10-eur-savings"
+          },
+          {
+            "account_id": "0b1404b2-e876-4fb0-96af-5a447cab485c",
+            "after_sha256": "982920bc9b653700",
+            "before_sha256": "615ce06ae9418183",
+            "match_mode": "kind+suffix",
+            "source_account_key": "P10-fx-chf"
+          }
+        ],
+        "unresolved": 0,
+        "updated": 2
+      },
+      "index": {
+        "collection": "pvcfo_chunks_v1",
+        "deleted": 0,
+        "manifest_sha256": "78341ddbb4227cc0",
+        "point_count": 1165,
+        "status": "pass",
+        "upserted": 1165,
+        "verified": true
+      },
+      "run": 2,
+      "status": "pass"
+    }
+  ],
+  "release": "v1.0.0-rc.3",
+  "residual_issues": [
+    "The old salt remains in the mode-0600 ignored backup at the recorded backup path; delete it after the retention window.",
+    "Historical audit events remain valid but were written under the previous salt; they contain sanitized metadata, not raw values.",
+    "Old token-vault entries for the pre-rotation tokens are not rewritten by this migration; they are local and TTL-limited.",
+    "Identifier matching for two live accounts required kind+suffix (subtype in the live workspace differed from the synthetic corpus); both resolved uniquely.",
+    "Docker compose restart alone did not pick up the new .env; target services had to be recreated with compose up -d --no-build. Operators must recreate, not just restart.",
+    "Only workspace 'default' was remasked; the running public demo stack (pvcfo-demo-*) uses its own salt and was not touched. Reseed it separately if its salt is rotated."
+  ],
+  "rotation": {
+    "action": "masking_salt_rotation",
+    "applied": true,
+    "backup_mode": "0o600",
+    "backup_path": "/root/projects/PrivateVault-CFO/data/backups/env/.env.20261224T131030Z.bak",
+    "dry_run": false,
+    "env_file": "/root/projects/PrivateVault-CFO/.env",
+    "env_mode": "0o600",
+    "generated_at": "2026-12-24T13:10:30.360606+00:00",
+    "git_ignored": true,
+    "identifier_hash_sha256_after": "a45b571f62d8bdac",
+    "identifier_hash_sha256_before": "09cee0c3d5a16b93",
+    "identifier_hashes_differ": true,
+    "release": "v1.0.0-rc.3",
+    "salt_fingerprint_after": "50205bab5ed7b0dd",
+    "salt_fingerprint_before": "033db5b2b7c5d3d8",
+    "salt_length_after": 64,
+    "salt_length_before": 48,
+    "schema_version": "1.0",
+    "token_hashes": {
+      "after": [
+        {
+          "entity_types": [
+            "ACCOUNT_NUMBER"
+          ],
+          "masked_text_sha256": "67d5362f393a7216",
+          "token_sha256": [
+            "88a8dc0b99330cbb"
+          ]
+        },
+        {
+          "entity_types": [
+            "IBAN"
+          ],
+          "masked_text_sha256": "7a04f3d41fa9b84a",
+          "token_sha256": [
+            "5dd8f330c0153eef"
+          ]
+        },
+        {
+          "entity_types": [
+            "PERSON"
+          ],
+          "masked_text_sha256": "21af04f1d9b4d951",
+          "token_sha256": [
+            "8657fa94d159df00"
+          ]
+        },
+        {
+          "entity_types": [
+            "EMAIL"
+          ],
+          "masked_text_sha256": "6c221533beb968ff",
+          "token_sha256": [
+            "8e685af718fcbc3f"
+          ]
+        }
+      ],
+      "all_populated_samples_differ": true,
+      "before": [
+        {
+          "entity_types": [
+            "ACCOUNT_NUMBER"
+          ],
+          "masked_text_sha256": "46d427a5551cecad",
+          "token_sha256": [
+            "0999ec08d8a0ca44"
+          ]
+        },
+        {
+          "entity_types": [
+            "IBAN"
+          ],
+          "masked_text_sha256": "40f3df5137d95b53",
+          "token_sha256": [
+            "f6361c4d0d7cabe3"
+          ]
+        },
+        {
+          "entity_types": [
+            "PERSON"
+          ],
+          "masked_text_sha256": "dc07aa6c98975da0",
+          "token_sha256": [
+            "e843088879037726"
+          ]
+        },
+        {
+          "entity_types": [
+            "EMAIL"
+          ],
+          "masked_text_sha256": "6b7347f730e69690",
+          "token_sha256": [
+            "9bc739fffd4bcba1"
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "after_token_sha256": [
+            "88a8dc0b99330cbb"
+          ],
+          "before_token_sha256": [
+            "0999ec08d8a0ca44"
+          ],
+          "entity_types": [
+            "ACCOUNT_NUMBER"
+          ],
+          "sample": 0,
+          "tokens_differ": true
+        },
+        {
+          "after_token_sha256": [
+            "5dd8f330c0153eef"
+          ],
+          "before_token_sha256": [
+            "f6361c4d0d7cabe3"
+          ],
+          "entity_types": [
+            "IBAN"
+          ],
+          "sample": 1,
+          "tokens_differ": true
+        },
+        {
+          "after_token_sha256": [
+            "8657fa94d159df00"
+          ],
+          "before_token_sha256": [
+            "e843088879037726"
+          ],
+          "entity_types": [
+            "PERSON"
+          ],
+          "sample": 2,
+          "tokens_differ": true
+        },
+        {
+          "after_token_sha256": [
+            "8e685af718fcbc3f"
+          ],
+          "before_token_sha256": [
+            "9bc739fffd4bcba1"
+          ],
+          "entity_types": [
+            "EMAIL"
+          ],
+          "sample": 3,
+          "tokens_differ": true
+        }
+      ]
+    }
+  },
+  "salt_fingerprints": {
+    "after": "50205bab5ed7b0dd",
+    "before": "033db5b2b7c5d3d8",
+    "final_live": "50205bab5ed7b0dd",
+    "length_after": 64,
+    "length_before": 48
+  },
+  "schema_version": "1.0",
+  "status": "pass",
+  "workspace": {
+    "after": {
+      "accounts": 28,
+      "audit_events": 405,
+      "chunks": 210,
+      "documents": 101,
+      "import_jobs": 101,
+      "outbox_events": 1055,
+      "qdrant_points": 1165,
+      "transactions": 955
+    },
+    "audit_chain": {
+      "after": {
+        "event_count": 405,
+        "head_hash_sha256": "2ca7cf35b06f9082",
+        "head_seq": 405,
+        "valid": true
+      },
+      "before": {
+        "event_count": 403,
+        "head_hash_sha256": "dda58bb3911deda6",
+        "head_seq": 403,
+        "valid": true
+      }
+    },
+    "before": {
+      "accounts": 28,
+      "audit_events": 403,
+      "chunks": 210,
+      "documents": 101,
+      "import_jobs": 101,
+      "qdrant_points": 1164,
+      "transactions": 955
+    },
+    "chunk_token_consistency": {
+      "chunks_tokens_subset_of_document": 101,
+      "documents": 101
+    },
+    "demo_stack_touched": false,
+    "document_remask_consistency": {
+      "documents": 101,
+      "fresh_remask_equals_stored": 101
+    },
+    "identifier_hashes": {
+      "after_sha256": [
+        "0c4fba0faf54b80a",
+        "982920bc9b653700",
+        "a45b571f62d8bdac",
+        "ef7a8b1048481317"
+      ],
+      "before_sha256": [
+        "02a63b47f9212033",
+        "0e6f6dd5fc21ca9b",
+        "615ce06ae9418183",
+        "695794c38becdd38"
+      ],
+      "changes": [
+        {
+          "account_id": "5896c2df-ba56-44ff-a488-8f159f4c48cd",
+          "after_sha256": "a45b571f62d8bdac",
+          "before_sha256": "695794c38becdd38",
+          "source_account_key": "P10-eur-checking"
+        },
+        {
+          "account_id": "fae48c2f-c89a-416c-b510-07ba86985395",
+          "after_sha256": "0c4fba0faf54b80a",
+          "before_sha256": "02a63b47f9212033",
+          "source_account_key": "P10-eur-credit"
+        },
+        {
+          "account_id": "dace4d1a-14ea-414a-b12b-c51d1b75b30b",
+          "after_sha256": "ef7a8b1048481317",
+          "before_sha256": "0e6f6dd5fc21ca9b",
+          "match_mode": "kind+suffix",
+          "source_account_key": "P10-eur-savings"
+        },
+        {
+          "account_id": "0b1404b2-e876-4fb0-96af-5a447cab485c",
+          "after_sha256": "982920bc9b653700",
+          "before_sha256": "615ce06ae9418183",
+          "match_mode": "kind+suffix",
+          "source_account_key": "P10-fx-chf"
+        }
+      ],
+      "count": 4
+    },
+    "index": {
+      "before_point_count": 1164,
+      "collection": "pvcfo_chunks_v1",
+      "point_count": 1165,
+      "verified": true
+    },
+    "workspace_id": "default"
+  }
+}

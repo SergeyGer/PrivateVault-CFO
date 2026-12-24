@@ -7,6 +7,15 @@ hybrid profile adds a single allowlisted egress proxy. This document covers
 profiles, trust boundaries, configuration, n8n bootstrap, builds, backups,
 secret rotation and evidence.
 
+**Current snapshot:** `v1.0.0-rc.3` (2026-12-24; package metadata `1.0.0rc3`).
+The main API container was rebuilt and reports `1.0.0rc3` at this snapshot. The
+isolated public demo image used for the rc.3 screenshots/video was built from the
+same worktree while package metadata still reported `1.0.0rc2`; rebuild the demo
+images to align version labels before a durable public deployment. rc.3 includes the frozen
+disclosure-risk gate, extended retrieval evidence, salt rotation and security
+remediation. The host firewall is **not applied**; OpenRouter account/ZDR
+verification is **FAIL/BLOCKED** (see [security-testing.md](security-testing.md)).
+
 Related documents: [n8n workflows](n8n-workflows.md),
 [operator runbook](runbook.md), [firewall/egress notes](../infra/firewall/README.md),
 [API contract](api-contract.md), [engineering contracts](engineering-contracts.md).
@@ -297,7 +306,12 @@ controlled policy instead of `strict_hybrid`. `PVC_FO_OPENROUTER_ZDR` must be
 `PVC_FO_OPENROUTER_SAFETY_RETENTION` must remain `false`; the gateway rejects
 invalid provider/model allowlists or Safety Retention providers before egress.
 The OpenRouter account/guardrail must itself be ZDR-only (Safety Retention
-excluded), because request-level `zdr` follows the account setting.
+excluded), because request-level `zdr` follows the account setting. **rc.3
+check is FAIL/BLOCKED** (`evidence/v1.0.0-rc.3/security/openrouter_privacy.json`):
+`OPENROUTER_MANAGEMENT_KEY` is absent, the key info reports
+`zdr_required=false` and `free_model_training_disabled=false`, and prompt
+logging/safety-retention acceptance needs owner attestation. Complete the owner
+actions in [security-testing.md](security-testing.md) before claiming ZDR-only.
 
 ### Local model runtime (reference VPS)
 
@@ -316,18 +330,26 @@ separate Qdrant collection:
   --output evidence/v1.0.0-rc.2/retrieval/retrieval_eval_fastembed_multilingual_minilm.json
 ```
 
+That command reproduces the historical rc.2 text-only run. The rc.3 extended
+run uses the 180-question v2 set and does not skip scans/receipts; see
+[retrieval-extended.md](retrieval-extended.md) for the exact reproduction path.
+
 The reference VPS is CPU-only (12 vCPU AMD EPYC, 47 GiB RAM, no GPU, AVX2). An
 Ollama 0.40.25 systemd service listens on `127.0.0.1:11434` with
 `qwen2.5:7b-instruct-q4_K_M`, `bge-m3:latest` and 4B candidates. On the shared
 service, CPU inference was too slow for direct benchmark use (three-text bge-m3
 batch 292.8 s including load; qwen7B ~0.04 tok/s; 7B load >3 min; 4B loads often
 >300 s). A dedicated local Ollama instance with reduced `num_thread`/`num_ctx`/
-`num_batch` and a resumable server pool completed the real bge-m3 retrieval
-evaluation (tx/doc recall@10 1.0, citation precision 1.0, expected doc recall
-0.9417, 0 cross-profile violations); local 7B chat remained ~0.785 tok/s, so
-benchmark arm E is blocked. The Ollama provider code/tests are retained; no
-Ollama container is part of Compose. An ASUS NUC is an optional secondary
-reference platform, not required.
+`num_batch` and a resumable server pool completed the rc.2 text-only bge-m3
+evaluation; rc.3 extended retrieval re-ran all providers with OCR-seeded scans
+and receipts (203 docs/448 chunks) and found lower citation precision
+(0.8407/0.8417 for bge-m3) and 0/9 unanswerable abstention. The rc.3 Arm E
+12-task dev pilot selected `qwen2.5:3b-instruct-q4_K_M` (utility 0.9167), but
+the full 120-task run is incomplete (1/3 repeats) and the 7B pilot did not
+complete, so arm E remains blocked. The Ollama provider code/tests are retained;
+no Ollama container is part of Compose. An ASUS NUC is an optional secondary
+reference platform, not required. See [retrieval-extended.md](retrieval-extended.md)
+and [benchmark-live-repeats.md](benchmark-live-repeats.md).
 
 ### Demo
 
@@ -393,10 +415,11 @@ Verify the running topology and active egress checks:
 .venv/bin/python infra/scripts/verify_egress_matrix.py            # read-only
 .venv/bin/python infra/scripts/verify_egress_matrix.py --active --json
 .venv/bin/python scripts/active_egress_tests.py --json \
-  --evidence-dir evidence/v1.0.0-rc.2/egress
+  --evidence-dir evidence/v1.0.0-rc.3/egress
 ```
 
-The rc.2 active matrix passed **107/107** checks (17 read-only + 90 active):
+The rc.3 active matrix passed **107/107** checks (17 read-only + 90 active),
+plus redirect 16/16 and isolated nftables netns 8/8:
 direct DNS/HTTPS/IP/IPv6 denied, proxy CONNECT denied for example/IP/IPv6/
 loopback/plain HTTP, source restriction enforced, allowed gateway OpenRouter
 models and API ECB paths reachable only via the proxy, market sidecar wrote
@@ -481,14 +504,17 @@ Rotate by editing `.env`, then recreating the affected containers. Never commit
 | `POSTGRES_PASSWORD` | Change in `.env` and in the database (`ALTER USER ... PASSWORD ...`) then recreate API/gateway; role password is set on first init only. |
 | `N8N_ENCRYPTION_KEY` | Do not rotate without a full n8n data migration; losing it loses encrypted data. |
 | `N8N_API_KEY` | If invalid, `make n8n-bootstrap` logs in as owner and creates a new scoped key, saving it to `.env` and the key file. Old keys are not deleted automatically (remove unused ones in n8n). |
-| `N8N_OWNER_PASSWORD` | Change in the n8n UI first, then update `.env`. The bootstrap never resets the owner. |
+| `N8N_OWNER_PASSWORD` | Change in the n8n UI first, then update `.env`. The bootstrap never resets the owner. **rc.3:** rotate because an active value appeared in an ignored rc.2 stdout log (redacted, not in git). |
 
 For the UI, use a strong password; basic-auth env variables in `.env` are legacy
 and not required for owner login. Set `PVC_FO_COOKIE_SECURE=true` only when a
-TLS-terminating reverse proxy is in front of the API. `MASKING_SALT` was
-transiently visible in one tool output during the rc.2 cycle (not in evidence);
-rotate it before a public release following the invasive re-mask/re-link/re-index
-plan above.
+TLS-terminating reverse proxy is in front of the API. The production
+`MASKING_SALT` was rotated in rc.3 (fingerprints `033db5b2b7c5d3d8` ->
+`50205bab5ed7b0dd`; old backup under ignored `data/backups/env/`, mode 0600),
+services recreated with `up -d --no-build`, default workspace 101 docs/210
+chunks remasked, Qdrant 1,165 points verified and audit chain 403->405. The old
+salt backup remains a residual; rotate any remaining exposed values and the
+N8N owner password.
 
 ## 10. Evidence and release verification
 
@@ -506,8 +532,8 @@ Suites are `lint`, `static`, `unit`, `integration`, `security`, `e2e`,
 
 ```bash
 make evidence                          # all suites, skips allowed; RELEASE defaults to package version
-make evidence RELEASE=v1.0.0-rc.2 SUITE=unit
-make verify-release RELEASE=v1.0.0-rc.2   # strict release gate
+make evidence RELEASE=v1.0.0-rc.3 SUITE=unit
+make verify-release RELEASE=v1.0.0-rc.3   # strict release gate
 ```
 
 `lint` runs `ruff check .` plus `compileall`; `static` runs
@@ -515,12 +541,13 @@ make verify-release RELEASE=v1.0.0-rc.2   # strict release gate
 validation, egress allowlist alignment); `unit`/`integration`/`security` run
 pytest suites (JUnit XML is captured); `e2e` drives the Playwright project in
 `tests/e2e` against `E2E_BASE_URL`; `benchmark` runs `scripts/run_benchmark.py`
-(deterministic mock/replay A–F report). The rc.2 **live** benchmark and
-security/egress evidence are separate artifacts under
-`evidence/v1.0.0-rc.2/{live-smoke,benchmark-live,metrics,retrieval,egress,security}/`
-and are not produced by the `benchmark` suite. Integration/e2e suites expect the
-appropriate stack or services to be running; offline suites may skip. Verify
-artifact integrity with:
+(deterministic mock/replay A–F report). The rc.3 live repeats,
+acceptance, security/egress, retrieval, risk and reasoning evidence are separate
+artifacts under `evidence/v1.0.0-rc.3/{acceptance,benchmark-repeats,retrieval,risk,security,screenshots,reasoning}/`
+and are not produced by the `benchmark` suite; the rc.2 smoke/benchmark remains
+under `evidence/v1.0.0-rc.2/`. Integration/e2e suites expect the appropriate
+stack or services to be running; offline suites may skip. Verify artifact
+integrity with:
 
 ```bash
 cd evidence/<release>

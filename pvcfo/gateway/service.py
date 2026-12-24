@@ -59,6 +59,7 @@ from pvcfo.gateway.validation import (
     validate_outbound_headers,
     validate_provider_body,
 )
+from pvcfo.privacy import risk as risk_gate
 from pvcfo.privacy.consent import verify_consent_token
 from pvcfo.privacy.policy import (
     PolicyBundle,
@@ -242,6 +243,7 @@ class GatewayService:
         claims: dict[str, Any] | None = None
         model_id: str | None = None
         openrouter_config: OpenRouterConfig | None = None
+        risk_detail: dict[str, Any] | None = None
 
         def finish(state: str, reasons: list[str], **overrides: Any) -> dict[str, Any]:
             return self._finalize(
@@ -256,6 +258,7 @@ class GatewayService:
                 claims=overrides.pop("claims", claims),
                 provider_name=overrides.pop("provider_name", provider_name),
                 model_id=overrides.pop("model_id", model_id),
+                risk_detail=overrides.pop("risk_detail", risk_detail),
                 **overrides,
             )
 
@@ -441,6 +444,53 @@ class GatewayService:
                 claims=claims,
                 provider_name=provider_name,
                 model_id=model_id,
+            )
+
+        # 7b. High-risk disclosure gate (fail closed before budget/provider).
+        try:
+            risk_thresholds = risk_gate.load_risk_thresholds()
+        except risk_gate.RiskConfigurationError as exc:
+            return finish(
+                "DENIED",
+                [risk_gate.REASON_CONFIG_UNAVAILABLE],
+                bundle=bundle,
+                claims=claims,
+                provider_name=provider_name,
+                model_id=model_id,
+                risk_detail={
+                    "allowed": False,
+                    "error": "thresholds unavailable",
+                    "detail": str(exc),
+                },
+            )
+        risk_window_hours = max(
+            int((risk_thresholds.thresholds.get("differencing") or {}).get("window_hours", 24)),
+            int((risk_thresholds.thresholds.get("linkability") or {}).get("window_hours", 24)),
+        )
+        risk_history = store.disclosure_risk_history(
+            self.settings,
+            workspace_id=workspace_id,
+            since=now - timedelta(hours=risk_window_hours),
+            profile_key=payload.get("profile_key") if isinstance(payload.get("profile_key"), str) else None,
+        )
+        risk_decision = risk_gate.evaluate_gateway_risk(
+            dto=dto if isinstance(dto, dict) else {},
+            risk_context=payload.get("risk_context"),
+            history=risk_history,
+            thresholds=risk_thresholds,
+            signing_secret=self.settings.consent_secret,
+            profile_key=payload.get("profile_key") if isinstance(payload.get("profile_key"), str) else None,
+        )
+        risk_detail = risk_decision.detail
+        if not risk_decision.allowed:
+            return finish(
+                "DENIED",
+                list(risk_decision.reasons) or [risk_gate.REASON_CONFIG_UNAVAILABLE],
+                bundle=bundle,
+                claims=claims,
+                provider_name=provider_name,
+                model_id=model_id,
+                risk_detail=risk_detail,
             )
 
         # 8. Atomic disclosure budget reservation (before provider call).
@@ -708,6 +758,7 @@ class GatewayService:
         capture_meta: dict[str, Any] | None = None,
         provider_result: ProviderResult | None = None,
         provider_audit: dict[str, Any] | None = None,
+        risk_detail: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         decided_at = to_naive_utc(self.clock.now())
         if disclosure is None:
@@ -735,6 +786,7 @@ class GatewayService:
             capture_meta=capture_meta,
             provider_result=provider_result,
             provider_audit=provider_audit,
+            risk_detail=risk_detail,
             decided_at=decided_at,
         )
         try:
@@ -786,6 +838,7 @@ class GatewayService:
         capture_meta: dict[str, Any] | None,
         provider_result: ProviderResult | None,
         provider_audit: dict[str, Any] | None,
+        risk_detail: dict[str, Any] | None,
         decided_at: datetime,
     ) -> dict[str, Any]:
         intent: str | None = None
@@ -807,6 +860,11 @@ class GatewayService:
         capture_digest = capture_meta.get("capture_digest") if capture_meta else None
         capture_expires_at = capture_meta.get("capture_expires_at") if capture_meta else None
         result = provider_result
+        detail: dict[str, Any] = {}
+        if provider_audit is not None:
+            detail["provider_audit"] = provider_audit
+        if risk_detail is not None:
+            detail["risk"] = risk_detail
         return {
             "decision_id": new_id(),
             "run_id": payload["run_id"],
@@ -838,7 +896,7 @@ class GatewayService:
             "retries": int(result.retries) if result is not None else 0,
             "circuit_open": bool(result.circuit_open) if result is not None else False,
             "latency_ms": int(result.latency_ms) if result is not None else 0,
-            "detail": {"provider_audit": provider_audit} if provider_audit is not None else None,
+            "detail": detail or None,
             "created_at": decided_at,
             "updated_at": decided_at,
         }
@@ -870,6 +928,20 @@ class GatewayService:
             "circuit_open": bool(decision.get("circuit_open")),
             "latency_ms": int(decision.get("latency_ms") or 0),
             "provider_audit": (decision.get("detail") or {}).get("provider_audit"),
+            "risk": (
+                {
+                    key: (decision.get("detail") or {}).get("risk", {}).get(key)
+                    for key in (
+                        "thresholds_version",
+                        "thresholds_sha256",
+                        "allowed",
+                        "classes",
+                        "history_requests",
+                    )
+                }
+                if isinstance((decision.get("detail") or {}).get("risk"), dict)
+                else None
+            ),
             "decision_at": iso_utc(decision.get("decision_at")),
             "requested_at": iso_utc(decision.get("requested_at")),
             "consent_jti": decision.get("consent_jti"),
@@ -908,6 +980,7 @@ class GatewayService:
             capture_meta=None,
             provider_result=None,
             provider_audit=None,
+            risk_detail=None,
             decided_at=decided_at,
         )
         event_payload = self._event_payload(decision)

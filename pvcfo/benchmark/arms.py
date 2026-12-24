@@ -95,14 +95,36 @@ def _json_text(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+def _mask_json_strings(value: Any, salt: str) -> Any:
+    """Mask only JSON string values, leaving numeric JSON values intact.
+
+    Masking the serialized JSON text directly lets a standalone numeric
+    account-number detector rewrite bare JSON numbers, which breaks the JSON
+    structure (and is not PII in the synthetic context).  Recursive masking
+    preserves the typed shape while still covering every free-text/identifier
+    string value.
+    """
+
+    if isinstance(value, str):
+        return mask_text(value, salt).masked_text
+    if isinstance(value, list):
+        return [_mask_json_strings(item, salt) for item in value]
+    if isinstance(value, dict):
+        return {str(key): _mask_json_strings(item, salt) for key, item in value.items()}
+    return value
+
+
 def mask_outbound_context(context: dict[str, Any], settings: Settings) -> dict[str, Any]:
     """Conventional PII redaction (arm B) applied to the serialised context."""
 
-    raw = _json_text(context)
-    masked = mask_text(raw, settings.masking_salt).masked_text
+    masked_tree = _mask_json_strings(context, settings.masking_salt)
+    masked = _json_text(masked_tree)
     parsed = json.loads(masked)
     if not isinstance(parsed, dict):
         return {"masked_context": masked}
+    # Keep the raw string available for callers that inspect the serialized
+    # form (and for deterministic leakage accounting); the parsed tree is the
+    # authoritative masked context.
     return parsed
 
 

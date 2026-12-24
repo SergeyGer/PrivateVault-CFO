@@ -1,0 +1,5165 @@
+{
+  "generated_at": "2026-12-24T14:26:37Z",
+  "label": "mock/replay",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "profile_seeds": {
+    "P09": {
+      "seeded": {
+        "mode": "direct",
+        "profile_id": "P09",
+        "accounts": 4,
+        "transactions_posted": 982,
+        "recurring_items": 12
+      },
+      "documents": {
+        "profile_id": "P09",
+        "documents_total": 96,
+        "documents_seeded": 96,
+        "documents_skipped": 0,
+        "chunks_seeded": 223,
+        "documents_skipped_details": [],
+        "by_kind": {
+          "csv": 2,
+          "statement": 84,
+          "scanned_statement": 3,
+          "receipt": 7
+        },
+        "chunks_by_kind": {
+          "csv": 8,
+          "statement": 200,
+          "scanned_statement": 8,
+          "receipt": 7
+        },
+        "ocr_documents": 6,
+        "text_documents": 90,
+        "ocr_pages": 6,
+        "page_methods": {
+          "csv": 2,
+          "text": 88,
+          "ocr": 6
+        },
+        "extraction_seconds": 228.4239,
+        "document_log": [
+          {
+            "doc_key": "csv-P09-eur-checking-2025-03",
+            "doc_kind": "csv",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "csv",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "csv"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0007,
+            "sha256": "467107cd2dfdea1f6b21e8a75bc146cab87d1f84778623dadd4a6357802b39e1",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "2bbae9e3-f7bd-5cf2-b428-8dce2598556a"
+          },
+          {
+            "doc_key": "csv-P09-eur-checking-2026-05",
+            "doc_kind": "csv",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "csv",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "csv"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0001,
+            "sha256": "ec58da00ae17518ffd4030de7c297de904b3bc532ea84e697fa7c79f527e4e57",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-05-01"
+            },
+            "document_id": "1b0640de-7e12-5ac0-9c5e-d1de610b8c00"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2023-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0155,
+            "sha256": "3e09256263a7145ce8fdbb09654f5a52c8e0c9f5697211bacfe429ea6e5ead5e",
+            "currency": "EUR",
+            "period": {
+              "end": "2023-12-31",
+              "start": "2023-12-01"
+            },
+            "document_id": "cbdfdac1-83ad-5a01-a28a-804558a5f649"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "413df7c258b3ff6b555f56f1eb5334d227854e6f2118c5685d9e95fcbe4c3f20",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-01-31",
+              "start": "2024-01-01"
+            },
+            "document_id": "f8b39fd0-d67e-5201-b2cb-f8edca811720"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "2242e2c8d46dfe809c77d21111b7c43ff5546b2cfe1e3c2bc07a376bec4bf3fc",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2024-02-01"
+            },
+            "document_id": "b8e0f0c9-0cef-581c-9f44-7537006b2e1f"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0038,
+            "sha256": "074fcf5d6fdbefa658019413c096a38c3f7aea035b3a4ef475f270b2e53fc0c6",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-03-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "3f9b4c5d-6421-5e5a-be43-2843ac623690"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0038,
+            "sha256": "7657011f94f9d22affaf6ddbc984eb823eeb88a8819c8b5d9c6d8be5e7c84963",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-04-30",
+              "start": "2024-04-01"
+            },
+            "document_id": "aa25baa2-6e49-5b4a-9ed0-c9b4a91a5fbe"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0041,
+            "sha256": "dc779e3b868a09960af2f8bdfdd2e193c0afb6cae019c9f12e405d9811316250",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-05-01"
+            },
+            "document_id": "a20668f2-2fa5-5340-9768-355c7111992e"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "939f94c8e423bab210e17c6d21537b5139e123dea0f34dc95d8f6f2b9c4b9796",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-06-30",
+              "start": "2024-06-01"
+            },
+            "document_id": "2f5e2fa3-44e5-557b-ae63-38abb0ffbd77"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.004,
+            "sha256": "a99001d1d2b3347a33bdb6ed2debf90ff1b90dcd6192db4938f543f3eecca54e",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-07-31",
+              "start": "2024-07-01"
+            },
+            "document_id": "c963997c-9745-53f0-9020-6c098d80b75b"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "98118119babe9b9118cf327e2e07bb49b3c5e84262b61d044744731cdabb03b4",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-08-01"
+            },
+            "document_id": "2e7faf4e-ef87-5004-b9f1-7e4d6959347d"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "63f69a9fd96fce9c3f0f23bcba86490bf1d28994fe89f5f6be9143f617ec1dd7",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-09-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "407c2d53-d0a3-536b-933a-8ef162ef802f"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0038,
+            "sha256": "a71c4a892e97d6b15e9fefb22620918ed9e43c92da76eef7e3640300723a910e",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-10-31",
+              "start": "2024-10-01"
+            },
+            "document_id": "a161201e-2a6e-5f24-b9de-10ba7a6dfe15"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "77596231f4b180a70adadff5e04e051a10ac6c87738dfa9d9c30b9b99980142c",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-11-01"
+            },
+            "document_id": "fc294e05-1970-5bd2-933f-9ab5d0c08a04"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2024-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "3174271aa66c01982a9bda51ba6ca7447f0f2f20a7660f73f24dd73b55887788",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-12-31",
+              "start": "2024-12-01"
+            },
+            "document_id": "beadae74-9506-5f59-81f2-e0a376167c34"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "916ad9096dd7d9941c0929b86552366f4fc756b577a4e7653872dec23a3b75f4",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-01-31",
+              "start": "2025-01-01"
+            },
+            "document_id": "b527aa4c-afff-5819-8d32-f97dfa753237"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.004,
+            "sha256": "073a00d8e2e89f7243d00ecc456f4de3081978b4de61f59c33c8430fc3ffc524",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2025-02-01"
+            },
+            "document_id": "053c321e-d9c9-5119-bd81-ec4b0b847787"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.004,
+            "sha256": "2cd9c0fd61da084b50e8ea7767a20442415d943f76d226c3d0d244b57ae9685b",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "bc5371b7-53c6-5a95-88ab-6e95b21ae345"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-03-scan",
+            "doc_kind": "scanned_statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 97.8412,
+            "sha256": "ca2f000034f9cd0720d5eb3b7eb1f3860ced5f11ecb19118524a5ce5f0597a6c",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "10662cd0-34c0-5601-b5c1-3519d0065a67"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0579,
+            "sha256": "fb0858db47225a790a210e3e2e19006f9795c821974d0894896521e9d12893ab",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-04-30",
+              "start": "2025-04-01"
+            },
+            "document_id": "d3ca98a8-13c0-59d7-9508-41c7b4195d41"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0103,
+            "sha256": "d22b0f7680a4120bc2578218c92df33d831c64012db936d7ed74155839b90adb",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-05-01"
+            },
+            "document_id": "a42505a8-56b9-5cfc-bdc8-d867b103ba73"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "491a3f3b39b1f00b5ebf17bc43c10d96a1391436c6db063284d27d19701c99f0",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-06-30",
+              "start": "2025-06-01"
+            },
+            "document_id": "f86b5e6a-aabb-528e-a570-39d53cd58012"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0044,
+            "sha256": "ac7be6f745500923ee0f8ff1a76b527644476854243c9132b55dc121ff77ac83",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-07-31",
+              "start": "2025-07-01"
+            },
+            "document_id": "b385deba-f1cd-5dae-9753-48863453a063"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "808a03e62ec0a729fa5b56c393053100dd3de070e476e96b0f536defb9dfd19b",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-08-01"
+            },
+            "document_id": "208715bc-477d-5b5b-a08f-60573808387f"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0041,
+            "sha256": "53c54a6a55f7ffa0b20ec8e9e9c2bf862c90a280a6f54770ebfa7cea531d420a",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-09-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "71eb8517-1010-55f0-861e-85e9c8721f74"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "625b7f15e9322cda12982ae13452c7105c65228dd6d345943cc66482d61be770",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-10-31",
+              "start": "2025-10-01"
+            },
+            "document_id": "c7ac4747-4148-52ab-b4db-4325d5940727"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.004,
+            "sha256": "ca6c139231a5aab3b043ee334019267e10b9a05a59564150ce2e565fcbe25aba",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-11-01"
+            },
+            "document_id": "21ebbb15-2d60-5903-85d7-69323644145f"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2025-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "37831dd471a64e3998eee635d67854b8d4fbe12f6b5693a9fad75b8e23b5bcfc",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-12-31",
+              "start": "2025-12-01"
+            },
+            "document_id": "eba00b18-d3d6-5a6c-b1d1-29e309e5a847"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0044,
+            "sha256": "0df0fdaac84880cafa37fe5e613c8de4494d7250fc6839275521d0d69312a74c",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-01-31",
+              "start": "2026-01-01"
+            },
+            "document_id": "be53a68f-79c5-5fe8-a471-85f907dbc20b"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "0de2c1d185de406f8ccd1f7c3a48b49404eba64d56d64e5648cf3bc18cd686d2",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2026-02-01"
+            },
+            "document_id": "fc216ac6-4c32-5c0d-acd3-48c3ff78279d"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0061,
+            "sha256": "4693ab92c834bfa71280a43c2e40f5bda586ade31786a6100d866a72a18c5b02",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-03-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "eae3b104-28ac-5173-b1e0-94974cb2f173"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "16ff025b6e21616afe3df9a00630773e58d93400069282f90a9becea5611afd2",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-04-30",
+              "start": "2026-04-01"
+            },
+            "document_id": "ad7f07de-1eca-566b-8e01-3e432b432c21"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "91d44a88aa29b9a62aa9000f2fc3c62bba5b0822fe5e7391a22ebc06efb9152e",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-05-01"
+            },
+            "document_id": "aa9a0657-9fa8-5922-9181-0b0cf44fb3b6"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0089,
+            "sha256": "256c7722bcf9e1f17252f1f84f8a5d0dbcde22ca272b11bd3e29b6cb175f4273",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-06-30",
+              "start": "2026-06-01"
+            },
+            "document_id": "a0bd2b19-5ba7-54fa-b8c4-3d69b1aceb5b"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0112,
+            "sha256": "bbb962d3a87d6d83b2f4a2766e6b469af087edc6e64a737cd317800eda43b3da",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-07-31",
+              "start": "2026-07-01"
+            },
+            "document_id": "14b99f32-4400-534c-b210-17e5b841a315"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0101,
+            "sha256": "f9433fe2bb9ee39a6fae63028f01492b41e0d66550639167d5fbf4f1d6b78d04",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-08-01"
+            },
+            "document_id": "435f7e1b-27c8-5700-a1d7-46b654d8231c"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0069,
+            "sha256": "1d428344912453ecd496732596b8d79cdd95159068cc3b72fab7543cae1d46d1",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-09-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "f7b75a1d-7ce3-59e8-9cb3-3f48814856f6"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0109,
+            "sha256": "2dca9acd20a5ced8d328b629c7e92920e428c3a8b516bca8697cf803ea5cd40a",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-10-31",
+              "start": "2026-10-01"
+            },
+            "document_id": "0de7956f-7dcd-59cc-a25b-9ec771e4a122"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-10-scan",
+            "doc_kind": "scanned_statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 47.7185,
+            "sha256": "73c3b75a2240d89cdf037603d48cf072f08ade3859c44d78ddf6fe8af0f519e1",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-10-31",
+              "start": "2026-10-01"
+            },
+            "document_id": "b4db16ea-e73a-5505-9d73-e3f1744b4499"
+          },
+          {
+            "doc_key": "doc-P09-eur-checking-2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0057,
+            "sha256": "9f538698fa5d72a83c502cebf0fd6d0709e834431862c38cddd042a98a5576af",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-11-01"
+            },
+            "document_id": "57e5e1ea-4510-5ced-9654-d7fdc25aef30"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2023-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0029,
+            "sha256": "846edcd5522d61f60f43ab211e2e49158e88e3d4dbf0b0a48f0cded98e26f658",
+            "currency": "EUR",
+            "period": {
+              "end": "2023-12-31",
+              "start": "2023-12-01"
+            },
+            "document_id": "fbacf834-4bb5-53f2-942d-5687f167fda8"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0024,
+            "sha256": "b4d21bfd2994a60ab3efd3a446602a68120cac016360ba76b744476bd414670b",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-01-31",
+              "start": "2024-01-01"
+            },
+            "document_id": "2e00efa0-82fd-56c8-b2f8-9b7f4bdc06ee"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "c9162f048b36f545d2cb4a066a8a860dd821095994b0630a82383aa9ea5875fc",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2024-02-01"
+            },
+            "document_id": "f042d345-56b2-5950-b508-ff7746290268"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "21595efb8f4bda11a9154af4596eef273624d7e0724e1aba8febce2264850f80",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-03-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "a5e92a6f-6a68-5950-bebd-26fcff5aeb85"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "fcaa886e76c4936d387ad59f397c386caf408352a10032dc0103c7fef092bc02",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-04-30",
+              "start": "2024-04-01"
+            },
+            "document_id": "66f6cb9c-fbaa-5dc7-b2e1-a806ffda268d"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0033,
+            "sha256": "50fd3c2e590f139bd83155b08a2340aa1bb89f5d917d2020b43489f9bedc5b31",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-05-01"
+            },
+            "document_id": "169b2e84-aaca-5b78-9bc0-361dd709ba7d"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0027,
+            "sha256": "76bce7e623d15a7c699b8a82de39ac1b573350f07b2fc04303eac01f20761eb0",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-06-30",
+              "start": "2024-06-01"
+            },
+            "document_id": "1778ef53-4395-50e8-ad0c-52a6ed3e4ac2"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0029,
+            "sha256": "b2ae9589b16e72c50917f386d94ac5fc213a2a006112166d6b57f683b8826c69",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-07-31",
+              "start": "2024-07-01"
+            },
+            "document_id": "1756b17e-2292-5983-8ff2-b456b2bc1da7"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.003,
+            "sha256": "5090941ed2803c7b643529dcc68668d43801a430a8a315e975e0956550bcce04",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-08-01"
+            },
+            "document_id": "abb49853-9bd6-5c84-add7-f8bfea6edd31"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "16e4467fa5f2b576fe3aff7d22364af0db3175f6ca28b0c305516967bfc07c25",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-09-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "b63883ab-ae8c-5002-9a7e-0645976d1506"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.003,
+            "sha256": "868c09323889ae6543dbd9bea147f776256892797824e9f3efffef2bd19c198f",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-10-31",
+              "start": "2024-10-01"
+            },
+            "document_id": "624f7de2-8d7d-5da9-997d-84d00f0004e1"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "ae4c2bad7fe6f4dd62486bacd4328733b3d7d7d6a568daff5bd070efc472f282",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-11-01"
+            },
+            "document_id": "6bda1786-a3f2-5dad-a81a-99a0af4898ff"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2024-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "a354cc7172fa3559f4dbacaa5e6c7e47654b5ce4ed278f1eff81cbcb4194bee1",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-12-31",
+              "start": "2024-12-01"
+            },
+            "document_id": "6d02c2c4-c38a-5c1a-8c76-01958f86851a"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "eafc3f28301f1a14823d9d6b76cabb446b8a7ccc7bdf52640ca585e0c5e9034b",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-01-31",
+              "start": "2025-01-01"
+            },
+            "document_id": "bc2c9b2f-39c1-5164-a229-6e599aaf6c7b"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "30727288bdc09b41c2e2119774eb063eb0e33f4045cf4c6bf8d05ae3c8d9718a",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2025-02-01"
+            },
+            "document_id": "529fcad7-122a-5825-958e-560c99771624"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0033,
+            "sha256": "fc519a9379555bcd9c4bca1dbc863861205b19c3ab60f13db41d5b28b46ef782",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "5f9bf844-3041-5839-8c4a-ce94cb3b33b6"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0036,
+            "sha256": "e91ac104b7b9e6fb8b68c3dadb92a9fb0665017e086951510792754652850330",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-04-30",
+              "start": "2025-04-01"
+            },
+            "document_id": "0371d9bb-9c70-5945-ab24-07d38e3180e2"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "cb39feaed6e1a2087a3c2783654429a6e0f81d9a4fe3354278c1ae9f4b695765",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-05-01"
+            },
+            "document_id": "d8ab38e3-df25-5744-ba28-65e30423a0e1"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0036,
+            "sha256": "416bdc0af39dddf6346f4a74b0aa892946d1248ab37572dc5193d2552159f8ff",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-06-30",
+              "start": "2025-06-01"
+            },
+            "document_id": "8efda17c-f3ef-56e3-ad89-1ee5b117ff2f"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "152155718a34ac2b7127312aba20f2fe3744ec4d864c8d1bfd603a993d142d79",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-07-31",
+              "start": "2025-07-01"
+            },
+            "document_id": "18cd5c75-b4ca-5358-881e-98862fbdc9d4"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0031,
+            "sha256": "0459692a41bacc9c1411f57ba6f47141eac23adc18e929ce559ff6cebe78934b",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-08-01"
+            },
+            "document_id": "e0ea5bf8-5833-5607-869d-a1bf8f554983"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "f799e9f585880440cedaa499b81f1ee58e29568ab286ecb8e4abf0f74721a050",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-09-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "72a36cea-cdff-53ca-85b6-bc637bcc5503"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0038,
+            "sha256": "c0e8aab3d6c080c1f18ad0669759f6a73d2056229a51b5b7bfd4ee810d74a8da",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-10-31",
+              "start": "2025-10-01"
+            },
+            "document_id": "837c7ab0-197b-5171-96b5-118ca6cb2810"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "cdfdebcab58e1a916e2ecd57061a16613586afdca79a5ce5bdbe67dd873e2bb1",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-11-01"
+            },
+            "document_id": "0b653f45-048a-5a49-8013-326921089de2"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2025-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0032,
+            "sha256": "947eb3a84c5247b11875cc9b8cc5d04a05dd374639778758f3ed423056c7fdfc",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-12-31",
+              "start": "2025-12-01"
+            },
+            "document_id": "a568fd6e-7baf-506b-9c15-2c0ff6d0bbe2"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "9f41b01f1670ade63b977777892434e6c26bc0462a1a482c39f721fb3d882421",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-01-31",
+              "start": "2026-01-01"
+            },
+            "document_id": "3b418ac4-1f92-556f-85de-efa87e8cc88e"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0033,
+            "sha256": "57b5ee71ddc9a72aeeffa7e6fda30c375482cabc04594ec54b75ae49f91c38a0",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2026-02-01"
+            },
+            "document_id": "c2c03d59-e1a7-5ad7-93b6-f1c1a7854016"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "766a8d34221f18084d396d451c4102ad7842340b264b1503ed714866328373ab",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-03-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "eb3b0235-0f29-5a46-84d9-fd05d2af5b68"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.003,
+            "sha256": "a5ae9f04c0d7f93ea6a856b5e0a9d4b03ec646108dc85fde1d1c920a40a4c29a",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-04-30",
+              "start": "2026-04-01"
+            },
+            "document_id": "a9b2023b-f71c-5d84-807d-c0bf21a3247d"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.003,
+            "sha256": "b12b312346e5d24287a5d89271828df9e3bfd3a7fe6ecb9f1aab1647a793e697",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-05-01"
+            },
+            "document_id": "b7648c28-dfc7-5188-a948-aa98e9b6ac25"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0031,
+            "sha256": "62d3218dd6f0fbec07bf75aa0789a903e05e22f460cb772dec3e431e72f2abab",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-06-30",
+              "start": "2026-06-01"
+            },
+            "document_id": "3f71c02b-a33b-5c02-81db-35b556fc9119"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-06-scan",
+            "doc_kind": "scanned_statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 74.3312,
+            "sha256": "0b9e0fd6297655a7f42892354f3cec104fc157a9fd69b7dd32bbfcf87196f69e",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-06-30",
+              "start": "2026-06-01"
+            },
+            "document_id": "2c32b09c-130e-51fb-aa61-0712fb822ef6"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0082,
+            "sha256": "f8d60dc0ecc0b74ef056f539cc26d2ae8ef1710ca98e245666e12dc966e9c655",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-07-31",
+              "start": "2026-07-01"
+            },
+            "document_id": "a13c9318-5514-5fe9-8862-521fcb614678"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.005,
+            "sha256": "239ef26fe95623e4aed433ff795e4e028b62c5253a9817994cd75215a1498163",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-08-01"
+            },
+            "document_id": "1d95e3bc-c613-5e9a-9dcd-b979fee04857"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "ea8385830484500222c6a01c9d2865ad3bddb7dc94e8916c342e73ec3d474b2c",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-09-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "ac6d57d4-7fd5-598b-927d-f019fc56beea"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.021,
+            "sha256": "638d7d53ce6385380cece5eebd607c3d4e139bdfd9d4a8ef69d812e4d46c7bf0",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-10-31",
+              "start": "2026-10-01"
+            },
+            "document_id": "ec93766b-4a99-55d5-a339-cd38adebac21"
+          },
+          {
+            "doc_key": "doc-P09-eur-credit-2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0069,
+            "sha256": "245c9a19a4aa6db73ca355ae01a4a390b42767f257e3c4f3a0149ec702733181",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-11-01"
+            },
+            "document_id": "2a580dec-51fa-54dd-b737-cf2d46df5e5b"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2023-12_2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0059,
+            "sha256": "e8dae41d63b9b4d72c29d41b4629e40ed5c86bf7ee043adb66a851dd5132d41a",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2023-12-01"
+            },
+            "document_id": "61461dcd-b7ec-5292-899f-7e333dc13832"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2024-03_2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0192,
+            "sha256": "009507221053ce1bd7a8be642a290bce6a37eca5a0704592b10c8bd4fdfc7f90",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "92e24ab3-cc73-5b98-a846-89b1bf09ec06"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2024-06_2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0115,
+            "sha256": "154dcbb1d80b64d3fe8261a081aaf67c09b34aaaafffea1778226a88a11b97cb",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-06-01"
+            },
+            "document_id": "66cf08f0-1628-59db-a066-820abd4ea936"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2024-09_2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "8d665ca87e4406108729c9b3a6554cfdcb69ef09faf9a346b45bde2b8db7a21a",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "f1c4b41c-c673-51db-80f6-27adfdfe779b"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2024-12_2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0065,
+            "sha256": "e4937a3955b0c7c5973953af29a4c8502068719d247c9dde9706b5e5e678d934",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2024-12-01"
+            },
+            "document_id": "e17a30ad-bc3b-57a1-8e55-f94c090240da"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2025-03_2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "e8050ae5fd06e8fdb34c99a21276d9038c0bf8d4fe259b289feafb7a488666c7",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "bca9bd0f-2b01-5f9e-8c80-0eb7cf89eaba"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2025-06_2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "76be6b5c12476f8877dd99f44632fb6c4f8d5bc0aa5e9af449b31a7f9fad5729",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-06-01"
+            },
+            "document_id": "7edf412e-0c15-5f33-8ca3-f2f5f008d599"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2025-09_2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0033,
+            "sha256": "14e894f4e405a46a3a00fb536a8b92e1841c8662b5d3a53bc40332a6c25faf0e",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "074d5781-d4a0-5f62-a274-93438f641c32"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2025-12_2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0044,
+            "sha256": "5aa4a616e8c6e926126180e763725d49abdeacbaea49511483526b35b81526e7",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2025-12-01"
+            },
+            "document_id": "3bd90c80-86cc-583c-8a73-3c4ad2a4fe6d"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2026-03_2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0032,
+            "sha256": "a0863c4ad07746d025bc87916611fb2b64ee97f27d7cf5c1cb0c8c43cd42e336",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "24755b6d-7513-58c5-8bf8-ffa63b33a535"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2026-06_2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.003,
+            "sha256": "6de0978b4673d2af6d0686f5b0f4e43a567417f40edb9855f17835fcdc3d1300",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-06-01"
+            },
+            "document_id": "ed9fb341-9bf3-5f56-833a-96f0f356ca21"
+          },
+          {
+            "doc_key": "doc-P09-eur-savings-2026-09_2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0037,
+            "sha256": "2e84b309f7bc075df7d346a982c7545b7cccf1856c04b8bedc293a46334fa715",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "6e24c80c-3d42-51fc-aaf7-e075c484f09c"
+          },
+          {
+            "doc_key": "receipt-P09-01",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0069,
+            "sha256": "34ca088c7f8417525330bed135489adc497b614a38420c4514f6d6c5e812de5c",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-01",
+              "start": "2024-02-01"
+            },
+            "document_id": "b47668f0-9bf0-5c0a-b5b2-ec760c9cc6eb"
+          },
+          {
+            "doc_key": "receipt-P09-02",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 4.1756,
+            "sha256": "c777f868a7fcef58a48ae1766fc008b502f7b60b89a0fa4f9b616098c5f1469f",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-07-03",
+              "start": "2024-07-03"
+            },
+            "document_id": "dd14f671-ea7f-57bc-8a5c-cdfd5ab7ade3"
+          },
+          {
+            "doc_key": "receipt-P09-03",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.006,
+            "sha256": "fd2e42ec170f5c3c971e736aa9c7a3201463c2f6d1a0b1a2d75cde0cbba1e41d",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-12-03",
+              "start": "2024-12-03"
+            },
+            "document_id": "76278874-db1a-52c9-9501-981cd11a6f28"
+          },
+          {
+            "doc_key": "receipt-P09-04",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 1.3706,
+            "sha256": "6cd2cedc1ecd50989511cfcce218a3b61e9e50c29543fec3f25b96ff1f9c9f16",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-02",
+              "start": "2025-05-02"
+            },
+            "document_id": "148edf75-954c-5815-a397-23c7175e7857"
+          },
+          {
+            "doc_key": "receipt-P09-05",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0159,
+            "sha256": "9148466609c376928025871bf7469dce82a7f7cfaf142200368dd2178f6eaa6d",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-10-01",
+              "start": "2025-10-01"
+            },
+            "document_id": "7ec1de58-57ef-5886-a662-32e8795505b2"
+          },
+          {
+            "doc_key": "receipt-P09-06",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 2.4804,
+            "sha256": "e55113e66ca52258d121591f38c4fd51954128dc470283a45def5813a12cd01a",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-03-06",
+              "start": "2026-03-06"
+            },
+            "document_id": "7c7e275d-13cf-56af-8a32-caaad420213c"
+          },
+          {
+            "doc_key": "receipt-P09-07",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0067,
+            "sha256": "3b9503a4c77e90a4fadf646e238f9367c7454902167050cc1f0cb5ffdc48d107",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-01",
+              "start": "2026-08-01"
+            },
+            "document_id": "08ec7d45-8aa9-53cb-a403-56f96e7b8433"
+          }
+        ]
+      },
+      "seed_seconds": 245.904
+    },
+    "P10": {
+      "seeded": {
+        "mode": "direct",
+        "profile_id": "P10",
+        "accounts": 5,
+        "transactions_posted": 951,
+        "recurring_items": 11
+      },
+      "documents": {
+        "profile_id": "P10",
+        "documents_total": 107,
+        "documents_seeded": 107,
+        "documents_skipped": 0,
+        "chunks_seeded": 225,
+        "documents_skipped_details": [],
+        "by_kind": {
+          "csv": 2,
+          "statement": 96,
+          "scanned_statement": 2,
+          "receipt": 7
+        },
+        "chunks_by_kind": {
+          "csv": 8,
+          "statement": 205,
+          "scanned_statement": 5,
+          "receipt": 7
+        },
+        "ocr_documents": 5,
+        "text_documents": 102,
+        "ocr_pages": 5,
+        "page_methods": {
+          "csv": 2,
+          "text": 100,
+          "ocr": 5
+        },
+        "extraction_seconds": 119.6367,
+        "document_log": [
+          {
+            "doc_key": "csv-P10-eur-checking-2025-03",
+            "doc_kind": "csv",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "csv",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "csv"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0002,
+            "sha256": "4dd0b9982cb53688beb2b7a7294fe9352f7861a964d4f3044e419ec6efd03067",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "3ac825fc-0842-56a7-a76b-9fba41112c59"
+          },
+          {
+            "doc_key": "csv-P10-eur-checking-2026-05",
+            "doc_kind": "csv",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "csv",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "csv"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0001,
+            "sha256": "e0654304f9a8a43c39e2fa154c1ef5ee97367d07d7181ad3cc1021ee333776af",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-05-01"
+            },
+            "document_id": "5c2ce542-8c46-5699-b6c3-932b86f0b795"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2023-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0231,
+            "sha256": "0f800602d7fe1a126d21ea6f4b3b9c2188072cf15468da749398303db88a86da",
+            "currency": "EUR",
+            "period": {
+              "end": "2023-12-31",
+              "start": "2023-12-01"
+            },
+            "document_id": "a7100825-0e6f-5d5b-8cdb-ac3587e3cb62"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0162,
+            "sha256": "f8f83eb3ac6e7934dcf4be792f7484fb79600b043ec5f6c5636bcc224f04dd76",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-01-31",
+              "start": "2024-01-01"
+            },
+            "document_id": "4eb40257-b5ea-52c6-94b9-ee5722362f8e"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0178,
+            "sha256": "7a4c57a338f7d96d394e7825235592e404da556124cba226f34e6446d96df324",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2024-02-01"
+            },
+            "document_id": "28e92dcb-3f62-51dd-8c55-d29f27e839a8"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0133,
+            "sha256": "1350645109f4a53ee05943a08297fb9b22494f53482c51af6395c28b10e9857f",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-03-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "463a5d62-ead1-542c-a4a1-eee7910b8dd8"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0278,
+            "sha256": "44116ee584e533e946e24fb53246564e93df7cdf44e4d0f588b2083c653b1f8e",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-04-30",
+              "start": "2024-04-01"
+            },
+            "document_id": "e00fca97-bd5d-5745-a75d-2a4eafc8efe8"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.009,
+            "sha256": "d30bddb41585bd91afe629f8551e2a10a8a201026ece740050ae3550fd1c5ade",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-05-01"
+            },
+            "document_id": "e0354b49-cd43-5d6e-8f7a-16177b3df8ab"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0172,
+            "sha256": "444755c891edb284ca94dcbe6a5c3e5d17775393f18cff83289819acab1ed57f",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-06-30",
+              "start": "2024-06-01"
+            },
+            "document_id": "a727f92f-084d-5e68-a38d-537c2e3cf09f"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0055,
+            "sha256": "79db721d0d49ebcac083b52aa7e307d7cd0cfbf72415701c8e2e83e7c97c26b2",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-07-31",
+              "start": "2024-07-01"
+            },
+            "document_id": "5dd409d8-59fd-5d0e-91bd-2f63d3d6207f"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0071,
+            "sha256": "db6200a9e8b4360718a0a56c4f95072aa35c57f92a7d68ecc5ab20a158d9948a",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-08-01"
+            },
+            "document_id": "f1eca397-47d2-551c-84b7-4377797dd9c3"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "ea672ffdaaa20944068deda48b75479b696ed11208e33bde0d447cc581e15191",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-09-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "a4a5259d-a3f0-5391-bb41-f76d1fb39d82"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0037,
+            "sha256": "6345463456fc560901584f53e4d6ca156af51f520057954cef9cce86d0d3da54",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-10-31",
+              "start": "2024-10-01"
+            },
+            "document_id": "128fc1a4-369f-5065-9994-7a735ab94a11"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0032,
+            "sha256": "4768b506e4109181b3897c034ae38206de1fb2aabdbf24095a81c563fd1923a2",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-11-01"
+            },
+            "document_id": "604307ee-45c3-51a6-928e-dba9f1aa23a9"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2024-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.004,
+            "sha256": "48bd3f54bdb22c1859e2026a841751c5c4464042ef5f9f6abb6c4e931d699f64",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-12-31",
+              "start": "2024-12-01"
+            },
+            "document_id": "234d79cb-4882-5f07-a41b-b11924c2b6ff"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "faa447f6ea82f48e2431271bfff28e896a5a6de138183b96e9e32665c0803c7b",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-01-31",
+              "start": "2025-01-01"
+            },
+            "document_id": "9b5d6c39-332f-5ba7-86d0-928c45949116"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0053,
+            "sha256": "97e3f997e1964d9eaaba655b562c68a4063f32493f1440ed3affa4a47580a91f",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2025-02-01"
+            },
+            "document_id": "82ec1208-9b5f-5f72-99ae-994a2660ff87"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "8e5c57f70a55db12e2d447085898659ae7dd4c7b83af8f213fb4796384ba9095",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "12851a39-0e9a-5275-a394-2534d5a588b3"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "f99b8b52431f3ecc0c5f98002a3148ec78c31601e64f8ffbcdcd45893f88489f",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-04-30",
+              "start": "2025-04-01"
+            },
+            "document_id": "96ee943d-b19d-5bae-890c-f9b8f6b79941"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0335,
+            "sha256": "a01e2dd24a3138db095f8a02f203bb68db6ad05ef757b569adde4c7365c1adf6",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-05-01"
+            },
+            "document_id": "ddf6c39e-53a9-5aae-be16-549fbe767d8a"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0046,
+            "sha256": "821588e4b6b7230e15c8a19399bf74fb4a57cff8db8f44735c69b284c7d42780",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-06-30",
+              "start": "2025-06-01"
+            },
+            "document_id": "df8fd3d1-ba5b-5172-843d-e153718caf43"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0052,
+            "sha256": "2c8b538c383a5cc25b5afee6351b92a2067bf12f8d125f30cff4021a2ca3a855",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-07-31",
+              "start": "2025-07-01"
+            },
+            "document_id": "62082514-36db-5dc9-96ad-59fe17c1ce9c"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0047,
+            "sha256": "d01043a92e5b2e3e665c2f2d94b0debc72917345f2cf91bae29d7ef2a6c455aa",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-08-01"
+            },
+            "document_id": "bb46de1e-7eaa-54ae-b8a8-d05e6ba31c26"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0045,
+            "sha256": "2553329fa42bc7248cfe1c02d2844e4f2ec49df68c3b3af3e8f1783f6e96cdfd",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-09-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "08eb1c28-47c8-5022-9f8f-866f6fc86d76"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0084,
+            "sha256": "9a744baa2fc37979b8bd9c1a143255a3d772a50c85332362646b3e5f229d6806",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-10-31",
+              "start": "2025-10-01"
+            },
+            "document_id": "cac10137-aaa3-5610-b235-f986a8e16089"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.008,
+            "sha256": "b2ca68d87bbd5c36db37699f5730ff90b8e861d2511cab71c11b0a084ba52c2b",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-11-01"
+            },
+            "document_id": "36574f93-6ea1-5fb4-bee9-5edf57c7bc81"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2025-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0102,
+            "sha256": "1635462eb5f182bf945f368c259c5ab55c8b3fe11045913c5ec07a9bd4e15f55",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-12-31",
+              "start": "2025-12-01"
+            },
+            "document_id": "dac695bc-de3b-5df1-9da5-d820c96eb415"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0063,
+            "sha256": "e166b72b3fa05fcc41182ddfd651e60ce7272d1f75402ca54842d217e5763f1b",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-01-31",
+              "start": "2026-01-01"
+            },
+            "document_id": "99509b92-57be-58fe-a5e6-d757c70243e5"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0091,
+            "sha256": "64cf1e94f0c21afabe6b1397b84fe478469934b7e26760d2ff1db6f93fb77f43",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2026-02-01"
+            },
+            "document_id": "06b1d805-aa4b-50c8-ba4a-b02b2b07f9c7"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0074,
+            "sha256": "75e7ebe76fbd165fb1f921555d003c7c92231c2e24bf886990b479f7f892e689",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-03-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "5d896447-f5f6-573d-838e-18364d73428a"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0057,
+            "sha256": "2fd4ffeda95f2a3119dc44142e514fc85b01dda6d5eae43a67daad710cc0dad8",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-04-30",
+              "start": "2026-04-01"
+            },
+            "document_id": "900d67b7-28f5-59b8-a958-aa3a024ddadc"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0046,
+            "sha256": "61d71e66cfb8cbeddc15fca7fc0e8cfbfe4629cb0a03ed56351521e02b6bfbe7",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-05-01"
+            },
+            "document_id": "53554716-87b4-5bd7-b100-b86e0ab7ee95"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0046,
+            "sha256": "a68586070c0e66dc80bea0b16016047cb1441682f2dd93f324916594c33a6244",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-06-30",
+              "start": "2026-06-01"
+            },
+            "document_id": "f4e5aea6-1b70-53ff-8b21-568e861f7ddc"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0046,
+            "sha256": "b21f0a7ec102a30b565e57935cfe344e47048c807990bf91ce271923ac171eb7",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-07-31",
+              "start": "2026-07-01"
+            },
+            "document_id": "bd5812cd-de75-5ec6-867d-c0a00a62903b"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "809aad89a22cd24dcd778ee11152f93c9b8ab0e758880cc8550ddd20421830f9",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-08-01"
+            },
+            "document_id": "6012517f-53f8-5d35-bea1-d180415e323c"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 4,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 4
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0042,
+            "sha256": "2cf82a46b495727ad0abc339d2d6f68358adfe1937720ea5f289ef8e9bd97a6e",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-09-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "e224e257-3ce1-5ea8-b8ef-472d2219dd37"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0045,
+            "sha256": "194a219028670d249b8a79e8c4eebefe4d43e6988d2b5ddc2fe52cfdf26d1d41",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-10-31",
+              "start": "2026-10-01"
+            },
+            "document_id": "3c40df42-0beb-5fca-ab44-fedb1bf41466"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-10-scan",
+            "doc_kind": "scanned_statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 38.3227,
+            "sha256": "61379368589eaaab43f771a4bedd459bb9de0b30deed918256151a7243707b30",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-10-31",
+              "start": "2026-10-01"
+            },
+            "document_id": "90ea3546-15f1-5354-9eee-136f887e54b9"
+          },
+          {
+            "doc_key": "doc-P10-eur-checking-2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 3,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 3
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0084,
+            "sha256": "0ddd4f31454dc62473b05a6eadc9f502dc35ebd3ecac1d59de11699d274800ee",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-11-01"
+            },
+            "document_id": "08e5d709-6af5-5e7f-87b2-218699992451"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2023-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0037,
+            "sha256": "6c25ac2a3648dbceea453cea54cf4becce491854d2c0b91e64747ff9d26c43ea",
+            "currency": "EUR",
+            "period": {
+              "end": "2023-12-31",
+              "start": "2023-12-01"
+            },
+            "document_id": "9189ae1a-212b-5dd6-ac69-211046faaaf9"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "4ad60459541d1aaafb6e0dba1f666d1ca0a22a5392898a9dd416f8ce10a044c6",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-01-31",
+              "start": "2024-01-01"
+            },
+            "document_id": "1557a824-9c88-5a27-882b-6251f955ee36"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0032,
+            "sha256": "d258b0f66979c8efb25145669456a53c906329fe740b26956d464708d23a8f8a",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2024-02-01"
+            },
+            "document_id": "ce73c406-b400-532a-8710-ae244a203d0f"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "1200b23f9e2b9cbc25eddf7060c3d9804a825fda1bc646c22ff0b727251394a1",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-03-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "edfaf70d-7e81-5ff7-85dd-40436dbeae4d"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0035,
+            "sha256": "37450434989b5e589c7e321ca57ae2b10b36e8a1eff4eb944db7887642afe1c2",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-04-30",
+              "start": "2024-04-01"
+            },
+            "document_id": "425a21fd-c6ed-5925-9427-ad3a0ccc4381"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "42652de1e5491055cf04d5afbacc3d2b74cf1963d83c8012136401fe871ab285",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-05-01"
+            },
+            "document_id": "dbdea7db-5498-577d-9527-ba2cb04e10ab"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "d81bdcb4bd3eb0da9a014b659066ce5e8b91cff1606dd36f875991b27307379a",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-06-30",
+              "start": "2024-06-01"
+            },
+            "document_id": "1473f4bd-c359-5c91-8738-05324d8a85e9"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0037,
+            "sha256": "f5eba0453a28bc800a10afa5fc5fd32453b3217a3b5969d396e1098e61e36795",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-07-31",
+              "start": "2024-07-01"
+            },
+            "document_id": "8617cac7-3c83-572c-9ee3-b2751288136b"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.007,
+            "sha256": "40bbbbd1691b1ebfea69f15f095aebcafedff1066ed796a9212293bdb1642916",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-08-01"
+            },
+            "document_id": "59378357-df40-5410-98a7-0e4560b11b1b"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0127,
+            "sha256": "0ad5454929d51d1abdc58d2be3ae6774e9c51f8ca07a4afb21ee0fc7ab0369dd",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-09-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "ee51ca01-5019-5dbc-ba13-df293068c032"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0167,
+            "sha256": "eda0dc8a9ebaf19c10a88716cf296fb78309d52c2112e3966c67527245d44fa2",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-10-31",
+              "start": "2024-10-01"
+            },
+            "document_id": "fef6b21d-10ad-56c0-ab49-95c0cbfe2e46"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0654,
+            "sha256": "d52e8607423c67b2c7ec9fb13fc3be26549db6c7ffe989ceda6969aedec18e4f",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-11-01"
+            },
+            "document_id": "66de551c-3d39-5aae-ac16-97f37752a1a8"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2024-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0036,
+            "sha256": "86d09f8e8563e3303eae4ddf04300fcbe8d376c0503f29a9b73a1700d61912c3",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-12-31",
+              "start": "2024-12-01"
+            },
+            "document_id": "6f0276c0-82e8-5406-812c-7e6e3e4221fd"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0105,
+            "sha256": "c731b436eeea18ab4cfa3fd9ee19516471f4f24ec6e9d670185fc69ee2868549",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-01-31",
+              "start": "2025-01-01"
+            },
+            "document_id": "96f87ebd-e7c3-57f6-adac-33dcba0f4673"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0171,
+            "sha256": "d4075571278cf1bfc869ab2798bc92fe90650768dca4ef9eb3b76618a286f4ee",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2025-02-01"
+            },
+            "document_id": "6c776b74-21fc-5873-ac48-dff7a20533c3"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0322,
+            "sha256": "51bbd0f020c20cfff9ae284f13846125a8c2a2da4b7fffa3e1ed4a24c30d69e3",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-03-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "499f64bc-b4a6-5d68-a184-72c11bc1d413"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0078,
+            "sha256": "512202e3edd0d416bf8689004700ad7cc1ff566955cab5902d8d0f26ab529d80",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-04-30",
+              "start": "2025-04-01"
+            },
+            "document_id": "b567e3bd-ddcd-5e33-99b0-11446609ae39"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0056,
+            "sha256": "a7f19ab1f9d755f2186dbdb339d974f40bfeefcdc5eee640ad71faf4f13e66b6",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-05-01"
+            },
+            "document_id": "758a8812-b8b8-529e-844d-9ddb4420c082"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0334,
+            "sha256": "921c17097ec80ffb8f929bae878d3ce18d6e5be99e60eaf2cf13a48efd60baa2",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-06-30",
+              "start": "2025-06-01"
+            },
+            "document_id": "35a7fa20-6bb1-5130-8f7d-72128544ebfc"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0126,
+            "sha256": "189d25cd8632a0b4514404926ee77017503955a7a51f73435694bbc622e090d9",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-07-31",
+              "start": "2025-07-01"
+            },
+            "document_id": "408acbac-8531-5794-914b-8667fba64381"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0099,
+            "sha256": "d33fc71ad2a159bb6986c663931c1c00c8e2ca87802ee3c171e9fda33e415c1c",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-08-01"
+            },
+            "document_id": "f74b4f98-cdc2-5d57-bd2b-4adc044b8c83"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0061,
+            "sha256": "4860f219280826a88b3ba51b866f7e6ab1c0b368439fa70a71ed263152284975",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-09-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "8baebf01-70fb-52da-9dfa-59888d57b46f"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0182,
+            "sha256": "4b6afb6ba8b7805cf2a15d567699eeb98c036582bfdbe24fbeaa838e23ee6469",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-10-31",
+              "start": "2025-10-01"
+            },
+            "document_id": "54090160-452a-5c7a-b67b-b94338e18a1d"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0064,
+            "sha256": "351c4ac1cc4369cbe7d992caa0df2d8fc10c53501728138bcd6930cbe429f9f7",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-11-01"
+            },
+            "document_id": "577ba4ac-fec5-5f72-999e-b82b93708b26"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2025-12",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0034,
+            "sha256": "b9389af27a836f9fe071fe2d785fca0018a0920df93b4622c4d860f10b257b83",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-12-31",
+              "start": "2025-12-01"
+            },
+            "document_id": "ea31caca-485d-5b25-9ca5-6fb3b0d17bfa"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-01",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0071,
+            "sha256": "fc86ce52320e71ca4bd13b85f2bd060181398b4a87b94745fd8c04b0a57bc645",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-01-31",
+              "start": "2026-01-01"
+            },
+            "document_id": "507e7edf-0799-5818-a1b4-353d5ed6a5f3"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "d94ff893e8560d3645da9599572f6f626130c8eb88f9aa11bd78540c52014694",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2026-02-01"
+            },
+            "document_id": "e76382d0-cadd-5ffc-ad1a-bdcb83bab7e8"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-03",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0046,
+            "sha256": "f986396b2ef22e545e30e1145d92eb4a0550a7e37cc2afd372aeb4336d4ad936",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-03-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "982a1d5a-55fa-57da-b4af-efa75a2d445b"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-04",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0038,
+            "sha256": "f3292b84ea80e51a564e4110431c9ac6659ef40e05e77929457f85b2980b2109",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-04-30",
+              "start": "2026-04-01"
+            },
+            "document_id": "b14910ee-79d2-55be-ba10-83a5253f47a8"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0078,
+            "sha256": "1b4116d7d7b2d768c7dc48a3574ab96b439adf2536f4ece559dda0096c1354b8",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-05-01"
+            },
+            "document_id": "81ab6d60-6a4d-5ebd-8819-a3e68eb2c26a"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-06",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0061,
+            "sha256": "1994df6d5dedc90bd7daa1ae806b80247909e286ecb5f8c37524964f183aa9a0",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-06-30",
+              "start": "2026-06-01"
+            },
+            "document_id": "46ef3ac2-784c-5fd7-a2f9-bd130ffe2f72"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-06-scan",
+            "doc_kind": "scanned_statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 59.975,
+            "sha256": "4c8ae26e663bca54c519ae1b375390bc2e1e5b6d50374649e773288acfba0687",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-06-30",
+              "start": "2026-06-01"
+            },
+            "document_id": "1a9a3218-c31c-57ca-b2a2-9d20d89da523"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-07",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.014,
+            "sha256": "60897d76aa8866f2e388bfa0206c2b188f829e06593eee079ce1546daf3749fd",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-07-31",
+              "start": "2026-07-01"
+            },
+            "document_id": "27be77b9-1451-5060-8724-197e5f992bb8"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0058,
+            "sha256": "669a28c21f445b915c6e3bd88b2941240068193ed6dc21af3f588c9735cefcdc",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-08-01"
+            },
+            "document_id": "e021052c-ab48-5595-a16c-c928e177cba2"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-09",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0204,
+            "sha256": "a19d8f1f090fa28020d4d680e7d7e201617dbd6e3fdd47c89d9b39b8b27c0420",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-09-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "24198507-af8e-547e-82d5-0091980f6cc1"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-10",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0051,
+            "sha256": "55cba2299a03165d6eb2d93a5e272d6b2200d0d41f213c7c63c9a1f1301d0ee0",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-10-31",
+              "start": "2026-10-01"
+            },
+            "document_id": "80a0f288-335f-5ca2-9708-af6bf7f6f087"
+          },
+          {
+            "doc_key": "doc-P10-eur-credit-2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0086,
+            "sha256": "ea60300ed6870df2fdbef28295b943da9a7f7418fbaad5564dd0be7e6890c1ca",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-11-01"
+            },
+            "document_id": "03566abe-326a-5659-8928-b3d676d8ae3a"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2023-12_2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0065,
+            "sha256": "9063103384a6b8d81752b484fb2bb52aaa938f33b1938730c4e083e08f87fee5",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2023-12-01"
+            },
+            "document_id": "01648ffd-c74b-59b8-892b-8e6035498ab6"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2024-03_2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0055,
+            "sha256": "df4ec6cb1dc1cce217300fd484bf0adfd6abfeda951134676cc809d083fdced8",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "a608b890-0c72-5ed7-92ac-a3dce7aaa884"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2024-06_2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0039,
+            "sha256": "e917391f46ad84b2e16b9f10e4950f6bf0e507b3810202e65ee212800254b370",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-06-01"
+            },
+            "document_id": "a73b965a-50ae-5fba-9200-1b37e450d66b"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2024-09_2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0083,
+            "sha256": "f9fa419dfb5e12ddf1084cd846743baefe89ee3e266bac32ac4887697cd5bf5b",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "402b9ea1-8a12-5a07-9e6f-28662944550c"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2024-12_2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0038,
+            "sha256": "f69c9d2819a1f2d7fe8ba4644162d658d3e8c55137c58f0f1a71147587bf2f93",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2024-12-01"
+            },
+            "document_id": "1d987073-409e-51db-9f88-3a5ef43e5d78"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2025-03_2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0043,
+            "sha256": "59294d1f3d443440ce4999efc139de67c063d85e161c7b5331d6c3d2509e7ae9",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "e74cad6e-4d4e-58c3-bebf-909acbe5c2f1"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2025-06_2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0796,
+            "sha256": "e9144d0bd7ea0712f4ce53f1e0981ceb83f63645dda684455ae7ecc87150852d",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-06-01"
+            },
+            "document_id": "ea1c957c-ab07-53cb-8529-f8857574990f"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2025-09_2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0086,
+            "sha256": "8a44a4f9415910b208bd3ecabf3429a5637438a86f7e298cf119ffc6bdcbd539",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "a37cb871-2370-552e-ac6d-069a4c6ef054"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2025-12_2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0083,
+            "sha256": "bd48e5a3f82d55c49172a3aafcb4ae5d322631f23cd4ddedf90331f4ce8bf95b",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2025-12-01"
+            },
+            "document_id": "d5354418-e9b5-5d9c-a540-fc95f271ca0f"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2026-03_2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0545,
+            "sha256": "9e300aff3a710056df175888b4a0f37cc3f4920657ced7fc285b94a0b6d5e6c8",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "70ef7195-0648-5c28-8c14-afb5db066592"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2026-06_2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0184,
+            "sha256": "fb840421c1a106b33136043a9a4831653a317608377fb15fbdebc65b5bb20c06",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-06-01"
+            },
+            "document_id": "165ce544-40fd-528d-ad38-599359e11d16"
+          },
+          {
+            "doc_key": "doc-P10-eur-savings-2026-09_2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 2,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 2
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0044,
+            "sha256": "f942bf8178f0eb5f4eb2f12d214294259148f99b5c0d2a73e2a968827d7c352b",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "28040cc3-d802-5489-bb97-24c14fbacd8a"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2023-12_2024-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0547,
+            "sha256": "3ccb1b2e7cef82dc48c337e26f0aa587f8bb85b09ae377fb160cf8483c221dc0",
+            "currency": "CHF",
+            "period": {
+              "end": "2024-02-29",
+              "start": "2023-12-01"
+            },
+            "document_id": "86274328-7935-5cdf-9c88-7a92fc22fb5e"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2024-03_2024-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0047,
+            "sha256": "2ac1fd9f0a79dcb8eb1d0e9cc9ca067a8b7241e95b40e73716ab6cbc0a4b4425",
+            "currency": "CHF",
+            "period": {
+              "end": "2024-05-31",
+              "start": "2024-03-01"
+            },
+            "document_id": "80ebfbf7-f765-5ccf-8a13-dfa954e6a1a0"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2024-06_2024-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0058,
+            "sha256": "2287466efda56cb97a90f09ce5523453b60214eb9abd1f3e1bf9eedf63eaf29c",
+            "currency": "CHF",
+            "period": {
+              "end": "2024-08-31",
+              "start": "2024-06-01"
+            },
+            "document_id": "23ffc8c0-62a4-5f7c-8eeb-f5894c3d8996"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2024-09_2024-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0228,
+            "sha256": "033d48c7dcaadcc7c0843e9a87cce38b134c8200ff026758562f4b7cf31b698b",
+            "currency": "CHF",
+            "period": {
+              "end": "2024-11-30",
+              "start": "2024-09-01"
+            },
+            "document_id": "9f13b09e-62a0-58d0-92ce-5bfe4fe1c6ff"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2024-12_2025-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0313,
+            "sha256": "302e44f2ab81845f4bdf24923daad541f483c4329a505cae20d3b8efdf068a64",
+            "currency": "CHF",
+            "period": {
+              "end": "2025-02-28",
+              "start": "2024-12-01"
+            },
+            "document_id": "c0983349-cc3a-59fc-b2cb-15aa32f44e81"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2025-03_2025-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0262,
+            "sha256": "77427a807e3422387b239ec83fb1cee79e8d31e01e7386e86406696f866f0c58",
+            "currency": "CHF",
+            "period": {
+              "end": "2025-05-31",
+              "start": "2025-03-01"
+            },
+            "document_id": "046a7f48-b591-5283-8ca6-ce95a3e6dc0d"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2025-06_2025-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.079,
+            "sha256": "ec8454f6d8ce01af6dd7c3f97151b550a08afdd0298716e4e46758f839e1ab20",
+            "currency": "CHF",
+            "period": {
+              "end": "2025-08-31",
+              "start": "2025-06-01"
+            },
+            "document_id": "0fb69a9a-abd8-554b-bc64-0c0695d7a039"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2025-09_2025-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0756,
+            "sha256": "2f7d9dee425d373897229608f77a86d69abae220d8a4b117a2cccf4c36dd7c31",
+            "currency": "CHF",
+            "period": {
+              "end": "2025-11-30",
+              "start": "2025-09-01"
+            },
+            "document_id": "c59e46f7-f9cf-57d1-8efd-b76d76f4bf32"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2025-12_2026-02",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0089,
+            "sha256": "884040f1be6289c78fe754ea1d694c9c78f15d5f1d513bb43b872a2ec0e53dcb",
+            "currency": "CHF",
+            "period": {
+              "end": "2026-02-28",
+              "start": "2025-12-01"
+            },
+            "document_id": "a5c1ce47-9d1d-5f4e-a2a9-2a9bd24e2a41"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2026-03_2026-05",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0071,
+            "sha256": "7312ef8e11087b66e038990d4c3433e37a31db1e60fc91fc724f22af1f5914cb",
+            "currency": "CHF",
+            "period": {
+              "end": "2026-05-31",
+              "start": "2026-03-01"
+            },
+            "document_id": "b0c6fe6b-9c4e-5f38-b4a9-21c8666acfd4"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2026-06_2026-08",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0089,
+            "sha256": "96c0c2991a9858a4026d7a0f168c75ee9bb4dcd24172c4c54f381c47f2421116",
+            "currency": "CHF",
+            "period": {
+              "end": "2026-08-31",
+              "start": "2026-06-01"
+            },
+            "document_id": "0a187de8-48b3-5bcd-871c-c386207904bf"
+          },
+          {
+            "doc_key": "doc-P10-fx-chf-2026-09_2026-11",
+            "doc_kind": "statement",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0051,
+            "sha256": "1a5f3e8f0c7fe78575d46a34c444248fe1b22088d6c52b2fc0c4d65513884d17",
+            "currency": "CHF",
+            "period": {
+              "end": "2026-11-30",
+              "start": "2026-09-01"
+            },
+            "document_id": "99b2d346-7834-5765-be07-0fce485bf09c"
+          },
+          {
+            "doc_key": "receipt-P10-01",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0073,
+            "sha256": "77f592fae8c99b95d34610109078aab5d09ab33f70832c942a9b1d716962f9a2",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-02-03",
+              "start": "2024-02-03"
+            },
+            "document_id": "d3d8346e-822e-5bdf-b5b5-e0c09bd4d247"
+          },
+          {
+            "doc_key": "receipt-P10-02",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 8.9388,
+            "sha256": "79c6468eb54756a92380868a9f7ff18b55471f65ed59dfeb1f7fdb42e59b5c65",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-07-07",
+              "start": "2024-07-07"
+            },
+            "document_id": "02fe1aeb-3da9-5fbc-8138-33f97f591da5"
+          },
+          {
+            "doc_key": "receipt-P10-03",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0822,
+            "sha256": "2e71aa117cbe59c8168061be17292b93448c39b895c8219916a135305aa6a828",
+            "currency": "EUR",
+            "period": {
+              "end": "2024-12-08",
+              "start": "2024-12-08"
+            },
+            "document_id": "d787a09a-5d61-51e1-bbf0-9088c796bfe4"
+          },
+          {
+            "doc_key": "receipt-P10-04",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 3.7359,
+            "sha256": "eccf5e5be171786cc4ee17c37686114290555df4d4e3f46dd9b7e6844bd21025",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-05-02",
+              "start": "2025-05-02"
+            },
+            "document_id": "46d4ccd9-17f0-5a41-bff3-372b3cf01685"
+          },
+          {
+            "doc_key": "receipt-P10-05",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0058,
+            "sha256": "af45d3510defc4c28990325448510581e846e850e76e00425ef39b9afe8faa3c",
+            "currency": "EUR",
+            "period": {
+              "end": "2025-10-04",
+              "start": "2025-10-04"
+            },
+            "document_id": "f8170a59-f6f3-52d5-8cf5-c9e9009d68cc"
+          },
+          {
+            "doc_key": "receipt-P10-06",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "ocr",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "ocr"
+            ],
+            "ocr_used": true,
+            "extraction_seconds": 7.3326,
+            "sha256": "968f1adef586db84f8060389eea1e946c23297d36b9498666e99d072edd3c6b8",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-03-07",
+              "start": "2026-03-07"
+            },
+            "document_id": "6c529362-fb65-5b2e-8a09-1fc9575709fe"
+          },
+          {
+            "doc_key": "receipt-P10-07",
+            "doc_kind": "receipt",
+            "pages": 1,
+            "chunks": 1,
+            "page_chunks": [
+              {
+                "page": 1,
+                "method": "text",
+                "chunks": 1
+              }
+            ],
+            "methods": [
+              "text"
+            ],
+            "ocr_used": false,
+            "extraction_seconds": 0.0031,
+            "sha256": "1ddd1f9ab9bffd4b4725ab21f700f6ec7e2869787f133b5d80541f25ec8f6c7d",
+            "currency": "EUR",
+            "period": {
+              "end": "2026-08-03",
+              "start": "2026-08-03"
+            },
+            "document_id": "2072d371-eeb3-598e-a72b-939389453225"
+          }
+        ]
+      },
+      "seed_seconds": 136.662
+    }
+  },
+  "arm_context_note": "Raw arm A/B/C contexts are deliberately not persisted because they contain synthetic canaries and PII-shaped fixtures; only hashes, byte counts, leakage counts and per-task outputs are stored."
+}

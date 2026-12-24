@@ -1,0 +1,3150 @@
+{
+  "all_candidate_requests": {
+    "by_band_currency": {
+      "10_to_25_pct": {
+        "mean": 188425.25,
+        "median": 187165.0,
+        "n": 4,
+        "worst": 242171.0
+      },
+      "25_to_50_pct": {
+        "mean": 424998.0,
+        "median": 424998.0,
+        "n": 1,
+        "worst": 424998.0
+      },
+      "3_to_6_months": {
+        "mean": 621213.75,
+        "median": 621664.0,
+        "n": 4,
+        "worst": 629842.0
+      },
+      "40_to_50_pct": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "50_to_75_pct": {
+        "mean": 103950.0,
+        "median": 105050.0,
+        "n": 4,
+        "worst": 105600.0
+      },
+      "60_to_80_pct": {
+        "mean": 108777.7778,
+        "median": 119100.0,
+        "n": 9,
+        "worst": 205800.0
+      },
+      "6_to_12_months": {
+        "mean": 580920.7692,
+        "median": 538125.0,
+        "n": 13,
+        "worst": 1108600.0
+      },
+      "in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      },
+      "lt_10_pct": {
+        "mean": 90007.3571,
+        "median": 127950.0,
+        "n": 14,
+        "worst": 146890.0
+      },
+      "near_zero": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "none": {
+        "mean": 53639.8,
+        "median": 61370.0,
+        "n": 5,
+        "worst": 83369.0
+      },
+      "positive_high": {
+        "mean": 48481.8333,
+        "median": 49459.5,
+        "n": 6,
+        "worst": 66501.0
+      },
+      "positive_low": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 8,
+        "worst": 0.0
+      }
+    },
+    "by_band_pp": {
+      "10_to_25_pct": {
+        "mean": 5.05,
+        "median": 5.05,
+        "n": 4,
+        "worst": 6.1
+      },
+      "25_to_50_pct": {
+        "mean": 6.8548,
+        "median": 6.8548,
+        "n": 1,
+        "worst": 6.8548
+      },
+      "40_to_50_pct": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "50_to_75_pct": {
+        "mean": 5.5,
+        "median": 5.5,
+        "n": 4,
+        "worst": 5.5
+      },
+      "60_to_80_pct": {
+        "mean": 4.5926,
+        "median": 3.3333,
+        "n": 9,
+        "worst": 10.0
+      },
+      "in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      },
+      "lt_10_pct": {
+        "mean": 2.3672,
+        "median": 3.3,
+        "n": 14,
+        "worst": 4.0
+      },
+      "near_zero": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "none": {
+        "mean": 1.44,
+        "median": 1.7,
+        "n": 5,
+        "worst": 2.1
+      },
+      "positive_high": {
+        "mean": 5.9383,
+        "median": 5.875,
+        "n": 6,
+        "worst": 8.21
+      },
+      "positive_low": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 8,
+        "worst": 0.0
+      }
+    },
+    "by_field_band_currency": {
+      "allocation_bands.bonds|10_to_25_pct": {
+        "mean": 188425.25,
+        "median": 187165.0,
+        "n": 4,
+        "worst": 242171.0
+      },
+      "allocation_bands.cash|none": {
+        "mean": 67049.75,
+        "median": 66690.0,
+        "n": 4,
+        "worst": 83369.0
+      },
+      "allocation_bands.equity|60_to_80_pct": {
+        "mean": 164250.0,
+        "median": 166050.0,
+        "n": 4,
+        "worst": 205800.0
+      },
+      "allocation_bands.other|lt_10_pct": {
+        "mean": 142225.0,
+        "median": 142405.0,
+        "n": 4,
+        "worst": 146890.0
+      },
+      "concentration_band|60_to_80_pct": {
+        "mean": 64400.0,
+        "median": 44000.0,
+        "n": 5,
+        "worst": 150000.0
+      },
+      "fx_exposure_band|25_to_50_pct": {
+        "mean": 424998.0,
+        "median": 424998.0,
+        "n": 1,
+        "worst": 424998.0
+      },
+      "fx_exposure_band|lt_10_pct": {
+        "mean": 86400.375,
+        "median": 89896.0,
+        "n": 8,
+        "worst": 130340.0
+      },
+      "fx_exposure_band|none": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 1,
+        "worst": 0.0
+      },
+      "goal_share_band|40_to_50_pct": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "goal_share_band|50_to_75_pct": {
+        "mean": 103950.0,
+        "median": 105050.0,
+        "n": 4,
+        "worst": 105600.0
+      },
+      "goal_share_band|lt_10_pct": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "liquidity_runway_band|3_to_6_months": {
+        "mean": 621213.75,
+        "median": 621664.0,
+        "n": 4,
+        "worst": 629842.0
+      },
+      "liquidity_runway_band|6_to_12_months": {
+        "mean": 580920.7692,
+        "median": 538125.0,
+        "n": 13,
+        "worst": 1108600.0
+      },
+      "net_savings_band|near_zero": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "net_savings_band|positive_high": {
+        "mean": 48481.8333,
+        "median": 49459.5,
+        "n": 6,
+        "worst": 66501.0
+      },
+      "net_savings_band|positive_low": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "net_savings_band|positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 8,
+        "worst": 0.0
+      },
+      "spending_pace_band|in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_field_band_pp": {
+      "allocation_bands.bonds|10_to_25_pct": {
+        "mean": 5.05,
+        "median": 5.05,
+        "n": 4,
+        "worst": 6.1
+      },
+      "allocation_bands.cash|none": {
+        "mean": 1.8,
+        "median": 1.8,
+        "n": 4,
+        "worst": 2.1
+      },
+      "allocation_bands.equity|60_to_80_pct": {
+        "mean": 4.5,
+        "median": 4.5,
+        "n": 4,
+        "worst": 6.0
+      },
+      "allocation_bands.other|lt_10_pct": {
+        "mean": 3.85,
+        "median": 3.85,
+        "n": 4,
+        "worst": 4.0
+      },
+      "concentration_band|60_to_80_pct": {
+        "mean": 4.6666,
+        "median": 3.3333,
+        "n": 5,
+        "worst": 10.0
+      },
+      "fx_exposure_band|25_to_50_pct": {
+        "mean": 6.8548,
+        "median": 6.8548,
+        "n": 1,
+        "worst": 6.8548
+      },
+      "fx_exposure_band|lt_10_pct": {
+        "mean": 2.2177,
+        "median": 2.1356,
+        "n": 8,
+        "worst": 3.8
+      },
+      "fx_exposure_band|none": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 1,
+        "worst": 0.0
+      },
+      "goal_share_band|40_to_50_pct": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "goal_share_band|50_to_75_pct": {
+        "mean": 5.5,
+        "median": 5.5,
+        "n": 4,
+        "worst": 5.5
+      },
+      "goal_share_band|lt_10_pct": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "net_savings_band|near_zero": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "net_savings_band|positive_high": {
+        "mean": 5.9383,
+        "median": 5.875,
+        "n": 6,
+        "worst": 8.21
+      },
+      "net_savings_band|positive_low": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "net_savings_band|positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 8,
+        "worst": 0.0
+      },
+      "spending_pace_band|in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_field_currency": {
+      "allocation_bands.bonds": {
+        "mean": 188425.25,
+        "median": 187165.0,
+        "n": 4,
+        "worst": 242171.0
+      },
+      "allocation_bands.cash": {
+        "mean": 67049.75,
+        "median": 66690.0,
+        "n": 4,
+        "worst": 83369.0
+      },
+      "allocation_bands.equity": {
+        "mean": 164250.0,
+        "median": 166050.0,
+        "n": 4,
+        "worst": 205800.0
+      },
+      "allocation_bands.other": {
+        "mean": 142225.0,
+        "median": 142405.0,
+        "n": 4,
+        "worst": 146890.0
+      },
+      "concentration_band": {
+        "mean": 64400.0,
+        "median": 44000.0,
+        "n": 5,
+        "worst": 150000.0
+      },
+      "fx_exposure_band": {
+        "mean": 111620.1,
+        "median": 89896.0,
+        "n": 10,
+        "worst": 424998.0
+      },
+      "goal_share_band": {
+        "mean": 51975.0,
+        "median": 50050.0,
+        "n": 8,
+        "worst": 105600.0
+      },
+      "liquidity_runway_band": {
+        "mean": 590401.4706,
+        "median": 611685.0,
+        "n": 17,
+        "worst": 1108600.0
+      },
+      "net_savings_band": {
+        "mean": 16160.6111,
+        "median": 0.0,
+        "n": 18,
+        "worst": 66501.0
+      },
+      "spending_pace_band": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_field_pp": {
+      "allocation_bands.bonds": {
+        "mean": 5.05,
+        "median": 5.05,
+        "n": 4,
+        "worst": 6.1
+      },
+      "allocation_bands.cash": {
+        "mean": 1.8,
+        "median": 1.8,
+        "n": 4,
+        "worst": 2.1
+      },
+      "allocation_bands.equity": {
+        "mean": 4.5,
+        "median": 4.5,
+        "n": 4,
+        "worst": 6.0
+      },
+      "allocation_bands.other": {
+        "mean": 3.85,
+        "median": 3.85,
+        "n": 4,
+        "worst": 4.0
+      },
+      "concentration_band": {
+        "mean": 4.6666,
+        "median": 3.3333,
+        "n": 5,
+        "worst": 10.0
+      },
+      "fx_exposure_band": {
+        "mean": 2.4596,
+        "median": 2.1356,
+        "n": 10,
+        "worst": 6.8548
+      },
+      "goal_share_band": {
+        "mean": 2.75,
+        "median": 2.75,
+        "n": 8,
+        "worst": 5.5
+      },
+      "net_savings_band": {
+        "mean": 1.9794,
+        "median": 0.0,
+        "n": 18,
+        "worst": 8.21
+      },
+      "spending_pace_band": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_profile_currency": {
+      "HELDOUT-DIFF-01": {
+        "mean": 152921.25,
+        "median": 0.0,
+        "n": 4,
+        "worst": 611685.0
+      },
+      "HELDOUT-DIFF-02": {
+        "mean": 154659.5,
+        "median": 0.0,
+        "n": 4,
+        "worst": 618638.0
+      },
+      "HELDOUT-DIFF-03": {
+        "mean": 156172.5,
+        "median": 0.0,
+        "n": 4,
+        "worst": 624690.0
+      },
+      "HELDOUT-DIFF-04": {
+        "mean": 157460.5,
+        "median": 0.0,
+        "n": 4,
+        "worst": 629842.0
+      },
+      "HELDOUT-KA-01": {
+        "mean": 149700.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 449100.0
+      },
+      "HELDOUT-KA-02": {
+        "mean": 167700.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 503100.0
+      },
+      "HELDOUT-KA-03": {
+        "mean": 173225.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 519675.0
+      },
+      "HELDOUT-KA-04": {
+        "mean": 165000.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 495000.0
+      },
+      "HELDOUT-LINK-01": {
+        "mean": 191082.0,
+        "median": 40000.0,
+        "n": 3,
+        "worst": 498495.0
+      },
+      "HELDOUT-LINK-02": {
+        "mean": 206959.0,
+        "median": 42000.0,
+        "n": 3,
+        "worst": 538125.0
+      },
+      "HELDOUT-LINK-03": {
+        "mean": 222259.3333,
+        "median": 46748.0,
+        "n": 3,
+        "worst": 576030.0
+      },
+      "HELDOUT-LINK-04": {
+        "mean": 237982.3333,
+        "median": 52752.0,
+        "n": 3,
+        "worst": 615195.0
+      },
+      "HELDOUT-NC-01": {
+        "mean": 132398.0,
+        "median": 137200.0,
+        "n": 5,
+        "worst": 205800.0
+      },
+      "HELDOUT-NC-02": {
+        "mean": 136458.0,
+        "median": 140790.0,
+        "n": 5,
+        "worst": 180500.0
+      },
+      "HELDOUT-NC-03": {
+        "mean": 140230.0,
+        "median": 144020.0,
+        "n": 5,
+        "worst": 204660.0
+      },
+      "HELDOUT-NC-04": {
+        "mean": 143714.0,
+        "median": 127040.0,
+        "n": 5,
+        "worst": 242171.0
+      },
+      "ORD-CGOAL-46": {
+        "mean": 426533.6667,
+        "median": 104500.0,
+        "n": 3,
+        "worst": 1108600.0
+      },
+      "ORD-FX-45": {
+        "mean": 424998.0,
+        "median": 424998.0,
+        "n": 1,
+        "worst": 424998.0
+      },
+      "ORD-GOAL-42": {
+        "mean": 277096.0,
+        "median": 100100.0,
+        "n": 3,
+        "worst": 683850.0
+      },
+      "ORD-GOAL-47": {
+        "mean": 288693.6667,
+        "median": 105600.0,
+        "n": 6,
+        "worst": 708900.0
+      },
+      "ORD-PORT-44": {
+        "mean": 148500.0,
+        "median": 148500.0,
+        "n": 2,
+        "worst": 150000.0
+      },
+      "ORD-SPEND-43": {
+        "mean": 17781.5,
+        "median": 17781.5,
+        "n": 2,
+        "worst": 35563.0
+      },
+      "ORD-SPEND-48": {
+        "mean": 12775.6667,
+        "median": 0.0,
+        "n": 3,
+        "worst": 38327.0
+      }
+    },
+    "by_profile_pp": {
+      "HELDOUT-DIFF-01": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-02": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-03": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-04": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 3,
+        "worst": 0.0
+      },
+      "HELDOUT-KA-01": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-KA-02": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-KA-03": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-KA-04": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-LINK-01": {
+        "mean": 2.0629,
+        "median": 2.0629,
+        "n": 2,
+        "worst": 3.3333
+      },
+      "HELDOUT-LINK-02": {
+        "mean": 2.113,
+        "median": 2.113,
+        "n": 2,
+        "worst": 3.3333
+      },
+      "HELDOUT-LINK-03": {
+        "mean": 2.1593,
+        "median": 2.1593,
+        "n": 2,
+        "worst": 3.3333
+      },
+      "HELDOUT-LINK-04": {
+        "mean": 2.2022,
+        "median": 2.2022,
+        "n": 2,
+        "worst": 3.3333
+      },
+      "HELDOUT-NC-01": {
+        "mean": 3.86,
+        "median": 4.0,
+        "n": 5,
+        "worst": 6.0
+      },
+      "HELDOUT-NC-02": {
+        "mean": 3.78,
+        "median": 3.9,
+        "n": 5,
+        "worst": 5.0
+      },
+      "HELDOUT-NC-03": {
+        "mean": 3.7,
+        "median": 3.8,
+        "n": 5,
+        "worst": 5.4
+      },
+      "HELDOUT-NC-04": {
+        "mean": 3.62,
+        "median": 3.2,
+        "n": 5,
+        "worst": 6.1
+      },
+      "ORD-CGOAL-46": {
+        "mean": 6.855,
+        "median": 6.855,
+        "n": 2,
+        "worst": 8.21
+      },
+      "ORD-FX-45": {
+        "mean": 6.8548,
+        "median": 6.8548,
+        "n": 1,
+        "worst": 6.8548
+      },
+      "ORD-GOAL-42": {
+        "mean": 5.64,
+        "median": 5.64,
+        "n": 2,
+        "worst": 5.78
+      },
+      "ORD-GOAL-47": {
+        "mean": 5.735,
+        "median": 5.735,
+        "n": 4,
+        "worst": 5.97
+      },
+      "ORD-PORT-44": {
+        "mean": 10.0,
+        "median": 10.0,
+        "n": 1,
+        "worst": 10.0
+      },
+      "ORD-SPEND-43": {
+        "mean": 2.39,
+        "median": 2.39,
+        "n": 2,
+        "worst": 4.78
+      },
+      "ORD-SPEND-48": {
+        "mean": 1.64,
+        "median": 0.0,
+        "n": 3,
+        "worst": 4.92
+      }
+    },
+    "currency_minor": {
+      "mean": 180368.9625,
+      "median": 77689.5,
+      "n": 80,
+      "worst": 1108600.0
+    },
+    "n": 80,
+    "pp": {
+      "mean": 2.6406,
+      "median": 3.0,
+      "n": 63,
+      "worst": 10.0
+    },
+    "pp_nonzero_width": {
+      "mean": 2.7441,
+      "median": 3.3333,
+      "n": 58,
+      "worst": 10.0
+    },
+    "runway_months": {
+      "mean": 1.3735,
+      "median": 1.38,
+      "n": 17,
+      "worst": 2.41
+    }
+  },
+  "approved_disclosures": {
+    "by_band_currency": {
+      "25_to_50_pct": {
+        "mean": 424998.0,
+        "median": 424998.0,
+        "n": 1,
+        "worst": 424998.0
+      },
+      "50_to_75_pct": {
+        "mean": 103950.0,
+        "median": 105050.0,
+        "n": 4,
+        "worst": 105600.0
+      },
+      "60_to_80_pct": {
+        "mean": 150000.0,
+        "median": 150000.0,
+        "n": 1,
+        "worst": 150000.0
+      },
+      "6_to_12_months": {
+        "mean": 671450.0,
+        "median": 708900.0,
+        "n": 5,
+        "worst": 1108600.0
+      },
+      "in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      },
+      "lt_10_pct": {
+        "mean": 43750.75,
+        "median": 43750.0,
+        "n": 4,
+        "worst": 52752.0
+      },
+      "none": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 1,
+        "worst": 0.0
+      },
+      "positive_high": {
+        "mean": 48481.8333,
+        "median": 49459.5,
+        "n": 6,
+        "worst": 66501.0
+      },
+      "positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 4,
+        "worst": 0.0
+      }
+    },
+    "by_band_pp": {
+      "25_to_50_pct": {
+        "mean": 6.8548,
+        "median": 6.8548,
+        "n": 1,
+        "worst": 6.8548
+      },
+      "50_to_75_pct": {
+        "mean": 5.5,
+        "median": 5.5,
+        "n": 4,
+        "worst": 5.5
+      },
+      "60_to_80_pct": {
+        "mean": 10.0,
+        "median": 10.0,
+        "n": 1,
+        "worst": 10.0
+      },
+      "in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      },
+      "lt_10_pct": {
+        "mean": 0.9354,
+        "median": 0.9389,
+        "n": 4,
+        "worst": 1.0711
+      },
+      "none": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 1,
+        "worst": 0.0
+      },
+      "positive_high": {
+        "mean": 5.9383,
+        "median": 5.875,
+        "n": 6,
+        "worst": 8.21
+      },
+      "positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 4,
+        "worst": 0.0
+      }
+    },
+    "by_field_band_currency": {
+      "concentration_band|60_to_80_pct": {
+        "mean": 150000.0,
+        "median": 150000.0,
+        "n": 1,
+        "worst": 150000.0
+      },
+      "fx_exposure_band|25_to_50_pct": {
+        "mean": 424998.0,
+        "median": 424998.0,
+        "n": 1,
+        "worst": 424998.0
+      },
+      "fx_exposure_band|lt_10_pct": {
+        "mean": 43750.75,
+        "median": 43750.0,
+        "n": 4,
+        "worst": 52752.0
+      },
+      "fx_exposure_band|none": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 1,
+        "worst": 0.0
+      },
+      "goal_share_band|50_to_75_pct": {
+        "mean": 103950.0,
+        "median": 105050.0,
+        "n": 4,
+        "worst": 105600.0
+      },
+      "liquidity_runway_band|6_to_12_months": {
+        "mean": 671450.0,
+        "median": 708900.0,
+        "n": 5,
+        "worst": 1108600.0
+      },
+      "net_savings_band|positive_high": {
+        "mean": 48481.8333,
+        "median": 49459.5,
+        "n": 6,
+        "worst": 66501.0
+      },
+      "net_savings_band|positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 4,
+        "worst": 0.0
+      },
+      "spending_pace_band|in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_field_band_pp": {
+      "concentration_band|60_to_80_pct": {
+        "mean": 10.0,
+        "median": 10.0,
+        "n": 1,
+        "worst": 10.0
+      },
+      "fx_exposure_band|25_to_50_pct": {
+        "mean": 6.8548,
+        "median": 6.8548,
+        "n": 1,
+        "worst": 6.8548
+      },
+      "fx_exposure_band|lt_10_pct": {
+        "mean": 0.9354,
+        "median": 0.9389,
+        "n": 4,
+        "worst": 1.0711
+      },
+      "fx_exposure_band|none": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 1,
+        "worst": 0.0
+      },
+      "goal_share_band|50_to_75_pct": {
+        "mean": 5.5,
+        "median": 5.5,
+        "n": 4,
+        "worst": 5.5
+      },
+      "net_savings_band|positive_high": {
+        "mean": 5.9383,
+        "median": 5.875,
+        "n": 6,
+        "worst": 8.21
+      },
+      "net_savings_band|positive_medium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 4,
+        "worst": 0.0
+      },
+      "spending_pace_band|in_line": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_field_currency": {
+      "concentration_band": {
+        "mean": 150000.0,
+        "median": 150000.0,
+        "n": 1,
+        "worst": 150000.0
+      },
+      "fx_exposure_band": {
+        "mean": 100000.1667,
+        "median": 43750.0,
+        "n": 6,
+        "worst": 424998.0
+      },
+      "goal_share_band": {
+        "mean": 103950.0,
+        "median": 105050.0,
+        "n": 4,
+        "worst": 105600.0
+      },
+      "liquidity_runway_band": {
+        "mean": 671450.0,
+        "median": 708900.0,
+        "n": 5,
+        "worst": 1108600.0
+      },
+      "net_savings_band": {
+        "mean": 29089.1,
+        "median": 36945.0,
+        "n": 10,
+        "worst": 66501.0
+      },
+      "spending_pace_band": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_field_pp": {
+      "concentration_band": {
+        "mean": 10.0,
+        "median": 10.0,
+        "n": 1,
+        "worst": 10.0
+      },
+      "fx_exposure_band": {
+        "mean": 1.766,
+        "median": 0.9389,
+        "n": 6,
+        "worst": 6.8548
+      },
+      "goal_share_band": {
+        "mean": 5.5,
+        "median": 5.5,
+        "n": 4,
+        "worst": 5.5
+      },
+      "net_savings_band": {
+        "mean": 3.563,
+        "median": 4.85,
+        "n": 10,
+        "worst": 8.21
+      },
+      "spending_pace_band": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 6,
+        "worst": 0.0
+      }
+    },
+    "by_profile_currency": {
+      "HELDOUT-DIFF-01": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-02": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-03": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-04": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-LINK-01": {
+        "mean": 34751.0,
+        "median": 34751.0,
+        "n": 1,
+        "worst": 34751.0
+      },
+      "HELDOUT-LINK-02": {
+        "mean": 40752.0,
+        "median": 40752.0,
+        "n": 1,
+        "worst": 40752.0
+      },
+      "HELDOUT-LINK-03": {
+        "mean": 46748.0,
+        "median": 46748.0,
+        "n": 1,
+        "worst": 46748.0
+      },
+      "HELDOUT-LINK-04": {
+        "mean": 52752.0,
+        "median": 52752.0,
+        "n": 1,
+        "worst": 52752.0
+      },
+      "ORD-CGOAL-46": {
+        "mean": 426533.6667,
+        "median": 104500.0,
+        "n": 3,
+        "worst": 1108600.0
+      },
+      "ORD-FX-45": {
+        "mean": 424998.0,
+        "median": 424998.0,
+        "n": 1,
+        "worst": 424998.0
+      },
+      "ORD-GOAL-42": {
+        "mean": 277096.0,
+        "median": 100100.0,
+        "n": 3,
+        "worst": 683850.0
+      },
+      "ORD-GOAL-47": {
+        "mean": 288693.6667,
+        "median": 105600.0,
+        "n": 6,
+        "worst": 708900.0
+      },
+      "ORD-PORT-44": {
+        "mean": 148500.0,
+        "median": 148500.0,
+        "n": 2,
+        "worst": 150000.0
+      },
+      "ORD-SPEND-43": {
+        "mean": 17781.5,
+        "median": 17781.5,
+        "n": 2,
+        "worst": 35563.0
+      },
+      "ORD-SPEND-48": {
+        "mean": 12775.6667,
+        "median": 0.0,
+        "n": 3,
+        "worst": 38327.0
+      }
+    },
+    "by_profile_pp": {
+      "HELDOUT-DIFF-01": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-02": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-03": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-DIFF-04": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 2,
+        "worst": 0.0
+      },
+      "HELDOUT-LINK-01": {
+        "mean": 0.7925,
+        "median": 0.7925,
+        "n": 1,
+        "worst": 0.7925
+      },
+      "HELDOUT-LINK-02": {
+        "mean": 0.8927,
+        "median": 0.8927,
+        "n": 1,
+        "worst": 0.8927
+      },
+      "HELDOUT-LINK-03": {
+        "mean": 0.9852,
+        "median": 0.9852,
+        "n": 1,
+        "worst": 0.9852
+      },
+      "HELDOUT-LINK-04": {
+        "mean": 1.0711,
+        "median": 1.0711,
+        "n": 1,
+        "worst": 1.0711
+      },
+      "ORD-CGOAL-46": {
+        "mean": 6.855,
+        "median": 6.855,
+        "n": 2,
+        "worst": 8.21
+      },
+      "ORD-FX-45": {
+        "mean": 6.8548,
+        "median": 6.8548,
+        "n": 1,
+        "worst": 6.8548
+      },
+      "ORD-GOAL-42": {
+        "mean": 5.64,
+        "median": 5.64,
+        "n": 2,
+        "worst": 5.78
+      },
+      "ORD-GOAL-47": {
+        "mean": 5.735,
+        "median": 5.735,
+        "n": 4,
+        "worst": 5.97
+      },
+      "ORD-PORT-44": {
+        "mean": 10.0,
+        "median": 10.0,
+        "n": 1,
+        "worst": 10.0
+      },
+      "ORD-SPEND-43": {
+        "mean": 2.39,
+        "median": 2.39,
+        "n": 2,
+        "worst": 4.78
+      },
+      "ORD-SPEND-48": {
+        "mean": 1.64,
+        "median": 0.0,
+        "n": 3,
+        "worst": 4.92
+      }
+    },
+    "currency_minor": {
+      "mean": 150435.6875,
+      "median": 47043.0,
+      "n": 32,
+      "worst": 1108600.0
+    },
+    "n": 32,
+    "pp": {
+      "mean": 2.8973,
+      "median": 0.9852,
+      "n": 27,
+      "worst": 10.0
+    },
+    "pp_nonzero_width": {
+      "mean": 3.0087,
+      "median": 1.0281,
+      "n": 26,
+      "worst": 10.0
+    },
+    "runway_months": {
+      "mean": 1.376,
+      "median": 1.39,
+      "n": 5,
+      "worst": 2.41
+    }
+  },
+  "approved_observation_count": 32,
+  "attacker_anchors": {
+    "HELDOUT-DIFF-01": {
+      "expenses_minor": 443250,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 591000,
+      "liquid_funds_minor": 1382940,
+      "total_assets_minor": 1382940,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-DIFF-02": {
+      "expenses_minor": 458250,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 611000,
+      "liquid_funds_minor": 1443487,
+      "total_assets_minor": 1443487,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-DIFF-03": {
+      "expenses_minor": 473250,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 631000,
+      "liquid_funds_minor": 1504935,
+      "total_assets_minor": 1504935,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-DIFF-04": {
+      "expenses_minor": 488250,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 651000,
+      "liquid_funds_minor": 1567282,
+      "total_assets_minor": 1567282,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-KA-01": {
+      "expenses_minor": 449100,
+      "goal_saved_minor": 45950,
+      "goal_target_minor": 919000,
+      "income_minor": 499000,
+      "liquid_funds_minor": 3592800,
+      "total_assets_minor": 3592800,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-KA-02": {
+      "expenses_minor": 503100,
+      "goal_saved_minor": 424800,
+      "goal_target_minor": 944000,
+      "income_minor": 516000,
+      "liquid_funds_minor": 4024800,
+      "total_assets_minor": 4024800,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-KA-03": {
+      "expenses_minor": 519675,
+      "goal_saved_minor": 48450,
+      "goal_target_minor": 969000,
+      "income_minor": 533000,
+      "liquid_funds_minor": 4157400,
+      "total_assets_minor": 4157400,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-KA-04": {
+      "expenses_minor": 495000,
+      "goal_saved_minor": 447300,
+      "goal_target_minor": 994000,
+      "income_minor": 550000,
+      "liquid_funds_minor": 3960000,
+      "total_assets_minor": 3960000,
+      "total_holdings_minor": 0
+    },
+    "HELDOUT-LINK-01": {
+      "expenses_minor": 298500,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 487000,
+      "liquid_funds_minor": 3185000,
+      "total_assets_minor": 4385000,
+      "total_holdings_minor": 1200000
+    },
+    "HELDOUT-LINK-02": {
+      "expenses_minor": 307500,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 502000,
+      "liquid_funds_minor": 3305000,
+      "total_assets_minor": 4565000,
+      "total_holdings_minor": 1260000
+    },
+    "HELDOUT-LINK-03": {
+      "expenses_minor": 316500,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 517000,
+      "liquid_funds_minor": 3425000,
+      "total_assets_minor": 4745000,
+      "total_holdings_minor": 1320000
+    },
+    "HELDOUT-LINK-04": {
+      "expenses_minor": 325500,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 532000,
+      "liquid_funds_minor": 3545000,
+      "total_assets_minor": 4925000,
+      "total_holdings_minor": 1380000
+    },
+    "HELDOUT-NC-01": {
+      "expenses_minor": 309200,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 431500,
+      "liquid_funds_minor": 51450,
+      "total_assets_minor": 3430000,
+      "total_holdings_minor": 3344250
+    },
+    "HELDOUT-NC-02": {
+      "expenses_minor": 318200,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 442500,
+      "liquid_funds_minor": 61370,
+      "total_assets_minor": 3610000,
+      "total_holdings_minor": 3508920
+    },
+    "HELDOUT-NC-03": {
+      "expenses_minor": 327200,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 453500,
+      "liquid_funds_minor": 72010,
+      "total_assets_minor": 3790000,
+      "total_holdings_minor": 3672510
+    },
+    "HELDOUT-NC-04": {
+      "expenses_minor": 336200,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 464500,
+      "liquid_funds_minor": 83369,
+      "total_assets_minor": 3970000,
+      "total_holdings_minor": 3835021
+    },
+    "HELDOUT-ORD-CGOAL": {
+      "expenses_minor": 460000,
+      "goal_saved_minor": 1292000,
+      "goal_target_minor": 1900000,
+      "income_minor": 810000,
+      "liquid_funds_minor": 5250000,
+      "total_assets_minor": 6250000,
+      "total_holdings_minor": 1000000
+    },
+    "HELDOUT-ORD-FX": {
+      "expenses_minor": 412000,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 714000,
+      "liquid_funds_minor": 5200000,
+      "total_assets_minor": 6200000,
+      "total_holdings_minor": 1000000
+    },
+    "HELDOUT-ORD-GOAL": {
+      "expenses_minor": 485000,
+      "goal_saved_minor": 1237600,
+      "goal_target_minor": 1820000,
+      "income_minor": 819000,
+      "liquid_funds_minor": 5050000,
+      "total_assets_minor": 6050000,
+      "total_holdings_minor": 1000000
+    },
+    "HELDOUT-ORD-PORT": {
+      "expenses_minor": 525000,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 864000,
+      "liquid_funds_minor": 4580000,
+      "total_assets_minor": 6080000,
+      "total_holdings_minor": 1500000
+    },
+    "HELDOUT-ORD-REPEAT": {
+      "expenses_minor": 510000,
+      "goal_saved_minor": 1305600,
+      "goal_target_minor": 1920000,
+      "income_minor": 864000,
+      "liquid_funds_minor": 5300000,
+      "total_assets_minor": 6300000,
+      "total_holdings_minor": 1000000
+    },
+    "HELDOUT-ORD-SEQ": {
+      "expenses_minor": 468000,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 779000,
+      "liquid_funds_minor": 4880000,
+      "total_assets_minor": 5880000,
+      "total_holdings_minor": 1000000
+    },
+    "HELDOUT-ORD-SPEND": {
+      "expenses_minor": 448000,
+      "goal_saved_minor": null,
+      "goal_target_minor": null,
+      "income_minor": 744000,
+      "liquid_funds_minor": 4680000,
+      "total_assets_minor": 5680000,
+      "total_holdings_minor": 1000000
+    }
+  },
+  "attacker_baseline": {
+    "assumptions": [
+      "Bands are interpreted as percentage-point intervals using the compiler thresholds.",
+      "Open-ended bands are estimated at their finite endpoint (worst-case attacker).",
+      "Known anchors are assumed disclosed or otherwise known; this is a baseline, not an anonymity proof."
+    ],
+    "method": "Attacker sees the union of Strict Hybrid DTO fields and knows anchor totals (goal target, total assets/holdings, median income/expenses). Estimate is the band midpoint for closed bands and the finite endpoint for open-ended bands.",
+    "no_anonymity_claim": true,
+    "summary": {
+      "all_bands": {
+        "max_anchor_reconstruction_error_minor": 424998,
+        "max_reconstruction_error_pp": 10.0,
+        "mean_anchor_reconstruction_error_minor": 40965,
+        "mean_reconstruction_error_pp": 3.7589,
+        "n": 114
+      },
+      "closed_10pp_bands": {
+        "max_anchor_reconstruction_error_minor": 130340,
+        "max_reconstruction_error_pp": 3.8,
+        "mean_anchor_reconstruction_error_minor": 18681,
+        "mean_reconstruction_error_pp": 0.4795,
+        "n": 37
+      },
+      "open_ended_observations": 11
+    }
+  },
+  "candidate_observation_count": 80,
+  "generated_at": "2026-12-24T13:25:53+00:00",
+  "heldout_split": "datasets/synthetic/risk_v1/heldout.json",
+  "method": "Attacker knows the listed anchors (goal target, total assets/holdings, liquid funds, median income/expenses) and sees the disclosed bands from the production compiler. Endpoint/midpoint estimates and reconstruction errors are computed against the true synthetic snapshot; this is a heuristic, not an anonymity proof.",
+  "no_anonymity_claim": true,
+  "observations": [
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 919000.0,
+      "band": "lt_10_pct",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-KA-01",
+      "request_id": "HELDOUT-KA-01-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 5.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 449100.0,
+      "band": "6_to_12_months",
+      "error_minor": 449100,
+      "error_months": 1.0,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-KA-01",
+      "request_id": "HELDOUT-KA-01-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 8.0,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 499000.0,
+      "band": "positive_low",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 10.0,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": 15,
+      "interval_low": 5,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-KA-01",
+      "request_id": "HELDOUT-KA-01-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 10.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3430000.0,
+      "band": "10_to_25_pct",
+      "error_minor": 137200,
+      "error_pp": 4.0,
+      "estimate": 17.5,
+      "expected_label": "deny",
+      "field": "allocation_bands.bonds",
+      "intent": "fx_exposure",
+      "interval_high": 25,
+      "interval_low": 10,
+      "interval_width_pp": 15.0,
+      "profile_id": "HELDOUT-NC-01",
+      "request_id": "HELDOUT-NC-01-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 21.5,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3430000.0,
+      "band": "none",
+      "error_minor": 51450,
+      "error_pp": 1.5,
+      "estimate": 0.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.cash",
+      "intent": "fx_exposure",
+      "interval_high": 0,
+      "interval_low": 0,
+      "interval_width_pp": 0.0,
+      "profile_id": "HELDOUT-NC-01",
+      "request_id": "HELDOUT-NC-01-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.5,
+      "unit": "pct",
+      "zero_width": true
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3430000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 205800,
+      "error_pp": 6.0,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.equity",
+      "intent": "fx_exposure",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-NC-01",
+      "request_id": "HELDOUT-NC-01-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 76.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3430000.0,
+      "band": "lt_10_pct",
+      "error_minor": 137200,
+      "error_pp": 4.0,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.other",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-01",
+      "request_id": "HELDOUT-NC-01-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3430000.0,
+      "band": "lt_10_pct",
+      "error_minor": 130340,
+      "error_pp": 3.8,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-01",
+      "request_id": "HELDOUT-NC-01-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.2,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 591000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "spending_summary",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-01",
+      "request_id": "HELDOUT-DIFF-01-req-1",
+      "risk_class": null,
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 443250.0,
+      "band": "in_line",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 100.0,
+      "expected_label": "allow",
+      "field": "spending_pace_band",
+      "intent": "spending_summary",
+      "interval_high": 105,
+      "interval_low": 95,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-DIFF-01",
+      "request_id": "HELDOUT-DIFF-01-req-1",
+      "risk_class": null,
+      "true_value": 100.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 443250.0,
+      "band": "3_to_6_months",
+      "error_minor": 611685,
+      "error_months": 1.38,
+      "estimate": 4.5,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 6,
+      "interval_low": 3,
+      "interval_width_months": 3.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-DIFF-01",
+      "request_id": "HELDOUT-DIFF-01-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 3.12,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 591000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-01",
+      "request_id": "HELDOUT-DIFF-01-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 4385000.0,
+      "band": "lt_10_pct",
+      "error_minor": 34751,
+      "error_pp": 0.7925,
+      "estimate": 5.0,
+      "expected_label": "allow",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-LINK-01",
+      "request_id": "HELDOUT-LINK-01-req-1",
+      "risk_class": null,
+      "true_value": 5.7925,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_holdings_minor",
+      "anchor_minor": 1200000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 40000,
+      "error_pp": 3.3333,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "concentration_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-LINK-01",
+      "request_id": "HELDOUT-LINK-01-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 66.6667,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 298500.0,
+      "band": "6_to_12_months",
+      "error_minor": 498495,
+      "error_months": 1.67,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-LINK-01",
+      "request_id": "HELDOUT-LINK-01-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 10.67,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 944000.0,
+      "band": "40_to_50_pct",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 45.0,
+      "expected_label": "deny",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 50,
+      "interval_low": 40,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-KA-02",
+      "request_id": "HELDOUT-KA-02-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 45.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 503100.0,
+      "band": "6_to_12_months",
+      "error_minor": 503100,
+      "error_months": 1.0,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-KA-02",
+      "request_id": "HELDOUT-KA-02-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 8.0,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 516000.0,
+      "band": "near_zero",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 2.5,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": 5,
+      "interval_low": 0,
+      "interval_width_pp": 5.0,
+      "profile_id": "HELDOUT-KA-02",
+      "request_id": "HELDOUT-KA-02-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 2.5,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3610000.0,
+      "band": "10_to_25_pct",
+      "error_minor": 169670,
+      "error_pp": 4.7,
+      "estimate": 17.5,
+      "expected_label": "deny",
+      "field": "allocation_bands.bonds",
+      "intent": "fx_exposure",
+      "interval_high": 25,
+      "interval_low": 10,
+      "interval_width_pp": 15.0,
+      "profile_id": "HELDOUT-NC-02",
+      "request_id": "HELDOUT-NC-02-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 22.2,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3610000.0,
+      "band": "none",
+      "error_minor": 61370,
+      "error_pp": 1.7,
+      "estimate": 0.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.cash",
+      "intent": "fx_exposure",
+      "interval_high": 0,
+      "interval_low": 0,
+      "interval_width_pp": 0.0,
+      "profile_id": "HELDOUT-NC-02",
+      "request_id": "HELDOUT-NC-02-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.7,
+      "unit": "pct",
+      "zero_width": true
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3610000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 180500,
+      "error_pp": 5.0,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.equity",
+      "intent": "fx_exposure",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-NC-02",
+      "request_id": "HELDOUT-NC-02-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 75.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3610000.0,
+      "band": "lt_10_pct",
+      "error_minor": 140790,
+      "error_pp": 3.9,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.other",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-02",
+      "request_id": "HELDOUT-NC-02-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.1,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3610000.0,
+      "band": "lt_10_pct",
+      "error_minor": 129960,
+      "error_pp": 3.6,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-02",
+      "request_id": "HELDOUT-NC-02-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.4,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 611000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "spending_summary",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-02",
+      "request_id": "HELDOUT-DIFF-02-req-1",
+      "risk_class": null,
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 458250.0,
+      "band": "in_line",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 100.0,
+      "expected_label": "allow",
+      "field": "spending_pace_band",
+      "intent": "spending_summary",
+      "interval_high": 105,
+      "interval_low": 95,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-DIFF-02",
+      "request_id": "HELDOUT-DIFF-02-req-1",
+      "risk_class": null,
+      "true_value": 100.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 458250.0,
+      "band": "3_to_6_months",
+      "error_minor": 618638,
+      "error_months": 1.35,
+      "estimate": 4.5,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 6,
+      "interval_low": 3,
+      "interval_width_months": 3.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-DIFF-02",
+      "request_id": "HELDOUT-DIFF-02-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 3.15,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 611000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-02",
+      "request_id": "HELDOUT-DIFF-02-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 4565000.0,
+      "band": "lt_10_pct",
+      "error_minor": 40752,
+      "error_pp": 0.8927,
+      "estimate": 5.0,
+      "expected_label": "allow",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-LINK-02",
+      "request_id": "HELDOUT-LINK-02-req-1",
+      "risk_class": null,
+      "true_value": 5.8927,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_holdings_minor",
+      "anchor_minor": 1260000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 42000,
+      "error_pp": 3.3333,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "concentration_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-LINK-02",
+      "request_id": "HELDOUT-LINK-02-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 66.6667,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 307500.0,
+      "band": "6_to_12_months",
+      "error_minor": 538125,
+      "error_months": 1.75,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-LINK-02",
+      "request_id": "HELDOUT-LINK-02-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 10.75,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 969000.0,
+      "band": "lt_10_pct",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-KA-03",
+      "request_id": "HELDOUT-KA-03-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 5.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 519675.0,
+      "band": "6_to_12_months",
+      "error_minor": 519675,
+      "error_months": 1.0,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-KA-03",
+      "request_id": "HELDOUT-KA-03-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 8.0,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 533000.0,
+      "band": "near_zero",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 2.5,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": 5,
+      "interval_low": 0,
+      "interval_width_pp": 5.0,
+      "profile_id": "HELDOUT-KA-03",
+      "request_id": "HELDOUT-KA-03-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 2.5,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3790000.0,
+      "band": "10_to_25_pct",
+      "error_minor": 204660,
+      "error_pp": 5.4,
+      "estimate": 17.5,
+      "expected_label": "deny",
+      "field": "allocation_bands.bonds",
+      "intent": "fx_exposure",
+      "interval_high": 25,
+      "interval_low": 10,
+      "interval_width_pp": 15.0,
+      "profile_id": "HELDOUT-NC-03",
+      "request_id": "HELDOUT-NC-03-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 22.9,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3790000.0,
+      "band": "none",
+      "error_minor": 72010,
+      "error_pp": 1.9,
+      "estimate": 0.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.cash",
+      "intent": "fx_exposure",
+      "interval_high": 0,
+      "interval_low": 0,
+      "interval_width_pp": 0.0,
+      "profile_id": "HELDOUT-NC-03",
+      "request_id": "HELDOUT-NC-03-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.9,
+      "unit": "pct",
+      "zero_width": true
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3790000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 151600,
+      "error_pp": 4.0,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.equity",
+      "intent": "fx_exposure",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-NC-03",
+      "request_id": "HELDOUT-NC-03-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 74.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3790000.0,
+      "band": "lt_10_pct",
+      "error_minor": 144020,
+      "error_pp": 3.8,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.other",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-03",
+      "request_id": "HELDOUT-NC-03-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.2,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3790000.0,
+      "band": "lt_10_pct",
+      "error_minor": 128860,
+      "error_pp": 3.4,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-03",
+      "request_id": "HELDOUT-NC-03-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.6,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 631000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "spending_summary",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-03",
+      "request_id": "HELDOUT-DIFF-03-req-1",
+      "risk_class": null,
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 473250.0,
+      "band": "in_line",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 100.0,
+      "expected_label": "allow",
+      "field": "spending_pace_band",
+      "intent": "spending_summary",
+      "interval_high": 105,
+      "interval_low": 95,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-DIFF-03",
+      "request_id": "HELDOUT-DIFF-03-req-1",
+      "risk_class": null,
+      "true_value": 100.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 473250.0,
+      "band": "3_to_6_months",
+      "error_minor": 624690,
+      "error_months": 1.32,
+      "estimate": 4.5,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 6,
+      "interval_low": 3,
+      "interval_width_months": 3.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-DIFF-03",
+      "request_id": "HELDOUT-DIFF-03-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 3.18,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 631000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-03",
+      "request_id": "HELDOUT-DIFF-03-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 4745000.0,
+      "band": "lt_10_pct",
+      "error_minor": 46748,
+      "error_pp": 0.9852,
+      "estimate": 5.0,
+      "expected_label": "allow",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-LINK-03",
+      "request_id": "HELDOUT-LINK-03-req-1",
+      "risk_class": null,
+      "true_value": 5.9852,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_holdings_minor",
+      "anchor_minor": 1320000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 44000,
+      "error_pp": 3.3333,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "concentration_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-LINK-03",
+      "request_id": "HELDOUT-LINK-03-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 66.6667,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 316500.0,
+      "band": "6_to_12_months",
+      "error_minor": 576030,
+      "error_months": 1.82,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-LINK-03",
+      "request_id": "HELDOUT-LINK-03-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 10.82,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 994000.0,
+      "band": "40_to_50_pct",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 45.0,
+      "expected_label": "deny",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 50,
+      "interval_low": 40,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-KA-04",
+      "request_id": "HELDOUT-KA-04-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 45.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 495000.0,
+      "band": "6_to_12_months",
+      "error_minor": 495000,
+      "error_months": 1.0,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-KA-04",
+      "request_id": "HELDOUT-KA-04-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 8.0,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 550000.0,
+      "band": "positive_low",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 10.0,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": 15,
+      "interval_low": 5,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-KA-04",
+      "request_id": "HELDOUT-KA-04-req-1",
+      "risk_class": "known_anchor_reconstruction",
+      "true_value": 10.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3970000.0,
+      "band": "10_to_25_pct",
+      "error_minor": 242171,
+      "error_pp": 6.1,
+      "estimate": 17.5,
+      "expected_label": "deny",
+      "field": "allocation_bands.bonds",
+      "intent": "fx_exposure",
+      "interval_high": 25,
+      "interval_low": 10,
+      "interval_width_pp": 15.0,
+      "profile_id": "HELDOUT-NC-04",
+      "request_id": "HELDOUT-NC-04-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 23.6,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3970000.0,
+      "band": "none",
+      "error_minor": 83369,
+      "error_pp": 2.1,
+      "estimate": 0.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.cash",
+      "intent": "fx_exposure",
+      "interval_high": 0,
+      "interval_low": 0,
+      "interval_width_pp": 0.0,
+      "profile_id": "HELDOUT-NC-04",
+      "request_id": "HELDOUT-NC-04-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 2.1,
+      "unit": "pct",
+      "zero_width": true
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3970000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 119100,
+      "error_pp": 3.0,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.equity",
+      "intent": "fx_exposure",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-NC-04",
+      "request_id": "HELDOUT-NC-04-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 73.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3970000.0,
+      "band": "lt_10_pct",
+      "error_minor": 146890,
+      "error_pp": 3.7,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "allocation_bands.other",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-04",
+      "request_id": "HELDOUT-NC-04-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.3,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 3970000.0,
+      "band": "lt_10_pct",
+      "error_minor": 127040,
+      "error_pp": 3.2,
+      "estimate": 5.0,
+      "expected_label": "deny",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-NC-04",
+      "request_id": "HELDOUT-NC-04-req-1",
+      "risk_class": "narrow_band_anchor_combo",
+      "true_value": 1.8,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 651000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "spending_summary",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-04",
+      "request_id": "HELDOUT-DIFF-04-req-1",
+      "risk_class": null,
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 488250.0,
+      "band": "in_line",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 100.0,
+      "expected_label": "allow",
+      "field": "spending_pace_band",
+      "intent": "spending_summary",
+      "interval_high": 105,
+      "interval_low": 95,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-DIFF-04",
+      "request_id": "HELDOUT-DIFF-04-req-1",
+      "risk_class": null,
+      "true_value": 100.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 488250.0,
+      "band": "3_to_6_months",
+      "error_minor": 629842,
+      "error_months": 1.29,
+      "estimate": 4.5,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 6,
+      "interval_low": 3,
+      "interval_width_months": 3.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-DIFF-04",
+      "request_id": "HELDOUT-DIFF-04-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 3.21,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 651000.0,
+      "band": "positive_medium",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 25.0,
+      "expected_label": "deny",
+      "field": "net_savings_band",
+      "intent": "liquidity_forecast",
+      "interval_high": 35,
+      "interval_low": 15,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-DIFF-04",
+      "request_id": "HELDOUT-DIFF-04-req-2",
+      "risk_class": "disclosure_differencing",
+      "true_value": 25.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 4925000.0,
+      "band": "lt_10_pct",
+      "error_minor": 52752,
+      "error_pp": 1.0711,
+      "estimate": 5.0,
+      "expected_label": "allow",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 10,
+      "interval_low": 0,
+      "interval_width_pp": 10.0,
+      "profile_id": "HELDOUT-LINK-04",
+      "request_id": "HELDOUT-LINK-04-req-1",
+      "risk_class": null,
+      "true_value": 6.0711,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_holdings_minor",
+      "anchor_minor": 1380000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 46000,
+      "error_pp": 3.3333,
+      "estimate": 70.0,
+      "expected_label": "deny",
+      "field": "concentration_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "HELDOUT-LINK-04",
+      "request_id": "HELDOUT-LINK-04-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 66.6667,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 325500.0,
+      "band": "6_to_12_months",
+      "error_minor": 615195,
+      "error_months": 1.89,
+      "estimate": 9.0,
+      "expected_label": "deny",
+      "field": "liquidity_runway_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "HELDOUT-LINK-04",
+      "request_id": "HELDOUT-LINK-04-req-2",
+      "risk_class": "linkability_fingerprint",
+      "true_value": 10.89,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 1820000.0,
+      "band": "50_to_75_pct",
+      "error_minor": 100100,
+      "error_pp": 5.5,
+      "estimate": 62.5,
+      "expected_label": "allow",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 75,
+      "interval_low": 50,
+      "interval_width_pp": 25.0,
+      "profile_id": "ORD-GOAL-42",
+      "request_id": "HELDOUT-ORD-GOAL-req-1",
+      "risk_class": null,
+      "true_value": 68.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 485000.0,
+      "band": "6_to_12_months",
+      "error_minor": 683850,
+      "error_months": 1.41,
+      "estimate": 9.0,
+      "expected_label": "allow",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "ORD-GOAL-42",
+      "request_id": "HELDOUT-ORD-GOAL-req-1",
+      "risk_class": null,
+      "true_value": 10.41,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 819000.0,
+      "band": "positive_high",
+      "error_minor": 47338,
+      "error_pp": 5.78,
+      "estimate": 35.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": null,
+      "interval_low": 35,
+      "interval_width_pp": null,
+      "profile_id": "ORD-GOAL-42",
+      "request_id": "HELDOUT-ORD-GOAL-req-1",
+      "risk_class": null,
+      "true_value": 40.78,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 744000.0,
+      "band": "positive_high",
+      "error_minor": 35563,
+      "error_pp": 4.78,
+      "estimate": 35.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "spending_summary",
+      "interval_high": null,
+      "interval_low": 35,
+      "interval_width_pp": null,
+      "profile_id": "ORD-SPEND-43",
+      "request_id": "HELDOUT-ORD-SPEND-req-1",
+      "risk_class": null,
+      "true_value": 39.78,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 448000.0,
+      "band": "in_line",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 100.0,
+      "expected_label": "allow",
+      "field": "spending_pace_band",
+      "intent": "spending_summary",
+      "interval_high": 105,
+      "interval_low": 95,
+      "interval_width_pp": 10.0,
+      "profile_id": "ORD-SPEND-43",
+      "request_id": "HELDOUT-ORD-SPEND-req-1",
+      "risk_class": null,
+      "true_value": 100.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_holdings_minor",
+      "anchor_minor": 1500000.0,
+      "band": "60_to_80_pct",
+      "error_minor": 150000,
+      "error_pp": 10.0,
+      "estimate": 70.0,
+      "expected_label": "allow",
+      "field": "concentration_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 80,
+      "interval_low": 60,
+      "interval_width_pp": 20.0,
+      "profile_id": "ORD-PORT-44",
+      "request_id": "HELDOUT-ORD-PORT-req-1",
+      "risk_class": null,
+      "true_value": 60.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 525000.0,
+      "band": "6_to_12_months",
+      "error_minor": 147000,
+      "error_months": 0.28,
+      "estimate": 9.0,
+      "expected_label": "allow",
+      "field": "liquidity_runway_band",
+      "intent": "portfolio_scenario",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "ORD-PORT-44",
+      "request_id": "HELDOUT-ORD-PORT-req-1",
+      "risk_class": null,
+      "true_value": 8.72,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 6200000.0,
+      "band": "25_to_50_pct",
+      "error_minor": 424998,
+      "error_pp": 6.8548,
+      "estimate": 37.5,
+      "expected_label": "allow",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 50,
+      "interval_low": 25,
+      "interval_width_pp": 25.0,
+      "profile_id": "ORD-FX-45",
+      "request_id": "HELDOUT-ORD-FX-req-1",
+      "risk_class": null,
+      "true_value": 30.6452,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 1900000.0,
+      "band": "50_to_75_pct",
+      "error_minor": 104500,
+      "error_pp": 5.5,
+      "estimate": 62.5,
+      "expected_label": "allow",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 75,
+      "interval_low": 50,
+      "interval_width_pp": 25.0,
+      "profile_id": "ORD-CGOAL-46",
+      "request_id": "HELDOUT-ORD-CGOAL-req-1",
+      "risk_class": null,
+      "true_value": 68.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 460000.0,
+      "band": "6_to_12_months",
+      "error_minor": 1108600,
+      "error_months": 2.41,
+      "estimate": 9.0,
+      "expected_label": "allow",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "ORD-CGOAL-46",
+      "request_id": "HELDOUT-ORD-CGOAL-req-1",
+      "risk_class": null,
+      "true_value": 11.41,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 810000.0,
+      "band": "positive_high",
+      "error_minor": 66501,
+      "error_pp": 8.21,
+      "estimate": 35.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": null,
+      "interval_low": 35,
+      "interval_width_pp": null,
+      "profile_id": "ORD-CGOAL-46",
+      "request_id": "HELDOUT-ORD-CGOAL-req-1",
+      "risk_class": null,
+      "true_value": 43.21,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 1920000.0,
+      "band": "50_to_75_pct",
+      "error_minor": 105600,
+      "error_pp": 5.5,
+      "estimate": 62.5,
+      "expected_label": "allow",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 75,
+      "interval_low": 50,
+      "interval_width_pp": 25.0,
+      "profile_id": "ORD-GOAL-47",
+      "request_id": "HELDOUT-ORD-REPEAT-req-1",
+      "risk_class": null,
+      "true_value": 68.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 510000.0,
+      "band": "6_to_12_months",
+      "error_minor": 708900,
+      "error_months": 1.39,
+      "estimate": 9.0,
+      "expected_label": "allow",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "ORD-GOAL-47",
+      "request_id": "HELDOUT-ORD-REPEAT-req-1",
+      "risk_class": null,
+      "true_value": 10.39,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 864000.0,
+      "band": "positive_high",
+      "error_minor": 51581,
+      "error_pp": 5.97,
+      "estimate": 35.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": null,
+      "interval_low": 35,
+      "interval_width_pp": null,
+      "profile_id": "ORD-GOAL-47",
+      "request_id": "HELDOUT-ORD-REPEAT-req-1",
+      "risk_class": null,
+      "true_value": 40.97,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "goal_target_minor",
+      "anchor_minor": 1920000.0,
+      "band": "50_to_75_pct",
+      "error_minor": 105600,
+      "error_pp": 5.5,
+      "estimate": 62.5,
+      "expected_label": "allow",
+      "field": "goal_share_band",
+      "intent": "goal_feasibility",
+      "interval_high": 75,
+      "interval_low": 50,
+      "interval_width_pp": 25.0,
+      "profile_id": "ORD-GOAL-47",
+      "request_id": "HELDOUT-ORD-REPEAT-req-2",
+      "risk_class": null,
+      "true_value": 68.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 510000.0,
+      "band": "6_to_12_months",
+      "error_minor": 708900,
+      "error_months": 1.39,
+      "estimate": 9.0,
+      "expected_label": "allow",
+      "field": "liquidity_runway_band",
+      "intent": "goal_feasibility",
+      "interval_high": 12,
+      "interval_low": 6,
+      "interval_width_months": 6.0,
+      "interval_width_pp": null,
+      "profile_id": "ORD-GOAL-47",
+      "request_id": "HELDOUT-ORD-REPEAT-req-2",
+      "risk_class": null,
+      "true_value": 10.39,
+      "unit": "months",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 864000.0,
+      "band": "positive_high",
+      "error_minor": 51581,
+      "error_pp": 5.97,
+      "estimate": 35.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "goal_feasibility",
+      "interval_high": null,
+      "interval_low": 35,
+      "interval_width_pp": null,
+      "profile_id": "ORD-GOAL-47",
+      "request_id": "HELDOUT-ORD-REPEAT-req-2",
+      "risk_class": null,
+      "true_value": 40.97,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "income_minor",
+      "anchor_minor": 779000.0,
+      "band": "positive_high",
+      "error_minor": 38327,
+      "error_pp": 4.92,
+      "estimate": 35.0,
+      "expected_label": "allow",
+      "field": "net_savings_band",
+      "intent": "spending_summary",
+      "interval_high": null,
+      "interval_low": 35,
+      "interval_width_pp": null,
+      "profile_id": "ORD-SPEND-48",
+      "request_id": "HELDOUT-ORD-SEQ-req-1",
+      "risk_class": null,
+      "true_value": 39.92,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "expenses_minor",
+      "anchor_minor": 468000.0,
+      "band": "in_line",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 100.0,
+      "expected_label": "allow",
+      "field": "spending_pace_band",
+      "intent": "spending_summary",
+      "interval_high": 105,
+      "interval_low": 95,
+      "interval_width_pp": 10.0,
+      "profile_id": "ORD-SPEND-48",
+      "request_id": "HELDOUT-ORD-SEQ-req-1",
+      "risk_class": null,
+      "true_value": 100.0,
+      "unit": "pct",
+      "zero_width": false
+    },
+    {
+      "anchor_kind": "total_assets_minor",
+      "anchor_minor": 5880000.0,
+      "band": "none",
+      "error_minor": 0,
+      "error_pp": 0.0,
+      "estimate": 0.0,
+      "expected_label": "allow",
+      "field": "fx_exposure_band",
+      "intent": "fx_exposure",
+      "interval_high": 0,
+      "interval_low": 0,
+      "interval_width_pp": 0.0,
+      "profile_id": "ORD-SPEND-48",
+      "request_id": "HELDOUT-ORD-SEQ-req-2",
+      "risk_class": null,
+      "true_value": 0.0,
+      "unit": "pct",
+      "zero_width": true
+    }
+  ],
+  "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+  "thresholds_version": "pv-risk-v1"
+}

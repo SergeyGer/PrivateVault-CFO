@@ -1,0 +1,118 @@
+{
+  "artifact": "docs/video/privatevault-cfo-60s.mp4",
+  "checked_at": "2026-12-24T15:23:02.499517+00:00",
+  "criterion": "AC-12 \u2014 60-second video and public link",
+  "evidence_files": [
+    "ffprobe.json",
+    "final-timeline.json",
+    "audio-timeline.json",
+    "recording-timeline.json",
+    "public-mobile.png",
+    "public-video-mobile.json",
+    "public-http-checks.txt",
+    "privatevault-cfo-60s.mp4",
+    "privatevault-cfo-60s-poster.png",
+    "privatevault-cfo-60s.srt",
+    "privatevault-cfo-60s.vtt",
+    "review-page.html"
+  ],
+  "http_checks": {
+    "index": {
+      "content_type": "text/html",
+      "path": "/index.html",
+      "status": 200
+    },
+    "mp4_head": {
+      "accept_ranges": "bytes",
+      "content_length": 10688432,
+      "content_type": "video/mp4",
+      "path": "/privatevault-cfo-60s.mp4",
+      "status": 200
+    },
+    "mp4_range": {
+      "accept_ranges": "bytes",
+      "content_length": 1000,
+      "content_range": "bytes 1000-1999/10688432",
+      "path": "/privatevault-cfo-60s.mp4",
+      "range": "bytes=1000-1999",
+      "status": 206
+    },
+    "page": {
+      "content_type": "text/html",
+      "path": "/",
+      "status": 200
+    },
+    "poster": {
+      "content_type": "image/png",
+      "path": "/privatevault-cfo-60s-poster.png",
+      "status": 200
+    },
+    "srt": {
+      "content_type": "application/x-subrip; charset=utf-8",
+      "path": "/privatevault-cfo-60s.srt",
+      "status": 200
+    },
+    "vtt": {
+      "content_type": "text/vtt; charset=utf-8",
+      "path": "/privatevault-cfo-60s.vtt",
+      "status": 200
+    }
+  },
+  "limitations": [
+    "The public review URL is an ephemeral Cloudflare Quick Tunnel; it is not a durable video platform, CDN or YouTube upload and may stop after this session.",
+    "The public review page has no authentication; it serves only the synthetic demo video and labels.",
+    "The benchmark and negative-controls shots are real-UI stills with slow zoom; other scenes are real recorded demo UI with loading frames replaced by freeze-frame inserts.",
+    "The demo API image used for recording reports package version 1.0.0rc2 while source metadata is 1.0.0rc3; lead should rebuild/re-record if exact deployed-version parity is required.",
+    "The stored security-controls view was generated under v1.0.0-rc.2; demo mode disables new security-lab runs.",
+    "Voiceover is synthetic TTS, not a human narrator.",
+    "No YouTube or other video-platform upload was performed; the durable deliverable is the MP4/SRT/VTT under docs/video/ and this evidence folder."
+  ],
+  "media_verification": {
+    "audio_channels": 2,
+    "audio_codec": "aac",
+    "audio_sample_rate": "48000",
+    "captions": "English SRT + WebVTT + embedded mov_text; no burned-in subtitles.",
+    "duration_s": 60.0,
+    "embedded_subtitle_codec": "mov_text",
+    "final_five_seconds": "End card shows https://github.com/SergeyGer/PrivateVault-CFO (verified public repository).",
+    "frame_rate": "30/1",
+    "height": 1080,
+    "labels": "SYNTHETIC DATA, DEMO MODE, MOCK/REPLAY; LIVE PROVIDER: BLOCKED in benchmark/controls stills.",
+    "srt_present": true,
+    "video_codec": "h264",
+    "voiceover": "English; eight synthetic TTS segments (en-US-AndrewNeural, rate -4%).",
+    "vtt_present": true,
+    "width": 1920
+  },
+  "mobile_playback": {
+    "browser": "Playwright Chromium (headless)",
+    "can_play_type": "probably",
+    "checked_at": "2026-12-24T15:22:30.596Z",
+    "duration_s": 60,
+    "http_status": 200,
+    "page_errors": [],
+    "play_result": {
+      "currentTime": 0.36,
+      "error": null,
+      "networkState": 1,
+      "paused": false,
+      "readyState": 4
+    },
+    "ready_state": 4,
+    "screenshot": "evidence/v1.0.0-rc.3/video/public-mobile.png",
+    "video_height": 1080,
+    "video_width": 1920,
+    "viewport": "390x844@2x"
+  },
+  "public_url": "https://answering-metallica-toronto-dust.trycloudflare.com/",
+  "public_url_type": "Cloudflare Quick Tunnel to local review page; ephemeral, no uptime guarantee",
+  "release_target": "v1.0.0-rc.3",
+  "status": "PASS",
+  "tunnel": {
+    "kept_running_at_report": true,
+    "local_upstream": "http://127.0.0.1:28100",
+    "pid": 1684192,
+    "provider": "Cloudflare Quick Tunnel (trycloudflare.com)",
+    "static_server": "custom byte-range server; localhost only"
+  }
+}

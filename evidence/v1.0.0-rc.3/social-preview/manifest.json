@@ -1,0 +1,83 @@
+{
+  "artifact": "GitHub Social Preview artwork",
+  "release_target": "v1.0.0-rc.3",
+  "generated_at": "2026-12-24T14:01:57Z",
+  "status": "produced; owner approval and GitHub upload pending; no GitHub settings touched",
+  "title": "PrivateVault CFO",
+  "tagline": "Local-first financial intelligence with a consent-gated privacy gateway.",
+  "alt_text": "PrivateVault CFO social preview: a dark green and gold card with the gold-bordered vault mark, the title \"PrivateVault CFO\", and the tagline \"Local-first financial intelligence with a consent-gated privacy gateway\". A controlled-boundary diagram on the right shows local statements in the local ledger flowing through a policy gateway as typed features to mock/replay cloud reasoning, while raw text, identifiers and exact money are blocked at the gate. A gold \"SYNTHETIC DEMO\" badge and footer identify it as synthetic demo, mock/replay evidence and Apache-2.0; the footer also shows github.com/SergeyGer/PrivateVault-CFO.",
+  "files": [
+    {
+      "file": "privatevault-cfo-social-preview-1280x640.png",
+      "role": "GitHub-recommended social preview upload",
+      "width": 1280,
+      "height": 640,
+      "bytes": 464530,
+      "sha256": "9a44c25af27b88129d8b93a6e0f1f477801a7fc6af9015dba9cb8182674f9c1b"
+    },
+    {
+      "file": "privatevault-cfo-social-preview-2560x1280.png",
+      "role": "2x high-resolution export",
+      "width": 2560,
+      "height": 1280,
+      "bytes": 1306757,
+      "sha256": "09b6fe6d587f14f0d0f7c3e191d784ac9b9f75c2c0f8eb9a3a5c3bcae25de5e8"
+    },
+    {
+      "file": "privatevault-cfo-social-preview-640x320.png",
+      "role": "feed/thumbnail-size check",
+      "width": 640,
+      "height": 320,
+      "bytes": 158805,
+      "sha256": "f9ad58325f3a11506706bf7d02a1a357cbd5cb054ea2e4eedf195a830e5682ee"
+    },
+    {
+      "file": "privatevault-cfo-social-preview.svg",
+      "role": "editable vector source",
+      "width": 1280,
+      "height": 640,
+      "bytes": 9997,
+      "sha256": "fbabf241b191e1a25b1975c883946db609309c8bdf0c481a56bad34bc4b1646a"
+    }
+  ],
+  "design": {
+    "style": "vector controlled-boundary composition (option B variant)",
+    "palette": [
+      "#060c0a",
+      "#0d1a15",
+      "#f0f5f0",
+      "#3fdd9a",
+      "#e6c05c"
+    ],
+    "brand_mark": "reuses apps/web/src/components/icons.tsx BrandMark geometry",
+    "external_assets": false,
+    "fonts": "system stack rendered by Chromium (Inter/Segoe UI/DejaVu Sans fallback)",
+    "ui_screenshot_used": false,
+    "invented_chart_or_metric": false
+  },
+  "repo_url": "https://github.com/SergeyGer/PrivateVault-CFO",
+  "repo_url_verified_public": true,
+  "repo_content_push_pending_lead": true,
+  "owner_upload_performed": false,
+  "github_settings_touched": false,
+  "upload_instructions": "GitHub repo -> Settings -> General -> Social preview -> Edit -> Upload image -> choose the 1280x640 PNG; save. No API upload was used.",
+  "claim_review": {
+    "no_zero_leakage_or_anonymity_claim": true,
+    "no_live_provider_implication": true,
+    "no_benchmark_score_or_accuracy_claim": true,
+    "synthetic_demo_and_mock_replay_labels": true,
+    "no_real_data_or_secrets": true
+  },
+  "sources": [
+    "docs/social-preview/README.md",
+    "docs/social-preview.md",
+    "docs/social-preview/privatevault-cfo-social-preview.svg"
+  ],
+  "rendered_at": {
+    "svg": "2026-12-24T12:52:31Z",
+    "png_1280x640": "2026-12-24T12:53:00Z",
+    "png_2560x1280": "2026-12-24T12:53:11Z",
+    "png_640x320": "2026-12-24T12:54:14Z",
+    "note": "UTC filesystem mtimes of the rendered artifacts."
+  }
+}

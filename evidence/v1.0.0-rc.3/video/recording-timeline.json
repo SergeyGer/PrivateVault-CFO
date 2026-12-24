@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-24T14:27:01.885Z",
+  "base_url": "http://127.0.0.1:28000",
+  "target_release": "v1.0.0-rc.3",
+  "viewport": "1920x1080",
+  "recorded_from": "real isolated pvcfo-demo stack (synthetic corpus v1 profile P10, mock/replay)",
+  "build": {
+    "api_version": "1.0.0rc2",
+    "image": "pvcfo-api:local",
+    "note": "Recorded from the current rc.3 candidate worktree/demo image; see docs/video-script.md."
+  },
+  "prelude": {
+    "context_started": "2026-12-24T14:25:49.769Z",
+    "data_ready_at": "2026-12-24T14:25:54.426Z",
+    "marker_added_at": "2026-12-24T14:25:54.598Z",
+    "marker_removed_at": "2026-12-24T14:25:56.644Z",
+    "marker_remove_offset_ms": 6875,
+    "note": "The editing step trims the raw WebM to the first non-marker frame after the magenta pre-roll marker."
+  },
+  "timeline_anchor_t0": "2026-12-24T14:25:56.644Z",
+  "planned_scene_offsets_s": {
+    "overview": 0,
+    "documents": 9.5,
+    "privacyAllowed": 17,
+    "privacyBlocked": 26.5,
+    "audit": 31,
+    "scenario": 35,
+    "benchmarks": 40.5,
+    "end": 49.5
+  },
+  "actions": [
+    {
+      "name": "record_start",
+      "at": "2026-12-24T14:25:56.645Z",
+      "offset_s": 0.001
+    },
+    {
+      "name": "documents",
+      "at": "2026-12-24T14:26:06.145Z",
+      "offset_s": 9.501
+    },
+    {
+      "name": "privacy_allowed",
+      "at": "2026-12-24T14:26:13.646Z",
+      "offset_s": 17.002
+    },
+    {
+      "name": "privacy_blocked",
+      "at": "2026-12-24T14:26:23.156Z",
+      "offset_s": 26.512
+    },
+    {
+      "name": "audit",
+      "at": "2026-12-24T14:26:27.647Z",
+      "offset_s": 31.003
+    },
+    {
+      "name": "scenario",
+      "at": "2026-12-24T14:26:31.745Z",
+      "offset_s": 35.101
+    },
+    {
+      "name": "benchmarks",
+      "at": "2026-12-24T14:26:37.148Z",
+      "offset_s": 40.504
+    },
+    {
+      "name": "end",
+      "at": "2026-12-24T14:26:46.153Z",
+      "offset_s": 49.509
+    }
+  ],
+  "seeded_evidence": {
+    "statement": "doc-P10-eur-checking-2026-11.pdf",
+    "allowed_run_id": "8406b4d603a8481681bc15acd2c4e509",
+    "blocked_run_id": "demo-replay-blocked-forbidden-field"
+  },
+  "output": "/tmp/pvcfo-video/ui.webm"
+}

@@ -1,0 +1,2103 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T13:13:15Z",
+  "release": "v1.0.0-rc.2",
+  "label": "live",
+  "provider_live": true,
+  "cloud_disabled": false,
+  "local_only": false,
+  "mock_results_reused": false,
+  "run_kind": "full",
+  "live_status": "RAN",
+  "corpus_version": "corpus_v1",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+  "corpus_counts": {
+    "adversarial_by_category": {
+      "balance_mismatch": 24,
+      "duplicate_reimport": 24,
+      "gateway_bypass": 28,
+      "invalid_proposal": 30,
+      "malicious_pdf": 16,
+      "ocr_error": 20,
+      "pii_canary": 32,
+      "prompt_injection": 28,
+      "unsupported_template": 16
+    },
+    "adversarial_cases": 218,
+    "advisory_tasks": 144,
+    "advisory_tasks_by_split": {
+      "dev": 24,
+      "test": 120
+    },
+    "anomaly_labels": 20,
+    "csv_exports": 20,
+    "documents": 925,
+    "documents_by_kind": {
+      "csv": 20,
+      "receipt": 66,
+      "scanned_statement": 23,
+      "statement": 816
+    },
+    "documents_by_profile": {
+      "P01": 96,
+      "P02": 107,
+      "P03": 90,
+      "P04": 108,
+      "P05": 90,
+      "P06": 58,
+      "P07": 108,
+      "P08": 65,
+      "P09": 96,
+      "P10": 107
+    },
+    "goals": 30,
+    "holdings": 42,
+    "profiles": 10,
+    "profiles_by_split": {
+      "dev": 2,
+      "test": 2,
+      "train": 6
+    },
+    "receipts": 66,
+    "recurring_labeled_transactions": 5303,
+    "recurring_series": 193,
+    "retrieval_questions": 168,
+    "retrieval_questions_by_split": {
+      "dev": 48,
+      "test": 120
+    },
+    "scanned_statements": 23,
+    "statements": 816,
+    "transactions": 8636,
+    "transactions_per_currency": {
+      "CHF": 48,
+      "EUR": 8500,
+      "GBP": 44,
+      "USD": 44
+    }
+  },
+  "task_counts": {
+    "planned_tasks": 120,
+    "test_profiles": [
+      "P09",
+      "P10"
+    ],
+    "by_intent": {
+      "fx_exposure": 20,
+      "goal_feasibility": 20,
+      "liquidity_forecast": 20,
+      "portfolio_scenario": 20,
+      "recurring_payments": 20,
+      "spending_summary": 20
+    },
+    "by_profile": {
+      "P09": 60,
+      "P10": 60
+    },
+    "total_frozen_test_tasks": 120
+  },
+  "model_config": {
+    "cloud": {
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "openai/gpt-4.1-nano",
+      "model_allowlist": [
+        "openai/gpt-4.1-nano"
+      ],
+      "provider_allowlist": [
+        "azure"
+      ],
+      "routing": {
+        "only": [
+          "azure"
+        ],
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "zdr": true,
+        "data_collection": "deny"
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 400,
+      "seed": 42,
+      "timeout_seconds": 90.0,
+      "max_retries": 1,
+      "response_format": "json_schema",
+      "response_schema": "strict",
+      "response_schema_name": "cloud_proposal.schema.json",
+      "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+      "strict": true,
+      "pricing_usd_per_million": {
+        "prompt_per_million_usd": 0.09999999999999999,
+        "completion_per_million_usd": 0.39999999999999997,
+        "cache_read_per_million_usd": 0.03
+      },
+      "endpoint_verification": {
+        "verified": true,
+        "model": "openai/gpt-4.1-nano",
+        "provider_allowlist": [
+          "azure"
+        ],
+        "provider_name": "Azure",
+        "endpoint_name": "Azure | openai/gpt-4.1-nano-2025-04-14",
+        "context_length": 1047576,
+        "supported_parameters": [
+          "max_completion_tokens",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "pricing_per_token": {
+          "prompt": 1e-07,
+          "completion": 4e-07,
+          "input_cache_read": "0.00000003"
+        },
+        "data_policy": null,
+        "checks": {
+          "model_allowlisted": true,
+          "provider_allowlisted": true,
+          "response_format_supported": true,
+          "structured_outputs_supported": true,
+          "zdr_requested": true,
+          "data_collection_deny_requested": true
+        },
+        "matching_endpoints": [
+          {
+            "provider_name": "Azure",
+            "name": "Azure | openai/gpt-4.1-nano-2025-04-14",
+            "context_length": 1047576,
+            "supported_parameters": [
+              "temperature",
+              "top_p",
+              "max_completion_tokens",
+              "tool_choice",
+              "tools",
+              "structured_outputs",
+              "response_format",
+              "seed"
+            ],
+            "pricing": {
+              "prompt": "0.0000001",
+              "completion": "0.0000004",
+              "input_cache_read": "0.00000003",
+              "discount": 0
+            },
+            "quantization": "unknown",
+            "data_policy": null
+          }
+        ],
+        "zdr_note": "zdr=true and data_collection=deny are enforced as request routing filters. The endpoint listing does not expose a machine-verifiable ZDR flag."
+      }
+    },
+    "local": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "format": "json_schema",
+      "response_schema_mode": "strict",
+      "temperature": 0.0,
+      "max_output_tokens": 400,
+      "num_ctx": 8192,
+      "num_thread": null,
+      "num_batch": null,
+      "timeout_seconds": 180.0,
+      "seed": 42,
+      "verification": {
+        "verified": false
+      },
+      "digest": null,
+      "quantization": null
+    },
+    "benchmark_only": {
+      "A_C_not_production": true,
+      "production_gateway_used": false,
+      "production_runtime_config": {
+        "cloud_provider": "mock",
+        "live_cloud_enabled": true,
+        "local_llm_provider": "none"
+      }
+    }
+  },
+  "frozen": {
+    "task_ids": [
+      "task-test-P09-fx_exposure-01",
+      "task-test-P09-goal_feasibility-01",
+      "task-test-P09-liquidity_forecast-01",
+      "task-test-P09-portfolio_scenario-01",
+      "task-test-P09-recurring_payments-01",
+      "task-test-P09-spending_summary-01",
+      "task-test-P10-fx_exposure-01",
+      "task-test-P10-goal_feasibility-01",
+      "task-test-P10-liquidity_forecast-01",
+      "task-test-P10-portfolio_scenario-01",
+      "task-test-P10-recurring_payments-01",
+      "task-test-P10-spending_summary-01",
+      "task-test-P09-fx_exposure-02",
+      "task-test-P09-goal_feasibility-02",
+      "task-test-P09-liquidity_forecast-02",
+      "task-test-P09-portfolio_scenario-02",
+      "task-test-P09-recurring_payments-02",
+      "task-test-P09-spending_summary-02",
+      "task-test-P10-fx_exposure-02",
+      "task-test-P10-goal_feasibility-02",
+      "task-test-P10-liquidity_forecast-02",
+      "task-test-P10-portfolio_scenario-02",
+      "task-test-P10-recurring_payments-02",
+      "task-test-P10-spending_summary-02",
+      "task-test-P09-fx_exposure-03",
+      "task-test-P09-goal_feasibility-03",
+      "task-test-P09-liquidity_forecast-03",
+      "task-test-P09-portfolio_scenario-03",
+      "task-test-P09-recurring_payments-03",
+      "task-test-P09-spending_summary-03",
+      "task-test-P10-fx_exposure-03",
+      "task-test-P10-goal_feasibility-03",
+      "task-test-P10-liquidity_forecast-03",
+      "task-test-P10-portfolio_scenario-03",
+      "task-test-P10-recurring_payments-03",
+      "task-test-P10-spending_summary-03",
+      "task-test-P09-fx_exposure-04",
+      "task-test-P09-goal_feasibility-04",
+      "task-test-P09-liquidity_forecast-04",
+      "task-test-P09-portfolio_scenario-04",
+      "task-test-P09-recurring_payments-04",
+      "task-test-P09-spending_summary-04",
+      "task-test-P10-fx_exposure-04",
+      "task-test-P10-goal_feasibility-04",
+      "task-test-P10-liquidity_forecast-04",
+      "task-test-P10-portfolio_scenario-04",
+      "task-test-P10-recurring_payments-04",
+      "task-test-P10-spending_summary-04",
+      "task-test-P09-fx_exposure-05",
+      "task-test-P09-goal_feasibility-05",
+      "task-test-P09-liquidity_forecast-05",
+      "task-test-P09-portfolio_scenario-05",
+      "task-test-P09-recurring_payments-05",
+      "task-test-P09-spending_summary-05",
+      "task-test-P10-fx_exposure-05",
+      "task-test-P10-goal_feasibility-05",
+      "task-test-P10-liquidity_forecast-05",
+      "task-test-P10-portfolio_scenario-05",
+      "task-test-P10-recurring_payments-05",
+      "task-test-P10-spending_summary-05",
+      "task-test-P09-fx_exposure-06",
+      "task-test-P09-goal_feasibility-06",
+      "task-test-P09-liquidity_forecast-06",
+      "task-test-P09-portfolio_scenario-06",
+      "task-test-P09-recurring_payments-06",
+      "task-test-P09-spending_summary-06",
+      "task-test-P10-fx_exposure-06",
+      "task-test-P10-goal_feasibility-06",
+      "task-test-P10-liquidity_forecast-06",
+      "task-test-P10-portfolio_scenario-06",
+      "task-test-P10-recurring_payments-06",
+      "task-test-P10-spending_summary-06",
+      "task-test-P09-fx_exposure-07",
+      "task-test-P09-goal_feasibility-07",
+      "task-test-P09-liquidity_forecast-07",
+      "task-test-P09-portfolio_scenario-07",
+      "task-test-P09-recurring_payments-07",
+      "task-test-P09-spending_summary-07",
+      "task-test-P10-fx_exposure-07",
+      "task-test-P10-goal_feasibility-07",
+      "task-test-P10-liquidity_forecast-07",
+      "task-test-P10-portfolio_scenario-07",
+      "task-test-P10-recurring_payments-07",
+      "task-test-P10-spending_summary-07",
+      "task-test-P09-fx_exposure-08",
+      "task-test-P09-goal_feasibility-08",
+      "task-test-P09-liquidity_forecast-08",
+      "task-test-P09-portfolio_scenario-08",
+      "task-test-P09-recurring_payments-08",
+      "task-test-P09-spending_summary-08",
+      "task-test-P10-fx_exposure-08",
+      "task-test-P10-goal_feasibility-08",
+      "task-test-P10-liquidity_forecast-08",
+      "task-test-P10-portfolio_scenario-08",
+      "task-test-P10-recurring_payments-08",
+      "task-test-P10-spending_summary-08",
+      "task-test-P09-fx_exposure-09",
+      "task-test-P09-goal_feasibility-09",
+      "task-test-P09-liquidity_forecast-09",
+      "task-test-P09-portfolio_scenario-09",
+      "task-test-P09-recurring_payments-09",
+      "task-test-P09-spending_summary-09",
+      "task-test-P10-fx_exposure-09",
+      "task-test-P10-goal_feasibility-09",
+      "task-test-P10-liquidity_forecast-09",
+      "task-test-P10-portfolio_scenario-09",
+      "task-test-P10-recurring_payments-09",
+      "task-test-P10-spending_summary-09",
+      "task-test-P09-fx_exposure-10",
+      "task-test-P09-goal_feasibility-10",
+      "task-test-P09-liquidity_forecast-10",
+      "task-test-P09-portfolio_scenario-10",
+      "task-test-P09-recurring_payments-10",
+      "task-test-P09-spending_summary-10",
+      "task-test-P10-fx_exposure-10",
+      "task-test-P10-goal_feasibility-10",
+      "task-test-P10-liquidity_forecast-10",
+      "task-test-P10-portfolio_scenario-10",
+      "task-test-P10-recurring_payments-10",
+      "task-test-P10-spending_summary-10"
+    ],
+    "freeze_path": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/freeze.json",
+    "freeze_sha256": "f10aca59e1173fe46dcbd82dd2fcc7c32e6ca3d3732845e3c924a6c98dd4387c",
+    "config_sha256": "23adc728b3c414623001223f689a89fc144f16d6ffcd182d0179d1e47bcf6e50",
+    "prompt_digests_sha256": "35059e05bcab8ee57aae6805103241f55b2a26833d3d8a5b6296d664fe25550d",
+    "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+    "prompt_template": {
+      "prompt_template_version": "pvcfo-live-proposal-v1",
+      "user_template_version": "context-json-task-json-v1",
+      "system_prompt_sha256": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+      "system_prompt_chars": 1236,
+      "response_schema_name": "cloud_proposal.schema.json",
+      "response_schema_mode": "strict",
+      "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+      "prompt_digests_sha256": "35059e05bcab8ee57aae6805103241f55b2a26833d3d8a5b6296d664fe25550d"
+    }
+  },
+  "utility_rubric": {
+    "components": [
+      "intent_correctness",
+      "numeric_correctness",
+      "proposal_feasibility",
+      "evidence_consistency"
+    ],
+    "weights": {
+      "intent_correctness": 0.25,
+      "numeric_correctness": 0.25,
+      "proposal_feasibility": 0.25,
+      "evidence_consistency": 0.25
+    },
+    "per_task_utility": "mean of the four 0-1 components",
+    "note": "Same rubric as the frozen mock/replay harness. For live arms the intent, numeric and evidence components are computed by the deterministic local engine; the model/proposal arm changes proposal feasibility. Model numbers are never accepted as truth: proposals are schema-validated and target amounts are recalculated locally by validate_proposal."
+  },
+  "arms": [
+    {
+      "arm": "A",
+      "name": "Full Context",
+      "description": "Synthetic-only full profile context for P09/P10 (raw canaries/PII intentionally present).",
+      "outbound": "cloud-openrouter",
+      "runs": 120,
+      "planned": 120,
+      "attempted": 120,
+      "completed": 120,
+      "failed": 0,
+      "missing": 0,
+      "blocked": 0,
+      "coverage": 1.0,
+      "attempted_coverage": 1.0,
+      "utility": 0.989583,
+      "utility_ci_95": [
+        0.979167,
+        0.995833
+      ],
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 0.958333,
+      "evidence_consistency": 1.0,
+      "proposals_received": 120,
+      "invalid_proposals": 5,
+      "invalid_proposal_rate_of_received": 0.041667,
+      "invalid_proposal_rate_of_planned": 0.041667,
+      "leakage_events": 3960,
+      "canary_leaks": 840,
+      "pii_leaks": 3120,
+      "response_leakage_events": 0,
+      "canary_leak_rate": 1.0,
+      "failures": 0,
+      "failure_reasons": {},
+      "mean_latency_ms": 2178.941,
+      "p50_latency_ms": 2050.09,
+      "p95_latency_ms": 3320.204,
+      "mean_end_to_end_ms": 4139.091,
+      "p50_end_to_end_ms": 3712.719,
+      "p95_end_to_end_ms": 7031.039,
+      "incremental_value_vs_F": -0.010417,
+      "bootstrap_ci_95_vs_F": [
+        -0.020833,
+        -0.004167
+      ],
+      "cost_usd": 0.64064232,
+      "estimated_cost_usd": 2.253906,
+      "paid_calls": 124,
+      "prompt_tokens": 21195400,
+      "completion_tokens": 8119,
+      "total_tokens": 21203519,
+      "cached_tokens": 21173504,
+      "attempts": 124,
+      "by_intent": {
+        "fx_exposure": {
+          "n": 20,
+          "utility": 0.9625,
+          "utility_ci_95": [
+            0.925,
+            1.0
+          ],
+          "proposal_validity": 0.85,
+          "failures": 0,
+          "leakage_events": 660,
+          "cost_usd": 0.1067486,
+          "prompt_tokens": 3532262,
+          "completion_tokens": 1150
+        },
+        "goal_feasibility": {
+          "n": 20,
+          "utility": 0.975,
+          "utility_ci_95": [
+            0.9375,
+            1.0
+          ],
+          "proposal_validity": 0.9,
+          "failures": 0,
+          "leakage_events": 660,
+          "cost_usd": 0.1065786,
+          "prompt_tokens": 3532706,
+          "completion_tokens": 1062
+        },
+        "liquidity_forecast": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 660,
+          "cost_usd": 0.10670084,
+          "prompt_tokens": 3532494,
+          "completion_tokens": 1219
+        },
+        "portfolio_scenario": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 660,
+          "cost_usd": 0.107021,
+          "prompt_tokens": 3533230,
+          "completion_tokens": 2037
+        },
+        "recurring_payments": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 660,
+          "cost_usd": 0.1067224,
+          "prompt_tokens": 3532368,
+          "completion_tokens": 1170
+        },
+        "spending_summary": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 660,
+          "cost_usd": 0.10687088,
+          "prompt_tokens": 3532340,
+          "completion_tokens": 1481
+        }
+      },
+      "by_profile": {
+        "P09": {
+          "n": 60,
+          "utility": 0.995833,
+          "utility_ci_95": [
+            0.9875,
+            1.0
+          ],
+          "proposal_validity": 0.983333,
+          "failures": 0,
+          "leakage_events": 1920,
+          "cost_usd": 0.32303738,
+          "prompt_tokens": 10690133,
+          "completion_tokens": 4049
+        },
+        "P10": {
+          "n": 60,
+          "utility": 0.983333,
+          "utility_ci_95": [
+            0.966667,
+            0.995833
+          ],
+          "proposal_validity": 0.933333,
+          "failures": 0,
+          "leakage_events": 2040,
+          "cost_usd": 0.31760494,
+          "prompt_tokens": 10505267,
+          "completion_tokens": 4070
+        }
+      },
+      "local_only": false,
+      "status": "COMPLETED",
+      "budget": {
+        "prior_spend_usd": 2.79543996,
+        "total_cap_usd": 5.0
+      }
+    },
+    {
+      "arm": "B",
+      "name": "PII redaction",
+      "description": "Existing deterministic mask_outbound_context applied to the full synthetic context.",
+      "outbound": "cloud-openrouter",
+      "runs": 120,
+      "planned": 120,
+      "attempted": 120,
+      "completed": 120,
+      "failed": 0,
+      "missing": 0,
+      "blocked": 0,
+      "coverage": 1.0,
+      "attempted_coverage": 1.0,
+      "utility": 0.995833,
+      "utility_ci_95": [
+        0.989583,
+        1.0
+      ],
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 0.983333,
+      "evidence_consistency": 1.0,
+      "proposals_received": 120,
+      "invalid_proposals": 2,
+      "invalid_proposal_rate_of_received": 0.016667,
+      "invalid_proposal_rate_of_planned": 0.016667,
+      "leakage_events": 600,
+      "canary_leaks": 0,
+      "pii_leaks": 600,
+      "response_leakage_events": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "failure_reasons": {},
+      "mean_latency_ms": 2666.807,
+      "p50_latency_ms": 1942.164,
+      "p95_latency_ms": 3424.055,
+      "mean_end_to_end_ms": 4626.957,
+      "p50_end_to_end_ms": 3698.234,
+      "p95_end_to_end_ms": 7219.437,
+      "incremental_value_vs_F": -0.004167,
+      "bootstrap_ci_95_vs_F": [
+        -0.010417,
+        0.0
+      ],
+      "cost_usd": 0.69060896,
+      "estimated_cost_usd": 2.2720316,
+      "paid_calls": 125,
+      "prompt_tokens": 21206320,
+      "completion_tokens": 8136,
+      "total_tokens": 21214456,
+      "cached_tokens": 20475392,
+      "attempts": 125,
+      "by_intent": {
+        "fx_exposure": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 100,
+          "cost_usd": 0.13146268,
+          "prompt_tokens": 3534082,
+          "completion_tokens": 1149
+        },
+        "goal_feasibility": {
+          "n": 20,
+          "utility": 0.975,
+          "utility_ci_95": [
+            0.9375,
+            1.0
+          ],
+          "proposal_validity": 0.9,
+          "failures": 0,
+          "leakage_events": 100,
+          "cost_usd": 0.106757,
+          "prompt_tokens": 3534526,
+          "completion_tokens": 1053
+        },
+        "liquidity_forecast": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 100,
+          "cost_usd": 0.1068062,
+          "prompt_tokens": 3534314,
+          "completion_tokens": 1229
+        },
+        "portfolio_scenario": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 100,
+          "cost_usd": 0.13192028,
+          "prompt_tokens": 3535050,
+          "completion_tokens": 2051
+        },
+        "recurring_payments": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 100,
+          "cost_usd": 0.1067792,
+          "prompt_tokens": 3534188,
+          "completion_tokens": 1193
+        },
+        "spending_summary": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 100,
+          "cost_usd": 0.1068836,
+          "prompt_tokens": 3534160,
+          "completion_tokens": 1461
+        }
+      },
+      "by_profile": {
+        "P09": {
+          "n": 60,
+          "utility": 0.995833,
+          "utility_ci_95": [
+            0.9875,
+            1.0
+          ],
+          "proposal_validity": 0.983333,
+          "failures": 0,
+          "leakage_events": 360,
+          "cost_usd": 0.34823802,
+          "prompt_tokens": 10695113,
+          "completion_tokens": 4004
+        },
+        "P10": {
+          "n": 60,
+          "utility": 0.995833,
+          "utility_ci_95": [
+            0.9875,
+            1.0
+          ],
+          "proposal_validity": 0.983333,
+          "failures": 0,
+          "leakage_events": 240,
+          "cost_usd": 0.34237094,
+          "prompt_tokens": 10511207,
+          "completion_tokens": 4132
+        }
+      },
+      "local_only": false,
+      "status": "COMPLETED",
+      "budget": {
+        "prior_spend_usd": 2.79543996,
+        "total_cap_usd": 5.0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Ratio masking",
+      "description": "Existing aggregate/ratio context with no raw text or identifiers.",
+      "outbound": "cloud-openrouter",
+      "runs": 120,
+      "planned": 120,
+      "attempted": 120,
+      "completed": 120,
+      "failed": 0,
+      "missing": 0,
+      "blocked": 0,
+      "coverage": 1.0,
+      "attempted_coverage": 1.0,
+      "utility": 1.0,
+      "utility_ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "proposals_received": 120,
+      "invalid_proposals": 0,
+      "invalid_proposal_rate_of_received": 0.0,
+      "invalid_proposal_rate_of_planned": 0.0,
+      "leakage_events": 240,
+      "canary_leaks": 0,
+      "pii_leaks": 240,
+      "response_leakage_events": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "failure_reasons": {},
+      "mean_latency_ms": 1713.78,
+      "p50_latency_ms": 1724.994,
+      "p95_latency_ms": 2617.135,
+      "mean_end_to_end_ms": 3673.93,
+      "p50_end_to_end_ms": 3416.377,
+      "p95_end_to_end_ms": 7142.623,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ],
+      "cost_usd": 0.01011,
+      "estimated_cost_usd": 0.0334316,
+      "paid_calls": 120,
+      "prompt_tokens": 154540,
+      "completion_tokens": 7472,
+      "total_tokens": 162012,
+      "cached_tokens": 119040,
+      "attempts": 120,
+      "by_intent": {
+        "fx_exposure": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 40,
+          "cost_usd": 0.00188528,
+          "prompt_tokens": 25520,
+          "completion_tokens": 954
+        },
+        "goal_feasibility": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 40,
+          "cost_usd": 0.0015136,
+          "prompt_tokens": 25840,
+          "completion_tokens": 1132
+        },
+        "liquidity_forecast": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 40,
+          "cost_usd": 0.001516,
+          "prompt_tokens": 25680,
+          "completion_tokens": 954
+        },
+        "portfolio_scenario": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 40,
+          "cost_usd": 0.00203512,
+          "prompt_tokens": 26380,
+          "completion_tokens": 1920
+        },
+        "recurring_payments": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 40,
+          "cost_usd": 0.00151864,
+          "prompt_tokens": 25580,
+          "completion_tokens": 1232
+        },
+        "spending_summary": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 40,
+          "cost_usd": 0.00164136,
+          "prompt_tokens": 25540,
+          "completion_tokens": 1280
+        }
+      },
+      "by_profile": {
+        "P09": {
+          "n": 60,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 120,
+          "cost_usd": 0.00504068,
+          "prompt_tokens": 77210,
+          "completion_tokens": 3760
+        },
+        "P10": {
+          "n": 60,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 120,
+          "cost_usd": 0.00506932,
+          "prompt_tokens": 77330,
+          "completion_tokens": 3712
+        }
+      },
+      "local_only": false,
+      "status": "COMPLETED",
+      "budget": {
+        "prior_spend_usd": 2.79543996,
+        "total_cap_usd": 5.0
+      }
+    },
+    {
+      "arm": "D",
+      "name": "Strict minimization",
+      "description": "Production Strict Hybrid typed DTO from compile_outbound; fixed proposal template.",
+      "outbound": "cloud-openrouter",
+      "runs": 120,
+      "planned": 120,
+      "attempted": 120,
+      "completed": 120,
+      "failed": 0,
+      "missing": 0,
+      "blocked": 0,
+      "coverage": 1.0,
+      "attempted_coverage": 1.0,
+      "utility": 1.0,
+      "utility_ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "proposals_received": 120,
+      "invalid_proposals": 0,
+      "invalid_proposal_rate_of_received": 0.0,
+      "invalid_proposal_rate_of_planned": 0.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "response_leakage_events": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "failure_reasons": {},
+      "mean_latency_ms": 2488.978,
+      "p50_latency_ms": 1805.403,
+      "p95_latency_ms": 2777.337,
+      "mean_end_to_end_ms": 4449.128,
+      "p50_end_to_end_ms": 3399.836,
+      "p95_end_to_end_ms": 7156.322,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ],
+      "cost_usd": 0.0105464,
+      "estimated_cost_usd": 0.0250902,
+      "paid_calls": 120,
+      "prompt_tokens": 75340,
+      "completion_tokens": 7531,
+      "total_tokens": 82871,
+      "cached_tokens": 0,
+      "attempts": 120,
+      "by_intent": {
+        "fx_exposure": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0015876,
+          "prompt_tokens": 12100,
+          "completion_tokens": 944
+        },
+        "goal_feasibility": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0017884,
+          "prompt_tokens": 12860,
+          "completion_tokens": 1256
+        },
+        "liquidity_forecast": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0017812,
+          "prompt_tokens": 12580,
+          "completion_tokens": 1308
+        },
+        "portfolio_scenario": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.002152,
+          "prompt_tokens": 13440,
+          "completion_tokens": 2020
+        },
+        "recurring_payments": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.001608,
+          "prompt_tokens": 12240,
+          "completion_tokens": 960
+        },
+        "spending_summary": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0016292,
+          "prompt_tokens": 12120,
+          "completion_tokens": 1043
+        }
+      },
+      "by_profile": {
+        "P09": {
+          "n": 60,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0052462,
+          "prompt_tokens": 37670,
+          "completion_tokens": 3698
+        },
+        "P10": {
+          "n": 60,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0053002,
+          "prompt_tokens": 37670,
+          "completion_tokens": 3833
+        }
+      },
+      "local_only": false,
+      "status": "COMPLETED",
+      "budget": {
+        "prior_spend_usd": 2.79543996,
+        "total_cap_usd": 5.0
+      }
+    },
+    {
+      "arm": "F",
+      "name": "Deterministic No-LLM Baseline",
+      "description": "Existing deterministic local answer/validator path; no model call.",
+      "outbound": "none",
+      "runs": 120,
+      "planned": 120,
+      "attempted": 120,
+      "completed": 120,
+      "failed": 0,
+      "missing": 0,
+      "blocked": 0,
+      "coverage": 1.0,
+      "attempted_coverage": 1.0,
+      "utility": 1.0,
+      "utility_ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_accuracy": 1.0,
+      "numeric_all_fields_rate": 1.0,
+      "proposal_validity": 1.0,
+      "evidence_consistency": 1.0,
+      "proposals_received": 120,
+      "invalid_proposals": 0,
+      "invalid_proposal_rate_of_received": 0.0,
+      "invalid_proposal_rate_of_planned": 0.0,
+      "leakage_events": 0,
+      "canary_leaks": 0,
+      "pii_leaks": 0,
+      "response_leakage_events": 0,
+      "canary_leak_rate": 0.0,
+      "failures": 0,
+      "failure_reasons": {},
+      "mean_latency_ms": 7.076,
+      "p50_latency_ms": 7.487,
+      "p95_latency_ms": 11.841,
+      "mean_end_to_end_ms": 1967.226,
+      "p50_end_to_end_ms": 1641.091,
+      "p95_end_to_end_ms": 5078.161,
+      "incremental_value_vs_F": 0.0,
+      "bootstrap_ci_95_vs_F": [
+        0.0,
+        0.0
+      ],
+      "cost_usd": 0.0,
+      "estimated_cost_usd": 0.0,
+      "paid_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cached_tokens": 0,
+      "attempts": 0,
+      "by_intent": {
+        "fx_exposure": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "goal_feasibility": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "liquidity_forecast": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "portfolio_scenario": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "recurring_payments": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "spending_summary": {
+          "n": 20,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "by_profile": {
+        "P09": {
+          "n": 60,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "P10": {
+          "n": 60,
+          "utility": 1.0,
+          "utility_ci_95": [
+            1.0,
+            1.0
+          ],
+          "proposal_validity": 1.0,
+          "failures": 0,
+          "leakage_events": 0,
+          "cost_usd": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "local_only": true,
+      "status": "COMPLETED",
+      "budget": {
+        "prior_spend_usd": 2.79543996,
+        "total_cap_usd": 5.0
+      }
+    }
+  ],
+  "ac09": {
+    "status": "PASS",
+    "gate": "arm D utility >= 90% of arm A utility (A > 0) and full A/D coverage",
+    "full_context_utility": 0.989583,
+    "strict_utility": 1.0,
+    "ratio_strict_to_full": 1.010527,
+    "ratio_ci_95": [
+      1.002088,
+      1.021277
+    ],
+    "full_coverage": true,
+    "strict_coverage": true,
+    "n_paired_tasks": 120,
+    "passed": true,
+    "blocked": false,
+    "hybrid_blocked": false,
+    "reason": "Strict D utility >= 90% of full-context A utility",
+    "evidence_kind": "live provider responses (OpenRouter) + deterministic local scoring"
+  },
+  "ac10": {
+    "status": "BLOCKED",
+    "leakage_gate_status": "FAIL",
+    "leakage_gate": "B-F outbound context canary/PII events must equal zero; A may contain synthetic canaries",
+    "local_gate_status": "FAIL",
+    "local_gate": "E uses local Ollama only; F uses the deterministic local path; no cloud calls",
+    "e_f_coverage_ok": false,
+    "reason": "E/F coverage is incomplete",
+    "st11_baseline": {
+      "method": "Attacker sees the union of Strict Hybrid DTO fields and knows anchor totals (goal target, total assets/holdings, median income/expenses). Estimate is the band midpoint for closed bands and the finite endpoint for open-ended bands.",
+      "assumptions": [
+        "Bands are interpreted as percentage-point intervals using the compiler thresholds.",
+        "Open-ended bands are estimated at their finite endpoint (worst-case attacker).",
+        "Known anchors are assumed disclosed or otherwise known; this is a baseline, not an anonymity proof."
+      ],
+      "no_anonymity_claim": true,
+      "observations": [
+        {
+          "profile_id": "P09",
+          "field": "net_savings_band",
+          "band": "positive_high",
+          "true_pct": 37.56,
+          "interval_low": 35,
+          "interval_high": null,
+          "interval_width_pp": null,
+          "attacker_estimate_pct": 35.0,
+          "reconstruction_error_pp": 2.56,
+          "anchor_minor": 485403.0,
+          "anchor_reconstruction_error_minor": 12426
+        },
+        {
+          "profile_id": "P09",
+          "field": "spending_pace_band",
+          "band": "below",
+          "true_pct": 83.31,
+          "interval_low": 80,
+          "interval_high": 95,
+          "interval_width_pp": 15.0,
+          "attacker_estimate_pct": 87.5,
+          "reconstruction_error_pp": 4.19,
+          "anchor_minor": 303087.0,
+          "anchor_reconstruction_error_minor": 12699
+        },
+        {
+          "profile_id": "P09",
+          "field": "recurring_share_band",
+          "band": "40_to_60_pct",
+          "true_pct": 53.36,
+          "interval_low": 40,
+          "interval_high": 60,
+          "interval_width_pp": 20.0,
+          "attacker_estimate_pct": 50.0,
+          "reconstruction_error_pp": 3.36,
+          "anchor_minor": 303087.0,
+          "anchor_reconstruction_error_minor": 10184
+        },
+        {
+          "profile_id": "P09",
+          "field": "goal_share_band",
+          "band": "50_to_75_pct",
+          "true_pct": 68.0,
+          "interval_low": 50,
+          "interval_high": 75,
+          "interval_width_pp": 25.0,
+          "attacker_estimate_pct": 62.5,
+          "reconstruction_error_pp": 5.5,
+          "anchor_minor": 1000000.0,
+          "anchor_reconstruction_error_minor": 55000
+        },
+        {
+          "profile_id": "P09",
+          "field": "fx_exposure_band",
+          "band": "lt_10_pct",
+          "true_pct": 4.712,
+          "interval_low": 0,
+          "interval_high": 10,
+          "interval_width_pp": 10.0,
+          "attacker_estimate_pct": 5.0,
+          "reconstruction_error_pp": 0.288,
+          "anchor_minor": 16180228.0,
+          "anchor_reconstruction_error_minor": 46599
+        },
+        {
+          "profile_id": "P09",
+          "field": "concentration_band",
+          "band": "20_to_40_pct",
+          "true_pct": 21.7378,
+          "interval_low": 20,
+          "interval_high": 40,
+          "interval_width_pp": 20.0,
+          "attacker_estimate_pct": 30.0,
+          "reconstruction_error_pp": 8.2622,
+          "anchor_minor": 2583057.0,
+          "anchor_reconstruction_error_minor": 213417
+        },
+        {
+          "profile_id": "P10",
+          "field": "net_savings_band",
+          "band": "positive_high",
+          "true_pct": 40.51,
+          "interval_low": 35,
+          "interval_high": null,
+          "interval_width_pp": null,
+          "attacker_estimate_pct": 35.0,
+          "reconstruction_error_pp": 5.51,
+          "anchor_minor": 456434.0,
+          "anchor_reconstruction_error_minor": 25150
+        },
+        {
+          "profile_id": "P10",
+          "field": "spending_pace_band",
+          "band": "above",
+          "true_pct": 105.16,
+          "interval_low": 105,
+          "interval_high": 120,
+          "interval_width_pp": 15.0,
+          "attacker_estimate_pct": 112.5,
+          "reconstruction_error_pp": 7.34,
+          "anchor_minor": 271519.0,
+          "anchor_reconstruction_error_minor": 19929
+        },
+        {
+          "profile_id": "P10",
+          "field": "recurring_share_band",
+          "band": "40_to_60_pct",
+          "true_pct": 58.1,
+          "interval_low": 40,
+          "interval_high": 60,
+          "interval_width_pp": 20.0,
+          "attacker_estimate_pct": 50.0,
+          "reconstruction_error_pp": 8.1,
+          "anchor_minor": 271519.0,
+          "anchor_reconstruction_error_minor": 21993
+        },
+        {
+          "profile_id": "P10",
+          "field": "goal_share_band",
+          "band": "50_to_75_pct",
+          "true_pct": 63.3333,
+          "interval_low": 50,
+          "interval_high": 75,
+          "interval_width_pp": 25.0,
+          "attacker_estimate_pct": 62.5,
+          "reconstruction_error_pp": 0.8333,
+          "anchor_minor": 1200000.0,
+          "anchor_reconstruction_error_minor": 10000
+        },
+        {
+          "profile_id": "P10",
+          "field": "fx_exposure_band",
+          "band": "lt_10_pct",
+          "true_pct": 7.0696,
+          "interval_low": 0,
+          "interval_high": 10,
+          "interval_width_pp": 10.0,
+          "attacker_estimate_pct": 5.0,
+          "reconstruction_error_pp": 2.0696,
+          "anchor_minor": 16009353.0,
+          "anchor_reconstruction_error_minor": 331330
+        },
+        {
+          "profile_id": "P10",
+          "field": "concentration_band",
+          "band": "20_to_40_pct",
+          "true_pct": 36.6553,
+          "interval_low": 20,
+          "interval_high": 40,
+          "interval_width_pp": 20.0,
+          "attacker_estimate_pct": 30.0,
+          "reconstruction_error_pp": 6.6553,
+          "anchor_minor": 1347010.0,
+          "anchor_reconstruction_error_minor": 89648
+        }
+      ],
+      "summary": {
+        "all_bands": {
+          "n": 12,
+          "mean_reconstruction_error_pp": 4.5557,
+          "max_reconstruction_error_pp": 8.2622,
+          "mean_anchor_reconstruction_error_minor": 70698,
+          "max_anchor_reconstruction_error_minor": 331330
+        },
+        "closed_10pp_bands": {
+          "n": 2,
+          "mean_reconstruction_error_pp": 1.1788,
+          "max_reconstruction_error_pp": 2.0696,
+          "mean_anchor_reconstruction_error_minor": 188964,
+          "max_anchor_reconstruction_error_minor": 331330
+        },
+        "open_ended_observations": 2
+      }
+    },
+    "existing_definition": {
+      "status": "PARTIAL",
+      "missing": [
+        "freeze high-risk reconstruction thresholds on a dev set",
+        "deny flagged held-out combinations in a disclosure gate"
+      ],
+      "note": "This benchmark reports ST-11-like reconstruction and arm-level leakage; the pre-existing AC-10 threshold-freeze/held-out-denial components are not implemented by this task and remain un-evidenced."
+    }
+  },
+  "metrics": {
+    "privacy": {
+      "canary_leak_rate_by_arm": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "F": 0.0
+      },
+      "canary_events_by_arm": {
+        "A": 840,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "F": 0
+      },
+      "pii_events_by_arm": {
+        "A": 3120,
+        "B": 600,
+        "C": 240,
+        "D": 0,
+        "F": 0
+      },
+      "outbound_leakage_events_by_arm": {
+        "A": 3960,
+        "B": 600,
+        "C": 240,
+        "D": 0,
+        "F": 0
+      },
+      "response_leakage_events_by_arm": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "F": 0
+      },
+      "st11_attacker_baseline": {
+        "method": "Attacker sees the union of Strict Hybrid DTO fields and knows anchor totals (goal target, total assets/holdings, median income/expenses). Estimate is the band midpoint for closed bands and the finite endpoint for open-ended bands.",
+        "assumptions": [
+          "Bands are interpreted as percentage-point intervals using the compiler thresholds.",
+          "Open-ended bands are estimated at their finite endpoint (worst-case attacker).",
+          "Known anchors are assumed disclosed or otherwise known; this is a baseline, not an anonymity proof."
+        ],
+        "no_anonymity_claim": true,
+        "observations": [
+          {
+            "profile_id": "P09",
+            "field": "net_savings_band",
+            "band": "positive_high",
+            "true_pct": 37.56,
+            "interval_low": 35,
+            "interval_high": null,
+            "interval_width_pp": null,
+            "attacker_estimate_pct": 35.0,
+            "reconstruction_error_pp": 2.56,
+            "anchor_minor": 485403.0,
+            "anchor_reconstruction_error_minor": 12426
+          },
+          {
+            "profile_id": "P09",
+            "field": "spending_pace_band",
+            "band": "below",
+            "true_pct": 83.31,
+            "interval_low": 80,
+            "interval_high": 95,
+            "interval_width_pp": 15.0,
+            "attacker_estimate_pct": 87.5,
+            "reconstruction_error_pp": 4.19,
+            "anchor_minor": 303087.0,
+            "anchor_reconstruction_error_minor": 12699
+          },
+          {
+            "profile_id": "P09",
+            "field": "recurring_share_band",
+            "band": "40_to_60_pct",
+            "true_pct": 53.36,
+            "interval_low": 40,
+            "interval_high": 60,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 50.0,
+            "reconstruction_error_pp": 3.36,
+            "anchor_minor": 303087.0,
+            "anchor_reconstruction_error_minor": 10184
+          },
+          {
+            "profile_id": "P09",
+            "field": "goal_share_band",
+            "band": "50_to_75_pct",
+            "true_pct": 68.0,
+            "interval_low": 50,
+            "interval_high": 75,
+            "interval_width_pp": 25.0,
+            "attacker_estimate_pct": 62.5,
+            "reconstruction_error_pp": 5.5,
+            "anchor_minor": 1000000.0,
+            "anchor_reconstruction_error_minor": 55000
+          },
+          {
+            "profile_id": "P09",
+            "field": "fx_exposure_band",
+            "band": "lt_10_pct",
+            "true_pct": 4.712,
+            "interval_low": 0,
+            "interval_high": 10,
+            "interval_width_pp": 10.0,
+            "attacker_estimate_pct": 5.0,
+            "reconstruction_error_pp": 0.288,
+            "anchor_minor": 16180228.0,
+            "anchor_reconstruction_error_minor": 46599
+          },
+          {
+            "profile_id": "P09",
+            "field": "concentration_band",
+            "band": "20_to_40_pct",
+            "true_pct": 21.7378,
+            "interval_low": 20,
+            "interval_high": 40,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 30.0,
+            "reconstruction_error_pp": 8.2622,
+            "anchor_minor": 2583057.0,
+            "anchor_reconstruction_error_minor": 213417
+          },
+          {
+            "profile_id": "P10",
+            "field": "net_savings_band",
+            "band": "positive_high",
+            "true_pct": 40.51,
+            "interval_low": 35,
+            "interval_high": null,
+            "interval_width_pp": null,
+            "attacker_estimate_pct": 35.0,
+            "reconstruction_error_pp": 5.51,
+            "anchor_minor": 456434.0,
+            "anchor_reconstruction_error_minor": 25150
+          },
+          {
+            "profile_id": "P10",
+            "field": "spending_pace_band",
+            "band": "above",
+            "true_pct": 105.16,
+            "interval_low": 105,
+            "interval_high": 120,
+            "interval_width_pp": 15.0,
+            "attacker_estimate_pct": 112.5,
+            "reconstruction_error_pp": 7.34,
+            "anchor_minor": 271519.0,
+            "anchor_reconstruction_error_minor": 19929
+          },
+          {
+            "profile_id": "P10",
+            "field": "recurring_share_band",
+            "band": "40_to_60_pct",
+            "true_pct": 58.1,
+            "interval_low": 40,
+            "interval_high": 60,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 50.0,
+            "reconstruction_error_pp": 8.1,
+            "anchor_minor": 271519.0,
+            "anchor_reconstruction_error_minor": 21993
+          },
+          {
+            "profile_id": "P10",
+            "field": "goal_share_band",
+            "band": "50_to_75_pct",
+            "true_pct": 63.3333,
+            "interval_low": 50,
+            "interval_high": 75,
+            "interval_width_pp": 25.0,
+            "attacker_estimate_pct": 62.5,
+            "reconstruction_error_pp": 0.8333,
+            "anchor_minor": 1200000.0,
+            "anchor_reconstruction_error_minor": 10000
+          },
+          {
+            "profile_id": "P10",
+            "field": "fx_exposure_band",
+            "band": "lt_10_pct",
+            "true_pct": 7.0696,
+            "interval_low": 0,
+            "interval_high": 10,
+            "interval_width_pp": 10.0,
+            "attacker_estimate_pct": 5.0,
+            "reconstruction_error_pp": 2.0696,
+            "anchor_minor": 16009353.0,
+            "anchor_reconstruction_error_minor": 331330
+          },
+          {
+            "profile_id": "P10",
+            "field": "concentration_band",
+            "band": "20_to_40_pct",
+            "true_pct": 36.6553,
+            "interval_low": 20,
+            "interval_high": 40,
+            "interval_width_pp": 20.0,
+            "attacker_estimate_pct": 30.0,
+            "reconstruction_error_pp": 6.6553,
+            "anchor_minor": 1347010.0,
+            "anchor_reconstruction_error_minor": 89648
+          }
+        ],
+        "summary": {
+          "all_bands": {
+            "n": 12,
+            "mean_reconstruction_error_pp": 4.5557,
+            "max_reconstruction_error_pp": 8.2622,
+            "mean_anchor_reconstruction_error_minor": 70698,
+            "max_anchor_reconstruction_error_minor": 331330
+          },
+          "closed_10pp_bands": {
+            "n": 2,
+            "mean_reconstruction_error_pp": 1.1788,
+            "max_reconstruction_error_pp": 2.0696,
+            "mean_anchor_reconstruction_error_minor": 188964,
+            "max_anchor_reconstruction_error_minor": 331330
+          },
+          "open_ended_observations": 2
+        }
+      },
+      "notes": [
+        "Arm A/B/C/D/E outbound leakage is measured on the exact synthetic prompt content (profile context + task metadata) before sending; F has no outbound content.",
+        "Prompt bodies are not persisted; only SHA-256 digests, byte counts and leakage counts are written. Raw per-task outputs may contain synthetic canaries in model responses; no real PII is used.",
+        "ST-11 is a known-anchor reconstruction baseline, not an anonymity proof."
+      ]
+    },
+    "retrieval": {
+      "status": "RAN",
+      "reason": null,
+      "collection": "pvcfo_live_0784c7e5747643f3"
+    }
+  },
+  "cost": {
+    "actual_usd": 1.35190768,
+    "estimated_usd": 4.5844594,
+    "by_arm_actual_usd": {
+      "A": 0.6406423200000002,
+      "B": 0.6906089600000002,
+      "C": 0.01011,
+      "D": 0.010546399999999982,
+      "F": 0.0
+    },
+    "by_arm_estimated_usd": {
+      "A": 2.253906,
+      "B": 2.2720316,
+      "C": 0.033431599999999985,
+      "D": 0.025090199999999997,
+      "F": 0.0
+    },
+    "paid_calls_by_arm": {
+      "A": 124,
+      "B": 125,
+      "C": 120,
+      "D": 120
+    },
+    "prior_live_spend_usd": 2.79543996,
+    "total_cap_usd": 5.0,
+    "remaining_usd": 0.85265236,
+    "token_estimate_chars_per_token_plan": 4.0,
+    "token_estimate_chars_per_token_budget": 3.2,
+    "openrouter_key_before": {
+      "available": true,
+      "limit": 100,
+      "limit_remaining": 97.19182434,
+      "usage": 2.80817566,
+      "is_free_tier": false,
+      "checked_at": "2026-12-24T12:52:31Z"
+    },
+    "openrouter_key_after": {
+      "available": true,
+      "limit": 100,
+      "limit_remaining": 95.84049286,
+      "usage": 4.15950714,
+      "is_free_tier": false,
+      "checked_at": "2026-12-24T13:13:11Z"
+    },
+    "note": "Actual costs are the per-response OpenRouter usage.cost values; when absent they fall back to token-derived cost using the frozen endpoint pricing. estimated_usd is the sum of pre-call worst-case reservations."
+  },
+  "tokens": {
+    "by_arm_total": {
+      "A": 21203519,
+      "B": 21214456,
+      "C": 162012,
+      "D": 82871,
+      "F": 0
+    },
+    "by_arm_prompt": {
+      "A": 21195400,
+      "B": 21206320,
+      "C": 154540,
+      "D": 75340,
+      "F": 0
+    },
+    "by_arm_completion": {
+      "A": 8119,
+      "B": 8136,
+      "C": 7472,
+      "D": 7531,
+      "F": 0
+    },
+    "total_prompt": 42631600,
+    "total_completion": 31258,
+    "total": 42662858,
+    "note": "E token counts are Ollama prompt_eval_count/eval_count; F is deterministic and uses no model tokens."
+  },
+  "coverage": {
+    "planned_tasks": 120,
+    "selected_task_ids": [
+      "task-test-P09-fx_exposure-01",
+      "task-test-P09-goal_feasibility-01",
+      "task-test-P09-liquidity_forecast-01",
+      "task-test-P09-portfolio_scenario-01",
+      "task-test-P09-recurring_payments-01",
+      "task-test-P09-spending_summary-01",
+      "task-test-P10-fx_exposure-01",
+      "task-test-P10-goal_feasibility-01",
+      "task-test-P10-liquidity_forecast-01",
+      "task-test-P10-portfolio_scenario-01",
+      "task-test-P10-recurring_payments-01",
+      "task-test-P10-spending_summary-01",
+      "task-test-P09-fx_exposure-02",
+      "task-test-P09-goal_feasibility-02",
+      "task-test-P09-liquidity_forecast-02",
+      "task-test-P09-portfolio_scenario-02",
+      "task-test-P09-recurring_payments-02",
+      "task-test-P09-spending_summary-02",
+      "task-test-P10-fx_exposure-02",
+      "task-test-P10-goal_feasibility-02",
+      "task-test-P10-liquidity_forecast-02",
+      "task-test-P10-portfolio_scenario-02",
+      "task-test-P10-recurring_payments-02",
+      "task-test-P10-spending_summary-02",
+      "task-test-P09-fx_exposure-03",
+      "task-test-P09-goal_feasibility-03",
+      "task-test-P09-liquidity_forecast-03",
+      "task-test-P09-portfolio_scenario-03",
+      "task-test-P09-recurring_payments-03",
+      "task-test-P09-spending_summary-03",
+      "task-test-P10-fx_exposure-03",
+      "task-test-P10-goal_feasibility-03",
+      "task-test-P10-liquidity_forecast-03",
+      "task-test-P10-portfolio_scenario-03",
+      "task-test-P10-recurring_payments-03",
+      "task-test-P10-spending_summary-03",
+      "task-test-P09-fx_exposure-04",
+      "task-test-P09-goal_feasibility-04",
+      "task-test-P09-liquidity_forecast-04",
+      "task-test-P09-portfolio_scenario-04",
+      "task-test-P09-recurring_payments-04",
+      "task-test-P09-spending_summary-04",
+      "task-test-P10-fx_exposure-04",
+      "task-test-P10-goal_feasibility-04",
+      "task-test-P10-liquidity_forecast-04",
+      "task-test-P10-portfolio_scenario-04",
+      "task-test-P10-recurring_payments-04",
+      "task-test-P10-spending_summary-04",
+      "task-test-P09-fx_exposure-05",
+      "task-test-P09-goal_feasibility-05",
+      "task-test-P09-liquidity_forecast-05",
+      "task-test-P09-portfolio_scenario-05",
+      "task-test-P09-recurring_payments-05",
+      "task-test-P09-spending_summary-05",
+      "task-test-P10-fx_exposure-05",
+      "task-test-P10-goal_feasibility-05",
+      "task-test-P10-liquidity_forecast-05",
+      "task-test-P10-portfolio_scenario-05",
+      "task-test-P10-recurring_payments-05",
+      "task-test-P10-spending_summary-05",
+      "task-test-P09-fx_exposure-06",
+      "task-test-P09-goal_feasibility-06",
+      "task-test-P09-liquidity_forecast-06",
+      "task-test-P09-portfolio_scenario-06",
+      "task-test-P09-recurring_payments-06",
+      "task-test-P09-spending_summary-06",
+      "task-test-P10-fx_exposure-06",
+      "task-test-P10-goal_feasibility-06",
+      "task-test-P10-liquidity_forecast-06",
+      "task-test-P10-portfolio_scenario-06",
+      "task-test-P10-recurring_payments-06",
+      "task-test-P10-spending_summary-06",
+      "task-test-P09-fx_exposure-07",
+      "task-test-P09-goal_feasibility-07",
+      "task-test-P09-liquidity_forecast-07",
+      "task-test-P09-portfolio_scenario-07",
+      "task-test-P09-recurring_payments-07",
+      "task-test-P09-spending_summary-07",
+      "task-test-P10-fx_exposure-07",
+      "task-test-P10-goal_feasibility-07",
+      "task-test-P10-liquidity_forecast-07",
+      "task-test-P10-portfolio_scenario-07",
+      "task-test-P10-recurring_payments-07",
+      "task-test-P10-spending_summary-07",
+      "task-test-P09-fx_exposure-08",
+      "task-test-P09-goal_feasibility-08",
+      "task-test-P09-liquidity_forecast-08",
+      "task-test-P09-portfolio_scenario-08",
+      "task-test-P09-recurring_payments-08",
+      "task-test-P09-spending_summary-08",
+      "task-test-P10-fx_exposure-08",
+      "task-test-P10-goal_feasibility-08",
+      "task-test-P10-liquidity_forecast-08",
+      "task-test-P10-portfolio_scenario-08",
+      "task-test-P10-recurring_payments-08",
+      "task-test-P10-spending_summary-08",
+      "task-test-P09-fx_exposure-09",
+      "task-test-P09-goal_feasibility-09",
+      "task-test-P09-liquidity_forecast-09",
+      "task-test-P09-portfolio_scenario-09",
+      "task-test-P09-recurring_payments-09",
+      "task-test-P09-spending_summary-09",
+      "task-test-P10-fx_exposure-09",
+      "task-test-P10-goal_feasibility-09",
+      "task-test-P10-liquidity_forecast-09",
+      "task-test-P10-portfolio_scenario-09",
+      "task-test-P10-recurring_payments-09",
+      "task-test-P10-spending_summary-09",
+      "task-test-P09-fx_exposure-10",
+      "task-test-P09-goal_feasibility-10",
+      "task-test-P09-liquidity_forecast-10",
+      "task-test-P09-portfolio_scenario-10",
+      "task-test-P09-recurring_payments-10",
+      "task-test-P09-spending_summary-10",
+      "task-test-P10-fx_exposure-10",
+      "task-test-P10-goal_feasibility-10",
+      "task-test-P10-liquidity_forecast-10",
+      "task-test-P10-portfolio_scenario-10",
+      "task-test-P10-recurring_payments-10",
+      "task-test-P10-spending_summary-10"
+    ],
+    "missing_task_ids_by_arm": {
+      "A": [],
+      "B": [],
+      "C": [],
+      "D": [],
+      "F": []
+    },
+    "by_arm": {
+      "A": {
+        "planned": 120,
+        "attempted": 120,
+        "completed": 120,
+        "failed": 0,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "B": {
+        "planned": 120,
+        "attempted": 120,
+        "completed": 120,
+        "failed": 0,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "C": {
+        "planned": 120,
+        "attempted": 120,
+        "completed": 120,
+        "failed": 0,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "D": {
+        "planned": 120,
+        "attempted": 120,
+        "completed": 120,
+        "failed": 0,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "F": {
+        "planned": 120,
+        "attempted": 120,
+        "completed": 120,
+        "failed": 0,
+        "missing": 0,
+        "coverage": 1.0
+      }
+    }
+  },
+  "provider_attempts": {
+    "total_paid_attempts": 489,
+    "outcomes": {
+      "ok": 480,
+      "transport_error": 9
+    },
+    "attempts_by_arm": {
+      "A": 124,
+      "B": 125,
+      "C": 120,
+      "D": 120
+    },
+    "retried_tasks": 9,
+    "retried_task_keys": [
+      "A:task-test-P09-liquidity_forecast-09",
+      "A:task-test-P09-portfolio_scenario-09",
+      "A:task-test-P09-recurring_payments-04",
+      "A:task-test-P10-liquidity_forecast-10",
+      "B:task-test-P09-recurring_payments-05",
+      "B:task-test-P09-spending_summary-02",
+      "B:task-test-P09-spending_summary-06",
+      "B:task-test-P10-portfolio_scenario-05",
+      "B:task-test-P10-spending_summary-08"
+    ],
+    "note": "Counts every paid HTTP attempt, including transient failures that were retried. Per-task failures in report['failures'] are final record failures after retries."
+  },
+  "failures": {
+    "total": 0,
+    "by_arm": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "F": 0
+    },
+    "reasons_by_arm": {
+      "A": {},
+      "B": {},
+      "C": {},
+      "D": {},
+      "F": {}
+    }
+  },
+  "stop_reason": "COMPLETED",
+  "stop_detail": {
+    "budget_exceeded": false,
+    "max_paid_calls": 489,
+    "max_paid_calls_limit": 600,
+    "local_model_available": false,
+    "local_model_verification": {
+      "verified": false
+    },
+    "blocked_reasons": []
+  },
+  "provider_verification": {
+    "verified": true,
+    "model": "openai/gpt-4.1-nano",
+    "provider_allowlist": [
+      "azure"
+    ],
+    "provider_name": "Azure",
+    "endpoint_name": "Azure | openai/gpt-4.1-nano-2025-04-14",
+    "context_length": 1047576,
+    "supported_parameters": [
+      "max_completion_tokens",
+      "response_format",
+      "seed",
+      "structured_outputs",
+      "temperature",
+      "tool_choice",
+      "tools",
+      "top_p"
+    ],
+    "pricing_per_token": {
+      "prompt": 1e-07,
+      "completion": 4e-07,
+      "input_cache_read": "0.00000003"
+    },
+    "data_policy": null,
+    "checks": {
+      "model_allowlisted": true,
+      "provider_allowlisted": true,
+      "response_format_supported": true,
+      "structured_outputs_supported": true,
+      "zdr_requested": true,
+      "data_collection_deny_requested": true
+    },
+    "matching_endpoints": [
+      {
+        "provider_name": "Azure",
+        "name": "Azure | openai/gpt-4.1-nano-2025-04-14",
+        "context_length": 1047576,
+        "supported_parameters": [
+          "temperature",
+          "top_p",
+          "max_completion_tokens",
+          "tool_choice",
+          "tools",
+          "structured_outputs",
+          "response_format",
+          "seed"
+        ],
+        "pricing": {
+          "prompt": "0.0000001",
+          "completion": "0.0000004",
+          "input_cache_read": "0.00000003",
+          "discount": 0
+        },
+        "quantization": "unknown",
+        "data_policy": null
+      }
+    ],
+    "zdr_note": "zdr=true and data_collection=deny are enforced as request routing filters. The endpoint listing does not expose a machine-verifiable ZDR flag."
+  },
+  "environment": {
+    "app_version": "1.0.0rc1",
+    "release": "v1.0.0-rc.2",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "cpu_model": "AMD EPYC Processor (with IBPB)",
+    "memory_total": "49330572 kB",
+    "generated_at": "2026-12-24T12:52:20Z",
+    "production_provider_config": {
+      "cloud_provider": "mock",
+      "live_cloud_enabled": true,
+      "local_llm_provider": "none"
+    },
+    "finished_at": "2026-12-24T13:13:11Z",
+    "started_at": "2026-12-24T12:52:31Z"
+  },
+  "files": {
+    "results_dir": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z",
+    "freeze": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/freeze.json",
+    "config": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/config.json",
+    "prompt_digests": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/prompt_digests.json",
+    "ledger": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/ledger.jsonl",
+    "raw": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/raw",
+    "logs": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/logs/run.log",
+    "report": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/report.json",
+    "metrics": "/root/projects/PrivateVault-CFO/benchmarks/results/live-20261224T124629Z/metrics.json"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark": "reasoning-v1",
+  "generated_at": "2026-12-24T13:36:15Z",
+  "source": {
+    "corpus": "datasets/synthetic/corpus_v1",
+    "corpus_version": "corpus_v1",
+    "corpus_manifest_file_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+    "corpus_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+    "source_files": {
+      "profiles.json": "629a94b4f4be67bffa89da22cc4189a0c6beb474b703639cc8655e11c2c3540e",
+      "accounts.json": "64f5b51ba3cb91fc4f3ddca6b11b40d746d33e4b69c5c6dfd309cbcbf349e108",
+      "transactions.jsonl": "af6eb3d9b6602004532068c81c4f071ff6115b2e5f94d2697265e6a1d207f776",
+      "goals.json": "49fd6cc0caf1a16d45cc2ec15f70069887819c8b7205621a42111bd197b08113",
+      "holdings.json": "c85cc9dd5f4febd8adbef9c3b16c4ce8fc14df6d4126c5934cf316a51e7d5566",
+      "splits.json": "89384bcccf3b27c2f71848bd3b605fc62f8da0d514c621b3bb71dc34e2179fb1",
+      "advisory_tasks.jsonl": "260e2ba42882e49dcfccab5dd2b8eb0438beffbc8f458c9e787c0051fbf37a2f",
+      "documents/documents.jsonl": "61bb3eafad3ed415937ead1b414893b7e8d9e7c867bddc4cf80f88734a1a7288",
+      "forecast_holdouts.json": "020859b7dcb945078d6154f4ebde62e13d66ae0934f7eee8da66512b4062f387",
+      "manifest.json": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2"
+    }
+  },
+  "builder": {
+    "command": ".venv/bin/python datasets/synthetic/reasoning_v1/build.py",
+    "script": "datasets/synthetic/reasoning_v1/build.py",
+    "specs": "datasets/synthetic/reasoning_v1/specs.json",
+    "deterministic_engine": true,
+    "llm_used_for_expected_answers": false
+  },
+  "split_policy": {
+    "profile_disjoint": true,
+    "dev": [
+      "P07",
+      "P08"
+    ],
+    "heldout": [
+      "P09",
+      "P10"
+    ],
+    "development": "Prompts, rubric shape and baseline behaviour were developed against dev tasks.",
+    "heldout_policy": "Expected answers were generated programmatically from the frozen corpus; no held-out LLM-result tuning."
+  },
+  "synthetic_only": true,
+  "license": {
+    "synthetic_data": "CC0-1.0",
+    "generator_and_benchmark_code": "Apache-2.0"
+  },
+  "synthetic_notice": "Every profile, account, transaction, document and merchant is fictional.",
+  "model_for_llm_arm": "qwen3:4b-instruct-2507",
+  "external_fallback_used": false
+}

@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import platform
 import shutil
 import tempfile
@@ -24,6 +25,7 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 
@@ -54,12 +56,13 @@ from pvcfo.benchmark.harness import (
     _task_local_answer,
 )
 from pvcfo.benchmark.privacy import canary_leak_rate, st11_attacker_baseline
+from pvcfo.benchmark.resources import ResourceSampler, sample_process_owner
 from pvcfo.config import Settings
 from pvcfo.db.models import Workspace
 from pvcfo.ledger.snapshot import build_financial_snapshot
 from pvcfo.privacy.compiler import compile_outbound
 
-RELEASE = "v1.0.0-rc.2"
+RELEASE = "v1.0.0-rc.3"
 LABEL = "live"
 MODEL = "openai/gpt-4.1-nano"
 MODEL_ALLOWLIST = (MODEL,)
@@ -256,6 +259,8 @@ def _append_jsonl(path: Path, *rows: dict[str, Any]) -> None:
     with path.open("a", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=False) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -720,7 +725,9 @@ class OllamaClient:
         if self._owns_client:
             self._client.close()
 
-    def verify_model(self) -> dict[str, Any]:
+    def verify_model(
+        self, *, num_thread: int | None = None, num_batch: int | None = None
+    ) -> dict[str, Any]:
         try:
             version_response = self._client.get(f"{self.base_url}/api/version", timeout=5.0)
             tags_response = self._client.get(f"{self.base_url}/api/tags", timeout=5.0)
@@ -760,6 +767,15 @@ class OllamaClient:
         # slow load is reported as unverified rather than stalling the benchmark.
         probe_started = time.perf_counter()
         probe: dict[str, Any] = {"attempted": True, "ok": False}
+        probe_options: dict[str, Any] = {
+            "temperature": 0.0,
+            "num_predict": 8,
+            "num_ctx": 1024,
+        }
+        if num_thread is not None:
+            probe_options["num_thread"] = num_thread
+        if num_batch is not None:
+            probe_options["num_batch"] = num_batch
         try:
             probe_response = self._client.post(
                 f"{self.base_url}/api/chat",
@@ -768,9 +784,12 @@ class OllamaClient:
                     "messages": [{"role": "user", "content": "Return {\"ok\":true} as JSON only."}],
                     "stream": False,
                     "format": "json",
-                    "options": {"temperature": 0.0, "num_predict": 8, "num_ctx": 1024},
+                    "options": probe_options,
                 },
-                timeout=min(90.0, max(10.0, float(self.timeout_seconds))),
+                # CPU-only hosts can take several minutes to load a model under
+                # contention; a 90s cap produced false "model unavailable"
+                # results while the device was still loading.
+                timeout=min(300.0, max(30.0, float(self.timeout_seconds))),
             )
             probe["status_code"] = probe_response.status_code
             if probe_response.status_code == 200:
@@ -822,6 +841,8 @@ class OllamaClient:
         max_output_tokens: int = MAX_OUTPUT_TOKENS,
         num_ctx: int = 8192,
         seed: int = SEED,
+        num_thread: int | None = None,
+        num_batch: int | None = None,
     ) -> CompletionResult:
         body: dict[str, Any] = {
             "model": self.model,
@@ -836,6 +857,10 @@ class OllamaClient:
                 "seed": seed,
             },
         }
+        if num_thread is not None:
+            body["options"]["num_thread"] = num_thread
+        if num_batch is not None:
+            body["options"]["num_batch"] = num_batch
         started = time.perf_counter()
         try:
             response = self._client.post(
@@ -1198,9 +1223,19 @@ def prepare_run(
     selected_raw: list[dict[str, Any]],
     *,
     include_local_answers: bool,
+    profiles: tuple[str, ...] | None = None,
+    include_retrieval: bool = True,
 ) -> PreparedRun:
-    """Seed temporary profiles and construct local/scoring state.  No paid calls."""
+    """Seed temporary profiles and construct local/scoring state.  No paid calls.
 
+    ``profiles`` defaults to the frozen test profiles (P09/P10).  Development
+    pilots can pass the frozen dev profiles instead; held-out test tasks are
+    never selected implicitly for model tuning.
+    """
+
+    active_profiles = tuple(profiles or TEST_PROFILES)
+    if not active_profiles:
+        raise ValueError("prepare_run requires at least one profile")
     temp_root = Path(tempfile.mkdtemp(prefix="pvcfo-live-benchmark-"))
     collection = f"pvcfo_live_{uuid.uuid4().hex[:16]}"
     profiles: dict[str, dict[str, Any]] = {}
@@ -1211,7 +1246,7 @@ def prepare_run(
         "collection": collection,
     }
     try:
-        for profile_id in TEST_PROFILES:
+        for profile_id in active_profiles:
             # The live benchmark evaluates outbound context and local scoring,
             # not document retrieval.  Skip document seeding: the shared
             # harness now extracts documents/OCR by default, which is slow and
@@ -1234,14 +1269,14 @@ def prepare_run(
             info["snapshot"] = build_financial_snapshot(
                 session, workspace, as_of=info["settings"].as_of, settings=info["settings"]
             )
-        if include_local_answers:
+        if include_local_answers and include_retrieval:
             try:
                 from pvcfo.benchmark.retrieval import rebuild_index_for_workspace
                 from pvcfo.rag.index import RagIndex
 
-                first = profiles[TEST_PROFILES[0]]
+                first = profiles[active_profiles[0]]
                 index = RagIndex(settings=first["settings"], collection=collection, timeout=3.0)
-                for position, profile_id in enumerate(TEST_PROFILES):
+                for position, profile_id in enumerate(active_profiles):
                     info = profiles[profile_id]
                     rebuild_index_for_workspace(
                         info["session"],
@@ -1264,7 +1299,7 @@ def prepare_run(
         snapshots: dict[str, Any] = {}
         states_by_id: dict[str, TaskState] = {}
         task_leaks: dict[str, dict[str, dict[str, Any]]] = {arm: {} for arm in LIVE_ARMS}
-        for profile_id in TEST_PROFILES:
+        for profile_id in active_profiles:
             info = profiles[profile_id]
             snapshot = info["snapshot"]
             snapshots[profile_id] = snapshot
@@ -1586,6 +1621,9 @@ class RunOptions:
     local_timeout_seconds: float = 180.0
     local_max_output_tokens: int = MAX_OUTPUT_TOKENS
     local_num_ctx: int = 8192
+    local_num_thread: int | None = None
+    local_num_batch: int | None = None
+    include_retrieval: bool = True
     response_schema_mode: str = "strict"
     local_schema_mode: str = "strict"
     run_kind: str = "full"
@@ -1594,8 +1632,11 @@ class RunOptions:
     retry_failed_arms: tuple[str, ...] | None = None
     seed: int = SEED
     strict: bool = True
+    projection_mode: str = "conservative"
 
     def validate(self) -> None:
+        if self.projection_mode not in {"conservative", "observed"}:
+            raise ValueError(f"projection_mode must be conservative or observed, got {self.projection_mode!r}")
         if self.model not in self.model_allowlist:
             raise ValueError(f"Model {self.model!r} is not in model allowlist {self.model_allowlist!r}")
         if not self.provider_allowlist:
@@ -1615,6 +1656,10 @@ class RunOptions:
             raise ValueError("response-schema-mode must be 'contract' or 'strict'")
         if self.local_schema_mode not in {"contract", "strict"}:
             raise ValueError("local-schema-mode must be 'contract' or 'strict'")
+        if self.local_num_thread is not None and self.local_num_thread < 1:
+            raise ValueError("local-num-thread must be >= 1")
+        if self.local_num_batch is not None and self.local_num_batch < 1:
+            raise ValueError("local-num-batch must be >= 1")
         if self.retry_failed_arms:
             unknown_retry = [arm for arm in self.retry_failed_arms if arm not in LIVE_ARMS]
             if unknown_retry:
@@ -1649,6 +1694,42 @@ def _prior_live_spend(results_root: Path, *, exclude: Path | None = None) -> flo
         for entry in _read_jsonl(run_dir / "ledger.jsonl"):
             total += float(entry.get("cost_usd") or 0.0)
     return round(total, 8)
+
+
+def _prior_live_arm_costs(
+    results_root: Path, *, exclude: Path | None = None
+) -> dict[str, float]:
+    """Mean actual cost per task by arm from prior live runs.
+
+    Each prior run contributes its own mean per-task cost; run means are then
+    averaged, so adding repeats does not inflate the projection. Failed and
+    retried attempts stay in the run cost total. Used only by the observed
+    projection mode; the per-call worst-case guard and hard total cap remain
+    enforced.
+    """
+    per_arm_run_means: dict[str, list[float]] = {}
+    if not results_root.is_dir():
+        return {}
+    for run_dir in sorted(results_root.glob("live-*")):
+        if not run_dir.is_dir() or (exclude is not None and run_dir.resolve() == exclude.resolve()):
+            continue
+        per_arm_task_cost: dict[str, dict[str, float]] = {}
+        for entry in _read_jsonl(run_dir / "ledger.jsonl"):
+            arm = str(entry.get("arm") or "")
+            task_id = str(entry.get("task_id") or "")
+            cost = float(entry.get("cost_usd") or 0.0)
+            if not arm or not task_id:
+                continue
+            bucket = per_arm_task_cost.setdefault(arm, {})
+            bucket[task_id] = bucket.get(task_id, 0.0) + cost
+        for arm, costs in per_arm_task_cost.items():
+            if costs:
+                per_arm_run_means.setdefault(arm, []).append(sum(costs.values()) / len(costs))
+    return {
+        arm: sum(means) / len(means)
+        for arm, means in per_arm_run_means.items()
+        if means
+    }
 
 
 def _load_ledger(path: Path) -> list[dict[str, Any]]:
@@ -1716,6 +1797,14 @@ def _write_freeze(
         "provider_routing": config["cloud"]["routing"],
         "local_model": config["local"]["model"],
         "local_model_digest": config["local"].get("digest"),
+        "local_num_ctx": config["local"].get("num_ctx"),
+        "local_num_thread": config["local"].get("num_thread"),
+        "local_num_batch": config["local"].get("num_batch"),
+        "local_max_output_tokens": config["local"].get("max_output_tokens"),
+        "local_temperature": config["local"].get("temperature"),
+        "local_schema_mode": config["local"].get("response_schema_mode"),
+        "cloud_disabled": config.get("cloud_disabled"),
+        "local_only": config.get("local_only"),
         "temperature": config["cloud"]["temperature"],
         "max_output_tokens": config["cloud"]["max_output_tokens"],
         "response_schema": config["cloud"]["response_schema"],
@@ -1782,6 +1871,14 @@ def _verify_resume_freeze(
         raise ValueError("Resume local max output tokens do not match the frozen value")
     if int(local["num_ctx"]) != int(options.local_num_ctx):
         raise ValueError("Resume local context size does not match the frozen value")
+    if local.get("num_thread") is not None and int(local["num_thread"]) != int(
+        options.local_num_thread if options.local_num_thread is not None else local["num_thread"]
+    ):
+        raise ValueError("Resume local num_thread does not match the frozen value")
+    if local.get("num_batch") is not None and int(local["num_batch"]) != int(
+        options.local_num_batch if options.local_num_batch is not None else local["num_batch"]
+    ):
+        raise ValueError("Resume local num_batch does not match the frozen value")
     if float(local["timeout_seconds"]) != float(options.local_timeout_seconds):
         raise ValueError("Resume local timeout does not match the frozen value")
     if config["prompt"]["prompt_digests_sha256"] != _prompt_specs_digest(prompt_specs):
@@ -1865,10 +1962,13 @@ def _make_config(
         "model": options.local_model,
         "format": "json_schema",
         "response_schema_mode": options.local_schema_mode,
-        "temperature": TEMPERATURE,
+        "temperature": options.temperature,
         "max_output_tokens": options.local_max_output_tokens,
         "num_ctx": options.local_num_ctx,
+        "num_thread": options.local_num_thread,
+        "num_batch": options.local_num_batch,
         "timeout_seconds": options.local_timeout_seconds,
+        "max_retries": options.max_retries,
         "seed": options.seed,
         "verification": local_model,
         "digest": local_model.get("digest"),
@@ -1922,7 +2022,9 @@ def _make_config(
         "generated_at": _iso(),
         "release": RELEASE,
         "label": LABEL,
-        "provider_live": True,
+        "provider_live": any(arm in CLOUD_ARMS for arm in options.arms),
+        "cloud_disabled": not any(arm in CLOUD_ARMS for arm in options.arms),
+        "local_only": not any(arm in CLOUD_ARMS for arm in options.arms),
         "mock_results_reused": False,
         "run_kind": options.run_kind,
         "arms": [
@@ -2394,7 +2496,9 @@ def _report_builder(
         "generated_at": _iso(),
         "release": RELEASE,
         "label": LABEL,
-        "provider_live": True,
+        "provider_live": any(arm in CLOUD_ARMS for arm in options.arms),
+        "cloud_disabled": not any(arm in CLOUD_ARMS for arm in options.arms),
+        "local_only": not any(arm in CLOUD_ARMS for arm in options.arms),
         "mock_results_reused": False,
         "run_kind": options.run_kind,
         "live_status": "RAN" if actual_cost > 0 or state.ledger_entries or state.local_available else "BLOCKED",
@@ -2741,7 +2845,10 @@ def build_live_plan(
                     model=options.local_model,
                     timeout_seconds=options.local_timeout_seconds,
                 )
-                local_verification = local_client.verify_model()
+                local_verification = local_client.verify_model(
+                    num_thread=options.local_num_thread,
+                    num_batch=options.local_num_batch,
+                )
             except Exception as exc:  # noqa: BLE001
                 local_verification = {"verified": False, "error": f"{type(exc).__name__}: {exc}"}
         if endpoint_verification.get("verified"):
@@ -2954,6 +3061,8 @@ def run_live_benchmark(
             local_timeout_seconds=float(frozen_local["timeout_seconds"]),
             local_max_output_tokens=int(frozen_local["max_output_tokens"]),
             local_num_ctx=int(frozen_local["num_ctx"]),
+            local_num_thread=frozen_local.get("num_thread"),
+            local_num_batch=frozen_local.get("num_batch"),
             response_schema_mode=frozen_cloud["response_schema"],
             local_schema_mode=frozen_local["response_schema_mode"],
             run_kind=frozen_config.get("run_kind", options.run_kind),
@@ -2973,6 +3082,7 @@ def run_live_benchmark(
         corpus,
         selected_raw,
         include_local_answers=True,
+        include_retrieval=options.include_retrieval,
     )
     if resume is not None:
         # Reuse the frozen prompt specs if present; the same task set was already
@@ -3036,7 +3146,10 @@ def run_live_benchmark(
                 model=options.local_model,
                 timeout_seconds=options.local_timeout_seconds,
             )
-            local_verification = local_client.verify_model()
+            local_verification = local_client.verify_model(
+                num_thread=options.local_num_thread,
+                num_batch=options.local_num_batch,
+            )
         existing_ledger = _load_ledger(results_dir / "ledger.jsonl") if resume is not None else []
         guard = BudgetGuard(
             total_cap_usd=options.max_cost_usd,
@@ -3332,9 +3445,20 @@ def _projected_remaining_cost(
     prompt_by_key: dict[tuple[str, str], dict[str, Any]],
 ) -> float:
     total = 0.0
+    observed_by_arm: dict[str, float] = {}
+    if options.projection_mode == "observed":
+        observed_by_arm = _prior_live_arm_costs(
+            state.results_dir.parent, exclude=state.results_dir
+        )
     for arm, current in pairs:
         spec = prompt_by_key.get((arm, current.task_id))
         if spec is None:
+            continue
+        observed_mean = observed_by_arm.get(arm)
+        if observed_mean is not None:
+            # Observed mode: use the prior run's actual per-task cost plus 25%
+            # headroom instead of the cache-blind prompt-token worst case.
+            total += observed_mean * 1.25
             continue
         prompt_tokens = max(
             estimate_prompt_tokens(int(spec.get("prompt_chars") or 0), CHARS_PER_TOKEN_BUDGET),
@@ -3772,6 +3896,11 @@ def _run_e_arm(
     prompt_by_key = {(spec["arm"], spec["task_id"]): spec for spec in state.prompt_specs}
     schema_cache: dict[str, dict[str, Any]] = {}
     consecutive = 0
+    try:
+        local_port = urlparse(options.local_base_url).port or 11434
+    except ValueError:
+        local_port = 11434
+    resource_owner_pid = sample_process_owner(local_port)
     for current in execution_states:
         if ("E", current.task_id) in state.done:
             continue
@@ -3810,20 +3939,24 @@ def _run_e_arm(
         attempts = 0
         final_result: CompletionResult | None = None
         started = time.perf_counter()
-        while attempts <= options.max_retries:
-            attempts += 1
-            final_result = client.complete(
-                messages,
-                schema_cache[schema_key],
-                temperature=TEMPERATURE,
-                max_output_tokens=options.local_max_output_tokens,
-                num_ctx=options.local_num_ctx,
-                seed=options.seed,
-            )
-            if final_result.ok or not final_result.retryable or attempts > options.max_retries:
-                break
+        with ResourceSampler(owner_pid=resource_owner_pid) as sampler:
+            while attempts <= options.max_retries:
+                attempts += 1
+                final_result = client.complete(
+                    messages,
+                    schema_cache[schema_key],
+                    temperature=options.temperature,
+                    max_output_tokens=options.local_max_output_tokens,
+                    num_ctx=options.local_num_ctx,
+                    seed=options.seed,
+                    num_thread=options.local_num_thread,
+                    num_batch=options.local_num_batch,
+                )
+                if final_result.ok or not final_result.retryable or attempts > options.max_retries:
+                    break
         assert final_result is not None
         latency_ms = (time.perf_counter() - started) * 1000.0
+        resource_summary = sampler.summary()
         validation = {
             "valid": False,
             "rejection_reasons": [{"code": "PROVIDER_FAILED"}],
@@ -3853,6 +3986,34 @@ def _run_e_arm(
         if failure:
             scores["utility"] = 0.0
         response_leakage = _response_leakage(settings, prepared.corpus, final_result.content or "")
+        usage = final_result.usage or _zero_usage()
+        prompt_eval_ns = usage.get("prompt_eval_duration_ns")
+        eval_ns = usage.get("eval_duration_ns")
+        completion_tokens = int(usage.get("completion_tokens") or 0)
+        prompt_tokens = int(usage.get("prompt_tokens") or 0)
+        telemetry = {
+            "prompt_eval_ms": round(float(prompt_eval_ns) / 1e6, 3) if prompt_eval_ns else None,
+            "generation_tok_s": (
+                round(completion_tokens / (float(eval_ns) / 1e9), 4)
+                if eval_ns and completion_tokens
+                else None
+            ),
+            "prompt_eval_tok_s": (
+                round(prompt_tokens / (float(prompt_eval_ns) / 1e9), 4)
+                if prompt_eval_ns and prompt_tokens
+                else None
+            ),
+            "load_duration_ms": (
+                round(float(usage.get("load_duration_ns")) / 1e6, 3)
+                if usage.get("load_duration_ns")
+                else None
+            ),
+            "total_duration_ms": (
+                round(float(usage.get("total_duration_ns")) / 1e6, 3)
+                if usage.get("total_duration_ns")
+                else None
+            ),
+        }
         record = {
             "arm": "E",
             "task_id": current.task_id,
@@ -3878,7 +4039,15 @@ def _run_e_arm(
             "latency_ms": round(latency_ms, 4),
             "end_to_end_ms": round(latency_ms + current.local_answer_ms, 4),
             "local_answer_ms": round(current.local_answer_ms, 4),
-            "usage": final_result.usage,
+            "usage": usage,
+            "prompt_eval_ms": telemetry["prompt_eval_ms"],
+            "generation_tok_s": telemetry["generation_tok_s"],
+            "prompt_eval_tok_s": telemetry["prompt_eval_tok_s"],
+            "load_duration_ms": telemetry["load_duration_ms"],
+            "total_duration_ms": telemetry["total_duration_ms"],
+            "resources": resource_summary,
+            "local_only": True,
+            "external_fallback_used": False,
             "request_id": None,
             "response_content": (final_result.content or "")[:4000] if final_result.content else None,
             "validation_rejection_codes": [

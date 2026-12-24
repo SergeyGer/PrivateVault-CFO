@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T13:14:33+00:00",
+  "release": "v1.0.0-rc.3",
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "session_baseline": {
+    "note": "Script hashes observed at the start of the cloud-repeats workstream, before other agents changed live.py/runner/arms/detectors. The canonical rc.2 run predates this workstream.",
+    "script_hashes": {
+      "pvcfo/benchmark/live.py": "00da5c58d11233930b9b61abf1b7bd082b19d85444ea49fd5ea25b1e8995643c",
+      "scripts/run_live_benchmark.py": "b8897465f7bf4dba31f6e3613294ff67bfe05d9b6f435f01d1f4f0f423131fa1",
+      "pvcfo/benchmark/arms.py": "fac5e622cddba553ae72b9b9fdc6749383a49776aafe237e29a20c0426ec6e5d",
+      "pvcfo/masking/detectors.py": "d4e20e33638b35b3ea522a091c432cdcea58837e399b55e14e89822e0b6c3b51"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "live-20261223T085808Z",
+      "role": "canonical rc.2 original",
+      "release": "v1.0.0-rc.2",
+      "generated_at": "2026-12-23T10:13:33Z",
+      "stop_reason": "INCOMPLETE",
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "cost_usd": 1.4004204,
+      "coverage": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 0.0,
+        "F": 1.0
+      },
+      "command": "canonical rc.2 run; see docs/benchmark-live.md section 6 and evidence/v1.0.0-rc.2/benchmark-live/ (full A-F command with bounded retries/resumes).",
+      "script_hashes": "session_baseline script hashes (canonical run predates the rc.3 workstream).",
+      "notes": [
+        "Arm E is blocked in the canonical run; A-D/F are complete. The rc.3 repeat aggregate includes A,B,C,D,F only."
+      ]
+    },
+    {
+      "run_id": "live-20261224T121508Z",
+      "role": "additional repeat 1 (Lead-launched)",
+      "release": "v1.0.0-rc.2",
+      "generated_at": "2026-12-24T13:19:03Z",
+      "stop_reason": "COMPLETED",
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "cost_usd": 1.4003936,
+      "coverage": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "F": 1.0
+      },
+      "command": ".venv/bin/python scripts/run_live_benchmark.py --tasks-per-arm 120 --arms A,B,C,D,F --run-kind full --projection-mode observed --max-cost-usd 5.0 --max-paid-calls 600 --no-evidence --json",
+      "script_hashes_observed": {
+        "pvcfo/benchmark/live.py": "833c16a78fcb0be3b32b98449d155542010aa15f4900ce31e3987eb23fb47e85",
+        "scripts/run_live_benchmark.py": "9cb7c2d4e7b852450d685da5689eacc60af6ac9ace60b563aa08b77fe2fd965d",
+        "pvcfo/benchmark/arms.py": "fac5e622cddba553ae72b9b9fdc6749383a49776aafe237e29a20c0426ec6e5d",
+        "pvcfo/masking/detectors.py": "d4e20e33638b35b3ea522a091c432cdcea58837e399b55e14e89822e0b6c3b51"
+      },
+      "notes": [
+        "Started 2026-12-24T12:15:08Z; the owner changed live.py/runner while it was in flight, but the process had already loaded its code.",
+        "After the bounded attempts, one arm-A task (task-test-P09-goal_feasibility-02) remained failed: both attempts were RemoteProtocolError transport errors with zero reported cost. A coverage was 119/120; the final initial report was COMPLETED_WITH_FAILURES.",
+        "The Lead later performed one documented resume retry for that task (`--resume --retry-failed --retry-failed-arms A`). It succeeded; final coverage is A-D/F 120/120, 0 final failures, stop COMPLETED, AC-09 PASS. The original failed record is preserved in raw/retried_arm_A.jsonl.",
+        "The additional retry added one paid call ($0.00537404); the final ledger has 489 attempts and $1.4003936 actual cost.",
+        "Arm B prompt/context digests match the canonical rc.2 run."
+      ]
+    },
+    {
+      "run_id": "live-20261224T124629Z",
+      "role": "additional repeat 2 (Lead-launched after masked-context JSON fix)",
+      "release": "v1.0.0-rc.2",
+      "generated_at": "2026-12-24T13:13:15Z",
+      "stop_reason": "COMPLETED",
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "cost_usd": 1.35190768,
+      "coverage": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "F": 1.0
+      },
+      "command": ".venv/bin/python scripts/run_live_benchmark.py --model openai/gpt-4.1-nano --provider-allowlist azure --tasks-per-arm 120 --arms A,B,C,D,F --run-kind full --projection-mode observed --max-cost-usd 5.0 --max-paid-calls 600 --max-output-tokens 400 --temperature 0 --seed 42 --response-schema-mode strict --no-evidence --json",
+      "script_hashes_observed": {
+        "pvcfo/benchmark/live.py": "11c9880b9fd36023be1c386eb757063f43846376df3c3c6407eb384f16d10836 (observed 12:49Z; later changed to 4ed3d1eb... during the run)",
+        "scripts/run_live_benchmark.py": "b1396cbea867db4a4ab10c78db57fecbae8c5979617e11d5a4a7c1e236ce33d7",
+        "pvcfo/benchmark/arms.py": "88cd7b4a809d355133f3140a4d7ddcb09064641f16a92ab322fa8e4f939da475",
+        "pvcfo/masking/detectors.py": "bc1566ebe023681a903a3e340e4ba23a9129889ac4deb4b49bbe3ed9cb6c93bf (observed 12:49Z; later 05e3ce22...)"
+      },
+      "notes": [
+        "Started 2026-12-24T12:46:18Z; report generated 2026-12-24T13:13:15Z.",
+        "All A-D/F arms completed 120/120 with zero final failures; 489 paid attempts include 9 transient transport errors that were retried within the runner policy.",
+        "A/C/D/F prompt/context digests match canonical and repeat1; arm B differs because the masked-context JSON fix changes B to recursive string-only masking. Label: B/masked-string-v2.",
+        "No other live-runner process was active during preparation or paid calls."
+      ]
+    }
+  ],
+  "final_script_hashes": {
+    "pvcfo/benchmark/live.py": "89aba81c93930c930caf4cf6427b1aa83aedf5079548124e3dc84f92ef366a0a",
+    "scripts/run_live_benchmark.py": "2305dc50e96773d5ff97e0139f7e8b733e5294efc8fda137334ef8366e3e28af",
+    "pvcfo/benchmark/arms.py": "88cd7b4a809d355133f3140a4d7ddcb09064641f16a92ab322fa8e4f939da475",
+    "pvcfo/masking/detectors.py": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+    "scripts/aggregate_live_repeats.py": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+    "scripts/reconcile_openrouter_usage.py": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181"
+  },
+  "masking_incident": {
+    "summary": "Five pre-paid repeat/debug attempts failed before freeze/ledger because mask_outbound_context produced invalid JSON when the new standalone ACCOUNT_NUMBER detector masked numeric JSON values. Fixed in pvcfo/benchmark/arms.py by masking only JSON string values recursively. No paid calls or spend occurred.",
+    "failed_attempts": [
+      "benchmarks/results/live-20261224T123402Z",
+      "benchmarks/results/live-20261224T123447Z",
+      "benchmarks/results/live-20261224T124029Z",
+      "benchmarks/results/live-20261224T124037Z",
+      "benchmarks/results/live-20261224T124236Z"
+    ],
+    "successful_f_smoke_after_fix": "benchmarks/results/live-20261224T124423Z",
+    "evidence": "evidence/v1.0.0-rc.3/benchmark-repeats/infrastructure_incidents.json",
+    "directories_cleaned_by_another_workstream": true,
+    "cleanup_note": "The empty failed-attempt directories were initially preserved and later removed during cleanup by another workstream. They contained no ledgers or paid records; the incident evidence and coordination snapshot preserve their run IDs and outcomes."
+  },
+  "coordination_snapshot": {
+    "source": "benchmarks/results/RC3_REPEATS_COORDINATION.md",
+    "snapshot": "coordination_snapshot.md",
+    "sha256": "0afb6af5f9b98439ec636a2705e2e95adc2309affdc72eee697ab0cc77697787"
+  },
+  "budget": {
+    "cap_usd": 5.0,
+    "canonical_cost_usd": 1.4004204,
+    "repeat1_cost_usd": 1.4003936,
+    "repeat2_cost_usd": 1.35190768,
+    "visible_live_ledger_total_usd": 4.15272168,
+    "documented_historical_probe_usd": 0.0001076,
+    "documented_total_usd": 4.15282928,
+    "account_usage_at_final_check_usd": 4.16545738,
+    "account_checked_at": "2026-12-24T13:21:29+00:00",
+    "remaining_account_usd": 0.83454262,
+    "cap_compliant": true
+  },
+  "notes": [
+    "The aggregator and reconciler never call a paid provider.",
+    "The OpenRouter account is shared; cost_reconciliation.json reports account usage and any unexplained residual.",
+    "The two new repeat directories were launched by the Lead; the cloud-repeats workstream did not perform additional paid retries.",
+    "One documented retry of repeat #1 arm A task task-test-P09-goal_feasibility-02 was performed by the Lead after the bounded retry policy exhausted; it succeeded and the original failure is preserved in raw/retried_arm_A.jsonl."
+  ],
+  "updated_at": "2026-12-24T13:25:25+00:00",
+  "previous_aggregation_script_hashes": {
+    "pvcfo/benchmark/live.py": "d7562070585748883f18a2a54b3e93bd04cdd024bb66c696863314bfa7e3e668",
+    "scripts/run_live_benchmark.py": "b1396cbea867db4a4ab10c78db57fecbae8c5979617e11d5a4a7c1e236ce33d7",
+    "pvcfo/benchmark/arms.py": "88cd7b4a809d355133f3140a4d7ddcb09064641f16a92ab322fa8e4f939da475",
+    "pvcfo/masking/detectors.py": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+    "scripts/aggregate_live_repeats.py": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+    "scripts/reconcile_openrouter_usage.py": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181"
+  },
+  "script_hash_note": "The owner/Lead continued rc.3 code edits after the paid repeats. The per-run script hashes above are the observed versions around each run; final_script_hashes records the worktree state at evidence finalization. previous_aggregation_script_hashes records the state when the first aggregate was written."
+}

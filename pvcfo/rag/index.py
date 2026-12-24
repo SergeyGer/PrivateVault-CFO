@@ -180,6 +180,25 @@ def transaction_payload(
     return _checked_payload(payload)
 
 
+def _document_date_currency(document: Any) -> tuple[str | None, str | None]:
+    """Document period end (or explicit date) and currency from extraction metadata.
+
+    The Qdrant schema keeps ``date``/``currency`` for both point kinds.  For
+    document chunks these are populated from the document's extracted period
+    and currency when known; older documents without that metadata stay null.
+    """
+
+    meta = getattr(document, "extraction_meta", None)
+    if not isinstance(meta, dict):
+        return None, None
+    date_value = meta.get("date") or meta.get("document_date")
+    period = meta.get("period")
+    if date_value is None and isinstance(period, dict):
+        date_value = period.get("end") or period.get("start")
+    currency = meta.get("currency")
+    return _iso_date(date_value), (str(currency) if currency else None)
+
+
 def document_chunk_payload(
     chunk: Any,
     document: Any,
@@ -189,6 +208,7 @@ def document_chunk_payload(
     """Build the exact §7 payload for a document chunk point."""
 
     settings = settings or get_settings()
+    document_date, document_currency = _document_date_currency(document)
     payload = {
         "workspace_id": getattr(chunk, "workspace_id", None),
         "kind": "document",
@@ -199,8 +219,8 @@ def document_chunk_payload(
         "revision": int(getattr(document, "revision", 1) or 1),
         "page": getattr(chunk, "page", None),
         "chunk_index": int(getattr(chunk, "chunk_index", 0) or 0),
-        "date": None,
-        "currency": None,
+        "date": document_date,
+        "currency": document_currency,
         "category": None,
         "text_masked": mask_text_for_index(getattr(chunk, "text_masked", "") or "", settings=settings),
         "source": "document",

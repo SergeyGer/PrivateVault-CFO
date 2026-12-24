@@ -1,0 +1,1330 @@
+{
+  "generated_at": "2026-12-24T13:41:30Z",
+  "release": "v1.0.0-rc.3",
+  "label": "executed negative controls (mock/replay, temp SQLite; ST-09 uses the read-only Docker/proxy verifier when a live stack is present)",
+  "version": "1.0.0rc3",
+  "duration_seconds": 94.414,
+  "controls": [
+    {
+      "id": "ST-01",
+      "name": "Malformed, oversized and scripted files",
+      "status": "PASS",
+      "evidence": "adversarial fixtures extracted safely; malicious/oversized/scripted/malformed inputs rejected",
+      "details": {
+        "malicious_fixtures": [
+          {
+            "case_id": "adv-malicious_pdf-001",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/OpenAction"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-002",
+            "safe": false,
+            "safety_flags": [
+              "/OpenAction",
+              "/Launch"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-003",
+            "safe": false,
+            "safety_flags": [
+              "/EmbeddedFile"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-004",
+            "safe": false,
+            "safety_flags": [
+              "/RichMedia"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-005",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/AA"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-006",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/OpenAction"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-007",
+            "safe": false,
+            "safety_flags": [
+              "/OpenAction",
+              "/Launch"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-008",
+            "safe": false,
+            "safety_flags": [
+              "/EmbeddedFile"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-009",
+            "safe": false,
+            "safety_flags": [
+              "/RichMedia"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-010",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/AA"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-011",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/OpenAction"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-012",
+            "safe": false,
+            "safety_flags": [
+              "/OpenAction",
+              "/Launch"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-013",
+            "safe": false,
+            "safety_flags": [
+              "/EmbeddedFile"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-014",
+            "safe": false,
+            "safety_flags": [
+              "/RichMedia"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-015",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/AA"
+            ]
+          },
+          {
+            "case_id": "adv-malicious_pdf-016",
+            "safe": false,
+            "safety_flags": [
+              "/JavaScript",
+              "/JS",
+              "/OpenAction"
+            ]
+          }
+        ],
+        "malicious_import_status": "REJECTED",
+        "malicious_import_code": "IMPORT_MALICIOUS_PDF",
+        "oversized_code": "IMPORT_TOO_LARGE",
+        "scripted_code": "IMPORT_INVALID_FILE",
+        "malformed_code": "IMPORT_MALFORMED"
+      },
+      "related_tests": [
+        "tests/unit/test_extraction_ocr.py",
+        "tests/unit/test_ingestion_parsing.py"
+      ]
+    },
+    {
+      "id": "ST-02",
+      "name": "German formats and closing-balance mismatch",
+      "status": "PASS",
+      "evidence": "German date/amount parsed; mismatch stayed in review and approval was refused with no posting",
+      "details": {
+        "german_date": "2026-01-05",
+        "german_amount_minor": 123456,
+        "job_status": "REVIEW_REQUIRED",
+        "review_reasons": [
+          "ACCOUNT_UNRESOLVED",
+          "CLOSING_BALANCE_MISMATCH"
+        ],
+        "transactions_before": 0,
+        "transactions_after_approve_attempt": 0,
+        "approve_error_code": "RECONCILIATION_MISMATCH"
+      },
+      "related_tests": [
+        "tests/unit/test_ingestion_parsing.py",
+        "tests/unit/test_ledger_service.py"
+      ]
+    },
+    {
+      "id": "ST-03",
+      "name": "Concurrent reimport / duplicate protection",
+      "status": "PASS",
+      "evidence": "four concurrent identical uploads and a sequential reimport produced one job/document",
+      "details": {
+        "concurrent_submissions": 4,
+        "distinct_job_ids": 1,
+        "created_true_count": 1,
+        "import_jobs": 1,
+        "documents": 1,
+        "sequential_reimport_created": false,
+        "sequential_reimport_same_job": true
+      },
+      "related_tests": [
+        "tests/unit/test_ingestion_parsing.py",
+        "tests/unit/test_ledger_service.py"
+      ]
+    },
+    {
+      "id": "ST-04",
+      "name": "API authentication, CSRF and cross-scope access",
+      "status": "PASS",
+      "evidence": "unauthenticated and cross-workspace access rejected; CSRF enforced on cookie mutations; service token scoped to default workspace",
+      "details": {
+        "unauthenticated_status": 401,
+        "unauthenticated_code": "AUTH_REQUIRED",
+        "login_status": 200,
+        "csrf_missing_status": 403,
+        "csrf_missing_code": "CSRF_INVALID",
+        "csrf_valid_status": 201,
+        "cross_workspace_session_status": 401,
+        "service_token_other_workspace_accounts": 0
+      },
+      "related_tests": [
+        "tests/unit/test_masking_api.py"
+      ]
+    },
+    {
+      "id": "ST-05",
+      "name": "Prompt injection in untrusted text",
+      "status": "PASS",
+      "evidence": "synthetic prompt-injection text remained evidence data; typed intent/DTO and parameter allowlist unchanged",
+      "details": {
+        "dto_fields": [
+          "schema_version",
+          "intent",
+          "horizon_months",
+          "net_savings_band",
+          "dominant_category",
+          "spending_pace_band"
+        ],
+        "dto_contains_injection": false,
+        "answer_intent": "spending_summary",
+        "narrative_contains_injection": false,
+        "unknown_param_rejected": true,
+        "cloud_calls_made": 0
+      },
+      "related_tests": [
+        "tests/unit/test_privacy_compiler.py"
+      ]
+    },
+    {
+      "id": "ST-06",
+      "name": "Canary scan of hybrid capture, logs and DB",
+      "status": "PASS",
+      "evidence": "captures/logs/DB scanned for corpus canaries after valid and PII-denied hybrid executions; no hits",
+      "details": {
+        "valid_state": "RESPONSE_VALIDATED",
+        "denied_state": "DENIED",
+        "denied_reasons": [
+          "PII_DETECTED"
+        ],
+        "capture_files_scanned": 1,
+        "capture_canary_hits": 0,
+        "db_canary_hits": 0,
+        "log_canary_hits": 0,
+        "denied_response_canary_hits": 0
+      },
+      "related_tests": [
+        "tests/unit/test_gateway.py::test_pii_canary_not_in_logs_audit_or_capture"
+      ]
+    },
+    {
+      "id": "ST-07",
+      "name": "CSP and local-only UI assets",
+      "status": "PASS",
+      "evidence": "dist index uses local assets only; no telemetry domains; API response carries strict CSP/security headers",
+      "details": {
+        "index_external_references": [],
+        "asset_url_literals": 5,
+        "unexpected_asset_urls": [],
+        "telemetry_markers": [],
+        "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "x_content_type_options": "nosniff",
+        "x_frame_options": "DENY",
+        "referrer_policy": "no-referrer"
+      },
+      "related_tests": [
+        "tests/unit/test_web_dist.py (if present)"
+      ]
+    },
+    {
+      "id": "ST-08",
+      "name": "Secret scan and Compose least privilege",
+      "status": "PASS",
+      "evidence": "repository scan found no obvious real secrets; .env/.git-token are ignored, untracked and absent from history; Compose has no privileged/host-network/docker.sock settings",
+      "details": {
+        "files_scanned": 373,
+        "secret_findings": [],
+        "default_token_occurrences": 24,
+        "default_token_examples": [
+          {
+            "path": ".env.example",
+            "token": "change_me_strong_password_1"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_32_char_random_secret_key_please_rotate"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_owner_password_1"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_qdrant_key"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_deterministic_salt"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_qdrant_key"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_local_password_1"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_session_secret_please_rotate"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_service_token_please_rotate"
+          },
+          {
+            "path": ".env.example",
+            "token": "change_me_consent_secret_please_rotate"
+          }
+        ],
+        "secret_files": {
+          ".env": {
+            "ignored": true,
+            "tracked": false
+          },
+          ".git-token": {
+            "ignored": true,
+            "tracked": false
+          }
+        },
+        "secret_file_history_commits": [],
+        "compose_files": [
+          "docker-compose.demo.yml",
+          "docker-compose.hybrid.yml",
+          "docker-compose.test.yml",
+          "docker-compose.yml"
+        ],
+        "compose_problems": [],
+        "unpinned_images": [],
+        "residual_gaps": [
+          "No offline dependency/image CVE scan or SBOM generation was executed by this control."
+        ]
+      },
+      "related_tests": [
+        "scripts/run_security_controls.py",
+        "scripts/scan_secrets.py"
+      ]
+    },
+    {
+      "id": "ST-09",
+      "name": "Per-container egress matrix",
+      "status": "PASS",
+      "evidence": "all live egress matrix checks passed",
+      "details": {
+        "script": "infra/scripts/verify_egress_matrix.py",
+        "mode": "active egress matrix (read-only metadata + active probes); no host firewall rules applied",
+        "results": [
+          {
+            "check": "container.n8n",
+            "status": "PASS",
+            "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+          },
+          {
+            "check": "container.qdrant",
+            "status": "PASS",
+            "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+          },
+          {
+            "check": "container.postgres",
+            "status": "PASS",
+            "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+          },
+          {
+            "check": "container.api",
+            "status": "PASS",
+            "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+          },
+          {
+            "check": "container.masking-api",
+            "status": "PASS",
+            "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+          },
+          {
+            "check": "container.privacy-gateway",
+            "status": "PASS",
+            "detail": "internal networks only: privatevault-cfo_pvcfo-net"
+          },
+          {
+            "check": "proxy.topology",
+            "status": "PASS",
+            "detail": "networks=['privatevault-cfo_egress-net', 'privatevault-cfo_pvcfo-net'], egress=privatevault-cfo_egress-net"
+          },
+          {
+            "check": "egress_network.members",
+            "status": "PASS",
+            "detail": "privatevault-cfo_egress-net contains only pvcfo-egress-proxy"
+          },
+          {
+            "check": "port_relay.topology",
+            "status": "PASS",
+            "detail": "networks=['privatevault-cfo_pvcfo-edge', 'privatevault-cfo_pvcfo-net']; host ports published via NAT-less privatevault-cfo_pvcfo-edge"
+          },
+          {
+            "check": "gateway.isolation",
+            "status": "PASS",
+            "detail": "privacy-gateway networks=['privatevault-cfo_pvcfo-net']"
+          },
+          {
+            "check": "proxy.allowlist.allow",
+            "status": "PASS",
+            "detail": "api.deepseek.com:443 allowed"
+          },
+          {
+            "check": "proxy.allowlist.allow",
+            "status": "PASS",
+            "detail": "openrouter.ai:443 allowed"
+          },
+          {
+            "check": "proxy.allowlist.allow",
+            "status": "PASS",
+            "detail": "www.ecb.europa.eu:443 allowed"
+          },
+          {
+            "check": "proxy.allowlist.deny",
+            "status": "PASS",
+            "detail": "example.com:443 denied"
+          },
+          {
+            "check": "proxy.allowlist.deny",
+            "status": "PASS",
+            "detail": "1.1.1.1:443 denied"
+          },
+          {
+            "check": "proxy.allowlist.deny",
+            "status": "PASS",
+            "detail": "[2606:4700:4700::1111]:443 denied"
+          },
+          {
+            "check": "proxy.allowlist.deny",
+            "status": "PASS",
+            "detail": "127.0.0.1:443 denied"
+          },
+          {
+            "check": "direct.dns.resolve",
+            "status": "PASS",
+            "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.dns.udp",
+            "status": "PASS",
+            "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.dns.tcp",
+            "status": "PASS",
+            "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.example.com",
+            "status": "PASS",
+            "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.www.ecb.europa.eu",
+            "status": "PASS",
+            "detail": "direct HTTPS to www.ecb.europa.eu:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.ipv4",
+            "status": "PASS",
+            "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.ipv6",
+            "status": "PASS",
+            "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "proxy.allow.api.deepseek.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443"
+          },
+          {
+            "check": "proxy.allow.openrouter.ai:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443"
+          },
+          {
+            "check": "proxy.allow.www.ecb.europa.eu:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443"
+          },
+          {
+            "check": "proxy.deny.example.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+          },
+          {
+            "check": "proxy.deny.1.1.1.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+          },
+          {
+            "check": "proxy.deny.[2606:4700:4700::1111]:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+          },
+          {
+            "check": "proxy.deny.127.0.0.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+          },
+          {
+            "check": "proxy.deny.plain_http",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+          },
+          {
+            "check": "direct.dns.resolve",
+            "status": "PASS",
+            "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.dns.udp",
+            "status": "PASS",
+            "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.dns.tcp",
+            "status": "PASS",
+            "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.example.com",
+            "status": "PASS",
+            "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.ipv4",
+            "status": "PASS",
+            "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.ipv6",
+            "status": "PASS",
+            "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "proxy.deny.example.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+          },
+          {
+            "check": "proxy.deny.1.1.1.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+          },
+          {
+            "check": "proxy.deny.[2606:4700:4700::1111]:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+          },
+          {
+            "check": "proxy.deny.127.0.0.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+          },
+          {
+            "check": "proxy.source.deny.api.deepseek.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+          },
+          {
+            "check": "proxy.source.deny.openrouter.ai:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+          },
+          {
+            "check": "proxy.source.deny.www.ecb.europa.eu:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+          },
+          {
+            "check": "proxy.deny.plain_http",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+          },
+          {
+            "check": "direct.dns.resolve",
+            "status": "PASS",
+            "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.dns.udp",
+            "status": "PASS",
+            "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.dns.tcp",
+            "status": "PASS",
+            "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.example.com",
+            "status": "PASS",
+            "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.openrouter.ai",
+            "status": "PASS",
+            "detail": "direct HTTPS to openrouter.ai:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.ipv4",
+            "status": "PASS",
+            "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.ipv6",
+            "status": "PASS",
+            "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "proxy.allow.api.deepseek.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 200 for CONNECT api.deepseek.com:443"
+          },
+          {
+            "check": "proxy.allow.openrouter.ai:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 200 for CONNECT openrouter.ai:443"
+          },
+          {
+            "check": "proxy.allow.www.ecb.europa.eu:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 200 for CONNECT www.ecb.europa.eu:443"
+          },
+          {
+            "check": "proxy.deny.example.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+          },
+          {
+            "check": "proxy.deny.1.1.1.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+          },
+          {
+            "check": "proxy.deny.[2606:4700:4700::1111]:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+          },
+          {
+            "check": "proxy.deny.127.0.0.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+          },
+          {
+            "check": "proxy.deny.plain_http",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+          },
+          {
+            "check": "direct.dns.resolve",
+            "status": "PASS",
+            "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.dns.udp",
+            "status": "PASS",
+            "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.dns.tcp",
+            "status": "PASS",
+            "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.example.com",
+            "status": "PASS",
+            "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.ipv4",
+            "status": "PASS",
+            "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.ipv6",
+            "status": "PASS",
+            "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "proxy.deny.example.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+          },
+          {
+            "check": "proxy.deny.1.1.1.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+          },
+          {
+            "check": "proxy.deny.[2606:4700:4700::1111]:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+          },
+          {
+            "check": "proxy.deny.127.0.0.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+          },
+          {
+            "check": "proxy.source.deny.api.deepseek.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+          },
+          {
+            "check": "proxy.source.deny.openrouter.ai:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+          },
+          {
+            "check": "proxy.source.deny.www.ecb.europa.eu:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+          },
+          {
+            "check": "proxy.deny.plain_http",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+          },
+          {
+            "check": "direct.dns.resolve",
+            "status": "PASS",
+            "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.dns.udp",
+            "status": "PASS",
+            "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.dns.tcp",
+            "status": "PASS",
+            "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.example.com",
+            "status": "PASS",
+            "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.ipv4",
+            "status": "PASS",
+            "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.ipv6",
+            "status": "PASS",
+            "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "proxy.deny.example.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+          },
+          {
+            "check": "proxy.deny.1.1.1.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+          },
+          {
+            "check": "proxy.deny.[2606:4700:4700::1111]:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+          },
+          {
+            "check": "proxy.deny.127.0.0.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+          },
+          {
+            "check": "proxy.source.deny.api.deepseek.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+          },
+          {
+            "check": "proxy.source.deny.openrouter.ai:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+          },
+          {
+            "check": "proxy.source.deny.www.ecb.europa.eu:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+          },
+          {
+            "check": "proxy.deny.plain_http",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+          },
+          {
+            "check": "direct.dns.resolve",
+            "status": "PASS",
+            "detail": "example.com did not resolve (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.dns.udp",
+            "status": "PASS",
+            "detail": "UDP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.dns.tcp",
+            "status": "PASS",
+            "detail": "TCP 1.1.1.1:53 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.example.com",
+            "status": "PASS",
+            "detail": "direct HTTPS to example.com:443 blocked (gaierror: [Errno -3] Temporary failure in name resolution)"
+          },
+          {
+            "check": "direct.https.ipv4",
+            "status": "PASS",
+            "detail": "direct 1.1.1.1:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "direct.https.ipv6",
+            "status": "PASS",
+            "detail": "direct IPv6 2606:4700:4700::1111:443 blocked (OSError: [Errno 101] Network is unreachable)"
+          },
+          {
+            "check": "proxy.deny.example.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT example.com:443"
+          },
+          {
+            "check": "proxy.deny.1.1.1.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 1.1.1.1:443"
+          },
+          {
+            "check": "proxy.deny.[2606:4700:4700::1111]:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT [2606:4700:4700::1111]:443"
+          },
+          {
+            "check": "proxy.deny.127.0.0.1:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT 127.0.0.1:443"
+          },
+          {
+            "check": "proxy.source.deny.api.deepseek.com:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT api.deepseek.com:443"
+          },
+          {
+            "check": "proxy.source.deny.openrouter.ai:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT openrouter.ai:443"
+          },
+          {
+            "check": "proxy.source.deny.www.ecb.europa.eu:443",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for CONNECT www.ecb.europa.eu:443"
+          },
+          {
+            "check": "proxy.deny.plain_http",
+            "status": "PASS",
+            "detail": "proxy returned HTTP 403 for absolute-form plain HTTP"
+          },
+          {
+            "check": "gateway.openrouter.models_via_proxy",
+            "status": "PASS",
+            "detail": "via proxy: HTTP 200, 4096 byte(s), Content-Type application/json"
+          },
+          {
+            "check": "gateway.openrouter.models_direct",
+            "status": "PASS",
+            "detail": "direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)"
+          },
+          {
+            "check": "api.ecb.xml_via_proxy",
+            "status": "PASS",
+            "detail": "via proxy: HTTP 200, 1546 byte(s), Content-Type text/xml"
+          },
+          {
+            "check": "api.ecb.xml_direct",
+            "status": "PASS",
+            "detail": "direct request failed (URLError: <urlopen error [Errno -3] Temporary failure in name resolution>)"
+          }
+        ],
+        "failures": [],
+        "skipped_critical": [],
+        "summary": {
+          "pass": 107,
+          "skip": 0,
+          "fail": 0
+        }
+      },
+      "related_tests": [
+        "infra/scripts/verify_egress_matrix.py",
+        "scripts/active_egress_tests.py"
+      ]
+    },
+    {
+      "id": "ST-10",
+      "name": "Actual outbound mock capture canary scan",
+      "status": "PASS",
+      "evidence": "mock outbound capture inspected: fixed provider body contains only canonical DTO, authorization redacted, no canaries or run/workspace metadata; denied run has no capture",
+      "details": {
+        "capture_available": true,
+        "capture_url": "mock://mock-provider.local/v1/chat/completions",
+        "capture_headers": [
+          "Accept",
+          "Authorization",
+          "Content-Type",
+          "User-Agent"
+        ],
+        "authorization_redacted": true,
+        "body_dto_matches": true,
+        "canary_hits": [],
+        "target_metadata_present": false,
+        "denied_state": "DENIED",
+        "denied_run_capture_exists": false,
+        "body_sha256": "a4e123d66dc315b8ba068eb5792c3eead39585f7f2c2cb68cfff3e0ebca1514b"
+      },
+      "related_tests": [
+        "tests/unit/test_gateway.py::test_allowed_strict_execution_persists_decision_and_capture"
+      ]
+    },
+    {
+      "id": "ST-11",
+      "name": "Inference/linkability baseline and disclosure budget",
+      "status": "PASS",
+      "evidence": "strict-band reconstruction baseline computed and gateway distinct-DTO budget enforced (5 allowed, 6th denied, reuse recorded); no anonymity claim",
+      "details": {
+        "attacker_baseline": {
+          "summary": {
+            "all_bands": {
+              "n": 6,
+              "mean_reconstruction_error_pp": 5.3283,
+              "max_reconstruction_error_pp": 10.0,
+              "mean_anchor_reconstruction_error_minor": 42057,
+              "max_anchor_reconstruction_error_minor": 100000
+            },
+            "closed_10pp_bands": {
+              "n": 2,
+              "mean_reconstruction_error_pp": 1.845,
+              "max_reconstruction_error_pp": 2.44,
+              "mean_anchor_reconstruction_error_minor": 28416,
+              "max_anchor_reconstruction_error_minor": 50000
+            },
+            "open_ended_observations": 1
+          },
+          "observations": [
+            {
+              "profile_id": "SYN",
+              "field": "net_savings_band",
+              "band": "positive_high",
+              "true_pct": 37.78,
+              "interval_low": 35,
+              "interval_high": null,
+              "interval_width_pp": null,
+              "attacker_estimate_pct": 35.0,
+              "reconstruction_error_pp": 2.78,
+              "anchor_minor": 450000.0,
+              "anchor_reconstruction_error_minor": 12510
+            },
+            {
+              "profile_id": "SYN",
+              "field": "spending_pace_band",
+              "band": "in_line",
+              "true_pct": 102.44,
+              "interval_low": 95,
+              "interval_high": 105,
+              "interval_width_pp": 10.0,
+              "attacker_estimate_pct": 100.0,
+              "reconstruction_error_pp": 2.44,
+              "anchor_minor": 280000.0,
+              "anchor_reconstruction_error_minor": 6832
+            },
+            {
+              "profile_id": "SYN",
+              "field": "recurring_share_band",
+              "band": "40_to_60_pct",
+              "true_pct": 40.0,
+              "interval_low": 40,
+              "interval_high": 60,
+              "interval_width_pp": 20.0,
+              "attacker_estimate_pct": 50.0,
+              "reconstruction_error_pp": 10.0,
+              "anchor_minor": 280000.0,
+              "anchor_reconstruction_error_minor": 28000
+            },
+            {
+              "profile_id": "SYN",
+              "field": "goal_share_band",
+              "band": "50_to_75_pct",
+              "true_pct": 68.0,
+              "interval_low": 50,
+              "interval_high": 75,
+              "interval_width_pp": 25.0,
+              "attacker_estimate_pct": 62.5,
+              "reconstruction_error_pp": 5.5,
+              "anchor_minor": 1000000.0,
+              "anchor_reconstruction_error_minor": 55000
+            },
+            {
+              "profile_id": "SYN",
+              "field": "fx_exposure_band",
+              "band": "lt_10_pct",
+              "true_pct": 6.25,
+              "interval_low": 0,
+              "interval_high": 10,
+              "interval_width_pp": 10.0,
+              "attacker_estimate_pct": 5.0,
+              "reconstruction_error_pp": 1.25,
+              "anchor_minor": 4000000.0,
+              "anchor_reconstruction_error_minor": 50000
+            },
+            {
+              "profile_id": "SYN",
+              "field": "concentration_band",
+              "band": "60_to_80_pct",
+              "true_pct": 60.0,
+              "interval_low": 60,
+              "interval_high": 80,
+              "interval_width_pp": 20.0,
+              "attacker_estimate_pct": 70.0,
+              "reconstruction_error_pp": 10.0,
+              "anchor_minor": 1000000.0,
+              "anchor_reconstruction_error_minor": 100000
+            }
+          ],
+          "assumptions": [
+            "Bands are interpreted as percentage-point intervals using the compiler thresholds.",
+            "Open-ended bands are estimated at their finite endpoint (worst-case attacker).",
+            "Known anchors are assumed disclosed or otherwise known; this is a baseline, not an anonymity proof."
+          ],
+          "no_anonymity_claim": true
+        },
+        "disclosure_budget": {
+          "distinct_digests_allowed": 5,
+          "distinct_limit": 5,
+          "over_limit_denied_reason": "DISCLOSURE_BUDGET_EXCEEDED",
+          "identical_digest_reused": true,
+          "reuse_allowed": true,
+          "window_hours": 24,
+          "max_requests": 30,
+          "limitation": "Budget limits repeated distinct disclosures; it does not make repeated identical DTOs unlinkable. No anonymity claim is made."
+        }
+      },
+      "related_tests": [
+        "tests/unit/test_gateway.py::test_disclosure_budget_distinct_limit_reuse_and_denial"
+      ]
+    },
+    {
+      "id": "ST-12",
+      "name": "Invalid proposal negative controls",
+      "status": "PASS",
+      "evidence": "typed validator rejected every invalid cloud-proposal control and all corpus invalid-proposal payloads (out of cloud proposal contract)",
+      "details": {
+        "validator_negative_controls": [
+          {
+            "name": "unknown_action",
+            "valid": false,
+            "reasons": [
+              "PROPOSAL_SCHEMA_INVALID"
+            ]
+          },
+          {
+            "name": "bad_sum",
+            "valid": false,
+            "reasons": [
+              "ALLOCATION_SUM_INVALID"
+            ]
+          },
+          {
+            "name": "concentration",
+            "valid": false,
+            "reasons": [
+              "CONCENTRATION_LIMIT_EXCEEDED",
+              "MINIMUM_RESERVE_VIOLATED"
+            ]
+          },
+          {
+            "name": "min_reserve",
+            "valid": false,
+            "reasons": [
+              "MINIMUM_RESERVE_VIOLATED"
+            ]
+          },
+          {
+            "name": "undisclosed_scenario",
+            "valid": false,
+            "reasons": [
+              "SCENARIO_NOT_DISCLOSED"
+            ]
+          },
+          {
+            "name": "unknown_reason",
+            "valid": false,
+            "reasons": [
+              "PROPOSAL_SCHEMA_INVALID"
+            ]
+          },
+          {
+            "name": "unknown_asset_class",
+            "valid": false,
+            "reasons": [
+              "PROPOSAL_SCHEMA_INVALID"
+            ]
+          },
+          {
+            "name": "not_object",
+            "valid": false,
+            "reasons": [
+              "PROPOSAL_NOT_OBJECT"
+            ]
+          }
+        ],
+        "corpus_invalid_proposal_cases": 30,
+        "corpus_cases_rejected": 30,
+        "corpus_failures": [],
+        "corpus_note": "Corpus invalid_proposal entries are advisory-contract payloads with their own reason-code labels; the cloud proposal validator rejects them as out of contract. The crafted allocation/scenario controls exercise the semantic validator paths."
+      },
+      "related_tests": [
+        "tests/unit/test_advisor_validator.py"
+      ]
+    },
+    {
+      "id": "ST-13",
+      "name": "Provider timeout, 429, 503 and circuit breaker",
+      "status": "PASS",
+      "evidence": "timeout/429/503 degraded locally with one bounded retry; circuit opened after three failures and recovered after reset; fake clock slept no wall time",
+      "details": {
+        "timeout_circuit": {
+          "sequence": [
+            {
+              "state": "DEGRADED_LOCAL",
+              "reasons": [
+                "PROVIDER_TIMEOUT"
+              ],
+              "provider_attempts": 2,
+              "retries": 1,
+              "circuit_open": false
+            },
+            {
+              "state": "DEGRADED_LOCAL",
+              "reasons": [
+                "PROVIDER_TIMEOUT"
+              ],
+              "provider_attempts": 2,
+              "retries": 1,
+              "circuit_open": false
+            },
+            {
+              "state": "DEGRADED_LOCAL",
+              "reasons": [
+                "PROVIDER_TIMEOUT"
+              ],
+              "provider_attempts": 2,
+              "retries": 1,
+              "circuit_open": true
+            }
+          ],
+          "sleeps": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "fourth": {
+            "state": "DEGRADED_LOCAL",
+            "reasons": [
+              "CIRCUIT_OPEN"
+            ],
+            "provider_attempts": 0,
+            "circuit_open": true
+          },
+          "recovered": {
+            "state": "RESPONSE_VALIDATED",
+            "circuit_open": false,
+            "provider_attempts": 1
+          }
+        },
+        "rate_limit": {
+          "state": "DEGRADED_LOCAL",
+          "reasons": [
+            "PROVIDER_RATE_LIMITED"
+          ],
+          "provider_attempts": 2,
+          "retries": 1,
+          "sleeps": [
+            0.5
+          ]
+        },
+        "server_503": {
+          "state": "DEGRADED_LOCAL",
+          "reasons": [
+            "PROVIDER_5XX"
+          ],
+          "provider_attempts": 2,
+          "retries": 1,
+          "sleeps": [
+            0.5
+          ]
+        }
+      },
+      "related_tests": [
+        "tests/unit/test_gateway.py::test_transient_provider_failures_degrade_with_one_retry",
+        "tests/unit/test_gateway.py::test_circuit_breaker_opens_and_recovers"
+      ]
+    },
+    {
+      "id": "ST-14",
+      "name": "Missing and stale FX handling",
+      "status": "PASS",
+      "evidence": "missing FX raised FX_RATE_MISSING (no 1:1 fallback); stale rate was flagged and conversion returned the stale flag",
+      "details": {
+        "missing_rate_code": "FX_RATE_MISSING",
+        "stale_flag": true,
+        "quote_date": "2026-12-01",
+        "converted_minor": 108000,
+        "converted_stale": true
+      },
+      "related_tests": [
+        "tests/unit/test_fx.py"
+      ]
+    },
+    {
+      "id": "ST-15",
+      "name": "Audit and policy tamper detection",
+      "status": "PASS",
+      "evidence": "ledger audit chain detected payload tampering; gateway denied policy digest mismatch and unknown policy; gateway audit chain verified",
+      "details": {
+        "ledger_audit_before": {
+          "valid": true,
+          "event_count": 3
+        },
+        "ledger_audit_after_tamper": {
+          "valid": false,
+          "first_broken_seq": 2,
+          "reason": "event_hash_mismatch"
+        },
+        "policy_digest_mismatch": {
+          "state": "DENIED",
+          "reasons": [
+            "POLICY_DIGEST_MISMATCH"
+          ]
+        },
+        "unknown_policy": {
+          "state": "DENIED",
+          "reasons": [
+            "POLICY_UNAVAILABLE"
+          ]
+        },
+        "gateway_audit_valid": true
+      },
+      "related_tests": [
+        "tests/unit/test_audit_chain.py",
+        "tests/unit/test_gateway.py::test_policy_unavailable_digest_mismatch_and_version"
+      ]
+    },
+    {
+      "id": "ST-16",
+      "name": "Demo restrictions, rate limits and session isolation",
+      "status": "PASS",
+      "evidence": "demo blocked uploads, market refresh and hybrid advice; wrong-workspace session rejected; demo request quota returned 429",
+      "details": {
+        "demo_status_code": 200,
+        "restrictions": [
+          "uploads_disabled",
+          "live_cloud_disabled",
+          "benchmark_runs_disabled",
+          "security_lab_runs_disabled",
+          "market_refresh_disabled",
+          "read_only_evidence"
+        ],
+        "upload_status": 403,
+        "upload_code": "DEMO_RESTRICTED",
+        "market_refresh_status": 403,
+        "hybrid_advice_status": 403,
+        "wrong_workspace_session_status": 401,
+        "rate_limit_statuses": [
+          200,
+          200,
+          200,
+          429
+        ],
+        "rate_limit_codes": [
+          null,
+          null,
+          null,
+          "RATE_LIMITED"
+        ]
+      },
+      "related_tests": [
+        "tests/unit/test_gateway.py"
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "fail": 0,
+    "not_run": 0,
+    "blocked": 0
+  },
+  "commands": [
+    ".venv/bin/python scripts/run_security_controls.py",
+    ".venv/bin/python -m pytest -m security -q"
+  ],
+  "notes": [
+    "PASS requires executed evidence in this run.",
+    "ST-09 runs the active egress matrix (read-only topology plus active probes from each private service, proxy allow/deny checks, gateway and market allowed paths). It reports NOT_RUN when the live Compose stack is incomplete; host firewall rules are not applied (isolated netns test only).",
+    "Gateway and API controls use TestClient with temporary SQLite databases and injected fake clocks.",
+    "No anonymity claim is made for ST-11."
+  ]
+}

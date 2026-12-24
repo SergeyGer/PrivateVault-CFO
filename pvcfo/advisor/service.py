@@ -964,6 +964,7 @@ def run_advice(
                 "dto_digest": compiled.feature_digest,
                 "snapshot_digest": snapshot.digest,
                 "requested_at": requested_at,
+                **({"risk_context": compiled.risk_context} if compiled.risk_context else {}),
             }
         )
     except GatewayUnavailableError as exc:

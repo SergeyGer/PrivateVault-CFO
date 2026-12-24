@@ -393,6 +393,12 @@ def _parse_row_line(
     value_failed = bool(parts[1]) and value is None
     reference_raw = parts[4]
     reference = re.sub(r"^(?:Ref|Reference)\s*:\s*", "", reference_raw, flags=re.I).strip()
+    if line.method == "ocr":
+        # OCR commonly splits a long numeric reference with a spurious space
+        # (e.g. "ATL-CC-2026-0001 84").  Joining digit-to-digit whitespace is
+        # safe for references and avoids false CLOSING_BALANCE_MISMATCH from a
+        # new fingerprint while leaving word separators intact.
+        reference = re.sub(r"(?<=\d)\s+(?=\d)", "", reference)
     amount = parse_amount_minor(parts[5], locale=spec.locale, currency=currency)
     base.booking_date = booking
     base.value_date = value or (None if value_failed else booking)

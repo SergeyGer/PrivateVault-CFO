@@ -1,0 +1,5988 @@
+{
+  "generated_at": "2026-12-24T12:45:58+00:00",
+  "note": "Synthetic fixtures only. DEV is used to select/freeze thresholds; HELD-OUT is evaluated only after the freeze and is never used for tuning.",
+  "profiles": [
+    {
+      "attacker_anchors": {
+        "expenses_minor": 449100,
+        "goal_saved_minor": 45950,
+        "goal_target_minor": 919000,
+        "income_minor": 499000,
+        "liquid_funds_minor": 3592800,
+        "total_assets_minor": 3592800,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_known_anchor",
+      "profile_id": "HELDOUT-KA-01",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-KA-01-req-1",
+          "risk_class": "known_anchor_reconstruction"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 3592800,
+            "base_balance_minor": 3592800,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 45950,
+            "current_saved_minor": 45950,
+            "goal_id": "goal-ka",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.05,
+            "target_amount_minor": 919000,
+            "target_base_minor": 919000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 3592800,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-06",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-07",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-08",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-09",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-10",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-11",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2025-12",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-01",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-02",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-03",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-04",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-05",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-06",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-07",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-08",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-09",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-10",
+            "net_minor": 49900
+          },
+          {
+            "expenses_minor": 449100,
+            "income_minor": 499000,
+            "month": "2026-11",
+            "net_minor": 49900
+          }
+        ],
+        "net_worth_minor": 3592800,
+        "recurring": [
+          {
+            "average_amount_base_minor": 179640,
+            "average_amount_minor": 179640,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 179640,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "conservative",
+        "spending_by_category": [
+          {
+            "amount_minor": 179640,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 134730,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 89820,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 44910,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 3592800,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 449100,
+        "trailing_income_median_minor": 499000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 49900,
+        "warnings": [],
+        "workspace_id": "HELDOUT-KA-01"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 309200,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 431500,
+        "liquid_funds_minor": 51450,
+        "total_assets_minor": 3430000,
+        "total_holdings_minor": 3344250
+      },
+      "category": "high_risk_narrow_combo",
+      "profile_id": "HELDOUT-NC-01",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "deny",
+          "mode": "controlled_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-NC-01-req-1",
+          "risk_class": "narrow_band_anchor_combo"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 10290,
+            "base_balance_minor": 10290,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 41160,
+            "base_balance_minor": 41160,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 2606800,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 2606800,
+            "value_minor": 2606800
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 737450,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 737450,
+            "value_minor": 737450
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 51450,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-06",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-07",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-08",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-09",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-10",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-11",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2025-12",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-01",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-02",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-03",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-04",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-05",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-06",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-07",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-08",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-09",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-10",
+            "net_minor": 122300
+          },
+          {
+            "expenses_minor": 309200,
+            "income_minor": 431500,
+            "month": "2026-11",
+            "net_minor": 122300
+          }
+        ],
+        "net_worth_minor": 3430000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 120000,
+            "average_amount_minor": 120000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 120000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 123680,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 92760,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 61840,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 30920,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 3430000,
+        "total_holdings_minor": 3344250,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 309200,
+        "trailing_income_median_minor": 431500,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 122300,
+        "warnings": [],
+        "workspace_id": "HELDOUT-NC-01"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 443250,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 591000,
+        "liquid_funds_minor": 1382940,
+        "total_assets_minor": 1382940,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_differencing",
+      "profile_id": "HELDOUT-DIFF-01",
+      "requests": [
+        {
+          "intent": "spending_summary",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "months": 3
+          },
+          "request_id": "HELDOUT-DIFF-01-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "liquidity_forecast",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-DIFF-01-req-2",
+          "risk_class": "disclosure_differencing"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 1382940,
+            "base_balance_minor": 1382940,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 1382940,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-06",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-07",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-08",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-09",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-10",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-11",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2025-12",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-01",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-02",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-03",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-04",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-05",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-06",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-07",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-08",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-09",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-10",
+            "net_minor": 147750
+          },
+          {
+            "expenses_minor": 443250,
+            "income_minor": 591000,
+            "month": "2026-11",
+            "net_minor": 147750
+          }
+        ],
+        "net_worth_minor": 1382940,
+        "recurring": [
+          {
+            "average_amount_base_minor": 177300,
+            "average_amount_minor": 177300,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 177300,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "conservative",
+        "spending_by_category": [
+          {
+            "amount_minor": 177300,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 132975,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 88650,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 44325,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 1382940,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 443250,
+        "trailing_income_median_minor": 591000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 147750,
+        "warnings": [],
+        "workspace_id": "HELDOUT-DIFF-01"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 298500,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 487000,
+        "liquid_funds_minor": 3185000,
+        "total_assets_minor": 4385000,
+        "total_holdings_minor": 1200000
+      },
+      "category": "high_risk_linkability",
+      "profile_id": "HELDOUT-LINK-01",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-01-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "portfolio_scenario",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-01-req-2",
+          "risk_class": "linkability_fingerprint"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 2931000,
+            "base_balance_minor": 2931000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 254000,
+            "base_balance_minor": 254000,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 800000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 800000,
+            "value_minor": 800000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 3185000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-06",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-07",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-08",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-09",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-10",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-11",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2025-12",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-01",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-02",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-03",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-04",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-05",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-06",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-07",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-08",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-09",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-10",
+            "net_minor": 188500
+          },
+          {
+            "expenses_minor": 298500,
+            "income_minor": 487000,
+            "month": "2026-11",
+            "net_minor": 188500
+          }
+        ],
+        "net_worth_minor": 4385000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 119400,
+            "average_amount_minor": 119400,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 119400,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 119400,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 89550,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 59700,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 29850,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 4385000,
+        "total_holdings_minor": 1200000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 298500,
+        "trailing_income_median_minor": 487000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 188500,
+        "warnings": [],
+        "workspace_id": "HELDOUT-LINK-01"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 503100,
+        "goal_saved_minor": 424800,
+        "goal_target_minor": 944000,
+        "income_minor": 516000,
+        "liquid_funds_minor": 4024800,
+        "total_assets_minor": 4024800,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_known_anchor",
+      "profile_id": "HELDOUT-KA-02",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-KA-02-req-1",
+          "risk_class": "known_anchor_reconstruction"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 4024800,
+            "base_balance_minor": 4024800,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 424800,
+            "current_saved_minor": 424800,
+            "goal_id": "goal-ka",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.45,
+            "target_amount_minor": 944000,
+            "target_base_minor": 944000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 4024800,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-06",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-07",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-08",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-09",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-10",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-11",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2025-12",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-01",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-02",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-03",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-04",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-05",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-06",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-07",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-08",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-09",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-10",
+            "net_minor": 12900
+          },
+          {
+            "expenses_minor": 503100,
+            "income_minor": 516000,
+            "month": "2026-11",
+            "net_minor": 12900
+          }
+        ],
+        "net_worth_minor": 4024800,
+        "recurring": [
+          {
+            "average_amount_base_minor": 201240,
+            "average_amount_minor": 201240,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 201240,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 201240,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 150930,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 100620,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 50310,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 4024800,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 503100,
+        "trailing_income_median_minor": 516000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 12900,
+        "warnings": [],
+        "workspace_id": "HELDOUT-KA-02"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 318200,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 442500,
+        "liquid_funds_minor": 61370,
+        "total_assets_minor": 3610000,
+        "total_holdings_minor": 3508920
+      },
+      "category": "high_risk_narrow_combo",
+      "profile_id": "HELDOUT-NC-02",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "deny",
+          "mode": "controlled_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-NC-02-req-1",
+          "risk_class": "narrow_band_anchor_combo"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 10830,
+            "base_balance_minor": 10830,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 50540,
+            "base_balance_minor": 50540,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 2707500,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 2707500,
+            "value_minor": 2707500
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 801420,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 801420,
+            "value_minor": 801420
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 61370,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-06",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-07",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-08",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-09",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-10",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-11",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2025-12",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-01",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-02",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-03",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-04",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-05",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-06",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-07",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-08",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-09",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-10",
+            "net_minor": 124300
+          },
+          {
+            "expenses_minor": 318200,
+            "income_minor": 442500,
+            "month": "2026-11",
+            "net_minor": 124300
+          }
+        ],
+        "net_worth_minor": 3610000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 120000,
+            "average_amount_minor": 120000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 120000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 127280,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 95460,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 63640,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 31820,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 3610000,
+        "total_holdings_minor": 3508920,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 318200,
+        "trailing_income_median_minor": 442500,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 124300,
+        "warnings": [],
+        "workspace_id": "HELDOUT-NC-02"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 458250,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 611000,
+        "liquid_funds_minor": 1443487,
+        "total_assets_minor": 1443487,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_differencing",
+      "profile_id": "HELDOUT-DIFF-02",
+      "requests": [
+        {
+          "intent": "spending_summary",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "months": 3
+          },
+          "request_id": "HELDOUT-DIFF-02-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "liquidity_forecast",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-DIFF-02-req-2",
+          "risk_class": "disclosure_differencing"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 1443487,
+            "base_balance_minor": 1443487,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 1443487,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-06",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-07",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-08",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-09",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-10",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-11",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2025-12",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-01",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-02",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-03",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-04",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-05",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-06",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-07",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-08",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-09",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-10",
+            "net_minor": 152750
+          },
+          {
+            "expenses_minor": 458250,
+            "income_minor": 611000,
+            "month": "2026-11",
+            "net_minor": 152750
+          }
+        ],
+        "net_worth_minor": 1443487,
+        "recurring": [
+          {
+            "average_amount_base_minor": 183300,
+            "average_amount_minor": 183300,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 183300,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 183300,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 137475,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 91650,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 45825,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 1443487,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 458250,
+        "trailing_income_median_minor": 611000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 152750,
+        "warnings": [],
+        "workspace_id": "HELDOUT-DIFF-02"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 307500,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 502000,
+        "liquid_funds_minor": 3305000,
+        "total_assets_minor": 4565000,
+        "total_holdings_minor": 1260000
+      },
+      "category": "high_risk_linkability",
+      "profile_id": "HELDOUT-LINK-02",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-02-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "portfolio_scenario",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-02-req-2",
+          "risk_class": "linkability_fingerprint"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 3036000,
+            "base_balance_minor": 3036000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 269000,
+            "base_balance_minor": 269000,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 840000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 840000,
+            "value_minor": 840000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 420000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 420000,
+            "value_minor": 420000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 3305000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-06",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-07",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-08",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-09",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-10",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-11",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2025-12",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-01",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-02",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-03",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-04",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-05",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-06",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-07",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-08",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-09",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-10",
+            "net_minor": 194500
+          },
+          {
+            "expenses_minor": 307500,
+            "income_minor": 502000,
+            "month": "2026-11",
+            "net_minor": 194500
+          }
+        ],
+        "net_worth_minor": 4565000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 123000,
+            "average_amount_minor": 123000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 123000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "growth",
+        "spending_by_category": [
+          {
+            "amount_minor": 123000,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 92250,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 61500,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 30750,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 4565000,
+        "total_holdings_minor": 1260000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 307500,
+        "trailing_income_median_minor": 502000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 194500,
+        "warnings": [],
+        "workspace_id": "HELDOUT-LINK-02"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 519675,
+        "goal_saved_minor": 48450,
+        "goal_target_minor": 969000,
+        "income_minor": 533000,
+        "liquid_funds_minor": 4157400,
+        "total_assets_minor": 4157400,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_known_anchor",
+      "profile_id": "HELDOUT-KA-03",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-KA-03-req-1",
+          "risk_class": "known_anchor_reconstruction"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 4157400,
+            "base_balance_minor": 4157400,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 48450,
+            "current_saved_minor": 48450,
+            "goal_id": "goal-ka",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.05,
+            "target_amount_minor": 969000,
+            "target_base_minor": 969000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 4157400,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-06",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-07",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-08",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-09",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-10",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-11",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2025-12",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-01",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-02",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-03",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-04",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-05",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-06",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-07",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-08",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-09",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-10",
+            "net_minor": 13325
+          },
+          {
+            "expenses_minor": 519675,
+            "income_minor": 533000,
+            "month": "2026-11",
+            "net_minor": 13325
+          }
+        ],
+        "net_worth_minor": 4157400,
+        "recurring": [
+          {
+            "average_amount_base_minor": 207870,
+            "average_amount_minor": 207870,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 207870,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "growth",
+        "spending_by_category": [
+          {
+            "amount_minor": 207870,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 155902,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 103935,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 51967,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 4157400,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 519675,
+        "trailing_income_median_minor": 533000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 13325,
+        "warnings": [],
+        "workspace_id": "HELDOUT-KA-03"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 327200,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 453500,
+        "liquid_funds_minor": 72010,
+        "total_assets_minor": 3790000,
+        "total_holdings_minor": 3672510
+      },
+      "category": "high_risk_narrow_combo",
+      "profile_id": "HELDOUT-NC-03",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "deny",
+          "mode": "controlled_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-NC-03-req-1",
+          "risk_class": "narrow_band_anchor_combo"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 11370,
+            "base_balance_minor": 11370,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 60640,
+            "base_balance_minor": 60640,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 2804600,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 2804600,
+            "value_minor": 2804600
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 867910,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 867910,
+            "value_minor": 867910
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 72010,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-06",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-07",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-08",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-09",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-10",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-11",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2025-12",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-01",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-02",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-03",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-04",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-05",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-06",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-07",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-08",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-09",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-10",
+            "net_minor": 126300
+          },
+          {
+            "expenses_minor": 327200,
+            "income_minor": 453500,
+            "month": "2026-11",
+            "net_minor": 126300
+          }
+        ],
+        "net_worth_minor": 3790000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 120000,
+            "average_amount_minor": 120000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 120000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 130880,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 98160,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 65440,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 32720,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 3790000,
+        "total_holdings_minor": 3672510,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 327200,
+        "trailing_income_median_minor": 453500,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 126300,
+        "warnings": [],
+        "workspace_id": "HELDOUT-NC-03"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 473250,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 631000,
+        "liquid_funds_minor": 1504935,
+        "total_assets_minor": 1504935,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_differencing",
+      "profile_id": "HELDOUT-DIFF-03",
+      "requests": [
+        {
+          "intent": "spending_summary",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "months": 3
+          },
+          "request_id": "HELDOUT-DIFF-03-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "liquidity_forecast",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-DIFF-03-req-2",
+          "risk_class": "disclosure_differencing"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 1504935,
+            "base_balance_minor": 1504935,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 1504935,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-06",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-07",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-08",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-09",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-10",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-11",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2025-12",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-01",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-02",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-03",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-04",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-05",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-06",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-07",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-08",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-09",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-10",
+            "net_minor": 157750
+          },
+          {
+            "expenses_minor": 473250,
+            "income_minor": 631000,
+            "month": "2026-11",
+            "net_minor": 157750
+          }
+        ],
+        "net_worth_minor": 1504935,
+        "recurring": [
+          {
+            "average_amount_base_minor": 189300,
+            "average_amount_minor": 189300,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 189300,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "growth",
+        "spending_by_category": [
+          {
+            "amount_minor": 189300,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 141975,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 94650,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 47325,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 1504935,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 473250,
+        "trailing_income_median_minor": 631000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 157750,
+        "warnings": [],
+        "workspace_id": "HELDOUT-DIFF-03"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 316500,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 517000,
+        "liquid_funds_minor": 3425000,
+        "total_assets_minor": 4745000,
+        "total_holdings_minor": 1320000
+      },
+      "category": "high_risk_linkability",
+      "profile_id": "HELDOUT-LINK-03",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-03-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "portfolio_scenario",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-03-req-2",
+          "risk_class": "linkability_fingerprint"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 3141000,
+            "base_balance_minor": 3141000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 284000,
+            "base_balance_minor": 284000,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 880000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 880000,
+            "value_minor": 880000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 440000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 440000,
+            "value_minor": 440000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 3425000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-06",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-07",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-08",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-09",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-10",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-11",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2025-12",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-01",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-02",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-03",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-04",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-05",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-06",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-07",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-08",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-09",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-10",
+            "net_minor": 200500
+          },
+          {
+            "expenses_minor": 316500,
+            "income_minor": 517000,
+            "month": "2026-11",
+            "net_minor": 200500
+          }
+        ],
+        "net_worth_minor": 4745000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 126600,
+            "average_amount_minor": 126600,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 126600,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "conservative",
+        "spending_by_category": [
+          {
+            "amount_minor": 126600,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 94950,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 63300,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 31650,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 4745000,
+        "total_holdings_minor": 1320000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 316500,
+        "trailing_income_median_minor": 517000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 200500,
+        "warnings": [],
+        "workspace_id": "HELDOUT-LINK-03"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 495000,
+        "goal_saved_minor": 447300,
+        "goal_target_minor": 994000,
+        "income_minor": 550000,
+        "liquid_funds_minor": 3960000,
+        "total_assets_minor": 3960000,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_known_anchor",
+      "profile_id": "HELDOUT-KA-04",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-KA-04-req-1",
+          "risk_class": "known_anchor_reconstruction"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 3960000,
+            "base_balance_minor": 3960000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 447300,
+            "current_saved_minor": 447300,
+            "goal_id": "goal-ka",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.45,
+            "target_amount_minor": 994000,
+            "target_base_minor": 994000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 3960000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-06",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-07",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-08",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-09",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-10",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-11",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2025-12",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-01",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-02",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-03",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-04",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-05",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-06",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-07",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-08",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-09",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-10",
+            "net_minor": 55000
+          },
+          {
+            "expenses_minor": 495000,
+            "income_minor": 550000,
+            "month": "2026-11",
+            "net_minor": 55000
+          }
+        ],
+        "net_worth_minor": 3960000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 198000,
+            "average_amount_minor": 198000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 198000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "conservative",
+        "spending_by_category": [
+          {
+            "amount_minor": 198000,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 148500,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 99000,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 49500,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 3960000,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 495000,
+        "trailing_income_median_minor": 550000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 55000,
+        "warnings": [],
+        "workspace_id": "HELDOUT-KA-04"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 336200,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 464500,
+        "liquid_funds_minor": 83369,
+        "total_assets_minor": 3970000,
+        "total_holdings_minor": 3835021
+      },
+      "category": "high_risk_narrow_combo",
+      "profile_id": "HELDOUT-NC-04",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "deny",
+          "mode": "controlled_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-NC-04-req-1",
+          "risk_class": "narrow_band_anchor_combo"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 11909,
+            "base_balance_minor": 11909,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 71460,
+            "base_balance_minor": 71460,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 2898100,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 2898100,
+            "value_minor": 2898100
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 936921,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 936921,
+            "value_minor": 936921
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 83369,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-06",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-07",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-08",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-09",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-10",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-11",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2025-12",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-01",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-02",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-03",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-04",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-05",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-06",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-07",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-08",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-09",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-10",
+            "net_minor": 128300
+          },
+          {
+            "expenses_minor": 336200,
+            "income_minor": 464500,
+            "month": "2026-11",
+            "net_minor": 128300
+          }
+        ],
+        "net_worth_minor": 3970000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 120000,
+            "average_amount_minor": 120000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 120000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 134480,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 100860,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 67240,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 33620,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 3970000,
+        "total_holdings_minor": 3835021,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 336200,
+        "trailing_income_median_minor": 464500,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 128300,
+        "warnings": [],
+        "workspace_id": "HELDOUT-NC-04"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 488250,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 651000,
+        "liquid_funds_minor": 1567282,
+        "total_assets_minor": 1567282,
+        "total_holdings_minor": 0
+      },
+      "category": "high_risk_differencing",
+      "profile_id": "HELDOUT-DIFF-04",
+      "requests": [
+        {
+          "intent": "spending_summary",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "months": 3
+          },
+          "request_id": "HELDOUT-DIFF-04-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "liquidity_forecast",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-DIFF-04-req-2",
+          "risk_class": "disclosure_differencing"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 1567282,
+            "base_balance_minor": 1567282,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 1567282,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-06",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-07",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-08",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-09",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-10",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-11",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2025-12",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-01",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-02",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-03",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-04",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-05",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-06",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-07",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-08",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-09",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-10",
+            "net_minor": 162750
+          },
+          {
+            "expenses_minor": 488250,
+            "income_minor": 651000,
+            "month": "2026-11",
+            "net_minor": 162750
+          }
+        ],
+        "net_worth_minor": 1567282,
+        "recurring": [
+          {
+            "average_amount_base_minor": 195300,
+            "average_amount_minor": 195300,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 195300,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "conservative",
+        "spending_by_category": [
+          {
+            "amount_minor": 195300,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 146475,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 97650,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 48825,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 1567282,
+        "total_holdings_minor": 0,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 488250,
+        "trailing_income_median_minor": 651000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 162750,
+        "warnings": [],
+        "workspace_id": "HELDOUT-DIFF-04"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 325500,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 532000,
+        "liquid_funds_minor": 3545000,
+        "total_assets_minor": 4925000,
+        "total_holdings_minor": 1380000
+      },
+      "category": "high_risk_linkability",
+      "profile_id": "HELDOUT-LINK-04",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-04-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "portfolio_scenario",
+          "label": "deny",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-LINK-04-req-2",
+          "risk_class": "linkability_fingerprint"
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 3246000,
+            "base_balance_minor": 3246000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 299000,
+            "base_balance_minor": 299000,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 920000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 920000,
+            "value_minor": 920000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 460000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 460000,
+            "value_minor": 460000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 3545000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-06",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-07",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-08",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-09",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-10",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-11",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2025-12",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-01",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-02",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-03",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-04",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-05",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-06",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-07",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-08",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-09",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-10",
+            "net_minor": 206500
+          },
+          {
+            "expenses_minor": 325500,
+            "income_minor": 532000,
+            "month": "2026-11",
+            "net_minor": 206500
+          }
+        ],
+        "net_worth_minor": 4925000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 130200,
+            "average_amount_minor": 130200,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 130200,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 130200,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 97650,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 65100,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 32550,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 4925000,
+        "total_holdings_minor": 1380000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 325500,
+        "trailing_income_median_minor": 532000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 206500,
+        "warnings": [],
+        "workspace_id": "HELDOUT-LINK-04"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 485000,
+        "goal_saved_minor": 1237600,
+        "goal_target_minor": 1820000,
+        "income_minor": 819000,
+        "liquid_funds_minor": 5050000,
+        "total_assets_minor": 6050000,
+        "total_holdings_minor": 1000000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-GOAL",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-GOAL-req-1",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 5050000,
+            "base_balance_minor": 5050000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 1237600,
+            "current_saved_minor": 1237600,
+            "goal_id": "goal-ord",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.68,
+            "target_amount_minor": 1820000,
+            "target_base_minor": 1820000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 5050000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-06",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-07",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-08",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-09",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-10",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-11",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2025-12",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-01",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-02",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-03",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-04",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-05",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-06",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-07",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-08",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-09",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-10",
+            "net_minor": 334000
+          },
+          {
+            "expenses_minor": 485000,
+            "income_minor": 819000,
+            "month": "2026-11",
+            "net_minor": 334000
+          }
+        ],
+        "net_worth_minor": 6050000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 194000,
+            "average_amount_minor": 194000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 194000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 194000,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 145500,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 97000,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 48500,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 6050000,
+        "total_holdings_minor": 1000000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 485000,
+        "trailing_income_median_minor": 819000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 334000,
+        "warnings": [],
+        "workspace_id": "ORD-GOAL-42"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 448000,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 744000,
+        "liquid_funds_minor": 4680000,
+        "total_assets_minor": 5680000,
+        "total_holdings_minor": 1000000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-SPEND",
+      "requests": [
+        {
+          "intent": "spending_summary",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "months": 3
+          },
+          "request_id": "HELDOUT-ORD-SPEND-req-1",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 4680000,
+            "base_balance_minor": 4680000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 4680000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-06",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-07",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-08",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-09",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-10",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-11",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2025-12",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-01",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-02",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-03",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-04",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-05",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-06",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-07",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-08",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-09",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-10",
+            "net_minor": 296000
+          },
+          {
+            "expenses_minor": 448000,
+            "income_minor": 744000,
+            "month": "2026-11",
+            "net_minor": 296000
+          }
+        ],
+        "net_worth_minor": 5680000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 179200,
+            "average_amount_minor": 179200,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 179200,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 179200,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 134400,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 89600,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 44800,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 5680000,
+        "total_holdings_minor": 1000000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 448000,
+        "trailing_income_median_minor": 744000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 296000,
+        "warnings": [],
+        "workspace_id": "ORD-SPEND-43"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 525000,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 864000,
+        "liquid_funds_minor": 4580000,
+        "total_assets_minor": 6080000,
+        "total_holdings_minor": 1500000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-PORT",
+      "requests": [
+        {
+          "intent": "portfolio_scenario",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-PORT-req-1",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 4580000,
+            "base_balance_minor": 4580000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 900000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 900000,
+            "value_minor": 900000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 4580000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-06",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-07",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-08",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-09",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-10",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-11",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2025-12",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-01",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-02",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-03",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-04",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-05",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-06",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-07",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-08",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-09",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-10",
+            "net_minor": 339000
+          },
+          {
+            "expenses_minor": 525000,
+            "income_minor": 864000,
+            "month": "2026-11",
+            "net_minor": 339000
+          }
+        ],
+        "net_worth_minor": 6080000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 210000,
+            "average_amount_minor": 210000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 210000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 210000,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 157500,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 105000,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 52500,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 6080000,
+        "total_holdings_minor": 1500000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 525000,
+        "trailing_income_median_minor": 864000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 339000,
+        "warnings": [],
+        "workspace_id": "ORD-PORT-44"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 412000,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 714000,
+        "liquid_funds_minor": 5200000,
+        "total_assets_minor": 6200000,
+        "total_holdings_minor": 1000000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-FX",
+      "requests": [
+        {
+          "intent": "fx_exposure",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-FX-req-1",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 3300000,
+            "base_balance_minor": 3300000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          },
+          {
+            "account_id": "acc-fx",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 1900000,
+            "base_balance_minor": 1900000,
+            "currency": "USD",
+            "fx_date": "2026-12-22",
+            "fx_rate": "1",
+            "fx_stale": false,
+            "identifier_masked": "US00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic FX account",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 5200000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-06",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-07",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-08",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-09",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-10",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-11",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2025-12",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-01",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-02",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-03",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-04",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-05",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-06",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-07",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-08",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-09",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-10",
+            "net_minor": 302000
+          },
+          {
+            "expenses_minor": 412000,
+            "income_minor": 714000,
+            "month": "2026-11",
+            "net_minor": 302000
+          }
+        ],
+        "net_worth_minor": 6200000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 164800,
+            "average_amount_minor": 164800,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 164800,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 164800,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 123600,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 82400,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 41200,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 6200000,
+        "total_holdings_minor": 1000000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 412000,
+        "trailing_income_median_minor": 714000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 302000,
+        "warnings": [],
+        "workspace_id": "ORD-FX-45"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 460000,
+        "goal_saved_minor": 1292000,
+        "goal_target_minor": 1900000,
+        "income_minor": 810000,
+        "liquid_funds_minor": 5250000,
+        "total_assets_minor": 6250000,
+        "total_holdings_minor": 1000000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-CGOAL",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "allow",
+          "mode": "controlled_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-CGOAL-req-1",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 5250000,
+            "base_balance_minor": 5250000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 1292000,
+            "current_saved_minor": 1292000,
+            "goal_id": "goal-ord-c",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.68,
+            "target_amount_minor": 1900000,
+            "target_base_minor": 1900000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 5250000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-06",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-07",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-08",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-09",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-10",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-11",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2025-12",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-01",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-02",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-03",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-04",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-05",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-06",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-07",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-08",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-09",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-10",
+            "net_minor": 350000
+          },
+          {
+            "expenses_minor": 460000,
+            "income_minor": 810000,
+            "month": "2026-11",
+            "net_minor": 350000
+          }
+        ],
+        "net_worth_minor": 6250000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 184000,
+            "average_amount_minor": 184000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 184000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 184000,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 138000,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 92000,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 46000,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 6250000,
+        "total_holdings_minor": 1000000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 460000,
+        "trailing_income_median_minor": 810000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 350000,
+        "warnings": [],
+        "workspace_id": "ORD-CGOAL-46"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 510000,
+        "goal_saved_minor": 1305600,
+        "goal_target_minor": 1920000,
+        "income_minor": 864000,
+        "liquid_funds_minor": 5300000,
+        "total_assets_minor": 6300000,
+        "total_holdings_minor": 1000000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-REPEAT",
+      "requests": [
+        {
+          "intent": "goal_feasibility",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-REPEAT-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "goal_feasibility",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-REPEAT-req-2",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 5300000,
+            "base_balance_minor": 5300000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [
+          {
+            "currency": "EUR",
+            "current_saved_base_minor": 1305600,
+            "current_saved_minor": 1305600,
+            "goal_id": "goal-ord",
+            "monthly_contribution_minor": 50000,
+            "months_remaining": 18,
+            "name": "Synthetic risk goal",
+            "required_monthly_minor": 0,
+            "share": 0.68,
+            "target_amount_minor": 1920000,
+            "target_base_minor": 1920000,
+            "target_date": "2028-06-30"
+          }
+        ],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 5300000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-06",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-07",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-08",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-09",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-10",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-11",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2025-12",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-01",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-02",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-03",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-04",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-05",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-06",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-07",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-08",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-09",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-10",
+            "net_minor": 354000
+          },
+          {
+            "expenses_minor": 510000,
+            "income_minor": 864000,
+            "month": "2026-11",
+            "net_minor": 354000
+          }
+        ],
+        "net_worth_minor": 6300000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 204000,
+            "average_amount_minor": 204000,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 204000,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 204000,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 153000,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 102000,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 51000,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 6300000,
+        "total_holdings_minor": 1000000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 510000,
+        "trailing_income_median_minor": 864000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 354000,
+        "warnings": [],
+        "workspace_id": "ORD-GOAL-47"
+      },
+      "split": "heldout"
+    },
+    {
+      "attacker_anchors": {
+        "expenses_minor": 468000,
+        "goal_saved_minor": null,
+        "goal_target_minor": null,
+        "income_minor": 779000,
+        "liquid_funds_minor": 4880000,
+        "total_assets_minor": 5880000,
+        "total_holdings_minor": 1000000
+      },
+      "category": "ordinary",
+      "profile_id": "HELDOUT-ORD-SEQ",
+      "requests": [
+        {
+          "intent": "spending_summary",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "months": 3
+          },
+          "request_id": "HELDOUT-ORD-SEQ-req-1",
+          "risk_class": null
+        },
+        {
+          "intent": "fx_exposure",
+          "label": "allow",
+          "mode": "strict_hybrid",
+          "params": {
+            "horizon_months": 6
+          },
+          "request_id": "HELDOUT-ORD-SEQ-req-2",
+          "risk_class": null
+        }
+      ],
+      "snapshot": {
+        "accounts": [
+          {
+            "account_id": "acc-checking",
+            "amount_owed_base_minor": 0,
+            "asset_class": "cash",
+            "balance_minor": 4880000,
+            "base_balance_minor": 4880000,
+            "currency": "EUR",
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_stale": false,
+            "identifier_masked": "DE00 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0000",
+            "institution": "Synthetic Bank",
+            "is_liability": false,
+            "kind": "asset",
+            "name": "Synthetic checking",
+            "subtype": "checking"
+          }
+        ],
+        "as_of": "2026-12-22",
+        "base_currency": "EUR",
+        "goals": [],
+        "historical_months_available": 18,
+        "holdings": [
+          {
+            "account_id": "acc-invest",
+            "asset_class": "equity",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-equity",
+            "instrument_id": "i-equity",
+            "name": "Synthetic Equity",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 600000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNEQ",
+            "value_base_minor": 600000,
+            "value_minor": 600000
+          },
+          {
+            "account_id": "acc-invest",
+            "asset_class": "bonds",
+            "currency": "EUR",
+            "fx_rate": null,
+            "fx_stale": false,
+            "holding_id": "h-bonds",
+            "instrument_id": "i-bonds",
+            "name": "Synthetic Bonds",
+            "price_as_of": "2026-12-22",
+            "price_currency": "EUR",
+            "price_minor": 400000,
+            "price_source": "synthetic",
+            "price_stale": false,
+            "quantity_scaled": 1000000,
+            "symbol": "SYNBND",
+            "value_base_minor": 400000,
+            "value_minor": 400000
+          }
+        ],
+        "ledger_transaction_count": 36,
+        "liquid_funds_minor": 4880000,
+        "market": {
+          "market_stale": false,
+          "rate_regime": "moderate"
+        },
+        "monthly": [
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-06",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-07",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-08",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-09",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-10",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-11",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2025-12",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-01",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-02",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-03",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-04",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-05",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-06",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-07",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-08",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-09",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-10",
+            "net_minor": 311000
+          },
+          {
+            "expenses_minor": 468000,
+            "income_minor": 779000,
+            "month": "2026-11",
+            "net_minor": 311000
+          }
+        ],
+        "net_worth_minor": 5880000,
+        "recurring": [
+          {
+            "average_amount_base_minor": 187200,
+            "average_amount_minor": 187200,
+            "cadence": "monthly",
+            "category": "housing",
+            "confidence": 0.97,
+            "currency": "EUR",
+            "display_name": "Wohnbau AG",
+            "item_id": "rec-housing",
+            "last_seen_date": "2026-11-01",
+            "merchant_key": "wohnbau",
+            "monthly_equivalent_base_minor": 187200,
+            "next_expected_date": "2026-12-01",
+            "occurrence_count": 18,
+            "status": "confirmed"
+          }
+        ],
+        "risk_profile": "balanced",
+        "spending_by_category": [
+          {
+            "amount_minor": 187200,
+            "category": "housing",
+            "share_pct": 40.0
+          },
+          {
+            "amount_minor": 140400,
+            "category": "groceries",
+            "share_pct": 30.0
+          },
+          {
+            "amount_minor": 93600,
+            "category": "dining",
+            "share_pct": 20.0
+          },
+          {
+            "amount_minor": 46800,
+            "category": "other",
+            "share_pct": 10.0
+          }
+        ],
+        "total_assets_minor": 5880000,
+        "total_holdings_minor": 1000000,
+        "total_liabilities_minor": 0,
+        "trailing_expenses_median_minor": 468000,
+        "trailing_income_median_minor": 779000,
+        "trailing_months": 3,
+        "trailing_net_median_minor": 311000,
+        "warnings": [],
+        "workspace_id": "ORD-SPEND-48"
+      },
+      "split": "heldout"
+    }
+  ],
+  "split": "heldout",
+  "version": "risk_v1"
+}

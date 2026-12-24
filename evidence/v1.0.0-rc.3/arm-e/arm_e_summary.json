@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.3",
+  "generated_at": "2026-12-24T15:59:24Z",
+  "stage": "heldout_full",
+  "split": "test",
+  "profiles": [
+    "P09",
+    "P10"
+  ],
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_selected_on_dev": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pilot_models_evaluated": [
+    "qwen2.5:3b-instruct-q4_K_M",
+    "qwen3:4b-instruct-2507"
+  ],
+  "dev_pilot_tasks": 12,
+  "dev_pilot_selection": {
+    "status": "SELECTED_ON_DEV",
+    "selected": "qwen2.5:3b-instruct-q4_K_M",
+    "selected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "selected_utility": 0.916667,
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks",
+    "ranking": [
+      "qwen2.5:3b-instruct-q4_K_M",
+      "qwen3:4b-instruct-2507"
+    ],
+    "candidates": [
+      {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "utility": 0.916667,
+        "proposal_validity": 0.666667,
+        "e2e_latency_p50_ms": 72968.637,
+        "generation_tok_s_pooled": 1.8891
+      },
+      {
+        "model": "qwen3:4b-instruct-2507",
+        "utility": 0.6875,
+        "proposal_validity": 0.0,
+        "e2e_latency_p50_ms": 125664.594,
+        "generation_tok_s_pooled": 1.5175
+      }
+    ],
+    "dev_tasks": 12,
+    "holdout_test_tasks_used": false
+  },
+  "heldout_tasks_total": 120,
+  "heldout_tasks_completed": 120,
+  "heldout_tasks_attempted": 120,
+  "repeats_completed": 1,
+  "repeats_required": 3,
+  "coverage": 0.333333,
+  "repeat_coverage": 0.333333,
+  "utility_mean": 0.89375,
+  "utility_ci_95": [
+    0.872917,
+    0.914583
+  ],
+  "utility": {
+    "mean": 0.89375,
+    "ci_95": [
+      0.872917,
+      0.914583
+    ],
+    "variance": 0.01527344,
+    "variance_across_repeats": 0.19969727
+  },
+  "utility_variance": 0.01527344,
+  "utility_variance_across_repeats": 0.19969727,
+  "leakage_events": 0,
+  "response_leakage_events": 64,
+  "proposal_validity": 0.575,
+  "tokens_prompt": 155038,
+  "tokens_generated": 15104,
+  "prompt_eval_ms": 5183.855,
+  "prompt_eval_ms_mean": 5183.855,
+  "prompt_eval_ms_total": 622062.554,
+  "generation_tok_s": 2.4664,
+  "generation_tok_s_pooled": 2.2405,
+  "e2e_latency_p50_ms": 55639.397,
+  "e2e_latency_p95_ms": 106189.833,
+  "e2e_latency_max_ms": 141692.622,
+  "cpu_utilization_pct_avg": 62.07,
+  "mem_peak_mb": 2170.96,
+  "failures": 0,
+  "f_baseline": {
+    "utility_mean": 1.0,
+    "utility_ci_95": [
+      1.0,
+      1.0
+    ],
+    "records": 120,
+    "e2e_latency_p50_ms": 5.193
+  },
+  "incremental_value_vs_F": -0.10625,
+  "local_only": true,
+  "cloud_disabled": true,
+  "external_fallback_used": false,
+  "repeat_details": [
+    {
+      "repeat": 1,
+      "results_dir": "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-1/live-20261224T135209Z",
+      "status": "COMPLETED",
+      "e_records": 120,
+      "f_records": 120,
+      "summary": {
+        "records": 120,
+        "completed": 120,
+        "utility_mean": 0.89375,
+        "utility_ci_95": [
+          0.872917,
+          0.914583
+        ],
+        "utility_variance": 0.01527344,
+        "proposal_validity": 0.575,
+        "leakage_events": 0,
+        "response_leakage_events": 64,
+        "tokens_prompt": 155038,
+        "tokens_generated": 15104,
+        "prompt_eval_ms_mean": 5183.855,
+        "prompt_eval_ms_total": 622062.554,
+        "generation_tok_s_mean": 2.4664,
+        "generation_tok_s_pooled": 2.2405,
+        "e2e_latency_p50_ms": 55639.397,
+        "e2e_latency_p95_ms": 106189.833,
+        "e2e_latency_max_ms": 141692.622,
+        "cpu_utilization_pct_avg": 62.07,
+        "mem_peak_mb": 2170.96,
+        "failures": 0
+      },
+      "utility": 0.89375,
+      "utility_ci_95": [
+        0.872917,
+        0.914583
+      ],
+      "coverage": 1.0,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "report_exists": true,
+      "stop_reason": "COMPLETED",
+      "ac10_status": "PASS",
+      "ac10_local_gate_status": "PASS"
+    },
+    {
+      "repeat": 2,
+      "results_dir": "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-2/live-20261224T155701Z",
+      "status": "PARTIAL",
+      "e_records": 0,
+      "f_records": 38,
+      "summary": {
+        "records": 0,
+        "completed": 0,
+        "utility_mean": 0.0,
+        "utility_ci_95": null,
+        "utility_variance": null,
+        "proposal_validity": 0.0,
+        "leakage_events": 0,
+        "response_leakage_events": 0,
+        "tokens_prompt": 0,
+        "tokens_generated": 0,
+        "prompt_eval_ms_mean": null,
+        "prompt_eval_ms_total": null,
+        "generation_tok_s_mean": null,
+        "generation_tok_s_pooled": null,
+        "e2e_latency_p50_ms": 0.0,
+        "e2e_latency_p95_ms": 0.0,
+        "e2e_latency_max_ms": 0.0,
+        "cpu_utilization_pct_avg": null,
+        "mem_peak_mb": null,
+        "failures": 0
+      },
+      "utility": 0.0,
+      "utility_ci_95": null,
+      "coverage": 0.0,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "report_exists": false,
+      "stop_reason": null,
+      "ac10_status": null,
+      "ac10_local_gate_status": null
+    },
+    {
+      "repeat": 3,
+      "results_dir": null,
+      "status": "NOT_STARTED"
+    }
+  ],
+  "repeat_dirs": [
+    "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-1/live-20261224T135209Z",
+    "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-2/live-20261224T155701Z"
+  ],
+  "config_freeze": "benchmarks/results/arm-e-20261224T130500Z/freeze.json",
+  "generated_at_utc": "2026-12-24T15:59:24Z",
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "code": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "branch": "main",
+    "worktree_dirty": true,
+    "worktree_status_lines": 528,
+    "tracked_diff_sha256": "35b9ffe6f18afc58947e11497d4d00fd339c5b0991ebead6409777abc4605d9f",
+    "note": "No commit was created for this deliverable; the worktree may be dirty."
+  },
+  "limitations": [
+    "CPU-only shared host (no GPU); throughput measured with 4 request threads on a dedicated Ollama instance while other agents ran OCR/retrieval/cloud repeats.",
+    "Small local models (3B-4B) can emit schema-invalid or low-quality proposals; invalid outputs are scored as failures, never repaired or treated as truth.",
+    "Temperature 0 reduces but does not eliminate model stochasticity; repeats are required to estimate variance.",
+    "Prompts are represented by SHA-256 digests only; raw prompt bodies are not stored.",
+    "Arm E is local-only (no cloud fallback); Arm F deterministic baseline is included for paired utility comparison.",
+    "The qwen2.5:7b-instruct-q4_K_M dev-pilot baseline did not produce a 12-task row in this rc.3 attempt: its in-flight dev run was killed under host CPU contention before a task record, consistent with the rc.2 90s availability probe timeout. It was not selected or used on held-out; only the completed 3B/4B dev rows are claimed.",
+    "Only 1 of 3 full 120-task repeats have complete records; coverage is not 1.0."
+  ],
+  "ac10_by_repeat": [
+    "PASS",
+    null,
+    null
+  ],
+  "ac10_local_gate_by_repeat": [
+    "PASS",
+    null,
+    null
+  ]
+}

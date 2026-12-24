@@ -787,6 +787,60 @@ def list_decisions(
 
 
 # ---------------------------------------------------------------------------
+# Disclosure risk history
+# ---------------------------------------------------------------------------
+
+
+def disclosure_risk_history(
+    settings: Settings,
+    *,
+    workspace_id: str,
+    since: datetime,
+    profile_key: str | None = None,
+    limit: int = 500,
+) -> list[dict[str, Any]]:
+    """Return approved disclosure risk records inside the rolling window.
+
+    The risk record is the compact local metadata persisted in
+    ``gw_decisions.detail["risk"]``: disclosed field names and derived
+    anchor intervals, never raw ledger data.  Denied requests do not consume
+    budget and are excluded from the attacker's accumulated view.
+    """
+    cutoff = to_naive_utc(since)
+    with gateway_session_scope(settings) as session:
+        query = (
+            select(DecisionRecord)
+            .where(
+                DecisionRecord.workspace_id == workspace_id,
+                DecisionRecord.state != "DENIED",
+                DecisionRecord.decision_at > cutoff,
+            )
+            .order_by(DecisionRecord.decision_at.desc())
+        )
+        if profile_key is not None:
+            query = query.where(DecisionRecord.profile_key == profile_key)
+        rows = list(session.scalars(query.limit(max(1, int(limit)))).all())
+    history: list[dict[str, Any]] = []
+    for row in rows:
+        detail = row.detail if isinstance(row.detail, dict) else {}
+        risk = detail.get("risk") if isinstance(detail, dict) else None
+        if not isinstance(risk, dict) or not isinstance(risk.get("fields"), list):
+            continue
+        history.append(
+            {
+                "run_id": row.run_id,
+                "decision_at": iso_utc(row.decision_at),
+                "state": row.state,
+                "dto_digest": row.dto_digest,
+                "profile_key": row.profile_key,
+                "fields": list(risk.get("fields") or []),
+                "derived_intervals": dict(risk.get("derived_intervals") or {}),
+            }
+        )
+    return history
+
+
+# ---------------------------------------------------------------------------
 # Disclosure budget
 # ---------------------------------------------------------------------------
 

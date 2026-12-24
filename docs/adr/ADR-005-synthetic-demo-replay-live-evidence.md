@@ -1,7 +1,9 @@
 # ADR-005: Public synthetic demo and replay default; live evidence kept separate
 
 - **Status:** Accepted for `v1.0.0-rc.1` (implementation baseline; date
-  2026-12-22). The public deployment and AC-11/AC-12 acceptance are pending.
+  2026-12-22). rc.3 update: AC-11 passed through an ephemeral public quick
+  tunnel with a real isolated demo; a durable public deployment and AC-12 video
+  remain pending.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-19`, `FR-21`, `SEC-02`, `SEC-09`, `AC-11`,
   `AC-12`, `T16`
@@ -17,8 +19,10 @@ not evidence of live provider behaviour.
 
 The repository contains a deterministic synthetic corpus, a demo seeding path,
 demo guards in the API, a demo Compose override and a UI "synthetic data"
-badge. It does not contain a public deployment, a store of live benchmark
-output, or video/social artwork.
+badge. It now also contains rc.3 real-stack demo screenshots, local/public
+quick-tunnel acceptance evidence and social-preview artwork; a durable public
+deployment and the video remain pending. Live benchmark evidence is kept
+separately and labelled.
 
 ## Decision
 
@@ -43,9 +47,11 @@ output, or video/social artwork.
 5. **No live public demo by default.** The demo profile does not start the
    egress proxy. Public operation with live calls would require a new ADR,
    separate credentials, rate limits and reviewed evidence.
-6. **No evidence claim from dev mock screenshots.** `docs/screenshots/` was
-   captured from `apps/web/mock/mock-api.mjs`; its manifest labels it as dev
-   mock, not evidence. Video and social preview are pending.
+6. **No evidence claim from dev mock screenshots.** The historical rc.1
+   screenshot set was captured from `apps/web/mock/mock-api.mjs`; its manifest
+   labels it as dev mock, not evidence. rc.3 adds a separate real-stack set
+   under `docs/screenshots/rc3/` with local/public acceptance evidence. Video is
+   pending; social-preview artwork is produced and awaits owner upload.
 
 ## Consequences
 
@@ -61,14 +67,15 @@ Negative / accepted:
 
 * The demo is less impressive than a live-configured cloud assistant and
   demonstrates the governance flow rather than live model quality.
-* A public deployment is not yet verified: quotas are in-process, session
-  isolation for public visitors is not implemented, and the required E2E and
-  AC-11 runs are pending (Playwright specs exist, but E2E acceptance is NOT
-  RUN because the latest attempt failed). The benchmark/security API routes exist; recorded benchmark
-  results are mock/replay and the live status is BLOCKED.
-* Screenshots may show mock benchmark values; they must be recomputed from
-  actual evidence when the lab is implemented.
-* Video (AC-12) and social-preview artwork are not produced.
+* A durable public deployment is not yet verified: the AC-11 run used an
+  ephemeral Cloudflare quick tunnel, quotas are in-process, all visitors share
+  one synthetic workspace and per-session isolation is not implemented. The
+  benchmark/security API routes exist; recorded benchmark results are
+  mock/replay and live status is labelled separately.
+* Dev-mock screenshots may show fabricated benchmark values; they remain
+  non-evidence. rc.3 real-stack screenshots are separate and acceptance-labelled.
+* Video (AC-12) is not produced. Social-preview artwork is produced but owner
+  approval and GitHub upload are pending.
 
 ## Alternatives considered
 
@@ -94,9 +101,11 @@ Negative / accepted:
 
 ## Verification
 
-Demo guard code and the separate Compose project exist. The synthetic corpus
-is checked in and tested. No public deployment, Playwright AC-11 run,
-session-isolation test, or ST-16 abuse test exists; screenshots are dev-mock
-artifacts. Live-provider evidence is absent. See
+Demo guard code and the separate Compose project exist. The synthetic corpus is
+checked in and tested. rc.3 executed local and public quick-tunnel Playwright
+acceptance (15/15 checks each, 22 screenshots each, 14 curl checks) and ST-16
+guards/session/CSRF checks; the tunnel is ephemeral and the workspace is shared.
+Live-provider evidence is kept separately (rc.2 smoke/benchmark and rc.3
+repeats); the full Arm E local-LLM arm and AC-12 video remain open. See
 [../traceability.md](../traceability.md), AC-11/AC-12 and
 [../known-limitations.md](../known-limitations.md).

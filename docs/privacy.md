@@ -99,7 +99,7 @@ lawful. Complete and sign it again for any real-data or multi-user deployment.
 | **4. Necessity and proportionality** | Local processing avoids disclosure by default; hybrid requires per-preview consent and only sends coarse features; capture and consent are short-lived; data minimisation and budgets are implemented. However, raw source data is retained indefinitely until manual action, and audit/log/backup retention is not automated. |
 | **5. Risks to rights and freedoms** | (a) local host compromise or unauthorized local access; (b) repeated disclosures allowing inference; (c) provider collection of account/IP metadata; (d) stale/misclassified OCR affecting decisions; (e) backup/log copies outliving intended retention; (f) demo abuse if hybrid/live is misconfigured. |
 | **6. Measures** | Session/CSRF/auth; CSP; digest-bound consent; typed DTOs; separate gateway DB; deny-by-default egress proxy when hybrid; budget and suppression; TTLs for tokens/captures; reconciliation and review; fail-closed compile; no tools/action paths; audit chains; documentation of residual risks. |
-| **7. Residual risk** | Threat model rates T09 (gateway bypass/SSRF) as Medium: rc.2 active ST-09 egress passed 107/107 checks, but the host firewall is not applied, source restriction uses Docker reverse DNS and the gateway/API share a destination allowlist. Live OpenRouter smoke/benchmark evidence exists; AC-10 is blocked by the local-LLM arm. T06, T08 and T11 are Medium residual. No anonymity/unlinkability claim. Host administrator compromise is outside the boundary. |
+| **7. Residual risk** | Threat model rates T09 (gateway bypass/SSRF) as Medium: rc.3 active ST-09 egress passed 107/107 (redirect 16/16, netns 8/8), but the host firewall is not applied, source restriction uses Docker reverse DNS and the gateway/API share a destination allowlist. Live OpenRouter evidence exists; the account/ZDR check is FAIL/BLOCKED, the full local-LLM arm run is incomplete, and the latest matrix records AC-10 PASS on the independent risk gate. The rc.3 risk gate reduces but does not eliminate re-identification risk (policy heuristic, held-out N=16). T06, T08 and T11 are Medium residual. No anonymity/unlinkability claim. Host administrator compromise is outside the boundary. |
 | **8. Consultation / sign-off** | No DPO is assigned. No supervisory-authority consultation has been undertaken. This template has not been approved by a maintainer for a real-data deployment; required before processing real financial records beyond personal experimentation. |
 | **9. Review triggers** | Enabling live hybrid, adding bank connectors, moving to multi-user/VPS, changing provider, changing retention, importing real data in a shared environment, or adding any new outbound field. |
 
@@ -216,11 +216,15 @@ Even when every implemented control works:
 5. Optional local models, OCR and parsers are attack surfaces; their quality
    affects the correctness of review and classification.
 6. Public demo and future deployment add network abuse and session-isolation
-   risks; AC-11 verification is pending.
-7. rc.2 active ST-09 egress checks passed 107/107, but the optional host
-   firewall is not applied and residual DNS/source-restriction limits remain;
-   T09 remains Medium residual. Live OpenRouter evidence exists, but the
-   local-LLM arm and AC-10 remain open.
+   risks. AC-11 passed on local and public quick-tunnel acceptance, but the
+   tunnel is ephemeral and all visitors share one synthetic workspace; a durable
+   deployment and per-visitor isolation remain open.
+7. rc.3 active ST-09 egress checks passed 107/107 (redirect 16/16, netns 8/8),
+   but the optional host firewall is not applied and residual DNS/source-
+   restriction limits remain; T09 remains Medium residual. Live OpenRouter
+   evidence exists; the OpenRouter account/ZDR check is FAIL/BLOCKED, the full
+   local-LLM arm run is incomplete, and AC-10 is recorded PASS on the separate
+   risk-gate evidence.
 
 ## 8. Non-claims
 

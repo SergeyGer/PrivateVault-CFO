@@ -1,0 +1,111 @@
+{
+  "authoring_policy": "The 120 base questions are copied unchanged. The 60 additions were authored directly against corpus ground-truth labels and real OCR extraction, before any v2 retrieval run. No query wording, expected label, threshold or metric configuration was tuned on v2 retrieval output. These v2 queries are therefore held out from retrieval tuning; because they were authored for the P09/P10 test profiles there is no separate v2 dev split, which is a documented authoring-bias limitation.",
+  "base_set": {
+    "id_range": [
+      "q-P09-0001..q-P09-0060",
+      "q-P10-0001..q-P10-0060"
+    ],
+    "preserved_fields": [
+      "qid",
+      "profile_id",
+      "question",
+      "question_type",
+      "split",
+      "month",
+      "target",
+      "expected_tx_keys",
+      "expected_document_keys"
+    ],
+    "sha256": "d31f70198fe68ac2f52ab9d82634299542c07931835a1da3f2c7e40bd78b41da",
+    "source": "datasets/synthetic/corpus_v1/retrieval_questions.jsonl",
+    "test_questions": 120
+  },
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "counts": {
+    "by_answerable": {
+      "answerable": 171,
+      "unanswerable": 9
+    },
+    "by_language": {
+      "de": 25,
+      "en": 136,
+      "fr": 19
+    },
+    "by_profile": {
+      "P09": 90,
+      "P10": 90
+    },
+    "by_query_set_origin": {
+      "extended_v2": 60,
+      "frozen_v1": 120
+    },
+    "by_question_type": {
+      "category": 48,
+      "merchant": 48,
+      "merchant_alias": 24,
+      "multilingual_semantic": 16,
+      "paraphrase": 16,
+      "receipt": 14,
+      "scanned_statement": 5,
+      "unanswerable": 9
+    },
+    "by_target_doc_kind": {
+      "none": 9,
+      "receipt": 14,
+      "scanned": 5,
+      "text": 152
+    },
+    "new_queries_by_profile_and_type": {
+      "P09:multilingual_semantic": 8,
+      "P09:paraphrase": 8,
+      "P09:receipt": 7,
+      "P09:scanned_statement": 3,
+      "P09:unanswerable": 4,
+      "P10:multilingual_semantic": 8,
+      "P10:paraphrase": 8,
+      "P10:receipt": 7,
+      "P10:scanned_statement": 2,
+      "P10:unanswerable": 5
+    },
+    "total": 180
+  },
+  "created_at": "2026-12-24",
+  "description": "Frozen extended retrieval query set: 120 unchanged rc.2 P09/P10 test questions plus 60 authored v2 questions (multilingual, paraphrase, scanned-statement, receipt and unanswerable).",
+  "extended_additions": {
+    "authoring": "Authored from frozen corpus_v1 document/transaction labels plus OCR text read from the P09/P10 scanned statements and image receipts; no retrieval results were inspected before labels were frozen.",
+    "id_range": [
+      "q-P09-0061..q-P09-0090",
+      "q-P10-0091..q-P10-0120"
+    ],
+    "languages": [
+      "de",
+      "en",
+      "fr"
+    ],
+    "query_types": [
+      "multilingual_semantic",
+      "paraphrase",
+      "scanned_statement",
+      "receipt",
+      "unanswerable"
+    ],
+    "questions": 60
+  },
+  "independence": {
+    "base_questions_unchanged": true,
+    "held_out_tuning_split": null,
+    "note": "No held-out dev split for the v2 additions; labels are corpus-oracle derived, not retrieval-output derived.",
+    "tuned_on_retrieval_results": false
+  },
+  "license": "Synthetic data generated for PrivateVault CFO; no real personal data.",
+  "query_set_file": "questions.jsonl",
+  "query_set_version": "retrieval_queries_v2",
+  "question_count": 180,
+  "questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+  "scoring_notes": {
+    "answerable": "Recall@10 (any expected), expected-set recall and citation precision use the existing frozen semantics.",
+    "doc_kind_coverage": "Grouped text={statement,csv}, scanned={scanned_statement}, receipt={receipt}; coverage requires at least one expected document of that kind to be retrieved.",
+    "unanswerable": "No supporting evidence. Excluded from recall/precision denominators. Abstention means both enabled retrieval tracks return zero citations; false citation means either track returns at least one. No answer-generation abstention policy exists in the retrieval-only harness."
+  },
+  "split": "test (P09/P10)"
+}

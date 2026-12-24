@@ -8,6 +8,15 @@
 # imports, live cloud calls, benchmark/security run writes and market refresh
 # are blocked. The stack is mock-only; a separate Compose project (and named
 # volumes) keeps demo data isolated from the local profile.
+#
+# Public-demo-only values (safe to publish):
+#   * UI username/password are demo credentials, never the private .env login.
+#   * PVC_FO_DEMO_MASKING_SALT is a dedicated deterministic salt so rotating
+#     the private stack's MASKING_SALT cannot invalidate demo fingerprints.
+#   * provider API keys are blanked so no private key is injected into a
+#     publicly reachable stack. Replay/mock mode needs no key.
+#   * stored benchmark/security evidence is mounted read-only; new runs stay
+#     blocked by demo mode. These files are public repository evidence.
 
 services:
   api:
@@ -21,13 +30,42 @@ services:
       PVC_FO_MARKET_PROVIDER: fixture
       PVC_FO_IMPORT_AUTO_COMMIT: "false"
       PVC_FO_WORKER_ENABLED: "true"
+      # Public visitor traffic needs more than the 40 req/min private-demo
+      # default while still remaining a bounded per-client quota.
+      PVC_FO_DEMO_RATE_LIMIT_PER_MINUTE: ${PVC_FO_DEMO_RATE_LIMIT_PER_MINUTE:-240}
+      PVC_FO_AS_OF_DATE: ${PVC_FO_DEMO_AS_OF_DATE:-2026-12-22}
+      # Dedicated public demo login (override with PVC_FO_DEMO_UI_* if needed).
+      PVC_FO_UI_USERNAME: ${PVC_FO_DEMO_UI_USERNAME:-demo}
+      PVC_FO_UI_PASSWORD: ${PVC_FO_DEMO_UI_PASSWORD:-synthetic-demo-2026}
+      # Dedicated synthetic demo salt; never the private stack's salt.
+      PVC_FO_MASKING_SALT: ${PVC_FO_DEMO_MASKING_SALT:-pvcfo-demo-synthetic-salt-v1}
+      # Never inject real provider keys into the public demo process.
+      PVC_FO_DEEPSEEK_API_KEY: ""
+      # Read stored, already-published mock/replay evidence; demo mode blocks
+      # new benchmark/control runs.
+      PVC_FO_BENCHMARK_DIR: /app/benchmarks/results
+      PVC_FO_EVIDENCE_DIR: /app/evidence
+    volumes:
+      - ./evidence/v1.0.0-rc.2/security:/app/evidence/v1.0.0-rc.2/security:ro
+      - ./evidence/v1.0.0-rc.3/security:/app/evidence/v1.0.0-rc.3/security:ro
 
   privacy-gateway:
     environment:
       PVC_FO_PROFILE: demo
+      PVC_FO_DEMO_MODE: "true"
+      PVC_FO_MODE: local_only
+      PVC_FO_HYBRID_ENABLED: "false"
       PVC_FO_LIVE_CLOUD_ENABLED: "false"
       PVC_FO_CLOUD_PROVIDER: mock
+      PVC_FO_WORKER_ENABLED: "false"
+      # Demo captures contain only synthetic typed features; keep them long
+      # enough for the public demo evidence to stay inspectable.
+      PVC_FO_CAPTURE_TTL_HOURS: "720"
+      OPENROUTER_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
 
   masking-api:
     environment:
       PVC_FO_PROFILE: demo
+      PVC_FO_DEMO_MODE: "true"
+      PVC_FO_MASKING_SALT: ${PVC_FO_DEMO_MASKING_SALT:-pvcfo-demo-synthetic-salt-v1}

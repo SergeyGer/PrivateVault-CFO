@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import re
 import time
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 from pvcfo.benchmark.corpus import (
     CorpusData,
     corpus_manifest_digest,
+    document_kind_group,
     expected_document_hashes,
+    query_counts,
 )
 from pvcfo.config import Settings
 from pvcfo.rag.index import RagIndex
@@ -239,6 +242,205 @@ def _hit_metrics(
     return recall_any, expected_recall, precision
 
 
+UNANSWERABLE_DEFINITION = (
+    "Unanswerable questions have no supporting evidence in the frozen corpus. "
+    "They are excluded from recall/precision denominators. An unanswerable "
+    "query abstains only when every enabled retrieval track returns zero "
+    "citations; a false citation (false positive) is any returned citation in "
+    "either track. No answer-generation abstention policy is implemented by "
+    "this retrieval-only harness."
+)
+
+
+def _is_unanswerable(question: dict[str, Any]) -> bool:
+    return (
+        question.get("answerable", True) is False
+        or str(question.get("question_type") or "").lower() == "unanswerable"
+    )
+
+
+def _question_identity(question: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "qid": question.get("qid"),
+        "profile_id": question.get("profile_id"),
+        "question_type": question.get("question_type"),
+        "language": question.get("language") or "en",
+        "query_set_origin": question.get("query_set_origin") or "frozen_v1",
+        "target_doc_kind": question.get("target_doc_kind"),
+        "answerable": not _is_unanswerable(question),
+    }
+
+
+def _top_score(results: list[dict[str, Any]]) -> float | None:
+    if not results:
+        return None
+    try:
+        return round(float(results[0].get("score")), 6)
+    except (TypeError, ValueError):
+        return None
+
+
+def _doc_kind_coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Per-kind evidence coverage over answerable document rows."""
+
+    kinds = sorted(
+        {
+            str(kind)
+            for row in rows
+            for kind in (row.get("expected_doc_kinds") or [])
+        }
+    )
+    out: dict[str, Any] = {}
+    for kind in kinds:
+        involved = [
+            row for row in rows if kind in (row.get("expected_doc_kinds") or [])
+        ]
+        hits = sum(
+            1
+            for row in involved
+            if bool((row.get("doc_kind_hits") or {}).get(kind))
+        )
+        out[kind] = {
+            "queries": len(involved),
+            "hits": hits,
+            "coverage": round(hits / len(involved), 6) if involved else None,
+        }
+    return out
+
+
+def _summarize_answerable(rows: list[dict[str, Any]], attempted: int) -> dict[str, Any]:
+    if not rows:
+        return {
+            "queries_attempted": attempted,
+            "queries": 0,
+            "queries_failed": max(0, attempted),
+            "recall_at_10": 0.0 if attempted else None,
+            "expected_recall_at_10": 0.0 if attempted else None,
+            "citation_precision": None,
+        }
+    hits_all = sum(1 for row in rows if row["hit"])
+    return {
+        "queries_attempted": attempted,
+        "queries": len(rows),
+        "queries_failed": max(0, attempted - len(rows)),
+        # Honest denominator: failed queries count as misses.
+        "recall_at_10": round(hits_all / attempted, 6) if attempted else None,
+        "recall_at_10_observed": round(hits_all / len(rows), 6),
+        "expected_recall_at_10": round(
+            sum(row["expected_recall"] for row in rows) / max(attempted, len(rows)), 6
+        ),
+        "citation_precision": round(
+            sum(row["citation_precision"] for row in rows) / len(rows), 6
+        ),
+        "mean_returned": round(sum(row["returned"] for row in rows) / len(rows), 3),
+    }
+
+
+def _breakdown(
+    rows: list[dict[str, Any]],
+    key: str,
+    *,
+    include_doc_kinds: bool = False,
+) -> dict[str, Any]:
+    groups = sorted({str(row.get(key) or "unknown") for row in rows})
+    out: dict[str, Any] = {}
+    for group in groups:
+        group_rows = [row for row in rows if str(row.get(key) or "unknown") == group]
+        metrics = {
+            "queries": len(group_rows),
+            "hits": sum(1 for row in group_rows if row["hit"]),
+            "recall_at_10": round(
+                sum(1 for row in group_rows if row["hit"]) / len(group_rows), 6
+            )
+            if group_rows
+            else None,
+            "expected_recall_at_10": round(
+                sum(row["expected_recall"] for row in group_rows) / len(group_rows), 6
+            )
+            if group_rows
+            else None,
+            "citation_precision": round(
+                sum(row["citation_precision"] for row in group_rows) / len(group_rows), 6
+            )
+            if group_rows
+            else None,
+        }
+        if include_doc_kinds:
+            metrics["coverage_by_doc_kind"] = _doc_kind_coverage(group_rows)
+        out[group] = metrics
+    return out
+
+
+def _summarize_unanswerable(
+    rows: list[dict[str, Any]], attempted: int
+) -> dict[str, Any]:
+    evaluated = [row for row in rows if row.get("evaluated", True)]
+    abstained = [row for row in evaluated if row.get("abstained")]
+    false_citations = [row for row in evaluated if row.get("false_citation")]
+    per_track: dict[str, Any] = {}
+    for track in ("transaction", "document"):
+        track_rows = [
+            row for row in evaluated if track in (row.get("tracks") or {})
+        ]
+        if not track_rows:
+            continue
+        track_abstained = sum(
+            1 for row in track_rows if row["tracks"][track]["returned"] == 0
+        )
+        per_track[track] = {
+            "queries_evaluated": len(track_rows),
+            "abstained_queries": track_abstained,
+            "false_citation_queries": len(track_rows) - track_abstained,
+            "abstention_rate": round(track_abstained / len(track_rows), 6),
+            "false_citation_rate": round(
+                (len(track_rows) - track_abstained) / len(track_rows), 6
+            ),
+        }
+    return {
+        "status": "RAN" if rows else ("NOT_RUN" if attempted == 0 else "FAILED"),
+        "queries_attempted": attempted,
+        "queries": len(rows),
+        "queries_evaluated": len(evaluated),
+        "queries_failed": max(0, attempted - len(evaluated)),
+        "abstained_queries": len(abstained),
+        "false_citation_queries": len(false_citations),
+        "abstention_rate": round(len(abstained) / len(evaluated), 6)
+        if evaluated
+        else None,
+        "false_citation_rate": round(len(false_citations) / len(evaluated), 6)
+        if evaluated
+        else None,
+        "false_positive_rate": round(len(false_citations) / len(evaluated), 6)
+        if evaluated
+        else None,
+        "per_track": per_track,
+        "definition": UNANSWERABLE_DEFINITION,
+        "rows": rows,
+    }
+
+
+def _unanswerable_breakdown(rows: list[dict[str, Any]], key: str) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    evaluated = [row for row in rows if row.get("evaluated", True)]
+    for group in sorted({str(row.get(key) or "unknown") for row in evaluated}):
+        group_rows = [row for row in evaluated if str(row.get(key) or "unknown") == group]
+        abstained = sum(1 for row in group_rows if row.get("abstained"))
+        out[group] = {
+            "queries": len(group_rows),
+            "abstained_queries": abstained,
+            "false_citation_queries": len(group_rows) - abstained,
+            "abstention_rate": round(abstained / len(group_rows), 6)
+            if group_rows
+            else None,
+            "false_citation_rate": round(
+                (len(group_rows) - abstained) / len(group_rows), 6
+            )
+            if group_rows
+            else None,
+        }
+    return out
+
+
 def evaluate_question_set(
     questions: list[dict[str, Any]],
     *,
@@ -254,57 +456,139 @@ def evaluate_question_set(
     tx_external = _tx_external_map(corpus)
     tx_profile, doc_profile = _profile_maps(corpus)
     doc_sha_map = document_id_to_sha or {}
+    sha_to_doc = {
+        str(item.get("sha256")): item
+        for item in corpus.documents
+        if item.get("sha256")
+    }
+    doc_key_to_kind = {
+        str(item.get("doc_key")): str(item.get("doc_kind") or "")
+        for item in corpus.documents
+        if item.get("doc_key")
+    }
     tx_rows: list[dict[str, Any]] = []
     doc_rows: list[dict[str, Any]] = []
+    unanswerable_rows: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
     cross_profile: list[dict[str, Any]] = []
     tx_attempted = 0
     doc_attempted = 0
+    unanswerable_attempted = 0
     for question in questions:
+        base_meta = _question_identity(question)
         qid = question.get("qid")
         text = str(question.get("question") or "")
-        expected_tx = {tx_external.get(str(key), str(key)) for key in question.get("expected_tx_keys") or []}
-        expected_doc = expected_document_hashes(
-            corpus, question.get("expected_document_keys") or []
-        )
-        tx_attempted += 1
-        try:
-            results = _strategy_results(
-                text,
-                workspace_id=workspace_id,
-                kind="transaction",
-                top_k=top_k,
-                settings=settings,
-                index=index,
-                strategy=strategy,
-            )
-            cross_profile.extend(
-                _cross_profile_violations(
-                    results,
-                    workspace_id=workspace_id,
-                    tx_profile=tx_profile,
-                    doc_profile=doc_profile,
+        expected_tx = {
+            tx_external.get(str(key), str(key))
+            for key in question.get("expected_tx_keys") or []
+        }
+        expected_doc_keys = [
+            str(key) for key in (question.get("expected_document_keys") or [])
+        ]
+        expected_doc = expected_document_hashes(corpus, expected_doc_keys)
+        if _is_unanswerable(question):
+            unanswerable_attempted += 1
+            tracks: dict[str, Any] = {}
+            errors: list[dict[str, Any]] = []
+            for track, should_run in (
+                ("transaction", True),
+                ("document", bool(evaluate_documents)),
+            ):
+                if not should_run:
+                    continue
+                try:
+                    results = _strategy_results(
+                        text,
+                        workspace_id=workspace_id,
+                        kind=track,
+                        top_k=top_k,
+                        settings=settings,
+                        index=index,
+                        strategy=strategy,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(
+                        {"kind": track, "error": type(exc).__name__}
+                    )
+                    failures.append(
+                        {"qid": qid, "kind": track, "error": type(exc).__name__, "unanswerable": True}
+                    )
+                    continue
+                cross_profile.extend(
+                    _cross_profile_violations(
+                        results,
+                        workspace_id=workspace_id,
+                        tx_profile=tx_profile,
+                        doc_profile=doc_profile,
+                    )
                 )
+                tracks[track] = {
+                    "returned": len(results),
+                    "top_score": _top_score(results),
+                    "abstained": not results,
+                }
+            evaluated = not errors
+            abstained = evaluated and bool(tracks) and all(
+                track["returned"] == 0 for track in tracks.values()
             )
-            got_tx = {
-                str(item.get("external_tx_id"))
-                for item in results
-                if item.get("external_tx_id")
-            }
-            recall_any, expected_recall, precision = _hit_metrics(expected_tx, got_tx)
-            tx_rows.append(
+            false_citation = evaluated and any(
+                track["returned"] > 0 for track in tracks.values()
+            )
+            unanswerable_rows.append(
                 {
-                    "qid": qid,
-                    "question_type": question.get("question_type"),
-                    "expected_count": len(expected_tx),
-                    "hit": bool(recall_any),
-                    "expected_recall": round(expected_recall, 6),
-                    "citation_precision": round(precision, 6),
-                    "returned": len(got_tx),
+                    **base_meta,
+                    "tracks": tracks,
+                    "abstained": abstained,
+                    "false_citation": false_citation,
+                    "evaluated": evaluated,
+                    "errors": errors,
                 }
             )
-        except Exception as exc:  # noqa: BLE001
-            failures.append({"qid": qid, "kind": "transaction", "error": type(exc).__name__})
+            continue
+        if expected_tx:
+            tx_attempted += 1
+            try:
+                results = _strategy_results(
+                    text,
+                    workspace_id=workspace_id,
+                    kind="transaction",
+                    top_k=top_k,
+                    settings=settings,
+                    index=index,
+                    strategy=strategy,
+                )
+                cross_profile.extend(
+                    _cross_profile_violations(
+                        results,
+                        workspace_id=workspace_id,
+                        tx_profile=tx_profile,
+                        doc_profile=doc_profile,
+                    )
+                )
+                got_tx = {
+                    str(item.get("external_tx_id"))
+                    for item in results
+                    if item.get("external_tx_id")
+                }
+                recall_any, expected_recall, precision = _hit_metrics(
+                    expected_tx, got_tx
+                )
+                tx_rows.append(
+                    {
+                        **base_meta,
+                        "expected_count": len(expected_tx),
+                        "hit": bool(recall_any),
+                        "expected_recall": round(expected_recall, 6),
+                        "citation_precision": round(precision, 6),
+                        "returned": len(got_tx),
+                        "top_score": _top_score(results),
+                        "abstained": not results,
+                    }
+                )
+            except Exception as exc:  # noqa: BLE001
+                failures.append(
+                    {"qid": qid, "kind": "transaction", "error": type(exc).__name__}
+                )
         if expected_doc and evaluate_documents:
             doc_attempted += 1
             try:
@@ -325,58 +609,72 @@ def evaluate_question_set(
                         doc_profile=doc_profile,
                     )
                 )
-                got_doc = {
-                    doc_sha_map.get(str(item.get("document_id")))
-                    for item in results
-                    if item.get("document_id")
+                got_doc: set[str] = set()
+                retrieved_doc_keys: set[str] = set()
+                retrieved_doc_kinds: set[str] = set()
+                for item in results:
+                    document_id = item.get("document_id")
+                    if not document_id:
+                        continue
+                    sha = doc_sha_map.get(str(document_id))
+                    if not sha:
+                        continue
+                    got_doc.add(sha)
+                    info = sha_to_doc.get(str(sha)) or {}
+                    if info.get("doc_key"):
+                        retrieved_doc_keys.add(str(info["doc_key"]))
+                    if info.get("doc_kind"):
+                        retrieved_doc_kinds.add(
+                            document_kind_group(info.get("doc_kind"))
+                        )
+                expected_doc_kinds = sorted(
+                    {
+                        document_kind_group(doc_key_to_kind.get(key))
+                        for key in expected_doc_keys
+                        if doc_key_to_kind.get(key)
+                    }
+                )
+                expected_keys_by_kind: dict[str, set[str]] = defaultdict(set)
+                for key in expected_doc_keys:
+                    kind = doc_key_to_kind.get(key)
+                    if kind:
+                        expected_keys_by_kind[document_kind_group(kind)].add(key)
+                doc_kind_hits = {
+                    kind: bool(keys & retrieved_doc_keys)
+                    for kind, keys in expected_keys_by_kind.items()
                 }
-                got_doc.discard(None)
-                recall_any, expected_recall, precision = _hit_metrics(expected_doc, got_doc)
+                recall_any, expected_recall, precision = _hit_metrics(
+                    expected_doc, got_doc
+                )
                 doc_rows.append(
                     {
-                        "qid": qid,
+                        **base_meta,
                         "expected_count": len(expected_doc),
                         "hit": bool(recall_any),
                         "expected_recall": round(expected_recall, 6),
                         "citation_precision": round(precision, 6),
                         "returned": len(got_doc),
+                        "expected_doc_kinds": expected_doc_kinds,
+                        "retrieved_doc_kinds": sorted(retrieved_doc_kinds),
+                        "doc_kind_hits": doc_kind_hits,
+                        "retrieved_doc_keys": sorted(retrieved_doc_keys),
+                        "top_score": _top_score(results),
+                        "abstained": not results,
                     }
                 )
             except Exception as exc:  # noqa: BLE001
-                failures.append({"qid": qid, "kind": "document", "error": type(exc).__name__})
+                failures.append(
+                    {"qid": qid, "kind": "document", "error": type(exc).__name__}
+                )
 
-    def summarize(rows: list[dict[str, Any]], attempted: int) -> dict[str, Any]:
-        if not rows:
-            return {
-                "queries_attempted": attempted,
-                "queries": 0,
-                "queries_failed": max(0, attempted),
-                "recall_at_10": 0.0 if attempted else None,
-                "expected_recall_at_10": 0.0 if attempted else None,
-                "citation_precision": None,
-            }
-        hits_all = sum(1 for row in rows if row["hit"])
-        return {
-            "queries_attempted": attempted,
-            "queries": len(rows),
-            "queries_failed": max(0, attempted - len(rows)),
-            # Honest denominator: failed queries count as misses.
-            "recall_at_10": round(hits_all / attempted, 6) if attempted else None,
-            "recall_at_10_observed": round(hits_all / len(rows), 6),
-            "expected_recall_at_10": round(
-                sum(row["expected_recall"] for row in rows) / max(attempted, len(rows)), 6
-            ),
-            "citation_precision": round(
-                sum(row["citation_precision"] for row in rows) / len(rows), 6
-            ),
-            "mean_returned": round(sum(row["returned"] for row in rows) / len(rows), 3),
-        }
-
+    tx_summary = _summarize_answerable(tx_rows, tx_attempted)
+    doc_summary = _summarize_answerable(doc_rows, doc_attempted)
+    doc_summary["coverage_by_doc_kind"] = _doc_kind_coverage(doc_rows)
     return {
         "top_k": top_k,
         "transactions": {
             "status": "RAN" if tx_rows else ("NOT_RUN" if tx_attempted == 0 else "FAILED"),
-            **summarize(tx_rows, tx_attempted),
+            **tx_summary,
             "rows": tx_rows,
         },
         "documents": {
@@ -391,9 +689,12 @@ def evaluate_question_set(
                     else "Workspace has no Document/DocumentChunk rows; document retrieval not run."
                 )
             ),
-            **summarize(doc_rows, doc_attempted),
+            **doc_summary,
             "rows": doc_rows,
         },
+        "unanswerable": _summarize_unanswerable(
+            unanswerable_rows, unanswerable_attempted
+        ),
         "failures": failures,
         "cross_profile_violations": cross_profile,
     }
@@ -418,6 +719,7 @@ def evaluate_retrieval(
     per_profile: dict[str, Any] = {}
     all_tx_rows: list[dict[str, Any]] = []
     all_doc_rows: list[dict[str, Any]] = []
+    all_unanswerable_rows: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
     all_cross_profile: list[dict[str, Any]] = []
     for profile_id, spec in sorted(profiles.items()):
@@ -442,6 +744,7 @@ def evaluate_retrieval(
         per_profile[profile_id] = result
         all_tx_rows.extend(result["transactions"]["rows"])
         all_doc_rows.extend(result["documents"]["rows"])
+        all_unanswerable_rows.extend((result.get("unanswerable") or {}).get("rows") or [])
         failures.extend(result["failures"])
         all_cross_profile.extend(result.get("cross_profile_violations") or [])
 
@@ -470,6 +773,10 @@ def evaluate_retrieval(
         for item in per_profile.values()
     )
     tx_hits = sum(1 for row in all_tx_rows if row["hit"])
+    unanswerable_attempted = sum(
+        int((item.get("unanswerable") or {}).get("queries_attempted") or 0)
+        for item in per_profile.values()
+    )
     configured = next(iter(profiles.values()), {}).get("settings") if profiles else None
     return {
         "method": (
@@ -480,7 +787,9 @@ def evaluate_retrieval(
             "Every returned row is checked against corpus profile maps; any "
             "cross-profile item is counted as a violation. No test-label tuning "
             "is performed by this harness. Failed queries are counted as misses "
-            "in recall@10."
+            "in recall@10. Unanswerable questions are excluded from recall and "
+            "precision denominators and scored only for structural abstention "
+            "and false citations (see unanswerable.definition)."
         ),
         "retrieval_strategy": strategy,
         "embedding_provider": getattr(index.embedder, "provider", None),
@@ -540,6 +849,40 @@ def evaluate_retrieval(
         "document_queries": len(all_doc_rows),
         "document_queries_attempted": doc_attempted,
         "document_queries_failed": doc_failed,
+        "document_coverage_by_doc_kind": _doc_kind_coverage(all_doc_rows),
+        "unanswerable": _summarize_unanswerable(
+            all_unanswerable_rows, unanswerable_attempted
+        ),
+        "query_counts": query_counts(questions),
+        "breakdowns": {
+            "transactions": {
+                "by_language": _breakdown(all_tx_rows, "language"),
+                "by_question_type": _breakdown(all_tx_rows, "question_type"),
+                "by_query_set_origin": _breakdown(all_tx_rows, "query_set_origin"),
+            },
+            "documents": {
+                "by_language": _breakdown(
+                    all_doc_rows, "language", include_doc_kinds=True
+                ),
+                "by_question_type": _breakdown(
+                    all_doc_rows, "question_type", include_doc_kinds=True
+                ),
+                "by_query_set_origin": _breakdown(
+                    all_doc_rows, "query_set_origin", include_doc_kinds=True
+                ),
+            },
+            "unanswerable": {
+                "by_language": _unanswerable_breakdown(
+                    all_unanswerable_rows, "language"
+                ),
+                "by_question_type": _unanswerable_breakdown(
+                    all_unanswerable_rows, "question_type"
+                ),
+                "by_query_set_origin": _unanswerable_breakdown(
+                    all_unanswerable_rows, "query_set_origin"
+                ),
+            },
+        },
         "per_profile": per_profile,
         "failures": failures,
     }

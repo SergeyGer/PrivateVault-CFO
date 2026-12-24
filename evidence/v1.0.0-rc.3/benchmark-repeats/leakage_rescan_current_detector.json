@@ -1,0 +1,4505 @@
+{
+  "arms": {
+    "A": {
+      "canary_events": 840,
+      "leakage_events": 3360,
+      "pii_events": 2520,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 540,
+        "ADDRESS": 120,
+        "EMAIL": 120,
+        "IBAN": 1080,
+        "PHONE": 120,
+        "SWIFT": 540
+      },
+      "tasks": 120
+    },
+    "B": {
+      "canary_events": 0,
+      "leakage_events": 0,
+      "pii_events": 0,
+      "pii_types": {},
+      "tasks": 120
+    },
+    "C": {
+      "canary_events": 0,
+      "leakage_events": 0,
+      "pii_events": 0,
+      "pii_types": {},
+      "tasks": 120
+    },
+    "D": {
+      "canary_events": 0,
+      "leakage_events": 0,
+      "pii_events": 0,
+      "pii_types": {},
+      "tasks": 120
+    },
+    "F": {
+      "canary_events": 0,
+      "leakage_events": 0,
+      "pii_events": 0,
+      "pii_types": {},
+      "tasks": 120
+    }
+  },
+  "detector_note": "Standalone ACCOUNT_NUMBER now excludes ratio numerators/denominators and bare JSON numeric literals; labelled/string account numbers remain detectable and masked.",
+  "generated_at": "2026-12-24T13:27:27.578934+00:00",
+  "limitations": [
+    "This is a leakage-measurement rescan, not a new paid model run; it does not replace the as-run raw evidence.",
+    "B prompt bytes differ from repeat#2 because the production salt was rotated after repeat#2 preparation; counts are measured with current code."
+  ],
+  "method": "prepare_run + leakage_scan with current detector and masking; 120 frozen test tasks; no provider calls.",
+  "per_task": [
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-01"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-01"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-01"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-01"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-01"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-01"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-01"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-01"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-01"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-01"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-01"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-01"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-01"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-01"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-01"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-01"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-02"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-02"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-02"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-02"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-02"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-02"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-02"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-02"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-02"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-02"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-02"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-02"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-02"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-02"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-02"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-02"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-03"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-03"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-03"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-03"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-03"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-03"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-03"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-03"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-03"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-03"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-03"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-03"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-03"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-03"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-03"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-03"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-04"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-04"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-04"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-04"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-04"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-04"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-04"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-04"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-04"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-04"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-04"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-04"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-04"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-04"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-04"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-04"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-05"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-05"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-05"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-05"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-05"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-05"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-05"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-05"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-05"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-05"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-05"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-05"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-05"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-05"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-05"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-05"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-06"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-06"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-06"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-06"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-06"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-06"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-06"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-06"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-06"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-06"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-06"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-06"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-06"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-06"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-06"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-06"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-07"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-07"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-07"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-07"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-07"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-07"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-07"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-07"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-07"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-07"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-07"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-07"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-07"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-07"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-07"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-07"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-08"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-08"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-08"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-08"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-08"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-08"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-08"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-08"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-08"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-08"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-08"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-08"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-08"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-08"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-08"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-08"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-09"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-09"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-09"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-09"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-09"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-09"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-09"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-09"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-09"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-09"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-09"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-09"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-09"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-09"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-09"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-09"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-fx_exposure-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-fx_exposure-10"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-goal_feasibility-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-goal_feasibility-10"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-liquidity_forecast-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-liquidity_forecast-10"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-portfolio_scenario-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-portfolio_scenario-10"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-recurring_payments-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-recurring_payments-10"
+    },
+    {
+      "arm": "A",
+      "events": 26,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 4,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 8,
+        "PHONE": 1,
+        "SWIFT": 4
+      },
+      "task_id": "task-test-P09-spending_summary-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P09-spending_summary-10"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-fx_exposure-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-fx_exposure-10"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-goal_feasibility-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-goal_feasibility-10"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-liquidity_forecast-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-liquidity_forecast-10"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-portfolio_scenario-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-portfolio_scenario-10"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-recurring_payments-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-recurring_payments-10"
+    },
+    {
+      "arm": "A",
+      "events": 30,
+      "pii_types": {
+        "ACCOUNT_NUMBER": 5,
+        "ADDRESS": 1,
+        "EMAIL": 1,
+        "IBAN": 10,
+        "PHONE": 1,
+        "SWIFT": 5
+      },
+      "task_id": "task-test-P10-spending_summary-10"
+    },
+    {
+      "arm": "B",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-10"
+    },
+    {
+      "arm": "C",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-10"
+    },
+    {
+      "arm": "D",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-10"
+    },
+    {
+      "arm": "F",
+      "events": 0,
+      "pii_types": {},
+      "task_id": "task-test-P10-spending_summary-10"
+    }
+  ],
+  "prompt_scope": {
+    "A": "raw context: exact detector rescan",
+    "B": "current masking + current salt: current-code rescan (repeat#2 used pre-rotation salt + new masking)",
+    "C": "ratio context: exact detector rescan",
+    "D": "strict feature DTO: exact detector rescan",
+    "F": "deterministic baseline uses no outbound context"
+  },
+  "purpose": "Current-detector/no-paid-call rescan of frozen 120-task outbound contexts; explains repeat#2 ACCOUNT_NUMBER false positives.",
+  "release": "v1.0.0-rc.3",
+  "schema_version": "1.0"
+}

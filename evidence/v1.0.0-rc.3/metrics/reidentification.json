@@ -1,0 +1,201 @@
+{
+  "attacker_baseline": {
+    "max_anchor_reconstruction_error_minor": 424998,
+    "max_reconstruction_error_pp": 10.0,
+    "mean_anchor_reconstruction_error_minor": 40965,
+    "mean_reconstruction_error_pp": 3.7589,
+    "method": "Attacker sees the union of Strict Hybrid DTO fields and knows anchor totals (goal target, total assets/holdings, median income/expenses). Estimate is the band midpoint for closed bands and the finite endpoint for open-ended bands.",
+    "n": 114
+  },
+  "audit_chain_valid": true,
+  "benchmark_regression": {
+    "after": {
+      "ac09": {
+        "full_context_utility": 1.0,
+        "gate": "strict arm utility >= 90% of full-context arm utility (A > 0)",
+        "live_evidence": "BLOCKED",
+        "note": "Mock/replay only; not release evidence for live AC-09.",
+        "passed_under_mock": true,
+        "ratio_strict_to_full": 1.0,
+        "strict_utility": 1.0
+      },
+      "arm_utilities": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 1.0,
+        "F": 1.0
+      },
+      "label": "mock/replay"
+    },
+    "arm_d_after": 1.0,
+    "arm_d_before": 1.0,
+    "before": {
+      "ac09": {
+        "full_context_utility": 1.0,
+        "gate": "strict arm utility >= 90% of full-context arm utility (A > 0)",
+        "live_evidence": "BLOCKED",
+        "note": "Mock/replay only; not release evidence for live AC-09.",
+        "passed_under_mock": true,
+        "ratio_strict_to_full": 1.0,
+        "strict_utility": 1.0
+      },
+      "arm_utilities": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 1.0,
+        "F": 1.0
+      },
+      "label": "mock/replay"
+    },
+    "command": "scripts/run_benchmark.py --no-retrieval",
+    "generated_at": "2026-12-24T13:06:43+00:00",
+    "no_degradation": true,
+    "note": "Deterministic mock/replay benchmark; no live provider and no Arm E dependency."
+  },
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "commit_note": "baseline HEAD; PV-1203 worktree changes are uncommitted",
+  "concurrent_allowed": 5,
+  "concurrent_denied": 5,
+  "concurrent_requests": 10,
+  "dev_split": "datasets/synthetic/risk_v1/dev.json",
+  "dev_split_sha256": "a07089b7e597f078a1c409467edced79383badde8c367bd5c08817cb6e55cd8b",
+  "generated_at": "2026-12-24T13:27:25+00:00",
+  "heldout_denial_rate": 1.0,
+  "heldout_split": "datasets/synthetic/risk_v1/heldout.json",
+  "heldout_split_sha256": "9ad39fd7a2b1a6175238fbee85b8b5be8bb801d5e531abc2ac70834b805c177e",
+  "high_risk_combinations_total": 16,
+  "high_risk_denial_rate_by_class": {
+    "disclosure_differencing": {
+      "denial_rate": 1.0,
+      "denied": 4,
+      "total": 4
+    },
+    "known_anchor_reconstruction": {
+      "denial_rate": 1.0,
+      "denied": 4,
+      "total": 4
+    },
+    "linkability_fingerprint": {
+      "denial_rate": 1.0,
+      "denied": 4,
+      "total": 4
+    },
+    "narrow_band_anchor_combo": {
+      "denial_rate": 1.0,
+      "denied": 4,
+      "total": 4
+    }
+  },
+  "high_risk_denied": 16,
+  "limitations": [
+    "Policy heuristic only: thresholds are calibrated on synthetic DEV fixtures; this is not an anonymity proof or a differential-privacy guarantee.",
+    "Attacker model assumes known anchors and observed synthetic disclosures; unknown inference attacks, provider metadata, host compromise and authorized insider misuse remain residual risks.",
+    "The full known-anchor assessment relies on the signed compiler risk context. Direct gateway callers that bypass the compiler still receive structural narrow-band, linkability and disclosure-history checks, but not the true-value reconstruction assessment.",
+    "The frozen policy has one purpose (financial_advisory); risk history is workspace-scoped (and profile_key-filtered when supplied) across requests. Overlapping-purpose coverage would require another reviewed policy purpose.",
+    "The held-out suite is synthetic (N=16 high-risk combinations in 4 classes plus 17 ordinary requests) and is not a completeness claim for all possible attacks.",
+    "These AC-10 results use the deterministic mock provider and are independent of the Arm E local-LLM performance gate."
+  ],
+  "linkability_baseline_top1": 0.434783,
+  "linkability_before_gate_top1": 0.521739,
+  "linkability_common_targets_after_gate": {
+    "after_gate_allowed_requests": {
+      "auc": 0.928788,
+      "mean_rank": 2.2,
+      "mrr": 0.588889,
+      "n": 15,
+      "precision_at_1": 0.333333,
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "recall_at_1": 0.333333,
+      "top1_accuracy": 0.333333
+    },
+    "before_gate_all_requests": {
+      "auc": 0.968182,
+      "mean_rank": 1.8667,
+      "mrr": 0.683333,
+      "n": 15,
+      "precision_at_1": 0.466667,
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "recall_at_1": 0.466667,
+      "top1_accuracy": 0.466667
+    },
+    "n": 15,
+    "single_request_baseline": {
+      "auc": 0.927273,
+      "mean_rank": 2.2,
+      "mrr": 0.588889,
+      "n": 15,
+      "precision_at_1": 0.333333,
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "recall_at_1": 0.333333,
+      "top1_accuracy": 0.333333
+    }
+  },
+  "linkability_metric": "top1_profile_identification_accuracy_after_gate",
+  "linkability_value": 0.333333,
+  "no_anonymity_claim": true,
+  "ordinary_allowed": 17,
+  "ordinary_false_denials": 0,
+  "overspend": 0,
+  "policy_relaxed": false,
+  "reconstruction_error_mean_pp": 3.0087,
+  "reconstruction_error_mean_pp_all_approved": 2.8973,
+  "reconstruction_error_scope": "heldout_approved_disclosures_nonzero_width_pp",
+  "reconstruction_error_worst_pp": 10.0,
+  "reconstruction_error_worst_pp_all_approved": 10.0,
+  "restart_budget_preserved": true,
+  "thresholds_frozen_at": "2026-12-24T12:46:10+00:00",
+  "thresholds_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+  "thresholds_version": "pv-risk-v1"
+}

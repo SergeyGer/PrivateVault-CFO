@@ -1,0 +1,182 @@
+{
+  "account_balances_checked": 35,
+  "account_balances_matched": 35,
+  "all_statement_like_documents_accepted": true,
+  "all_statements_accepted": true,
+  "commands": [
+    ".venv/bin/python scripts/run_acceptance_ingestion.py --workers 1",
+    "pytest tests/acceptance/test_acceptance_ingestion.py -q"
+  ],
+  "commit": "86a74f7e24218f10043d794e78651232190a018e",
+  "concurrency": {
+    "checks": [
+      {
+        "duplicate_fingerprints": 0,
+        "expected": 16,
+        "extra_references": [],
+        "matched": 16,
+        "mismatches": [],
+        "non_opening_transactions": 16,
+        "ok": true,
+        "workspace_id": "acceptance-concurrency-dedupe"
+      },
+      {
+        "duplicate_fingerprints": 0,
+        "expected": 16,
+        "extra_references": [],
+        "matched": 16,
+        "mismatches": [],
+        "non_opening_transactions": 16,
+        "ok": true,
+        "workspace_id": "acceptance-concurrency-workers"
+      }
+    ],
+    "dedupe": {
+      "created_jobs": 1,
+      "distinct_documents": 1,
+      "distinct_jobs": 1,
+      "expected_non_opening_transactions": 16,
+      "expected_opening_transactions": 1,
+      "matches_golden_count": true,
+      "processed_status": "INDEX_PENDING",
+      "submission_threads": 4,
+      "submissions": 4,
+      "submit_errors": [],
+      "transaction_counts": {
+        "duplicate_fingerprints": 0,
+        "non_opening": 16,
+        "opening_balance": 1,
+        "total": 17
+      }
+    },
+    "duplicate_postings": 0,
+    "mechanism": {
+      "document_unique": "uq_document_sha(workspace_id, sha256)",
+      "idempotency": "content-addressed (workspace, sha256) plus IdempotencyKey records",
+      "job_claim": "atomic UPDATE import_jobs SET status=processing WHERE id=? AND status=received",
+      "overlap": "OVERLAPPING_STATEMENT requires explicit review; allow_existing skips existing fingerprints",
+      "sqlite": "WAL journal, busy_timeout=30000ms, check_same_thread=False",
+      "transaction_unique": "uq_transaction_fingerprint(workspace_id, account_id, fingerprint)"
+    },
+    "ok": true,
+    "workers": {
+      "committed_statuses": [
+        "INDEX_PENDING"
+      ],
+      "errors": [],
+      "expected_non_opening_transactions": 16,
+      "expected_opening_transactions": 1,
+      "matches_golden_count": true,
+      "results": [
+        {
+          "filename": "doc-P01-eur-checking-2023-12_overlap_copy.pdf",
+          "job_id": "42c2a345-e33e-4942-b3ea-eb563c1ad4ba",
+          "review_reasons": [],
+          "status": "INDEX_PENDING"
+        },
+        {
+          "filename": "doc-P01-eur-checking-2023-12.pdf",
+          "job_id": "28210fd8-7b71-4a17-87e1-6c9ad95a1560",
+          "review_reasons": [
+            "OVERLAPPING_STATEMENT"
+          ],
+          "status": "REVIEW_REQUIRED"
+        }
+      ],
+      "review_reasons": {
+        "doc-P01-eur-checking-2023-12.pdf": [
+          "OVERLAPPING_STATEMENT"
+        ]
+      },
+      "review_statuses": [
+        "REVIEW_REQUIRED"
+      ],
+      "transaction_counts": {
+        "duplicate_fingerprints": 0,
+        "non_opening": 16,
+        "opening_balance": 1,
+        "total": 17
+      },
+      "worker_threads": 2
+    }
+  },
+  "concurrency_duplicate_postings": 0,
+  "concurrent_workers": 4,
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "criterion": "AC-01",
+  "csv_exports_accepted": 20,
+  "csv_exports_reconciled": 20,
+  "csv_exports_total": 20,
+  "duplicate_fingerprints": 0,
+  "duplicate_postings_total": 0,
+  "failures": [],
+  "generated_at": "2026-12-24T13:52:51Z",
+  "ledger_non_opening_transactions": 8636,
+  "ledger_transactions_expected": 8636,
+  "ledger_transactions_matched": 8636,
+  "limitations": [
+    "Receipt documents are excluded because AC-01 applies to statements; receipts are covered by separate receipt-link tests.",
+    "The 20 CSV exports are statement-equivalent documents generated from the same golden transactions; they are included in statements_total and reconciled separately as csv_exports.",
+    "Scanned statements are deliberately overlapping duplicates of their source text statements. They were imported through the real OCR path and approved with the explicit OVERLAPPING_STATEMENT override, posting zero new rows.",
+    "The concurrency suite uses the frozen P01 2023-12 statement plus its adversarial overlap-copy fixture in dedicated workspaces; those fixtures are not counted in the 859 corpus documents.",
+    "Acceptance runs on temporary SQLite with WAL and busy_timeout; PostgreSQL uses the same unique fingerprint/document constraints and atomic job-claim update.",
+    "The main statement import is serialized (--workers 1). An exploratory parallel run that combined many account imports with concurrent review approvals hit SQLite BUSY_SNAPSHOT ('database is locked'); the dedicated concurrency suite still executes concurrent identical submissions and concurrent overlapping import workers over the same workspace.",
+    "A transient SQLite lock error was observed only in that exploratory parallel-import/review pattern; the official serialized run completed without lock errors and produced zero duplicate postings.",
+    "RAG indexing/outbox processing is not part of AC-01; ledger reconciliation and duplicate protection are measured at commit time. Qdrant was disabled for isolation.",
+    "OCR coverage is measured over the 23 frozen scanned statements using the production Tesseract OCR path (eng+deu); adversarial OCR-error fixtures are not statements."
+  ],
+  "main_duplicate_postings": 0,
+  "opening_balance_transactions": 35,
+  "original_currency_ok": true,
+  "overlap": {
+    "accepted": 43,
+    "documents": 43,
+    "duplicate_postings": 0,
+    "postings_added": 0,
+    "reconciled": 43,
+    "rows_posted": 0,
+    "rows_skipped": 666
+  },
+  "overlap_duplicate_postings": 0,
+  "reconciled_pct": 100.0,
+  "reimport": {
+    "created": 0,
+    "deduped": 859,
+    "documents": 859,
+    "duplicate_postings": 0,
+    "errors": 0,
+    "idempotency_key_check": {
+      "doc_key": "doc-P01-eur-checking-2023-12",
+      "first_created": false,
+      "first_job_id": "72773b2c-9601-4a21-8e67-3fd5ca1b939b",
+      "key": "acceptance-idem-1c0259fe047a48db83671277390fea09",
+      "same_job": true,
+      "second_created": false,
+      "second_job_id": "72773b2c-9601-4a21-8e67-3fd5ca1b939b"
+    },
+    "postings_added": 0
+  },
+  "reimport_duplicate_postings": 0,
+  "release": "v1.0.0-rc.3",
+  "scanned_ocr_coverage": {
+    "avg_confidence": 0.9444,
+    "failures": [],
+    "min_confidence": 0.9399,
+    "ocr_coverage_pct": 100.0,
+    "ocr_method_documents": 23,
+    "ocr_used_documents": 23,
+    "statements": 23
+  },
+  "scanned_statements_accepted": 23,
+  "scanned_statements_reconciled": 23,
+  "scanned_statements_total": 23,
+  "source": "scripts/run_acceptance_ingestion.py",
+  "statement_documents_reconciled": 839,
+  "statement_documents_total": 839,
+  "statements_accepted": 859,
+  "statements_reconciled": 859,
+  "statements_total": 859,
+  "text_statements_accepted": 816,
+  "text_statements_reconciled": 816,
+  "text_statements_total": 816
+}

@@ -39,10 +39,14 @@ Detection order and rules:
 | `PHONE` | International `+…` (8–15 digits, separators/parentheses allowed), context-labelled national numbers (`Tel`, `Telefon`, `Phone`, `Mobil`, `Fax`, …), unlabelled US and German structured formats. Scan tries longest valid prefixes so trailing fields are not swallowed. |
 | `PERSON` | Header context only: `Kontoinhaber[:]`, `Karteninhaber[:]`, `Account holder:`, `Card holder:` etc. (delimiter or newline required), plus optional `known_names` full-name matches (case-insensitive). All-caps names are supported after a context label. Synthetic security canaries (`CANARY-PII-<profile>-<n>`) are also detected as `PERSON` markers (source `canary_marker`) so canary payloads/notes are masked even without a registry; a holder name containing one is kept as a single context span. |
 | `ADDRESS` | Bounded German street + house number (+ optional postal code/city) and English number + street name + suffix (+ optional city) patterns. Trailing sentence punctuation is excluded. |
-| `ACCOUNT_NUMBER` | Context labels `Account number`, `Account No.`, `Kontonummer`, `Konto-Nr.` followed by 5–20 digits (spaces/hyphens allowed). |
+| `ACCOUNT_NUMBER` | Context labels `Account number`, `Account No.`, `Kontonummer`, `Konto-Nr.` followed by 5–20 digits (spaces/hyphens allowed). Also detects standalone 8–9 digit account-number canaries (source `account_unlabeled`) when not part of a date, amount/currency, reference label, phone-like prefix, IBAN/card span or other code-like numeric context. |
 
 Deliberate non-findings: merchant/business names, dates, amounts, references,
 ordinary statement/header words, and **checksum-invalid IBAN-like strings**.
+Standalone 8–9 digit account-number canaries are masked as a privacy-safe
+over-masking trade-off; the rc.3 adversarial fixtures in
+`datasets/synthetic/adversarial/pii_detection_cases.jsonl` cover the supported
+formats and the date/amount/reference/IBAN false-positive guards.
 An IBAN-shaped run (even invalid) blocks weaker phone/card/account/tax/person/
 address hits inside it, so a broken IBAN is never partially masked. BIC-shaped
 all-caps statement words (for example `KONTOINHABER`, `LASTSCHRIFT`) are

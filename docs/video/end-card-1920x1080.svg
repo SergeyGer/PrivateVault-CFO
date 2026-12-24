@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">PrivateVault CFO — final card</title>
+  <desc id="desc">Dark green end card with the PrivateVault CFO mark, the line "Local by default. Hybrid by consent.", the repository URL github.com/SergeyGer/PrivateVault-CFO, and synthetic demo / mock replay / Apache-2.0 labels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1712"/>
+      <stop offset="0.55" stop-color="#060c0a"/>
+      <stop offset="1" stop-color="#08120e"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#1c9e6d" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#1c9e6d" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#1c9e6d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.15" r="0.55">
+      <stop offset="0" stop-color="#b8871f" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#b8871f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d58a"/>
+      <stop offset="1" stop-color="#b8871f"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#173026" stroke-width="1" opacity="0.25"/>
+    </pattern>
+    <style>
+      .sans { font-family: Inter, "Segoe UI", "DejaVu Sans", "Liberation Sans", sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#grid)"/>
+  <path d="M0 872H1920" stroke="#173026" stroke-width="1"/>
+
+  <!-- centered brand mark -->
+  <g transform="translate(906 130) scale(2.3)">
+    <rect x="2" y="2" width="44" height="44" rx="13" fill="#0d1915" stroke="url(#gold)" stroke-width="1.6"/>
+    <circle cx="24" cy="24" r="12.5" fill="none" stroke="rgba(61,220,151,0.35)" stroke-width="1.2"/>
+    <circle cx="24" cy="24" r="8" fill="none" stroke="#3ddc97" stroke-width="1.8"/>
+    <circle cx="24" cy="24" r="2.7" fill="url(#gold)"/>
+    <path d="M24 14.5v3M24 30.5v3M14.5 24h3M30.5 24h3" stroke="#e2bb5b" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+  <text x="960" y="392" text-anchor="middle" class="sans" font-size="84" font-weight="800" letter-spacing="-1.5" fill="#f0f5f0">PrivateVault CFO</text>
+  <text x="960" y="492" text-anchor="middle" class="sans" font-size="48" font-weight="600" fill="#c3d1c7">Local by default. <tspan fill="#e6c05c">Hybrid by consent.</tspan></text>
+
+  <!-- URL -->
+  <g transform="translate(260 560)">
+    <rect x="0" y="0" width="1400" height="150" rx="28" fill="#101b15" stroke="url(#gold)" stroke-width="2"/>
+    <text x="700" y="56" text-anchor="middle" class="sans" font-size="19" font-weight="700" letter-spacing="3" fill="#93a59a">REPOSITORY</text>
+    <text x="700" y="114" text-anchor="middle" class="sans" font-size="52" font-weight="700" letter-spacing="0.2" fill="#f0d58f">github.com/SergeyGer/PrivateVault-CFO</text>
+  </g>
+  <text x="960" y="790" text-anchor="middle" class="sans" font-size="27" fill="#c3d1c7">Code · tests · evidence · limitations</text>
+
+  <!-- footer -->
+  <text x="960" y="956" text-anchor="middle" class="sans" font-size="24" font-weight="600" fill="#c3d1c7">Synthetic demo · mock/replay evidence · Apache-2.0</text>
+  <text x="960" y="1002" text-anchor="middle" class="sans" font-size="19" fill="#93a59a">No live provider is enabled by default. Evidence over claims.</text>
+  <g transform="translate(1568 70)">
+    <rect x="0" y="0" width="252" height="52" rx="26" fill="#1a1508" stroke="#b8871f" stroke-width="1.4"/>
+    <circle cx="28" cy="26" r="5.5" fill="#e6c05c"/>
+    <text x="46" y="33" class="sans" font-size="16" font-weight="700" letter-spacing="2.2" fill="#f0d58f">SYNTHETIC DEMO</text>
+  </g>
+</svg>

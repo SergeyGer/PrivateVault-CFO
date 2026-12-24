@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-24T12:25:51Z",
+  "label": "mock/replay",
+  "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+  "profile_seeds": {
+    "P09": {
+      "seeded": {
+        "mode": "direct",
+        "profile_id": "P09",
+        "accounts": 4,
+        "transactions_posted": 982,
+        "recurring_items": 12
+      },
+      "documents": {
+        "profile_id": "P09",
+        "documents_total": 96,
+        "documents_seeded": 96,
+        "documents_skipped": 0,
+        "chunks_seeded": 223,
+        "by_kind": {
+          "csv": 2,
+          "statement": 84,
+          "scanned_statement": 3,
+          "receipt": 7
+        }
+      },
+      "seed_seconds": 158.235
+    },
+    "P10": {
+      "seeded": {
+        "mode": "direct",
+        "profile_id": "P10",
+        "accounts": 5,
+        "transactions_posted": 951,
+        "recurring_items": 11
+      },
+      "documents": {
+        "profile_id": "P10",
+        "documents_total": 107,
+        "documents_seeded": 107,
+        "documents_skipped": 0,
+        "chunks_seeded": 225,
+        "by_kind": {
+          "csv": 2,
+          "statement": 96,
+          "scanned_statement": 2,
+          "receipt": 7
+        }
+      },
+      "seed_seconds": 341.625
+    }
+  },
+  "arm_context_note": "Raw arm A/B/C contexts are deliberately not persisted because they contain synthetic canaries and PII-shaped fixtures; only hashes, byte counts, leakage counts and per-task outputs are stored."
+}

@@ -52,7 +52,7 @@ _REQUIRED_ENVELOPE_FIELDS = (
     "snapshot_digest",
     "requested_at",
 )
-_ALLOWED_ENVELOPE_FIELDS = frozenset((*_REQUIRED_ENVELOPE_FIELDS, "profile_key"))
+_ALLOWED_ENVELOPE_FIELDS = frozenset((*_REQUIRED_ENVELOPE_FIELDS, "profile_key", "risk_context"))
 _RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
 
 
@@ -197,6 +197,16 @@ def validate_execute_envelope(payload: Any) -> None:
     if "profile_key" in payload and payload["profile_key"] is not None:
         if not isinstance(payload["profile_key"], str):
             raise ValueError("profile_key must be a string")
+    if "risk_context" in payload and payload["risk_context"] is not None:
+        context = payload["risk_context"]
+        if not isinstance(context, dict):
+            raise ValueError("risk_context must be an object")
+        try:
+            encoded = canonical_json(context).encode("utf-8")
+        except (TypeError, ValueError) as exc:
+            raise ValueError("risk_context must be finite canonical JSON") from exc
+        if len(encoded) > 64 * 1024:
+            raise ValueError("risk_context is too large")
     if not isinstance(payload.get("consent_token"), str):
         raise ValueError("consent_token must be a string")
     run_id = payload["run_id"]

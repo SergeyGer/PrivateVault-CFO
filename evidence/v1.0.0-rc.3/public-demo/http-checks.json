@@ -1,0 +1,155 @@
+{
+  "checked_at": "2026-12-24T15:21:09Z",
+  "checks": [
+    {
+      "method": "GET",
+      "name": "root_ui_html",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "body": {
+        "service": "pvcfo-api",
+        "status": "ok",
+        "time": "2026-12-24T15:21:10Z",
+        "version": "1.0.0rc2"
+      },
+      "method": "GET",
+      "name": "health_live",
+      "path": "/health/live",
+      "status": 200
+    },
+    {
+      "body": {
+        "as_of": "2026-12-22",
+        "checks": {
+          "database": {
+            "detail": "ok",
+            "ok": true
+          },
+          "gateway": {
+            "detail": "http_200",
+            "ok": true
+          },
+          "masking": {
+            "detail": "http_200",
+            "ok": true
+          },
+          "policies": {
+            "detail": "controlled_hybrid,strict_hybrid",
+            "ok": true
+          },
+          "qdrant": {
+            "detail": "http_200",
+            "ok": true
+          }
+        },
+        "demo_mode": true,
+        "mode": "local_only",
+        "provider": "mock",
+        "service": "pvcfo-api",
+        "status": "ok",
+        "time": "2026-12-24T15:21:11Z",
+        "version": "1.0.0rc2"
+      },
+      "method": "GET",
+      "name": "health_ready",
+      "path": "/health/ready",
+      "status": 200
+    },
+    {
+      "error_code": "AUTH_REQUIRED",
+      "method": "GET",
+      "name": "anonymous_overview",
+      "path": "/v1/overview",
+      "status": 401
+    },
+    {
+      "error_code": "AUTH_REQUIRED",
+      "method": "GET",
+      "name": "anonymous_privacy_decisions",
+      "path": "/v1/privacy/decisions",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "name": "anonymous_auth_session",
+      "path": "/v1/auth/session",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "name": "login_with_documented_demo_credential",
+      "path": "/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "name": "demo_status",
+      "path": "/v1/demo/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "name": "authenticated_overview",
+      "path": "/v1/overview",
+      "status": 200
+    },
+    {
+      "error_code": "DEMO_RESTRICTED",
+      "method": "POST",
+      "name": "demo_guard_benchmark_run",
+      "path": "/v1/benchmarks/run",
+      "status": 403
+    },
+    {
+      "error_code": "DEMO_RESTRICTED",
+      "method": "POST",
+      "name": "demo_guard_upload",
+      "path": "/v1/imports",
+      "status": 403
+    },
+    {
+      "body": {
+        "intent": "goal_feasibility",
+        "mode": "hybrid",
+        "params": {},
+        "question": "Can I reach my goal?"
+      },
+      "error_code": "DEMO_RESTRICTED",
+      "method": "POST",
+      "name": "demo_guard_hybrid_advice",
+      "path": "/v1/advice/preview",
+      "status": 403
+    },
+    {
+      "error_code": "CSRF_INVALID",
+      "method": "POST",
+      "name": "csrf_required_for_writes",
+      "path": "/v1/benchmarks/run",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "name": "second_cookieless_client_still_denied",
+      "path": "/v1/overview",
+      "status": 401
+    }
+  ],
+  "cookie_flags": {
+    "csrf_httponly": false,
+    "session_httponly": true
+  },
+  "limitations": [
+    "The tunnel is an ephemeral Cloudflare quick tunnel and has no uptime guarantee.",
+    "The demo uses replay/mock evidence only and makes no live network-blocking claim.",
+    "All browser contexts share the single synthetic workspace; there is no per-visitor reset."
+  ],
+  "method": "python urllib (independent of the Playwright acceptance script; cookie/CSRF flow)",
+  "note": "Cookie values, CSRF tokens, credentials and passwords are intentionally not recorded.",
+  "rate_limit": {
+    "configured_per_minute": 240,
+    "note": "PVC_FO_DEMO_RATE_LIMIT_PER_MINUTE for the public synthetic demo (demo-only override)."
+  },
+  "url": "https://soonest-locale-path-robertson.trycloudflare.com"
+}

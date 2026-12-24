@@ -463,6 +463,268 @@ def seed_profile_via_import(
     }
 
 
+REPLAY_ALLOWED_STATES = {"RESPONSE_VALIDATED", "ALLOWED", "SENT"}
+REPLAY_BLOCKED_FORBIDDEN_RUN_ID = "demo-replay-blocked-forbidden-field"
+REPLAY_BLOCKED_MISSING_CONSENT_RUN_ID = "demo-replay-blocked-missing-consent"
+REPLAY_FALLBACK_DTO: dict[str, Any] = {
+    "schema_version": "1.0",
+    "intent": "spending_summary",
+    "horizon_months": 3,
+    "net_savings_band": "unknown",
+    "dominant_category": "none",
+    "spending_pace_band": "unknown",
+}
+
+
+def _replay_settings(settings: Settings) -> Settings:
+    """A seed-only view of settings that can create mock/replay decision evidence.
+
+    The running demo stays ``local_only``/demo-mode and keeps blocking new
+    hybrid requests.  This short-lived copy is used only during seeding to run
+    the real compiler + gateway against the fixed synthetic workspace with the
+    deterministic mock provider, so the public demo contains authentic
+    allowed/blocked decision records, captures and an audit trace.  It never
+    enables live cloud and never leaves the demo stack.
+    """
+    return settings.model_copy(
+        update={
+            "demo_mode": False,
+            "mode": "strict_hybrid",
+            "hybrid_enabled": True,
+            "live_cloud_enabled": False,
+            "cloud_provider": "mock",
+        }
+    )
+
+
+def _gateway_decision_items(settings: Settings) -> list[dict[str, Any]]:
+    from pvcfo.privacy.gateway_client import GatewayClient
+
+    data = GatewayClient(settings).list_decisions(limit=100)
+    items = data.get("items")
+    if items is None:
+        items = data.get("decisions") or []
+    return [item for item in items if isinstance(item, dict)]
+
+
+def _seed_allowed_replay(settings: Settings, workspace_id: str) -> dict[str, Any]:
+    """Create one allowed mock/replay decision with capture + local audit trace."""
+    from pvcfo.advisor.service import preview_advice, run_advice
+
+    replay_settings = _replay_settings(settings)
+    questions = {
+        "spending_summary": "Demo replay: what did I spend over the last three months?",
+        "liquidity_forecast": "Demo replay: what is my liquidity runway?",
+        "goal_feasibility": "Demo replay: can I reach my savings goal?",
+    }
+    attempts: list[dict[str, Any]] = []
+    for intent, question in questions.items():
+        with session_scope(settings) as session:
+            workspace = session.get(Workspace, workspace_id)
+            if workspace is None:
+                return {"seeded": False, "reason": "workspace_missing"}
+            try:
+                preview = preview_advice(
+                    session,
+                    replay_settings,
+                    workspace,
+                    intent=intent,
+                    question=question,
+                    mode="strict_hybrid",
+                    grant_consent=True,
+                    actor="demo-replay-seed",
+                )
+            except Exception as exc:  # noqa: BLE001 - seeding must never fail the demo
+                attempts.append({"intent": intent, "stage": "preview", "error": type(exc).__name__})
+                logger.debug("demo_replay_preview_failed intent=%s error=%s", intent, type(exc).__name__)
+                continue
+            if preview.get("local_only_required") or not preview.get("consent") or not preview.get("preview_id"):
+                attempts.append(
+                    {
+                        "intent": intent,
+                        "stage": "preview",
+                        "result": "local_only_required" if preview.get("local_only_required") else "no_consent",
+                    }
+                )
+                continue
+            try:
+                run = run_advice(
+                    session,
+                    replay_settings,
+                    workspace,
+                    intent=intent,
+                    question=question,
+                    mode="strict_hybrid",
+                    consent_token=str(preview["consent"]["token"]),
+                    preview_id=str(preview["preview_id"]),
+                    actor="demo-replay-seed",
+                )
+            except Exception as exc:  # noqa: BLE001
+                attempts.append({"intent": intent, "stage": "run", "error": type(exc).__name__})
+                logger.debug("demo_replay_run_failed intent=%s error=%s", intent, type(exc).__name__)
+                continue
+            gateway = run.get("gateway") if isinstance(run.get("gateway"), dict) else {}
+            state = str(gateway.get("state") or "")
+            if state not in REPLAY_ALLOWED_STATES:
+                attempts.append({"intent": intent, "stage": "run", "state": state or "missing"})
+                continue
+            return {
+                "seeded": True,
+                "run_id": run.get("id"),
+                "intent": intent,
+                "mode": "strict_hybrid",
+                "provider": "mock",
+                "state": state,
+                "reason": "mock/replay seed evidence",
+                "feature_dto": run.get("feature_dto"),
+                "snapshot_digest": run.get("snapshot_digest"),
+                "attempts": attempts,
+            }
+    return {"seeded": False, "reason": "no_intent_compiled", "attempts": attempts}
+
+
+def _seed_blocked_replay(
+    settings: Settings,
+    workspace_id: str,
+    *,
+    run_id: str,
+    allowed: dict[str, Any] | None,
+    forbidden_field: bool,
+) -> dict[str, Any]:
+    from datetime import UTC, datetime
+
+    from pvcfo.core.canonical import sha256_json
+    from pvcfo.gateway.store import get_decision
+    from pvcfo.privacy.gateway_client import GatewayClient
+    from pvcfo.privacy.policy import active_destination, load_policy
+
+    replay_settings = _replay_settings(settings)
+    policy = load_policy("strict_hybrid", replay_settings)
+    destination = active_destination(replay_settings, policy) or {}
+    destination_id = str(destination.get("id") or "mock")
+    base_dto = (
+        allowed.get("feature_dto")
+        if isinstance(allowed, dict) and isinstance(allowed.get("feature_dto"), dict)
+        else dict(REPLAY_FALLBACK_DTO)
+    )
+    snapshot_digest = (
+        str(allowed.get("snapshot_digest"))
+        if isinstance(allowed, dict) and allowed.get("snapshot_digest")
+        else sha256_json({"demo": "blocked-replay-snapshot"})
+    )
+    dto = dict(base_dto)
+    if forbidden_field:
+        # Deliberately include a forbidden field name (and a harmless synthetic
+        # value) so the gateway denies before any consent/provider work.
+        dto["merchant"] = "Synthetic forbidden-field test (must never leave)"
+    payload = {
+        "run_id": run_id,
+        "workspace_id": workspace_id,
+        "profile_key": workspace_id,
+        "purpose": "financial_advisory",
+        "policy_id": policy.policy_id,
+        "policy_version": policy.policy_version,
+        "policy_digest": policy.digest,
+        "consent_token": "",
+        "destination_id": destination_id,
+        "dto": dto,
+        "dto_digest": sha256_json(dto),
+        "snapshot_digest": snapshot_digest,
+        "requested_at": datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+    }
+    # Prefer the gateway HTTP path (the same fail-closed path the API uses).
+    try:
+        response = GatewayClient(settings).execute(payload)
+        state = str(response.get("state") or "")
+        reasons = [str(item) for item in (response.get("reasons") or [])]
+        return {"seeded": True, "run_id": run_id, "state": state, "reasons": reasons}
+    except Exception as exc:  # noqa: BLE001
+        # Fall back to a direct read only to report whether the decision exists;
+        # seeding must never fail the whole demo.
+        try:
+            existing = get_decision(settings, run_id)
+        except Exception:
+            existing = None
+        if existing is not None:
+            return {
+                "seeded": True,
+                "run_id": run_id,
+                "state": existing.get("state"),
+                "reasons": list(existing.get("reasons") or []),
+                "error": type(exc).__name__,
+            }
+        return {"seeded": False, "run_id": run_id, "error": type(exc).__name__}
+
+
+def seed_replay_evidence(settings: Settings) -> dict[str, Any]:
+    """Idempotently preload mock/replay privacy decisions for the public demo.
+
+    A fresh demo has no history because hybrid requests are blocked.  The
+    public acceptance story needs inspectable allowed and blocked payloads,
+    consent evidence and a decision trace.  Seeding runs the real snapshot
+    compiler + privacy gateway with the deterministic mock provider against the
+    synthetic demo workspace, then adds explicit blocked attempts.  Everything
+    remains labelled mock/replay by the provider/policy metadata; no live key
+    or network egress is involved.
+    """
+    if not (settings.demo_mode or settings.profile == "demo"):
+        return {"seeded": False, "reason": "not_demo_profile"}
+    try:
+        items = _gateway_decision_items(settings)
+    except Exception as exc:  # noqa: BLE001 - gateway may be starting
+        logger.warning("demo_replay_gateway_unavailable type=%s", type(exc).__name__)
+        return {"seeded": False, "reason": "gateway_unavailable", "error": type(exc).__name__}
+
+    existing_ids = {str(item.get("run_id")) for item in items}
+    existing_allowed = any(str(item.get("state")) in REPLAY_ALLOWED_STATES for item in items)
+    allowed: dict[str, Any] | None = None
+    if existing_allowed:
+        # Reconstruct only the metadata needed for blocked attempts.
+        for item in items:
+            if str(item.get("state")) in REPLAY_ALLOWED_STATES:
+                allowed = {
+                    "feature_dto": None,
+                    "snapshot_digest": None,
+                }
+                break
+    else:
+        allowed = _seed_allowed_replay(settings, settings.workspace_id)
+
+    result: dict[str, Any] = {
+        "allowed": allowed if allowed is not None else {"seeded": False, "reason": "already_present"},
+        "blocked": [],
+    }
+    if REPLAY_BLOCKED_FORBIDDEN_RUN_ID not in existing_ids:
+        result["blocked"].append(
+            _seed_blocked_replay(
+                settings,
+                settings.workspace_id,
+                run_id=REPLAY_BLOCKED_FORBIDDEN_RUN_ID,
+                allowed=allowed,
+                forbidden_field=True,
+            )
+        )
+    else:
+        result["blocked"].append(
+            {"seeded": False, "run_id": REPLAY_BLOCKED_FORBIDDEN_RUN_ID, "reason": "already_present"}
+        )
+    if REPLAY_BLOCKED_MISSING_CONSENT_RUN_ID not in existing_ids:
+        result["blocked"].append(
+            _seed_blocked_replay(
+                settings,
+                settings.workspace_id,
+                run_id=REPLAY_BLOCKED_MISSING_CONSENT_RUN_ID,
+                allowed=allowed,
+                forbidden_field=False,
+            )
+        )
+    else:
+        result["blocked"].append(
+            {"seeded": False, "run_id": REPLAY_BLOCKED_MISSING_CONSENT_RUN_ID, "reason": "already_present"}
+        )
+    return result
+
+
 def reset_database(settings: Settings) -> None:
     """Drop and recreate the local application schema (demo/test reset only)."""
     from pvcfo.db.base import Base
@@ -471,6 +733,14 @@ def reset_database(settings: Settings) -> None:
     engine = get_engine(settings)
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
+
+
+def _safe_seed_replay(settings: Settings) -> dict[str, Any]:
+    try:
+        return seed_replay_evidence(settings)
+    except Exception as exc:  # noqa: BLE001 - replay evidence must not hide a successful seed
+        logger.warning("demo_replay_seed_failed type=%s", type(exc).__name__)
+        return {"seeded": False, "reason": "error", "error": type(exc).__name__}
 
 
 def seed_demo_data(
@@ -486,12 +756,16 @@ def seed_demo_data(
 
     Idempotent: an already-seeded workspace is left untouched unless ``force``
     is set (force does not delete existing rows; it reports ``already_seeded``).
+    In the demo profile, mock/replay privacy decisions and a decision trace are
+    also preloaded (see ``seed_replay_evidence``).
     """
     settings = settings or get_settings()
     _corpus_dir(settings)
     if reset:
         reset_database(settings)
     bootstrap_database(settings)
+    already: dict[str, Any] | None = None
+    direct_result: dict[str, Any] | None = None
     with session_scope(settings) as session:
         workspace = session.get(Workspace, settings.workspace_id)
         if workspace is None:
@@ -499,16 +773,28 @@ def seed_demo_data(
 
             workspace = ensure_default_workspace(session, settings)
         if _workspace_has_data(session, workspace.id) and not force:
-            return {
+            already = {
                 "seeded": False,
                 "reason": "already_seeded",
                 "profile_id": profile_id,
                 "summary": _workspace_summary(session, workspace.id),
             }
-        if mode == "direct":
+        elif mode == "direct":
             result = seed_profile_direct(session, settings, workspace, profile_id)
             summary = _workspace_summary(session, workspace.id)
-            return {"seeded": True, "mode": "direct", "profile_id": profile_id, "result": result, "summary": summary}
+            direct_result = {
+                "seeded": True,
+                "mode": "direct",
+                "profile_id": profile_id,
+                "result": result,
+                "summary": summary,
+            }
+    if already is not None:
+        already["replay_evidence"] = _safe_seed_replay(settings)
+        return already
+    if direct_result is not None:
+        direct_result["replay_evidence"] = _safe_seed_replay(settings)
+        return direct_result
     # Import path manages its own sessions per job; run outside the outer session.
     with session_scope(settings) as session:
         workspace = session.get(Workspace, settings.workspace_id)
@@ -517,7 +803,10 @@ def seed_demo_data(
 
             workspace = ensure_default_workspace(session, settings)
         if _workspace_has_data(session, workspace.id) and not force:
-            return {"seeded": False, "reason": "already_seeded", "profile_id": profile_id}
+            already = {"seeded": False, "reason": "already_seeded", "profile_id": profile_id}
+    if already is not None:
+        already["replay_evidence"] = _safe_seed_replay(settings)
+        return already
     with session_scope(settings) as session:
         workspace = session.get(Workspace, settings.workspace_id)
         assert workspace is not None
@@ -526,7 +815,14 @@ def seed_demo_data(
         workspace = session.get(Workspace, settings.workspace_id)
         assert workspace is not None
         summary = _workspace_summary(session, workspace.id)
-    return {"seeded": True, "mode": "import", "profile_id": profile_id, "result": result, "summary": summary}
+    return {
+        "seeded": True,
+        "mode": "import",
+        "profile_id": profile_id,
+        "result": result,
+        "summary": summary,
+        "replay_evidence": _safe_seed_replay(settings),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
