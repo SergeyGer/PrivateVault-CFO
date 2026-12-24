@@ -15,7 +15,13 @@ not pass.
 > a guarantee of anonymity.
 
 **Release status:** `v1.0.0-rc.3` (release candidate; **not** `v1.0.0`; package
-metadata reports `1.0.0rc3`). rc.3 adds executed ingestion, decision-trace and
+metadata reports `1.0.0rc3`). Public repository:
+<https://github.com/SergeyGer/PrivateVault-CFO>; release commit **`f85f943`**,
+tag **`v1.0.0-rc.3`**. Evidence manifests were generated from the same dirty
+worktree before that commit and therefore record base commit
+`86a74f7e24218f10043d794e78651232190a018e` with `dirty=true`; the release commit
+adds the evidence and docs without changing the tested runtime code. The wiki is
+published at <https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.3 adds executed ingestion, decision-trace and
 fault-injection acceptance, a frozen high-risk disclosure gate, three live
 benchmark repeats, extended OCR-aware retrieval v2, real-stack demo screenshots,
 masking-salt rotation and security remediation. The **latest generated acceptance

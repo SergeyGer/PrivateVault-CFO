@@ -7,6 +7,13 @@ specification's release naming; the Python package reports `1.0.0rc3` for
 
 ## [v1.0.0-rc.3] — 2026-12-24 (release candidate, not final)
 
+Release commit `f85f943` (tag `v1.0.0-rc.3`), public repository
+<https://github.com/SergeyGer/PrivateVault-CFO>. Evidence was generated from the
+same worktree before the commit (base `86a74f7`, dirty=true); the commit adds the
+evidence and docs. Acceptance matrix: **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**;
+`v1.0.0` is not authorized (OpenRouter account/ZDR verification FAIL/BLOCKED;
+Arm E repeats 1/3 and 7B dev pilot not completed).
+
 rc.3 preserves the rc.2 baseline and adds executed ingestion, traceability and
 fault-injection acceptance, the frozen high-risk disclosure gate, three live
 benchmark repeats, extended OCR-aware retrieval v2, a dev-only Arm E pilot, real
