@@ -1,77 +1,86 @@
 # PrivateVault CFO
 
-**Local-first, privacy-preserving personal CFO.** A read-only reference platform for
-reconciled multi-currency finances, deterministic forecasting and scenarios, local
-RAG, and *auditable* hybrid AI: a separate Financial Privacy Gateway permits only
-typed, coarse features — never raw statements, identifiers, merchant text or exact
-balances — and fails closed when policy, consent, schema or destination checks do
-not pass.
+![PrivateVault CFO — local-first financial intelligence](docs/assets/privatevault-cfo-banner.png)
+
+**Local-first, privacy-preserving personal CFO.** A synthetic-data reference
+implementation for OCR-based bank-statement ingestion, reconciliation,
+multi-currency double-entry accounting, deterministic forecasting and scenario
+analysis, local RAG, and *auditable* hybrid AI. A separate **Financial Privacy
+Gateway** permits only typed, coarse-grained features — never raw statements,
+identifiers, merchant text or exact balances — and fails closed when consent,
+policy, schema, disclosure-budget or destination checks fail.
 
 > **AI proposes. Code verifies. Privacy policies enforce.**
 >
-> This repository contains a synthetic-data-only reference implementation. No real
-> financial records, credentials or personal identifiers are included. It is a
-> demonstrator of controls, not a certified banking system, a regulated advisor, or
-> a guarantee of anonymity.
+> Synthetic-data-only reference implementation and control demonstrator — **not**
+> a certified financial product, not an independently audited service, and not a
+> guarantee of absolute anonymity, security or account-wide ZDR.
 
-**Release status:** **`v1.0.0` — stable release published 2026-12-25**
-([GitHub Release](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0);
-owner GO recorded in `evidence/v1.0.0/owner-approval.json`). Tag `v1.0.0`
-points to the final evidence commit; the tested runtime commit is
-`a7d2327c332b74cafd9e8b493129b05cc5c31d35` (fresh provenance **PASS**:
-clean-checkout 9/9, 0 skipped, 0 blockers, images/models/rc.3 PASS; final
-evidence/tag commit adds provenance/acceptance/docs only). Runtime/package/API/
-web/UI metadata are `1.0.0`; release images and the isolated demo were rebuilt
-at `1.0.0`. Public repository:
-<https://github.com/SergeyGer/PrivateVault-CFO>. Release scope: RAG-HARD-01
-evidence gate, Arm E repeat matrix + 7B pilot, **PV-1301 OpenRouter project-key
-ZDR PASS** (key-scoped; 6 API/gateway-verified + 12 owner-attested controls;
-no account-wide ZDR claim; residual USD 0.01252510 accepted as documented
-unresolved), final security review + triage of all remaining CodeQL alerts
-(**8 open, all synthetic/test or immutable rc.3 historical; no open alert on
-release runtime code**; roadmap #18), architecture visualization (end-to-end
-trust-boundary diagram + real n8n workflow screenshots), synthetic public demo
-and 60-second video (accepted rc.4 visual baseline; no re-recording), and fresh
-provenance. The historical rc.3/rc.4 tags and evidence remain unchanged:
-`v1.0.0-rc.4` → `aa55b3a` (tested runtime `816a6e6`), `v1.0.0-rc.3` →
-`f85f943`.
+## Key capabilities
 
-The latest generated acceptance matrix (2026-12-25T13:52:29Z) records
-**12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-01..AC-12), mandatory gates
-**5/5 PASS** (RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR,
-PV-1305-PROVENANCE, NET-ENFORCE-01), and `v1_0_0_authorized=true` with owner GO
-recorded. The stable release provenance, clean-checkout result and CI status
-are in the [Release Readiness Report](docs/release-readiness-report.md) and
-`evidence/v1.0.0/`; see
-[docs/acceptance-matrix.md](docs/acceptance-matrix.md) for current counts.
-Owner decisions: **PV-1301 remains PASS**; no Management Key; OpenRouter
-guardrails unchanged; residual accepted as documented unresolved; public-
-evidence v2 hash-commitment sanitization deferred to the roadmap (no re-sign
-now); Social Preview approved (GitHub REST has no upload endpoint; manual
-upload via Settings remains optional); host firewall unchanged; **budget $0**.
-The OpenRouter request configuration is API/gateway-verified and the target
-key's effective `data_policy.zdr_required` is **true for all five groups**
-(2026-12-25); paid/free training is disabled; the two approved models resolve
-to Azure. The dedicated `PrivateVault-CFO-Privacy` guardrail is owner-attested
-in signed evidence (`attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`);
-final verification is `ready_for_closure` / `owner_attested_ready`, 18/18
-checks, 0 conflicts. **No account-wide ZDR, independent-audit or absolute-
-confidentiality claim is made.** Global account privacy is unchanged. The host
-firewall nftables template is not applied (pre-existing UFW allows SSH only);
-the default hybrid provider remains deterministic **mock/replay** and live
-cloud is disabled by default.
+- **Local-first financial intelligence** — React 19/TypeScript UI, FastAPI,
+  PostgreSQL ledger, Qdrant, local RAG and optional CPU-only Ollama all run in a
+  loopback/private environment; live cloud is disabled by default.
+- **OCR-based statement ingestion and reconciliation** — PDF/CSV/image
+  ingestion, OCR fallback, page/span evidence, reconciliation before commit.
+- **Deterministic financial engine** — double-entry ledger, multi-currency
+  amounts, forecasts, what-if scenarios and proposal validation are computed in
+  code; cloud output is never trusted as arithmetic.
+- **Local RAG** — masked retrieval with a citation-support/abstention gate;
+  frozen held-out evaluation (RAG-HARD-01).
+- **n8n workflow orchestration** — self-hosted, loopback-only workflows A
+  (ingestion) and C (consent-gated advisory); HTTP nodes call only the local API.
+- **Consent-gated hybrid AI** — Privacy Compiler → typed DTO → Financial
+  Privacy Gateway (consent, policy, schema, disclosure budget, risk) → egress
+  allowlist → OpenRouter/approved Azure routes; local-only fallback.
+- **Auditable AI decisions** — hash-chained API + gateway audit, provider/model
+  digests, reason codes, accept/reject/recalculate validation.
+- **Reproducible privacy and utility benchmarks** — RAG-HARD-01, Arm E
+  local-LLM repeats, security/egress controls and synthetic-leakage evaluation.
 
-See the [Release Readiness Report](docs/release-readiness-report.md),
-[Release Notes](docs/release-notes-v1.0.0.md),
-[GitHub Release v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0), [architecture](docs/architecture.md)
-and [architecture visuals](docs/architecture/README.md), [visual
-acceptance](docs/visual-acceptance.md), [security final
-review](docs/security-final-review.md), [final security
-triage](docs/security-triage-v1.0.0.md), the [OpenRouter public-evidence
-audit](docs/openrouter-public-evidence-sanitization.md), [known
-limitations](docs/known-limitations.md), [testing](docs/testing.md) and [release
-provenance](docs/release-provenance.md). The wiki is published at
-<https://github.com/SergeyGer/PrivateVault-CFO/wiki>.
+## Release status
+
+**`v1.0.0` stable — released 2026-12-25.** [GitHub Release](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
+(not pre-release) · tag `v1.0.0` → commit `86060dc` · runtime tested commit
+`a7d2327` (clean-checkout 9/9, 0 skipped, 0 blockers; final evidence/tag commit
+adds provenance/acceptance/docs only). Python package/API/web/UI metadata and
+release images are `1.0.0`. Current state: **12/12 acceptance criteria PASS**,
+**5/5 mandatory gates PASS**, owner GO recorded, 7/7 required CI checks, fresh
+provenance PASS. Historical `v1.0.0-rc.4` (`aa55b3a`) and `v1.0.0-rc.3`
+(`f85f943`) tags/evidence are unchanged. Release notes:
+[release-notes-v1.0.0.md](docs/release-notes-v1.0.0.md); report:
+[release-readiness-report.md](docs/release-readiness-report.md).
+
+**Hybrid-AI claim scope:** PV-1301 is PASS — 6 API/gateway-verified controls
+(request configuration, effective key-scoped ZDR flag, training disabled, model
+allowlist/Azure routes, key match, no fallbacks) and 12 owner-attested controls
+(dedicated project-key guardrail scope, Safety Retention/logging/publication,
+inheritance, exclusive account/key use; no Management Key). No account-wide ZDR,
+independent-audit or absolute-confidentiality claim is made. Residual
+**USD 0.01252510** is accepted as documented unresolved. OpenRouter guardrails
+and the host firewall are unchanged; no paid calls or GPU were used for v1.0.0.
+
+## Demo, video & documentation
+
+- **Updated 60-second video (real n8n scene):**
+  [`privatevault-cfo-60s-v2.mp4`](docs/video/privatevault-cfo-60s-v2.mp4) ·
+  [SRT](docs/video/privatevault-cfo-60s-v2.srt) ·
+  [VTT](docs/video/privatevault-cfo-60s-v2.vtt) ·
+  [poster](docs/video/privatevault-cfo-60s-v2-poster.png) · [storyboard and
+  verification](docs/promotion/video/README.md). **Synthetic data only;
+  mock/replay labels; no live provider traffic depicted.** The v1.0.0 accepted
+  visual baseline remains [`privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4).
+  Existing quick-tunnel review links are ephemeral and are **not** permanent
+  URLs; use the repository/release links.
+- **Demo:** run locally — `make demo-up` → <http://127.0.0.1:28000> (isolated
+  synthetic `pvcfo-demo` stack; no OpenRouter key; demo mode; mock/replay).
+  A public synthetic demo was used for acceptance via an ephemeral tunnel; it is
+  not a durable deployment. See [docs/demo.md](docs/demo.md).
+- **Documentation:** [Wiki](https://github.com/SergeyGer/PrivateVault-CFO/wiki) ·
+  [architecture](docs/architecture.md) · [architecture visuals](docs/architecture/README.md) ·
+  [n8n workflows](docs/n8n-workflows.md) · [privacy gateway](docs/privacy-gateway.md) ·
+  [known limitations](docs/known-limitations.md) · [evidence](evidence/v1.0.0/README.md) ·
+  [Quick start](#quick-start-docker-compose-recommended).
 
 ## Screenshots (real isolated synthetic demo, rc.4)
 
@@ -93,73 +102,132 @@ older rc.3 set under [`docs/screenshots/rc3/`](docs/screenshots/rc3/) is
 retained as history and is not rc.4 evidence; the rc.1 dev-mock stills remain
 non-evidence. No live-provider traffic is depicted.
 
-## Public artifacts
+## Public artifacts and demo
 
-Everything below is synthetic data or mock/replay evidence; no real banking data,
-live-provider traffic or production certification is claimed.
+* **GitHub Release v1.0.0:** <https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>
+  — release notes, MP4, Social Preview artwork, architecture diagram (PNG/SVG),
+  real n8n screenshots, provenance JSON, acceptance JSON.
+* **Updated 60-second video:** [`privatevault-cfo-60s-v2.mp4`](docs/video/privatevault-cfo-60s-v2.mp4)
+  (60.000 s, 1920×1080, H.264/AAC, 30 fps; embedded English `mov_text` +
+  SRT/VTT; captions 9/14 style readability checked; 5 s opener / 5 s GitHub end
+  card; real n8n consent-gated workflow scene at 17–23 s). Poster:
+  [`privatevault-cfo-60s-v2-poster.png`](docs/video/privatevault-cfo-60s-v2-poster.png).
+  The v1.0.0 baseline remains [`privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4)
+  (accepted rc.4 visual baseline). Ephemeral review-page tunnel URLs are not
+  permanent links.
+* **Screenshots:** 22 real-application images (1440×900 desktop, 390×844 mobile)
+  under [`docs/screenshots/rc4/`](docs/screenshots/rc4/), plus 4 high-resolution
+  n8n workflow captures under [`docs/screenshots/n8n/`](docs/screenshots/n8n/).
+  Local/public acceptance evidence is under [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/);
+  accepted visual baseline.
+* **Architecture visuals:** [`docs/architecture/system-architecture.png`](docs/architecture/system-architecture.png),
+  [`hybrid-ai-data-flow.png`](docs/architecture/hybrid-ai-data-flow.png),
+  [`end-to-end-architecture.png`](docs/architecture/end-to-end-architecture.png);
+  editable SVG sources alongside. Capture notes: [docs/architecture/README.md](docs/architecture/README.md).
+* **Evidence:** [evidence/v1.0.0/](evidence/v1.0.0/README.md) (fresh provenance +
+  acceptance), [docs/acceptance-matrix.md](docs/acceptance-matrix.md),
+  [security triage](docs/security-triage-v1.0.0.md),
+  [known limitations](docs/known-limitations.md).
+* **Social Preview:** 1280×640 artwork is in the repository and release assets;
+  owner approved it, but GitHub REST has no social-preview upload endpoint, so
+  manual upload via Settings → Social preview remains optional.
+* **Historical media:** [`docs/screenshots/rc3/`](docs/screenshots/rc3/) and
+  `evidence/v1.0.0-rc.3/` are preserved for history only; do not reuse dead
+  rc.3 quick-tunnel URLs.
 
-* **rc.4 public synthetic demo (AC-11, ephemeral):**
-  <https://contests-namespace-indoor-timely.trycloudflare.com> — an
-  isolated `pvcfo-demo` Compose project, local-only, mock/replay,
-  demo-mode-guarded; the synthetic demo login is documented in
-  [`docs/demo.md`](docs/demo.md). Public acceptance was executed on
-  2026-12-25 (UTC) with 22 screenshots on desktop and mobile and the named
-  checks passing. The quick-tunnel URL is ephemeral and must be re-checked
-  before use; do not treat it as a permanent deployment.
-* **Screenshots (AC-11):** 22 real-application images at 1440×900 desktop and
-  390×844 mobile under [`docs/screenshots/rc4/`](docs/screenshots/rc4/);
-  local acceptance `evidence/v1.0.0-rc.4/screenshots/local-acceptance.json`,
-  public acceptance and 22 public screenshots
-  `evidence/v1.0.0-rc.4/public-demo/`.
-* **rc.4 60-second video (AC-12, PASS):**
-  [`docs/video/privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4) —
-  60.000 s, 1920×1080, H.264/AAC 48 kHz stereo, 30 fps, embedded English
-  `mov_text` plus SRT/WebVTT captions, poster and source script; public acceptance
-  verified HTTP 200/206, mobile 390×844 playback, and the repository URL in the
-  final 5 s. The temporary public review page is an **ephemeral Cloudflare quick
-  tunnel**: <https://taken-root-teenage-schools.trycloudflare.com/>; it is not a
-  durable video platform and no YouTube upload was made. The durable link is the
-  GitHub-hosted MP4. Evidence: `evidence/v1.0.0-rc.4/video/`. Owner
-  visual/real-device review and Social Preview upload remain pending; do not
-  reuse the dead rc.3 review URL.
-* **Historical rc.3 media (not rc.4 evidence):**
-  [`docs/screenshots/rc3/README.md`](docs/screenshots/rc3/README.md) and the
-  preserved rc.3 screenshots/video review under [`evidence/v1.0.0-rc.3/`](evidence/v1.0.0-rc.3/).
-  Preserved for history only; do not reuse the dead rc.3 quick-tunnel URLs.
-* **rc.4 acceptance evidence:** start at
-  [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/) and the generated
-  [`docs/acceptance-matrix.md`](docs/acceptance-matrix.md) — currently
-  **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. A 12/12 matrix would still
-  not authorize `v1.0.0`; mandatory gates are reported separately and all five
-  are **PASS** (RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR,
-  PV-1305-PROVENANCE, NET-ENFORCE-01); `v1.0.0` still requires explicit owner
-  approval.
-* **rc.4 gate evidence:**
-  [`docs/rag-hard-gate.md`](docs/rag-hard-gate.md),
-  [`docs/arm-e.md`](docs/arm-e.md),
-  [`docs/security-testing.md`](docs/security-testing.md) and
-  [`docs/release-provenance.md`](docs/release-provenance.md).
-* **Social Preview artwork:** [`docs/social-preview/`](docs/social-preview/)
-  contains the existing artwork and owner upload instructions. Refresh for
-  rc.4 if needed, owner visual review and the GitHub upload remain owner
-  actions; no upload was performed.
-* **Known limitations:** [`docs/known-limitations.md`](docs/known-limitations.md).
+## Architecture & Workflows
 
-## Architecture visualization
+![PrivateVault CFO system architecture and trust boundaries](docs/architecture/system-architecture.png)
 
-![PrivateVault CFO end-to-end architecture and trust boundaries](docs/architecture/end-to-end-architecture.png)
+**System architecture and trust boundaries.** The local environment owns raw
+documents, the OCR/masking pipeline, the PostgreSQL double-entry ledger, local
+RAG/Qdrant, the deterministic forecasting/scenario engine and optional CPU-only
+Ollama. n8n is local orchestration only: both workflows call the local API and
+carry no cloud credentials. The Financial Privacy Gateway is a **separate
+service** with its own database; it independently enforces consent, policy,
+schema, disclosure-budget and risk checks before the egress proxy may reach
+OpenRouter/approved Azure routes. Only allowlisted, coarse, typed features plus
+destination/policy metadata cross the private→cloud boundary; raw statements,
+identifiers, merchant text and exact balances never do. Provider responses are
+untrusted and are schema-checked and deterministically validated/recalculated
+locally before an answer is accepted, rejected or degraded to local-only.
 
-[End-to-end architecture and trust-boundary diagram](docs/architecture/end-to-end-architecture.png)
-([editable SVG](docs/architecture/end-to-end-architecture.svg)): local loopback
-data plane, typed-DTO-only external reasoning, egress allowlist, provider
-cloud, local orchestration/local LLM, and the isolated synthetic demo.
+![Hybrid AI data flow](docs/architecture/hybrid-ai-data-flow.png)
 
-Real n8n editor screenshots from the local loopback instance
-([capture notes](docs/architecture/README.md)):
+**Consent-gated hybrid AI data flow.** The Privacy Compiler builds a typed,
+coarse-grained DTO from local calculations and risk bands; a consent preview
+registers short-lived signed claims. The gateway may reserve disclosure and
+allow egress only when consent, policy, schema, budget and risk checks pass. A
+provider proposal returns through schema validation, then the API deterministic
+validator checks IDs/ranges/allocation constraints and recalculates; invalid
+output is rejected or replaced by local-only reasoning. Refusals, denials and
+fallbacks produce reason codes and audit records; the provider key exists only
+in the gateway process. Editable sources:
+[`system-architecture.svg`](docs/architecture/system-architecture.svg) and
+[`hybrid-ai-data-flow.svg`](docs/architecture/hybrid-ai-data-flow.svg); detailed
+trust-boundary notes in [docs/architecture.md](docs/architecture.md) and
+[docs/privacy-gateway.md](docs/privacy-gateway.md).
 
-| PVC_Workflow_A_Ingestion | PVC_Workflow_C_Advice |
-| --- | --- |
-| ![n8n PVC_Workflow_A_Ingestion](docs/architecture/n8n-workflow-a-ingestion.png) | ![n8n PVC_Workflow_C_Advice](docs/architecture/n8n-workflow-c-advice.png) |
+### n8n workflows — real editor screenshots
+
+**PVC_Workflow_A_Ingestion — overview.** A statement webhook is normalized and
+validated, then submitted to the local API. The workflow enters a bounded
+polling loop (`Poll Wait` → `Poll Import` → `Poll OK?` → `Update Poll State` →
+`Terminal Or Exhausted?`) and returns a final status; explicit branches handle
+invalid input, submit and polling errors. The loop only calls the local API.
+JSON export: [`workflows/n8n/pvcfo_workflow_a_ingestion.json`](workflows/n8n/pvcfo_workflow_a_ingestion.json).
+
+![n8n PVC_Workflow_A_Ingestion overview](docs/screenshots/n8n/workflow-a-ingestion-overview.png)
+
+*Detail — bounded polling and error branches:*
+[`workflow-a-ingestion-detail.png`](docs/screenshots/n8n/workflow-a-ingestion-detail.png).
+
+**PVC_Workflow_C_Advice — overview.** The advisory webhook normalizes and
+validates input, then evaluates `Hybrid Consent Present?`. Without consent, the
+`false` branch goes directly to `Respond Consent Required` and **no hybrid
+processing occurs**; with consent, the workflow previews advice, builds a run
+request, creates the advice run, summarizes it and responds. Preview/run errors
+have explicit branches. n8n calls only the local API; the separate Financial
+Privacy Gateway — not an n8n node — enforces consent and policy before any cloud
+provider call. JSON export:
+[`workflows/n8n/pvcfo_workflow_c_advice.json`](workflows/n8n/pvcfo_workflow_c_advice.json).
+
+![n8n PVC_Workflow_C_Advice overview](docs/screenshots/n8n/workflow-c-advice-overview.png)
+
+*Detail — consent gate, rejection path and error branches:*
+[`workflow-c-advice-detail.png`](docs/screenshots/n8n/workflow-c-advice-detail.png).
+
+Capture source/version/permissions: [docs/screenshots/n8n/README.md](docs/screenshots/n8n/README.md).
+Workflow-by-workflow documentation: [docs/n8n-workflows.md](docs/n8n-workflows.md)
+and the Wiki pages [n8n Workflows](https://github.com/SergeyGer/PrivateVault-CFO/wiki/n8n-Workflows),
+[Ingestion Workflow](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Ingestion-Workflow)
+and [Advisory Workflow](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Advisory-Workflow).
+Watch the [updated 60-second demo](docs/video/privatevault-cfo-60s-v2.mp4).
+
+## Evidence & benchmarks
+
+Compact view of confirmed v1.0.0 evidence; full results, methodology and
+historical detail remain in [docs/](docs/), the Wiki, CHANGELOG and
+[`evidence/`](evidence/). Labels distinguish **deterministic/local**,
+**mock/replay** and **historical live** results.
+
+| Evidence area | Confirmed result (v1.0.0 baseline) | Kind |
+| --- | --- | --- |
+| RAG-HARD-01 retrieval & citation gate | Frozen 235 queries (177 answerable, 58 unanswerable) + 58 expanded unanswerables: Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**, Doc precision **0.985876**, unanswerable detection **1.000000**, false abstention **0**, false citations **0**, cross-profile **0**, oracle **1.000000**. Limits: authoring bias, 3 extra-citation FX queries, 1 document miss. | Deterministic local RAG; no cloud calls |
+| Arm E local LLM (CPU-only) | 3/3 repeats; 120/120 E + 120/120 F each; combined utility **0.867361** (95% CI 0.854167–0.879861); validity **0.469444**; **191/360** invalid proposals rejected, **0 accepted**; p50/p95 latency **50.99/109.38 s**, **2.4332 tok/s**. 7B post-selection pilot: 12 attempted, 9 complete, 3 parse errors, 0 timeouts; selected model 3B. | Local CPU inference; mock/replay benchmark |
+| Security controls | ST-01–ST-16 **16/16**; active egress **107/107**; redirect **16/16**; isolated netns **8/8**; secret scan **190 findings / 0 real or suspected**; final CodeQL **8 open**, all synthetic/test or rc.3 historical, none on runtime code. | Local security evidence |
+| Synthetic-data leakage evaluation | Mock/replay arm A: **840** canary events and **2,520** PII events; arms B–F: **0**; Arm E outbound leakage **0**, response leakage **192** (rejected by local validation). No raw data sent to cloud; mock/replay baseline, not a live-provider claim. | Mock/replay |
+| Acceptance, gates & provenance | **12/12 AC PASS**, **5/5 mandatory gates PASS**, `v1_0_0_authorized=true`; fresh provenance PASS on `a7d2327` (clean-checkout 9/9, 0 skipped, 0 blockers; 1,363 files; 12 images/14 containers; models PASS); 7/7 required CI checks. | Release evidence |
+| Live inference cost | No new paid inference for v1.0.0. Historical rc.2/rc.3 documented live ledgers **USD 4.15282928** (+ USD 0.00010300 direct probe); observed key/account usage **USD 4.16545738**; residual **USD 0.01252510** accepted as documented unresolved. | Historical live (rc.2/rc.3) |
+| OpenRouter key-scoped ZDR | 18/18 checks: 6 API/gateway-verified (request config, effective ZDR true all five groups, training disabled, model/Azure allowlist, key match, no fallbacks) + 12 owner-attested (dedicated project-key guardrail, Safety Retention/logging/publication, inheritance, exclusive use). No account-wide ZDR claim; no Management Key. | API/gateway-verified + owner-attested |
+
+**Limitations are part of the evidence:** see [known limitations](docs/known-limitations.md),
+[security triage](docs/security-triage-v1.0.0.md) and
+[release notes](docs/release-notes-v1.0.0.md). The OpenRouter guarantee is
+key-scoped; Safety Retention/logging/publication/inheritance/key-exclusivity are
+owner-attested where not API-visible; the key-scoped API cannot prove absence of
+external use. No claim of absolute confidentiality, independent audit or
+certification is made.
 
 ## Architecture at a glance
 

@@ -1,5 +1,8 @@
 # Security
 
+> Threat model, defenses and residual risks: [Security & Threat Model](Security-and-Threat-Model).
+> Current triage: 8 open CodeQL alerts, all synthetic/test or rc.3 historical; none on runtime code.
+
 PrivateVault CFO treats privacy and security as testable controls, not claims.
 The security lab (ST-01–ST-16) runs real components in temporary databases and
 uses active egress probes for ST-09.

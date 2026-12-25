@@ -9,6 +9,14 @@ instance was rebuilt/recreated at `1.0.0` for the release. The Social Preview
 endpoint (`/social_preview` → 404), so manual upload via Settings → Social
 preview remains optional. The agent did not promote the demo externally.
 
+**Promotion update (post-v1.0.0, separate docs/media PR):** an updated 60-second
+video **v2** adds a real n8n consent-gated workflow scene at 17–23.2 s, new
+narration/captions and a poster — [`docs/video/privatevault-cfo-60s-v2.mp4`](video/privatevault-cfo-60s-v2.mp4);
+storyboard/verification: [docs/promotion/video/README.md](promotion/video/README.md).
+The accepted baseline `privatevault-cfo-60s.mp4` and v1.0.0 release assets are
+unchanged. The v2 video is a new file for owner review; no external publication
+was performed.
+
 Final video re-muxed with improved caption timing; public review re-checked
 2026-12-25T12:02:13Z (`public-acceptance.json` PASS); hardened review server
 (allowlisted assets only) is running on 127.0.0.1:28100 behind the same
@@ -21,18 +29,22 @@ anonymous API calls return 401; demo guards restrict writes/hybrid/benchmark.
 No paid OpenRouter access or real financial data is exposed. Local non-demo
 stack is loopback-only and not reachable through the demo tunnel.
 
-## Ephemeral live links (Cloudflare Quick Tunnels; may stop without notice)
+## Ephemeral review links (not durable; URLs not retained)
 
-| Item | Link | Notes |
+The rc.4 acceptance used ephemeral Cloudflare Quick Tunnels for the synthetic
+demo and the 60-second video review page. Those URLs are **not permanent** and
+are deliberately not repeated here as links; they may stop without notice. Use
+the local fallback or the durable GitHub artifacts instead. The accepted v1.0.0
+visual baseline is unchanged; the updated **v2** video with a real n8n scene is
+in [`docs/video/privatevault-cfo-60s-v2.mp4`](video/privatevault-cfo-60s-v2.mp4)
+(see [docs/promotion/video/README.md](promotion/video/README.md)).
+
+| Item | Durable/local fallback | Notes |
 | --- | --- | --- |
-| rc.4 demo | <https://contests-namespace-indoor-timely.trycloudflare.com> | Isolated synthetic `pvcfo-demo` stack, API `1.0.0rc4`, P10, mock/replay, demo mode; authenticated demo session; login `demo` / demo password from local runbook (not committed) |
-| 60-second video review page | <https://taken-root-teenage-schools.trycloudflare.com/> | Hardened byte-range server (allowlisted public assets only) for `docs/video/privatevault-cfo-60s.mp4`; mobile playback verified; no YouTube upload |
-| Video MP4 via review page | <https://taken-root-teenage-schools.trycloudflare.com/privatevault-cfo-60s.mp4> | 60.000 s, 1920×1080, 30 fps, H.264/AAC, SRT/VTT + embedded `mov_text` |
-| Local fallback demo | `make demo-up` → <http://127.0.0.1:28000> | Requires local stack; see `docs/demo.md` |
-| Local review page | `docs/video/index.html` with a local byte-range server on port 28100 | See `evidence/v1.0.0-rc.4/video/README.md` |
-
-Quick tunnels are ephemeral and are **not** durable demo/video URLs. The durable
-artifacts are the GitHub-hosted MP4/poster/captions and the evidence tree.
+| Demo | `make demo-up` → <http://127.0.0.1:28000> | Isolated synthetic `pvcfo-demo` stack, API 1.0.0, P10, mock/replay, demo mode; see `docs/demo.md` |
+| rc.4 video baseline | [`docs/video/privatevault-cfo-60s.mp4`](video/privatevault-cfo-60s.mp4) | 60.000 s, 1920×1080, 30 fps, H.264/AAC, SRT/VTT + embedded `mov_text`; owner-accepted baseline |
+| Updated v2 video | [`docs/video/privatevault-cfo-60s-v2.mp4`](video/privatevault-cfo-60s-v2.mp4) | 60.000 s; real n8n scene 17–23.2 s; owner review pending; SRT/VTT/poster/storyboard in `docs/promotion/video/` |
+| Local review page | `docs/video/index-v2.html` via local HTTP | For verification only; not a public deployment |
 
 ## Durable links
 

@@ -1,5 +1,8 @@
 # Limitations
 
+> Threat model/residual risks: [Security & Threat Model](Security-and-Threat-Model);
+> updated video and demo: [Demo & Deployment](Demo-and-Deployment).
+
 This page lists the limits that matter for interpreting the rc.4 evidence. It is
 not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/known-limitations.md).
 
@@ -16,17 +19,20 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
 
 * **rc.4 public demo and video pass (AC-11, AC-12).** Local and public
   acceptance passed (22 screenshots each, desktop + mobile) against an
-  ephemeral Cloudflare quick tunnel
-  (`https://contests-namespace-indoor-timely.trycloudflare.com`); the
+  ephemeral Cloudflare quick tunnel (URL not retained as a permanent link; the
   tunnel is not durable and there is no per-visitor workspace isolation or
-  per-session reset. The 60-second English video (60.000 s, 1920×1080 H.264/AAC,
+  per-session reset). The 60-second English video (60.000 s, 1920×1080 H.264/AAC,
   embedded + SRT/VTT captions) passed media, HTTP 200/206 and mobile playback
-  checks; its review page is another ephemeral tunnel
-  (`https://taken-root-teenage-schools.trycloudflare.com/`), no YouTube upload
-  was made and the durable deliverable is the GitHub-hosted MP4. rc.3 media is
-  historical. Owner visual review and Social Preview upload remain pending.
-* **Provenance (PV-1305 PASS):** final clean-checkout run PASS on `816a6e6` (9/9 suites), 0 blockers; the tag commit adds only evidence/docs;
-  image rebuilds; the rc.4 provenance directory is a scaffold.
+  checks; its review page used another ephemeral tunnel (URL not retained), no
+  YouTube upload was made and the durable deliverable is the GitHub-hosted MP4.
+  rc.3 media is historical. Owner visual baseline acceptance is recorded; the
+  Social Preview is approved with manual upload remaining optional (GitHub REST
+  has no upload endpoint).
+* **Provenance (PV-1305 PASS):** fresh v1.0.0 provenance PASS on `a7d2327`
+  (clean-checkout 9/9, 0 skipped, 0 blockers; 1,363 files matched; 12 images /
+  14 containers; models PASS; rc.3 A–D/F PASS with 14 reviewed changes); tag
+  `v1.0.0` → `86060dc` adds only evidence/docs. Historical rc.4 provenance is
+  archived under `evidence/v1.0.0-rc.4/provenance-tag-v1.0.0-rc.4/`.
 * **OpenRouter project-key guarantee (PV-1301 PASS; owner-attested checks
   labelled):** signed owner evidence verified `ready_for_closure` /
   `owner_attested_ready`; effective ZDR true all five groups, training disabled,

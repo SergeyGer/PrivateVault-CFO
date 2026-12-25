@@ -1,12 +1,20 @@
 # Architecture visualization
 
-This folder contains the final v1.0.0 architecture materials:
+This folder contains the final v1.0.0 and post-release promotion architecture
+materials:
 
 | Asset | Description |
 | --- | --- |
-| [`end-to-end-architecture.svg`](end-to-end-architecture.svg) / [`end-to-end-architecture.png`](end-to-end-architecture.png) | End-to-end architecture and trust-boundary diagram (2500×1460): local data plane, typed-DTO external reasoning plane, egress boundary, provider cloud, local orchestration/local LLM, isolated public demo; source SVG + PNG. |
-| [`n8n-workflow-a-ingestion.png`](n8n-workflow-a-ingestion.png) | Real n8n editor screenshot of **PVC_Workflow_A_Ingestion** (published workflow; webhook → normalize → submit/poll → respond). |
-| [`n8n-workflow-c-advice.png`](n8n-workflow-c-advice.png) | Real n8n editor screenshot of **PVC_Workflow_C_Advice** (published workflow; hybrid consent gate → preview/run → summarize → respond). |
+| [`system-architecture.svg`](system-architecture.svg) / [`system-architecture.png`](system-architecture.png) | **Full system architecture** (3000×1600): React UI pages, n8n workflows A/C, local API, OCR/ingestion/reconciliation, ledger/PostgreSQL, deterministic forecasting/scenario engine, local RAG/Qdrant, Ollama, Privacy Compiler/typed contracts/risk, local validator/audit, Financial Privacy Gateway (consent, disclosure budget, policy/schema, gateway DB, egress proxy, response validation), OpenRouter/Azure key-scoped ZDR; trust boundaries and data-crossing rules. |
+| [`hybrid-ai-data-flow.svg`](hybrid-ai-data-flow.svg) / [`hybrid-ai-data-flow.png`](hybrid-ai-data-flow.png) | **Hybrid AI data flow** (2600×1800): numbered steps 1–10 from user question to audit, with the typed-DTO trust boundary, refusal/local-only branch, untrusted-response validation and actual implementation notes. |
+| [`../screenshots/n8n/`](../screenshots/n8n/) | Four real n8n editor captures (Workflow A/C overview + detail) with source/caveats. |
+
+Earlier end-to-end overview (kept for continuity):
+
+| Asset | Description |
+| --- | --- |
+| [`end-to-end-architecture.svg`](end-to-end-architecture.svg) / [`end-to-end-architecture.png`](end-to-end-architecture.png) | Earlier end-to-end overview (2500×1460): local data plane, typed-DTO external reasoning, egress boundary, provider cloud, local orchestration/local LLM, isolated public demo. Superseded for promotion by `system-architecture` and `hybrid-ai-data-flow`; retained for continuity. |
+| [`n8n-workflow-a-ingestion.png`](n8n-workflow-a-ingestion.png), [`n8n-workflow-c-advice.png`](n8n-workflow-c-advice.png) | Earlier 1600×1000 local n8n editor views; superseded for promotion by the 4K captures under `docs/screenshots/n8n/` (same real workflows). |
 
 ## Capture / provenance notes
 

@@ -1,5 +1,8 @@
 # Privacy
 
+> Gateway boundaries, consent, budget and validation: [Financial Privacy Gateway](Financial-Privacy-Gateway) ·
+> [Hybrid AI Data Flow](Hybrid-AI-Data-Flow).
+
 PrivateVault CFO is designed so that raw statements, identifiers, merchant text
 and exact balances never go to a cloud provider. Only typed, coarse features
 constructed by the compiler may cross the gateway.

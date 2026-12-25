@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-25T14:25:00Z",
+  "cue_count": 17,
+  "max_cps": 20.0,
+  "min_duration_s": 1.2,
+  "cues": [
+    {
+      "start_ms": 100,
+      "end_ms": 2400,
+      "duration_s": 2.3,
+      "text": "Financial AI is powerful.",
+      "chars": 25,
+      "cps": 10.9
+    },
+    {
+      "start_ms": 2400,
+      "end_ms": 5000,
+      "duration_s": 2.6,
+      "text": "But your raw banking data should never be its input.",
+      "chars": 52,
+      "cps": 20.0
+    },
+    {
+      "start_ms": 5400,
+      "end_ms": 7834,
+      "duration_s": 2.434,
+      "text": "PrivateVault CFO runs on your machine.",
+      "chars": 38,
+      "cps": 15.6
+    },
+    {
+      "start_ms": 7834,
+      "end_ms": 14060,
+      "duration_s": 6.226,
+      "text": "It reads synthetic bank statements with OCR, reconciles the balance, and builds a double-entry ledger.",
+      "chars": 102,
+      "cps": 16.4
+    },
+    {
+      "start_ms": 17250,
+      "end_ms": 19600,
+      "duration_s": 2.35,
+      "text": "n8n orchestrates local workflows,",
+      "chars": 33,
+      "cps": 14.0
+    },
+    {
+      "start_ms": 19600,
+      "end_ms": 23250,
+      "duration_s": 3.65,
+      "text": "while privacy policies govern every cloud AI request.",
+      "chars": 53,
+      "cps": 14.5
+    },
+    {
+      "start_ms": 23550,
+      "end_ms": 25900,
+      "duration_s": 2.35,
+      "text": "Before any cloud reasoning,",
+      "chars": 27,
+      "cps": 11.5
+    },
+    {
+      "start_ms": 25900,
+      "end_ms": 32900,
+      "duration_s": 7.0,
+      "text": "a dedicated privacy gateway permits only typed features: never raw statements, IDs, or exact balances.",
+      "chars": 102,
+      "cps": 14.6
+    },
+    {
+      "start_ms": 33050,
+      "end_ms": 37170,
+      "duration_s": 4.12,
+      "text": "The replay evidence shows a forbidden field blocked before any provider call,",
+      "chars": 77,
+      "cps": 18.7
+    },
+    {
+      "start_ms": 37480,
+      "end_ms": 39570,
+      "duration_s": 2.09,
+      "text": "with a reason code and an audit trail.",
+      "chars": 38,
+      "cps": 18.2
+    },
+    {
+      "start_ms": 40350,
+      "end_ms": 43000,
+      "duration_s": 2.65,
+      "text": "The deterministic engine stress-tests the plan,",
+      "chars": 47,
+      "cps": 17.7
+    },
+    {
+      "start_ms": 43000,
+      "end_ms": 48050,
+      "duration_s": 5.05,
+      "text": "recalculates every number, and shows auditable forecasts and scenarios.",
+      "chars": 71,
+      "cps": 14.1
+    },
+    {
+      "start_ms": 48350,
+      "end_ms": 52100,
+      "duration_s": 3.75,
+      "text": "Reproducible benchmarks and negative controls",
+      "chars": 45,
+      "cps": 12.0
+    },
+    {
+      "start_ms": 52100,
+      "end_ms": 54550,
+      "duration_s": 2.45,
+      "text": "show what was measured, and what was not.",
+      "chars": 41,
+      "cps": 16.7
+    },
+    {
+      "start_ms": 54700,
+      "end_ms": 55900,
+      "duration_s": 1.2,
+      "text": "Local by default.",
+      "chars": 17,
+      "cps": 14.2
+    },
+    {
+      "start_ms": 55900,
+      "end_ms": 57100,
+      "duration_s": 1.2,
+      "text": "Hybrid by consent.",
+      "chars": 18,
+      "cps": 15.0
+    },
+    {
+      "start_ms": 57100,
+      "end_ms": 59950,
+      "duration_s": 2.85,
+      "text": "Explore PrivateVault CFO on GitHub.",
+      "chars": 35,
+      "cps": 12.3
+    }
+  ],
+  "notes": "Manual splits at natural pauses; brief captions extended; no burned-in subtitles. Captions remain selectable/optional in the player."
+}

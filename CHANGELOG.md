@@ -5,6 +5,46 @@ project is a synthetic-data-first privacy/control demonstrator, not a certified
 production-ready financial product; historical release candidates remain below.
 The stable release reports `1.0.0` across Python package, API, frontend and UI.
 
+## Post-v1.0.0 documentation & media update — 2026-12-25 (tag `v1.0.0` unchanged)
+
+Documentation/media PR only; **no runtime change, no new tag or release, no
+modification to the v1.0.0 tag/release or historical rc.3/rc.4 evidence**, budget
+$0, no paid inference/GPU/procurement, no external publication.
+
+* **README** rebuilt as a professional entry point: banner, key capabilities,
+  release status, demo/video/docs links, **Architecture & Workflows** section
+  with system/hybrid diagrams and real n8n overviews, compact **Evidence &
+  Benchmarks** table (live/mock/replay/deterministic labels) and limitations.
+* **Architecture diagrams:** `docs/architecture/system-architecture.{svg,png}`
+  (3000×1600) and `hybrid-ai-data-flow.{svg,png}` (2600×1800) with trust
+  boundaries, typed-DTO crossing, refusal/local-only branch, untrusted-response
+  validation and actual-sequence notes; earlier end-to-end overview retained.
+* **n8n screenshots:** four real local editor captures under
+  `docs/screenshots/n8n/` — Workflow A/C overview (3840×2160) and detail
+  (2560×1440), same theme, no dialogs, no secrets/PII/private addresses; 4K
+  editor capture used for the consent-gated Workflow C scene.
+* **Updated 60-second video v2:** `docs/video/privatevault-cfo-60s-v2.{mp4,srt,vtt}`
+  + poster + `index-v2.html`; new 17–23.2 s real n8n scene, updated narration
+  (3 new TTS segments; existing baseline segments reused), 17 caption cues
+  (max 20.0 cps), embedded `mov_text`; desktop+mobile playback PASS
+  (readyState 4, 17 cues). Baseline `privatevault-cfo-60s.mp4` and release
+  assets unchanged. Storyboard/script/verification: `docs/promotion/video/`.
+* **Wiki:** new/updated pages for System Architecture, n8n Workflows, Ingestion
+  Workflow, Advisory Workflow, Financial Privacy Gateway, Hybrid AI Data Flow,
+  Evaluation & Benchmarks, Security & Threat Model, Demo & Deployment; Home
+  documentation map updated.
+* **Promotion drafts (not published):** DEV article (1,450 words) + cover
+  (`docs/promotion/dev/`), LinkedIn video-first/architecture-first posts +
+  `linkedin-architecture.png` + publication notes (`docs/promotion/linkedin/`).
+* **Verification:** `evidence/post-v1.0.0/promotion/` — video playback/captions/
+  hashes; public-material security scan **PASS** (gitleaks 0 leaks across new
+  materials; 0 custom findings for keys/tokens/workspace UUID/VPS IP/quick-tunnel
+  URLs/PII patterns; binary strings/metadata checked); ephemeral Quick Tunnel
+  URLs removed from current public docs (historical evidence unchanged).
+* **Release preservation:** `v1.0.0` tag → `86060dc` and release assets unchanged;
+  rc.3/rc.4 tags/evidence unchanged; `docs/video/privatevault-cfo-60s.mp4` hash
+  unchanged.
+
 ## [v1.0.0] — 2026-12-25 (stable release; tag `v1.0.0`)
 
 Stable `v1.0.0` published:
@@ -104,9 +144,9 @@ runtime commit are unchanged.
 * **rc.4 60-second video (AC-12 PASS).** 60.000 s, 1920×1080, H.264/AAC
   48 kHz stereo, 30 fps, embedded English `mov_text` plus SRT/WebVTT, poster and
   source script; public-review HTTP 200/206 and mobile 390×844 playback verified.
-  The review page was an ephemeral Cloudflare quick tunnel
-  (`https://taken-root-teenage-schools.trycloudflare.com/`); no YouTube upload
-  was made and the durable deliverable is the GitHub-hosted MP4. Evidence:
+  The review page was an ephemeral Cloudflare quick tunnel (URL not retained as
+  a permanent link); no YouTube upload was made and the durable deliverable is
+  the GitHub-hosted MP4. Evidence:
   `evidence/v1.0.0-rc.4/video/`. Owner visual/real-device review and Social
   Preview upload remain pending.
 

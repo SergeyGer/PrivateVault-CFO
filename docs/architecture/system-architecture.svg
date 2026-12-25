@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="1600" viewBox="0 0 3000 1600" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker>
+ <marker id="arrTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#0f766e"/></marker>
+ <marker id="arrAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b45309"/></marker>
+ <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b42318"/></marker>
+ <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#1d4ed8"/></marker>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.13"/></filter>
+ <style>
+  .t{fill:#0f172a} .muted{fill:#475569} .card{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.4;filter:url(#sh)}
+  .zoneLocal{fill:#f0fdfa;stroke:#0f766e;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneOrch{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneExt{fill:#fff7ed;stroke:#b45309;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneCloud{fill:#fef2f2;stroke:#b42318;stroke-width:2;stroke-dasharray:9 7;rx:18}
+ </style>
+</defs>
+<rect width="3000" height="1600" fill="#f8fafc"/>
+<text x="60" y="58" font-size="38" font-weight="800" class="t">PrivateVault CFO — System Architecture &amp; Trust Boundaries</text>
+<text x="60" y="92" font-size="18" class="muted">v1.0.0 · local-first financial intelligence · n8n orchestration · consent-gated hybrid AI · auditable decisions</text>
+<rect x="60" y="114" width="2880" height="1.5" fill="#cbd5e1"/>
+<text x="60" y="142" font-size="14" fill="#0f766e" font-weight="600">━━▶ local data / control flow</text>
+<text x="370" y="142" font-size="14" fill="#1d4ed8" font-weight="600">╌╌▶ orchestrator → local API</text>
+<text x="690" y="142" font-size="14" fill="#b45309" font-weight="600">━━▶ typed DTO crossing (allowlisted)</text>
+<text x="1070" y="142" font-size="14" fill="#b42318" font-weight="600">━━▶ provider egress / untrusted response</text>
+<text x="1600" y="142" font-size="14" fill="#475569">Dashed boxes = trust boundaries · solid arrows = allowed direction of data</text>
+
+<rect x="40" y="180" width="520" height="440" class="zoneLocal"/>
+<rect x="56" y="166" width="400" height="28" rx="9" fill="#0f766e"/>
+<text x="70" y="185" font-size="14" font-weight="700" fill="#fff">B1 · USER INTERFACE — local browser</text>
+<rect x="40" y="680" width="520" height="380" class="zoneOrch"/>
+<rect x="56" y="666" width="520" height="28" rx="9" fill="#1d4ed8"/>
+<text x="70" y="685" font-size="14" font-weight="700" fill="#fff">B5 · WORKFLOW ORCHESTRATION — self-hosted n8n</text>
+<rect x="660" y="180" width="840" height="880" class="zoneLocal"/>
+<rect x="676" y="166" width="720" height="28" rx="9" fill="#0f766e"/>
+<text x="690" y="185" font-size="14" font-weight="700" fill="#fff">B2 · PRIVATE ENVIRONMENT — local host · Docker internal network</text>
+<rect x="1600" y="180" width="660" height="880" class="zoneExt"/>
+<rect x="1616" y="166" width="740" height="28" rx="9" fill="#b45309"/>
+<text x="1630" y="185" font-size="14" font-weight="700" fill="#fff">B3 · PRIVACY &amp; SECURITY BOUNDARY — separate gateway service</text>
+<rect x="2320" y="180" width="640" height="720" class="zoneCloud"/>
+<rect x="2336" y="166" width="520" height="28" rx="9" fill="#b42318"/>
+<text x="2350" y="185" font-size="14" font-weight="700" fill="#fff">B4 · EXTERNAL AI PROVIDER — cloud</text>
+<rect x="70" y="215" width="460" height="360" rx="12" class="card"/>
+<rect x="70" y="215" width="7" height="360" rx="3.5" fill="#0f766e"/>
+<text x="92" y="243" font-size="18" font-weight="700" class="t">React frontend — built UI</text>
+<text x="92" y="267" font-size="14.2" class="muted">React 19 + TypeScript + Vite</text>
+<text x="92" y="292" font-size="14.2" class="muted">Financial dashboard · Documents</text>
+<text x="92" y="317" font-size="14.2" class="muted">Advisor · Scenario Lab</text>
+<text x="92" y="342" font-size="14.2" class="muted">Privacy Inspector · Audit Trail</text>
+<text x="92" y="367" font-size="14.2" class="muted">Loopback via port-relay · auth + CSRF</text>
+<text x="92" y="392" font-size="14.2" class="muted">No external fonts, analytics or telemetry</text>
+<text x="92" y="417" font-size="14.2" class="muted">Synthetic data only in the demo</text>
+<rect x="70" y="715" width="460" height="120" rx="12" class="card"/>
+<rect x="70" y="715" width="7" height="120" rx="3.5" fill="#1d4ed8"/>
+<text x="92" y="743" font-size="16.5" font-weight="700" class="t">Self-hosted n8n (loopback 127.0.0.1:5678)</text>
+<text x="92" y="767" font-size="13.8" class="muted">HTTP nodes only · local API calls</text>
+<text x="92" y="789" font-size="13.8" class="muted">Service token · no cloud credentials</text>
+<text x="92" y="811" font-size="13.8" class="muted">Editor never exposed externally</text>
+<rect x="70" y="860" width="215" height="150" rx="12" class="card"/>
+<rect x="70" y="860" width="7" height="150" rx="3.5" fill="#1d4ed8"/>
+<text x="92" y="888" font-size="15" font-weight="700" class="t">Workflow A · Ingestion</text>
+<text x="92" y="912" font-size="12.8" class="muted">Import webhook → normalize</text>
+<text x="92" y="932" font-size="12.8" class="muted">→ validate → submit import</text>
+<text x="92" y="952" font-size="12.8" class="muted">→ poll / terminal status</text>
+<text x="92" y="972" font-size="12.8" class="muted">→ error branches → respond</text>
+<rect x="315" y="860" width="215" height="150" rx="12" class="card"/>
+<rect x="315" y="860" width="7" height="150" rx="3.5" fill="#1d4ed8"/>
+<text x="337" y="888" font-size="15" font-weight="700" class="t">Workflow C · Advice</text>
+<text x="337" y="912" font-size="12.8" class="muted">Advice webhook → validate</text>
+<text x="337" y="932" font-size="12.8" class="muted">→ consent gate → local API</text>
+<text x="337" y="952" font-size="12.8" class="muted">preview / run → summarize</text>
+<text x="337" y="972" font-size="12.8" class="muted">→ error branches → respond</text>
+<rect x="690" y="215" width="360" height="155" rx="12" class="card"/>
+<rect x="690" y="215" width="7" height="155" rx="3.5" fill="#0f766e"/>
+<text x="712" y="243" font-size="17" font-weight="700" class="t">Local Financial API — FastAPI</text>
+<text x="712" y="267" font-size="13.8" class="muted">Auth, workspace scoping, run state</text>
+<text x="712" y="289" font-size="13.8" class="muted">Orchestrates local pipeline and audit</text>
+<text x="712" y="311" font-size="13.8" class="muted">Local validation + recalculation</text>
+<text x="712" y="333" font-size="13.8" class="muted">Never holds the OpenRouter key</text>
+<rect x="690" y="400" width="360" height="100" rx="12" class="card"/>
+<rect x="690" y="400" width="7" height="100" rx="3.5" fill="#0f766e"/>
+<text x="712" y="428" font-size="15.5" font-weight="700" class="t">Multi-currency double-entry ledger</text>
+<text x="712" y="452" font-size="13.2" class="muted">PostgreSQL: ledger, token map, audit events</text>
+<text x="712" y="473" font-size="13.2" class="muted">Deterministic, code-verified numbers</text>
+<rect x="690" y="530" width="360" height="90" rx="12" class="card"/>
+<rect x="690" y="530" width="7" height="90" rx="3.5" fill="#0f766e"/>
+<text x="712" y="558" font-size="15.5" font-weight="700" class="t">Forecasting &amp; scenario engine</text>
+<text x="712" y="582" font-size="13.2" class="muted">Deterministic forecasts and what-if scenarios</text>
+<text x="712" y="603" font-size="13.2" class="muted">No LLM arithmetic in final numbers</text>
+<rect x="690" y="650" width="360" height="90" rx="12" class="card"/>
+<rect x="690" y="650" width="7" height="90" rx="3.5" fill="#0f766e"/>
+<text x="712" y="678" font-size="15.5" font-weight="700" class="t">Local RAG + Qdrant</text>
+<text x="712" y="702" font-size="13.2" class="muted">Masked chunks · citation-support gate</text>
+<text x="712" y="723" font-size="13.2" class="muted">Qdrant vector store · local embeddings</text>
+<rect x="690" y="770" width="360" height="90" rx="12" class="card"/>
+<rect x="690" y="770" width="7" height="90" rx="3.5" fill="#0f766e"/>
+<text x="712" y="798" font-size="15.5" font-weight="700" class="t">Ollama — local LLM</text>
+<text x="712" y="822" font-size="13.2" class="muted">CPU-only inference · loopback 11434</text>
+<text x="712" y="843" font-size="13.2" class="muted">Local-only advisory path · no egress</text>
+<rect x="1080" y="215" width="400" height="105" rx="12" class="card"/>
+<rect x="1080" y="215" width="7" height="105" rx="3.5" fill="#0f766e"/>
+<text x="1102" y="243" font-size="16" font-weight="700" class="t">OCR &amp; document ingestion</text>
+<text x="1102" y="267" font-size="13.5" class="muted">PDF / CSV / image; OCR fallback</text>
+<text x="1102" y="288" font-size="13.5" class="muted">Raw statements stay local (masking-api + vault)</text>
+<rect x="1080" y="345" width="400" height="90" rx="12" class="card"/>
+<rect x="1080" y="345" width="7" height="90" rx="3.5" fill="#0f766e"/>
+<text x="1102" y="373" font-size="15.5" font-weight="700" class="t">Reconciliation</text>
+<text x="1102" y="397" font-size="13.2" class="muted">Extracted rows ↔ ledger; balance checks</text>
+<text x="1102" y="418" font-size="13.2" class="muted">Nothing committed before review</text>
+<rect x="1080" y="460" width="400" height="115" rx="12" class="card"/>
+<rect x="1080" y="460" width="7" height="115" rx="3.5" fill="#0f766e"/>
+<text x="1102" y="488" font-size="16" font-weight="700" class="t">Privacy Compiler (in API)</text>
+<text x="1102" y="512" font-size="13.2" class="muted">Typed, coarse-grained features</text>
+<text x="1102" y="533" font-size="13.2" class="muted">Allowlisted fields: calculations, bands, risk context</text>
+<text x="1102" y="554" font-size="13.2" class="muted">Consent preview + signed consent claims</text>
+<text x="1102" y="575" font-size="13.2" class="muted">No raw statements / identifiers / exact balances</text>
+<rect x="1080" y="600" width="400" height="95" rx="12" class="card"/>
+<rect x="1080" y="600" width="7" height="95" rx="3.5" fill="#0f766e"/>
+<text x="1102" y="628" font-size="15.5" font-weight="700" class="t">Typed contracts &amp; allowlists</text>
+<text x="1102" y="652" font-size="13.2" class="muted">Field allowlists · strict JSON contracts</text>
+<text x="1102" y="673" font-size="13.2" class="muted">Risk evaluation on coarse features only</text>
+<rect x="1080" y="720" width="400" height="90" rx="12" class="card"/>
+<rect x="1080" y="720" width="7" height="90" rx="3.5" fill="#0f766e"/>
+<text x="1102" y="748" font-size="15.5" font-weight="700" class="t">Local response validator</text>
+<text x="1102" y="772" font-size="13.2" class="muted">Schema + IDs / ranges / allocation checks</text>
+<text x="1102" y="793" font-size="13.2" class="muted">Accept · reject · recalculate locally</text>
+<rect x="1080" y="835" width="400" height="90" rx="12" class="card"/>
+<rect x="1080" y="835" width="7" height="90" rx="3.5" fill="#0f766e"/>
+<text x="1102" y="863" font-size="15.5" font-weight="700" class="t">Audit trail</text>
+<text x="1102" y="887" font-size="13.2" class="muted">Hash-chained decisions, digests, fallback,</text>
+<text x="1102" y="908" font-size="13.2" class="muted">provider/model config; no raw provider body</text>
+<rect x="1630" y="260" width="590" height="165" rx="12" class="card"/>
+<rect x="1630" y="260" width="7" height="165" rx="3.5" fill="#b45309"/>
+<text x="1652" y="288" font-size="17.5" font-weight="700" class="t">Financial Privacy Gateway</text>
+<text x="1652" y="312" font-size="13.5" class="muted">Separate FastAPI service · own DB · no ledger/vault access</text>
+<text x="1652" y="334" font-size="13.5" class="muted">Independent consent, policy, schema and disclosure-budget checks</text>
+<text x="1652" y="356" font-size="13.5" class="muted">Fails closed before egress; key only in this process</text>
+<text x="1652" y="378" font-size="13.5" class="muted">Exact request/response capture with redacted headers</text>
+<rect x="1630" y="455" width="285" height="100" rx="12" class="card"/>
+<rect x="1630" y="455" width="7" height="100" rx="3.5" fill="#b45309"/>
+<text x="1652" y="483" font-size="15.5" font-weight="700" class="t">Consent enforcement</text>
+<text x="1652" y="507" font-size="13.2" class="muted">Signed consent claims · TTL</text>
+<text x="1652" y="528" font-size="13.2" class="muted">Gateway checks independently</text>
+<rect x="1935" y="455" width="285" height="100" rx="12" class="card"/>
+<rect x="1935" y="455" width="7" height="100" rx="3.5" fill="#b45309"/>
+<text x="1957" y="483" font-size="15.5" font-weight="700" class="t">Disclosure budget</text>
+<text x="1957" y="507" font-size="13.2" class="muted">Atomic reservation</text>
+<text x="1957" y="528" font-size="13.2" class="muted">Window / request limits</text>
+<rect x="1630" y="580" width="285" height="95" rx="12" class="card"/>
+<rect x="1630" y="580" width="7" height="95" rx="3.5" fill="#b45309"/>
+<text x="1652" y="608" font-size="15.5" font-weight="700" class="t">Policy / schema / risk</text>
+<text x="1652" y="632" font-size="13.2" class="muted">DTO allowlist · PII scan</text>
+<text x="1652" y="653" font-size="13.2" class="muted">Policy limits authoritative</text>
+<rect x="1935" y="580" width="285" height="105" rx="12" class="card"/>
+<rect x="1935" y="580" width="7" height="105" rx="3.5" fill="#b45309"/>
+<text x="1957" y="608" font-size="15.5" font-weight="700" class="t">Egress Proxy</text>
+<text x="1957" y="632" font-size="13.2" class="muted">CONNECT hostname allowlist</text>
+<text x="1957" y="653" font-size="13.2" class="muted">Only provider egress path</text>
+<text x="1957" y="674" font-size="13.2" class="muted">Owned by gateway process</text>
+<rect x="1630" y="720" width="590" height="90" rx="12" class="card"/>
+<rect x="1630" y="720" width="7" height="90" rx="3.5" fill="#b45309"/>
+<text x="1652" y="748" font-size="15.5" font-weight="700" class="t">Gateway DB &amp; audit head</text>
+<text x="1652" y="772" font-size="13.2" class="muted">Consents, decisions, disclosure uses,</text>
+<text x="1652" y="793" font-size="13.2" class="muted">hash-chained policy events</text>
+<rect x="1630" y="835" width="590" height="90" rx="12" class="card"/>
+<rect x="1630" y="835" width="7" height="90" rx="3.5" fill="#b45309"/>
+<text x="1652" y="863" font-size="15.5" font-weight="700" class="t">Response schema validation</text>
+<text x="1652" y="887" font-size="13.2" class="muted">Strict JSON schema + retry / circuit rules</text>
+<text x="1652" y="908" font-size="13.2" class="muted">Malformed / invalid → reject or degrade</text>
+<rect x="2350" y="215" width="580" height="200" rx="12" class="card"/>
+<rect x="2350" y="215" width="7" height="200" rx="3.5" fill="#b42318"/>
+<text x="2372" y="243" font-size="17.5" font-weight="700" class="t">OpenRouter — approved Azure routes</text>
+<text x="2372" y="267" font-size="13.5" class="muted">Dedicated project key · key-scoped ZDR</text>
+<text x="2372" y="290" font-size="13.5" class="muted">Model allowlist: openai/gpt-4.1-mini / nano</text>
+<text x="2372" y="313" font-size="13.5" class="muted">Provider allowlist: Azure · allow_fallbacks=false</text>
+<text x="2372" y="336" font-size="13.5" class="muted">zdr=true · data_collection=deny · training disabled</text>
+<text x="2372" y="359" font-size="13.5" class="muted">Owner-attested guardrail scope</text>
+<text x="2372" y="382" font-size="13.5" class="muted">No account-wide ZDR / no independent audit</text>
+<rect x="2350" y="450" width="580" height="110" rx="12" class="card"/>
+<rect x="2350" y="450" width="7" height="110" rx="3.5" fill="#b42318"/>
+<text x="2372" y="478" font-size="15.5" font-weight="700" class="t">Structured proposal — untrusted</text>
+<text x="2372" y="502" font-size="13.2" class="muted">Strict JSON response only · no HTML rendered</text>
+<text x="2372" y="524" font-size="13.2" class="muted">Never trusted as truth · local validation required</text>
+<rect x="2350" y="595" width="580" height="85" rx="12" class="card"/>
+<rect x="2350" y="595" width="7" height="85" rx="3.5" fill="#b42318"/>
+<text x="2372" y="623" font-size="15" font-weight="700" class="t">Provider boundary</text>
+<text x="2372" y="647" font-size="13" class="muted">Only typed coarse features cross; no raw statements,</text>
+<text x="2372" y="668" font-size="13" class="muted">identifiers, merchant text or exact balances</text>
+<line x1="560" y1="300" x2="668" y2="300" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+<text x="568" y="290" font-size="11.5" font-weight="500" fill="#0f766e" text-anchor="start">auth/CSRF</text>
+<path d="M560 760 L610 760 L610 400 L668 400" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arrBlue)" stroke-dasharray="6 5"/>
+<text x="566" y="745" font-size="12" font-weight="500" fill="#1d4ed8" text-anchor="start">local API only</text>
+<text x="566" y="886" font-size="11.5" font-weight="500" fill="#1d4ed8" text-anchor="start">service token</text>
+<line x1="1010" y1="300" x2="1038" y2="270" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<path d="M1010 350 L1026 350 L1026 515 L1038 515" fill="none" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<path d="M1470 520 L1628 340" fill="none" stroke="#b45309" stroke-width="3.0" marker-end="url(#arrAmber)"/>
+<text x="1504" y="222" font-size="13.5" font-weight="700" fill="#b45309" text-anchor="start">TYPED DTO ONLY</text>
+<text x="1504" y="240" font-size="11.5" font-weight="500" fill="#b45309" text-anchor="start">allowlisted fields + consent token</text>
+<path d="M2220 630 L2290 630 L2290 330 L2348 330" fill="none" stroke="#b42318" stroke-width="2.4" marker-end="url(#arrRed)"/>
+<text x="2234" y="606" font-size="12" font-weight="600" fill="#b42318" text-anchor="start">HTTPS 443</text>
+<text x="2234" y="622" font-size="11" font-weight="500" fill="#b42318" text-anchor="start">allowlisted host</text>
+<path d="M2350 505 L2290 505 L2290 875 L2222 875" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
+<text x="2300" y="760" font-size="12" font-weight="500" fill="#b42318" text-anchor="start">untrusted response</text>
+<path d="M1630 875 L1540 875 L1540 757 L1472 757" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+<text x="1506" y="902" font-size="12" font-weight="500" fill="#b45309" text-anchor="start">→ local validation</text>
+<path d="M1080 757 L1024 757 L1024 340 L1012 340" fill="none" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<line x1="1280" y1="810" x2="1280" y2="833" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<text x="1290" y="828" font-size="11.5" font-weight="500" fill="#0f766e" text-anchor="start">decision + digests</text>
+<text x="1506" y="724" font-size="12" font-weight="700" fill="#b42318" text-anchor="start">RAW PII ✕</text>
+<text x="1506" y="741" font-size="11.5" font-weight="500" fill="#b42318" text-anchor="start">never crosses</text>
+<rect x="40" y="1100" width="2920" height="410" rx="16" fill="#0f172a"/>
+<text x="72" y="1142" font-size="16" font-weight="700" fill="#e2e8f0" text-anchor="start">DATA CROSSING RULES — what may cross, when, and what happens on refusal</text>
+<text x="72" y="1184" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">1 · Raw data stays local</text>
+<text x="72" y="1209" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Statements, identifiers, merchant text and exact balances never leave the private environment.</text>
+<text x="1512" y="1184" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">2 · Typed crossing only</text>
+<text x="1512" y="1209" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Privacy Compiler sends allowlisted coarse features + consent token. The gateway independently checks</text>
+<text x="1512" y="1231" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">consent, policy, schema, disclosure budget and risk.</text>
+<text x="72" y="1296" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">3 · Provider path</text>
+<text x="72" y="1321" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Only approved requests reach the egress proxy; the provider key lives only in the gateway. OpenRouter uses</text>
+<text x="72" y="1343" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">approved Azure routes with key-scoped ZDR.</text>
+<text x="1512" y="1296" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">4 · Untrusted response</text>
+<text x="1512" y="1321" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Gateway schema validation + API deterministic validation and recalculation → accept, reject or degrade to</text>
+<text x="1512" y="1343" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">local-only. Both sides record audit evidence.</text>
+<text x="72" y="1456" font-size="12.8" font-weight="500" fill="#94a3b8" text-anchor="start">Orchestration note: n8n calls the local API only (Workflow C refuses hybrid preview/run without consent); the Financial Privacy Gateway is a separate service, not an n8n node. No cloud credentials are present in n8n.</text>
+<text x="72" y="1482" font-size="12.8" font-weight="500" fill="#94a3b8" text-anchor="start">Claim note: ZDR request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested (no Management Key). No account-wide ZDR, independent-audit or absolute-confidentiality claim.</text>
+<text x="72" y="1508" font-size="12.3" font-weight="500" fill="#64748b" text-anchor="start">PrivateVault CFO v1.0.0 · synthetic-data reference implementation · not a certified financial product · Evidence: docs/architecture.md · docs/privacy-gateway.md · docs/hybrid-ai-data-flow.svg</text>
+</svg>

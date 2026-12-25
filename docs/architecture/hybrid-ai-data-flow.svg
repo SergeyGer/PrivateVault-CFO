@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1800" viewBox="0 0 2600 1800" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker>
+ <marker id="arrTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#0f766e"/></marker>
+ <marker id="arrAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b45309"/></marker>
+ <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b42318"/></marker>
+ <marker id="arrViolet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#6d28d9"/></marker>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.13"/></filter>
+ <style>
+  .t{fill:#0f172a} .muted{fill:#475569} .card{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.4;filter:url(#sh)}
+  .zoneLocal{fill:#f0fdfa;stroke:#0f766e;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneGateway{fill:#fff7ed;stroke:#b45309;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneCloud{fill:#fef2f2;stroke:#b42318;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneBottom{fill:#f8fafc;stroke:#64748b;stroke-width:2;stroke-dasharray:9 7;rx:18}
+ </style>
+</defs>
+<rect width="2600" height="1800" fill="#f8fafc"/>
+<text x="60" y="58" font-size="38" font-weight="800" class="t">Hybrid AI Data Flow — Consent-Gated Financial Reasoning</text>
+<text x="60" y="92" font-size="18" class="muted">PrivateVault CFO v1.0.0 · AI proposes. Code verifies. Privacy policies enforce. · synthetic-data reference implementation</text>
+<rect x="60" y="114" width="2480" height="1.5" fill="#cbd5e1"/>
+<line x1="900" y1="150" x2="940" y2="150" stroke="#0f766e" stroke-width="3" marker-end="url(#arrTeal)"/><text x="952" y="155" font-size="14" fill="#334155">local flow</text>
+<line x1="1070" y1="150" x2="1110" y2="150" stroke="#b45309" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrAmber)"/><text x="1122" y="155" font-size="14" fill="#334155">typed DTO crossing (allowlisted fields)</text>
+<line x1="1490" y1="150" x2="1530" y2="150" stroke="#b42318" stroke-width="3" marker-end="url(#arrRed)"/><text x="1542" y="155" font-size="14" fill="#334155">provider egress / untrusted response</text>
+<line x1="1920" y1="150" x2="1960" y2="150" stroke="#b42318" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrRed)"/><text x="1972" y="155" font-size="14" fill="#334155">refusal / local-only fallback</text>
+
+<rect x="40" y="180" width="1120" height="950" class="zoneLocal"/>
+<rect x="56" y="166" width="700" height="28" rx="9" fill="#0f766e"/>
+<text x="70" y="185" font-size="14" font-weight="700" fill="#fff">PRIVATE ENVIRONMENT — local host · loopback/private network</text>
+<rect x="1280" y="180" width="650" height="760" class="zoneGateway"/>
+<rect x="1296" y="166" width="700" height="28" rx="9" fill="#b45309"/>
+<text x="1310" y="185" font-size="14" font-weight="700" fill="#fff">FINANCIAL PRIVACY GATEWAY — separate service, own DB</text>
+<rect x="2000" y="180" width="560" height="760" class="zoneCloud"/>
+<rect x="2016" y="166" width="520" height="28" rx="9" fill="#b42318"/>
+<text x="2030" y="185" font-size="14" font-weight="700" fill="#fff">CLOUD PROVIDER — external AI</text>
+<rect x="40" y="1180" width="2520" height="540" class="zoneBottom"/>
+<rect x="56" y="1166" width="1000" height="28" rx="9" fill="#475569"/>
+<text x="70" y="1185" font-size="14" font-weight="700" fill="#fff">LOCAL VALIDATION, FINAL ANSWER &amp; AUDIT — every cloud proposal is untrusted until verified in code</text>
+<rect x="80" y="220" width="1040" height="82" rx="12" class="card"/>
+<rect x="80" y="220" width="7" height="82" rx="3.5" fill="#0f766e"/>
+<circle cx="114" cy="254" r="17" fill="#0f766e"/>
+<text x="114" y="260" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="142" y="260" font-size="18" font-weight="700" class="t">User submits a financial question</text>
+<text x="104" y="288" font-size="14.5" class="muted">UI Advisor (or n8n Workflow C) · typed intent + validated parameters · synthetic data only</text>
+<rect x="80" y="330" width="1040" height="86" rx="12" class="card"/>
+<rect x="80" y="330" width="7" height="86" rx="3.5" fill="#0f766e"/>
+<circle cx="114" cy="364" r="17" fill="#0f766e"/>
+<text x="114" y="370" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<text x="142" y="370" font-size="18" font-weight="700" class="t">Local API retrieves relevant data</text>
+<text x="104" y="398" font-size="14.5" class="muted">Ledger snapshot, deterministic calculations and masked RAG evidence · raw records remain local</text>
+<rect x="80" y="444" width="1040" height="86" rx="12" class="card"/>
+<rect x="80" y="444" width="7" height="86" rx="3.5" fill="#0f766e"/>
+<circle cx="114" cy="478" r="17" fill="#0f766e"/>
+<text x="114" y="484" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<text x="142" y="484" font-size="18" font-weight="700" class="t">Deterministic engine prepares financial calculations</text>
+<text x="104" y="512" font-size="14.5" class="muted">Numbers, bands and risk context computed in code · no LLM arithmetic · local-only is the default mode</text>
+<rect x="80" y="558" width="1040" height="112" rx="12" class="card"/>
+<rect x="80" y="558" width="7" height="112" rx="3.5" fill="#0f766e"/>
+<circle cx="114" cy="592" r="17" fill="#0f766e"/>
+<text x="114" y="598" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+<text x="142" y="598" font-size="18" font-weight="700" class="t">Privacy Compiler builds a typed, coarse-grained DTO</text>
+<text x="104" y="626" font-size="14.5" class="muted">Allowlisted fields only: calculations, bands, risk context, purpose, destination</text>
+<text x="104" y="648" font-size="14.5" class="muted">Consent preview and signed consent claims are prepared; no raw statements, identifiers or exact balances</text>
+<rect x="80" y="740" width="1040" height="290" rx="12" fill="#fff1f2" stroke="#b42318" stroke-width="1.6"/>
+<rect x="80" y="740" width="7" height="290" rx="3.5" fill="#b42318"/>
+<text x="112" y="778" font-size="19" font-weight="700" fill="#7f1d1d">Refusal &amp; local-only fallback — no provider call</text>
+<text x="112" y="812" font-size="14.5" fill="#7f1d1d">Triggered when consent is missing/invalid, a required feature is unavailable,</text>
+<text x="112" y="840" font-size="14.5" fill="#7f1d1d">a policy/schema/risk check fails, the disclosure budget is exhausted, or the provider errors.</text>
+<text x="112" y="868" font-size="14.5" fill="#7f1d1d"></text>
+<text x="112" y="896" font-size="14.5" fill="#7f1d1d">→ No DTO leaves the private environment; no disclosure is reserved.</text>
+<text x="112" y="924" font-size="14.5" fill="#7f1d1d">→ API returns a local-only answer with reason codes; audit records the refusal.</text>
+<text x="112" y="952" font-size="14.5" fill="#7f1d1d">→ Local-only is the default advisory mode; hybrid requires explicit consent.</text>
+<rect x="1312" y="250" width="586" height="170" rx="12" class="card"/>
+<rect x="1312" y="250" width="7" height="170" rx="3.5" fill="#b45309"/>
+<circle cx="1346" cy="284" r="17" fill="#b45309"/>
+<text x="1346" y="290" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+<text x="1374" y="290" font-size="18" font-weight="700" class="t">Financial Privacy Gateway checks</text>
+<text x="1336" y="318" font-size="14.2" class="muted">Consent · policy · DTO schema · disclosure budget · risk</text>
+<text x="1336" y="341" font-size="14.2" class="muted">Reserves disclosure atomically; fails closed before any egress</text>
+<text x="1336" y="364" font-size="14.2" class="muted">Separate DB; no ledger/token-vault access; key only in this process</text>
+<text x="1336" y="387" font-size="14.2" class="muted">DENIED → reason codes returned; no provider call</text>
+<rect x="1312" y="470" width="586" height="86" rx="12" class="card"/>
+<rect x="1312" y="470" width="7" height="86" rx="3.5" fill="#b45309"/>
+<circle cx="1346" cy="504" r="17" fill="#b45309"/>
+<text x="1346" y="510" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">6</text>
+<text x="1374" y="510" font-size="17.5" font-weight="700" class="t">Egress Proxy — hostname allowlist</text>
+<text x="1336" y="538" font-size="14.2" class="muted">Only the gateway has the provider egress path · HTTPS CONNECT to allowlisted host</text>
+<rect x="1312" y="610" width="586" height="96" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="1336" y="643" font-size="16" font-weight="700" fill="#7c2d12">Response schema validation (gateway)</text>
+<text x="1336" y="669" font-size="14.2" fill="#7c2d12">Strict schema + retries/circuit rules · malformed response → reject/degrade</text>
+<text x="1336" y="691" font-size="14.2" fill="#7c2d12">Exact body + redacted headers captured (TTL) · digest in audit</text>
+<rect x="2032" y="340" width="496" height="170" rx="12" class="card"/>
+<rect x="2032" y="340" width="7" height="170" rx="3.5" fill="#b42318"/>
+<circle cx="2066" cy="374" r="17" fill="#b42318"/>
+<text x="2066" y="380" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">7</text>
+<text x="2094" y="380" font-size="17.5" font-weight="700" class="t">OpenRouter / approved Azure routes</text>
+<text x="2056" y="408" font-size="14.2" class="muted">Provider returns a structured proposal — untrusted</text>
+<text x="2056" y="432" font-size="14.2" class="muted">Dedicated project key; key-scoped ZDR</text>
+<text x="2056" y="456" font-size="14.2" class="muted">Model allowlist · provider allowlist · no fallbacks</text>
+<text x="2056" y="480" font-size="14.2" class="muted">No account-wide ZDR claim; no independent audit</text>
+<rect x="80" y="1230" width="760" height="150" rx="12" class="card"/>
+<rect x="80" y="1230" width="7" height="150" rx="3.5" fill="#334155"/>
+<circle cx="114" cy="1264" r="17" fill="#334155"/>
+<text x="114" y="1270" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">8</text>
+<text x="142" y="1270" font-size="18" font-weight="700" class="t">Local validation &amp; recalculation</text>
+<text x="104" y="1298" font-size="14.5" class="muted">Gateway schema-checks the response, then the API deterministic validator</text>
+<text x="104" y="1321" font-size="14.5" class="muted">checks IDs, ranges and allocation constraints and recalculates locally.</text>
+<text x="104" y="1344" font-size="14.5" class="muted">Accept / reject / degrade to local-only; reasons are recorded.</text>
+<rect x="900" y="1230" width="760" height="150" rx="12" class="card"/>
+<rect x="900" y="1230" width="7" height="150" rx="3.5" fill="#334155"/>
+<circle cx="934" cy="1264" r="17" fill="#334155"/>
+<text x="934" y="1270" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">9</text>
+<text x="962" y="1270" font-size="18" font-weight="700" class="t">Deterministic final answer</text>
+<text x="924" y="1298" font-size="14.5" class="muted">Local engine produces or validates the final answer from accepted numbers.</text>
+<text x="924" y="1321" font-size="14.5" class="muted">Rejected proposals are never treated as truth; local calculation remains authoritative.</text>
+<rect x="1720" y="1230" width="760" height="150" rx="12" class="card"/>
+<rect x="1720" y="1230" width="7" height="150" rx="3.5" fill="#334155"/>
+<circle cx="1754" cy="1264" r="17" fill="#334155"/>
+<text x="1754" y="1270" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">10</text>
+<text x="1782" y="1270" font-size="18" font-weight="700" class="t">Audit trail &amp; evidence</text>
+<text x="1744" y="1298" font-size="14.5" class="muted">API decision event + gateway hash-chained audit: digests, provider/model,</text>
+<text x="1744" y="1321" font-size="14.5" class="muted">fallback, budget use, reason codes; no raw provider body in the API audit.</text>
+<rect x="80" y="1410" width="2400" height="270" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="110" y="1445" font-size="17" font-weight="700" class="t">Implementation notes — current v1.0.0 behavior</text>
+<tspan></tspan>
+<text x="110" y="1482" font-size="14" fill="#0f172a"><tspan font-weight="700">n8n is orchestration only.</tspan><tspan fill="#475569"> Workflow C calls the local API; the Financial Privacy Gateway is a separate service and is not an n8n node.</tspan></text>
+<tspan></tspan>
+<text x="110" y="1512" font-size="14" fill="#0f172a"><tspan font-weight="700">Consent is checked twice, independently.</tspan><tspan fill="#475569"> Workflow C refuses hybrid preview/run when consent is absent; the gateway enforces signed consent claims before any provider request.</tspan></text>
+<tspan></tspan>
+<text x="110" y="1542" font-size="14" fill="#0f172a"><tspan font-weight="700">The API never holds the provider key.</tspan><tspan fill="#475569"> OpenRouter key material is injected only into the privacy-gateway process; egress is restricted by the proxy allowlist.</tspan></text>
+<tspan></tspan>
+<text x="110" y="1572" font-size="14" fill="#0f172a"><tspan font-weight="700">Provider output is untrusted input.</tspan><tspan fill="#475569"> Structured JSON is schema-checked in the gateway and deterministically validated/recalculated in the API; invalid output is rejected or degraded.</tspan></text>
+<tspan></tspan>
+<text x="110" y="1602" font-size="14" fill="#0f172a"><tspan font-weight="700">What crosses the boundary.</tspan><tspan fill="#475569"> Only allowlisted, coarse, typed features plus destination/policy metadata; raw statements, identifiers, merchant text and exact balances never cross.</tspan></text>
+<tspan></tspan>
+<text x="110" y="1632" font-size="14" fill="#0f172a"><tspan font-weight="700">What is claimed.</tspan><tspan fill="#475569"> ZDR request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested; no account-wide ZDR or absolute-confidentiality claim.</tspan></text>
+<line x1="600" y1="302" x2="600" y2="328" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+<line x1="600" y1="416" x2="600" y2="442" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+<line x1="600" y1="530" x2="600" y2="556" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+<line x1="1220" y1="190" x2="1220" y2="1100" stroke="#b45309" stroke-width="2.5" stroke-dasharray="10 7"/>
+<path d="M1120 620 L1308 350" fill="none" stroke="#b45309" stroke-width="2.8" marker-end="url(#arrAmber)"/>
+<text x="1124" y="258" font-size="13" font-weight="700" fill="#b45309" text-anchor="start">TYPED DTO ONLY</text>
+<text x="1124" y="276" font-size="11.5" font-weight="500" fill="#b45309" text-anchor="start">typed features + consent token</text>
+<line x1="1590" y1="420" x2="1590" y2="468" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+<text x="1600" y="450" font-size="12.5" font-weight="500" fill="#b45309" text-anchor="start">allowed only</text>
+<path d="M1898 513 L1968 513 L1968 425 L2030 425" fill="none" stroke="#b42318" stroke-width="2.4" marker-end="url(#arrRed)"/>
+<text x="1908" y="405" font-size="12.5" font-weight="600" fill="#b42318" text-anchor="start">HTTPS 443 · allowlisted</text>
+<path d="M2032 470 L1972 470 L1972 658 L1900 658" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
+<text x="1978" y="600" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start">untrusted proposal</text>
+<path d="M1312 658 L1300 658 L1300 1145 L1080 1145 L1080 1210 L820 1210 L820 1228" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)" stroke-dasharray="6 5"/>
+<text x="1090" y="1136" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">schema-checked state</text>
+<path d="M1120 690 L1160 690 L1160 860 L1122 860" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)"/>
+<text x="860" y="728" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start">no consent / feature unavailable</text>
+<path d="M1312 380 L1160 380 L1160 760 L1122 760" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
+<text x="1132" y="342" font-size="12.5" font-weight="700" fill="#b42318" text-anchor="start">DENIED</text>
+<text x="1132" y="360" font-size="11.5" font-weight="500" fill="#b42318" text-anchor="start">budget / policy</text>
+<path d="M800 1030 L800 1120 L1150 1120 L1150 1228" fill="none" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arrViolet)" stroke-dasharray="6 5"/>
+<text x="812" y="1105" font-size="12.5" font-weight="500" fill="#6d28d9" text-anchor="start">local-only answer + reason codes</text>
+<line x1="840" y1="1305" x2="898" y2="1305" stroke="#334155" stroke-width="2.6" marker-end="url(#arr)"/>
+<text x="852" y="1152" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">accept / reject / recalc</text>
+<line x1="1660" y1="1305" x2="1718" y2="1305" stroke="#334155" stroke-width="2.6" marker-end="url(#arr)"/>
+<text x="1708" y="1152" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">answer + audit</text>
+</svg>
