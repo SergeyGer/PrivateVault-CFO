@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="1460" viewBox="0 0 2500 1460" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker>
+ <marker id="arrTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#0f766e"/></marker>
+ <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b42318"/></marker>
+ <marker id="arrAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b45309"/></marker>
+ <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#1d4ed8"/></marker>
+ <marker id="arrPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#6d28d9"/></marker>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.13"/></filter>
+ <style>
+  .t{fill:#0f172a} .muted{fill:#475569} .card{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.4;filter:url(#sh)}
+  .zoneLocal{fill:#f0fdfa;stroke:#0f766e;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneOrch{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneExt{fill:#fff7ed;stroke:#b45309;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneEdge{fill:#fffbeb;stroke:#d97706;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneCloud{fill:#fef2f2;stroke:#b42318;stroke-width:2;stroke-dasharray:9 7;rx:18}
+  .zoneDemo{fill:#f5f3ff;stroke:#6d28d9;stroke-width:2;stroke-dasharray:9 7;rx:18}
+ </style>
+</defs>
+<rect width="2500" height="1460" fill="#f8fafc"/>
+<text x="60" y="58" font-size="36" font-weight="800" class="t">PrivateVault CFO — End-to-End Architecture &amp; Trust Boundaries</text>
+<text x="60" y="90" font-size="18" class="muted">v1.0.0 · local-first personal-finance workflows · typed-only cloud reasoning · loopback by default</text>
+<rect x="60" y="112" width="2380" height="1.5" fill="#cbd5e1"/>
+<text x="60" y="140" font-size="14" fill="#0f766e" font-weight="600">━━▶ data / control flow</text>
+<text x="290" y="140" font-size="14" fill="#64748b">╌╌ trust boundary</text>
+<text x="500" y="140" font-size="14" fill="#b42318" font-weight="600">━━▶ provider boundary (untrusted response)</text>
+<text x="900" y="140" font-size="14" fill="#b45309" font-weight="600">━━▶ typed DTO / policy-approved request</text>
+
+<rect x="40" y="170" width="1040" height="660" class="zoneLocal"/>
+<rect x="56" y="156" width="760" height="28" rx="9" fill="#0f766e"/>
+<text x="70" y="175" font-size="14" font-weight="700" fill="#fff">B1 · LOCAL DATA PLANE — loopback-only services (Docker internal network)</text>
+<rect x="1140" y="170" width="520" height="660" class="zoneExt"/>
+<rect x="1156" y="156" width="680" height="28" rx="9" fill="#b45309"/>
+<text x="1170" y="175" font-size="14" font-weight="700" fill="#fff">B2 · EXTERNAL REASONING PLANE — separate image, DB and credentials</text>
+<rect x="1700" y="170" width="240" height="470" class="zoneEdge"/>
+<rect x="1716" y="156" width="280" height="28" rx="9" fill="#d97706"/>
+<text x="1730" y="175" font-size="14" font-weight="700" fill="#fff">B2b · EGRESS BOUNDARY</text>
+<rect x="1980" y="170" width="480" height="660" class="zoneCloud"/>
+<rect x="1996" y="156" width="630" height="28" rx="9" fill="#b42318"/>
+<text x="2010" y="175" font-size="14" font-weight="700" fill="#fff">B3 · PROVIDER CLOUD — dedicated project key; typed DTO only</text>
+<rect x="40" y="880" width="1040" height="330" class="zoneOrch"/>
+<rect x="56" y="866" width="650" height="28" rx="9" fill="#1d4ed8"/>
+<text x="70" y="885" font-size="14" font-weight="700" fill="#fff">B5 · LOCAL ORCHESTRATION &amp; LOCAL LLM — no cloud credentials</text>
+<rect x="1140" y="880" width="1320" height="330" class="zoneDemo"/>
+<rect x="1156" y="866" width="880" height="28" rx="9" fill="#6d28d9"/>
+<text x="1170" y="885" font-size="14" font-weight="700" fill="#fff">B4 · PUBLIC DEMO — isolated Compose project, synthetic data only (optional, ephemeral tunnel)</text>
+<rect x="80" y="220" width="300" height="112" rx="12" class="card"/>
+<rect x="80" y="220" width="7" height="112" rx="3.5" fill="#0f766e"/>
+<text x="102" y="250" font-size="17" font-weight="700" class="t">Owner browser (local)</text>
+<text x="102" y="276" font-size="13.5" class="muted">UI on 127.0.0.1 · auth + CSRF</text>
+<text x="102" y="297" font-size="13.5" class="muted">no external fonts · no telemetry</text>
+<rect x="80" y="390" width="300" height="91" rx="12" class="card"/>
+<rect x="80" y="390" width="7" height="91" rx="3.5" fill="#0f766e"/>
+<text x="102" y="420" font-size="17" font-weight="700" class="t">port-relay (127.0.0.1)</text>
+<text x="102" y="446" font-size="13.5" class="muted">Publishes UI/API on loopback only</text>
+<rect x="80" y="540" width="300" height="112" rx="12" class="card"/>
+<rect x="80" y="540" width="7" height="112" rx="3.5" fill="#0f766e"/>
+<text x="102" y="570" font-size="17" font-weight="700" class="t">masking-api + token vault</text>
+<text x="102" y="596" font-size="13.5" class="muted">Raw statements → PII detection</text>
+<text x="102" y="617" font-size="13.5" class="muted">Deterministic tokens + local vault</text>
+<rect x="460" y="220" width="360" height="200" rx="12" class="card"/>
+<rect x="460" y="220" width="7" height="200" rx="3.5" fill="#0f766e"/>
+<text x="482" y="250" font-size="17" font-weight="700" class="t">API + built UI — FastAPI</text>
+<text x="482" y="276" font-size="13.5" class="muted">Auth, workspace scoping, ledger</text>
+<text x="482" y="297" font-size="13.5" class="muted">Imports, audit, local recalculation</text>
+<text x="482" y="318" font-size="13.5" class="muted">Never receives the OpenRouter key</text>
+<text x="482" y="339" font-size="13.5" class="muted">Local validation of every proposal</text>
+<rect x="460" y="470" width="360" height="91" rx="12" class="card"/>
+<rect x="460" y="470" width="7" height="91" rx="3.5" fill="#0f766e"/>
+<text x="482" y="500" font-size="17" font-weight="700" class="t">PostgreSQL</text>
+<text x="482" y="526" font-size="13.5" class="muted">Ledger, token map, audit events</text>
+<rect x="460" y="600" width="360" height="91" rx="12" class="card"/>
+<rect x="460" y="600" width="7" height="91" rx="3.5" fill="#0f766e"/>
+<text x="482" y="630" font-size="17" font-weight="700" class="t">Qdrant</text>
+<text x="482" y="656" font-size="13.5" class="muted">Masked chunks / retrieval vectors</text>
+<rect x="80" y="930" width="300" height="112" rx="12" class="card"/>
+<rect x="80" y="930" width="7" height="112" rx="3.5" fill="#1d4ed8"/>
+<text x="102" y="960" font-size="17" font-weight="700" class="t">Ollama — local LLM</text>
+<text x="102" y="986" font-size="13.5" class="muted">CPU inference · loopback 11434</text>
+<text x="102" y="1007" font-size="13.5" class="muted">Local-only path; no egress</text>
+<rect x="460" y="930" width="360" height="91" rx="12" class="card"/>
+<rect x="460" y="930" width="7" height="91" rx="3.5" fill="#1d4ed8"/>
+<text x="482" y="960" font-size="15.5" font-weight="700" class="t">n8n — Workflow A · Ingestion</text>
+<text x="482" y="986" font-size="13.5" class="muted">Published workflow · HTTP nodes only</text>
+<rect x="460" y="1040" width="360" height="91" rx="12" class="card"/>
+<rect x="460" y="1040" width="7" height="91" rx="3.5" fill="#1d4ed8"/>
+<text x="482" y="1070" font-size="15.5" font-weight="700" class="t">n8n — Workflow C · Advice</text>
+<text x="482" y="1096" font-size="13.5" class="muted">Hybrid consent gate · typed API calls</text>
+<rect x="1170" y="220" width="460" height="170" rx="12" class="card"/>
+<rect x="1170" y="220" width="7" height="170" rx="3.5" fill="#b45309"/>
+<text x="1192" y="250" font-size="16.5" font-weight="700" class="t">privacy-gateway — financial privacy boundary</text>
+<text x="1192" y="276" font-size="13.5" class="muted">Typed DTO / controlled or strict envelope</text>
+<text x="1192" y="297" font-size="13.5" class="muted">Schema, policy, consent, disclosure budget</text>
+<text x="1192" y="318" font-size="13.5" class="muted">Key isolation: only process holding project key</text>
+<rect x="1170" y="430" width="460" height="91" rx="12" class="card"/>
+<rect x="1170" y="430" width="7" height="91" rx="3.5" fill="#b45309"/>
+<text x="1192" y="460" font-size="15.5" font-weight="700" class="t">Gateway DB / capture files</text>
+<text x="1192" y="486" font-size="13.5" class="muted">Decisions, request/response digests, audit</text>
+<rect x="1170" y="560" width="460" height="112" rx="12" class="card"/>
+<rect x="1170" y="560" width="7" height="112" rx="3.5" fill="#b45309"/>
+<text x="1192" y="590" font-size="15.5" font-weight="700" class="t">Local validation (untrusted response)</text>
+<text x="1192" y="616" font-size="13.5" class="muted">Schema-check then accept / reject / recalculate</text>
+<text x="1192" y="637" font-size="13.5" class="muted">Structured values only; UI never renders provider HTML</text>
+<rect x="1720" y="230" width="200" height="140" rx="12" class="card"/>
+<rect x="1720" y="230" width="7" height="140" rx="3.5" fill="#d97706"/>
+<text x="1742" y="260" font-size="16" font-weight="700" class="t">egress-proxy</text>
+<text x="1742" y="286" font-size="13.5" class="muted">CONNECT host allowlist</text>
+<text x="1742" y="307" font-size="13.5" class="muted">Only provider path</text>
+<text x="1742" y="328" font-size="13.5" class="muted">optional host firewall</text>
+<rect x="2010" y="220" width="420" height="200" rx="12" class="card"/>
+<rect x="2010" y="220" width="7" height="200" rx="3.5" fill="#b42318"/>
+<text x="2032" y="250" font-size="16.5" font-weight="700" class="t">OpenRouter — cloud provider</text>
+<text x="2032" y="276" font-size="13.5" class="muted">Dedicated project key</text>
+<text x="2032" y="297" font-size="13.5" class="muted">Guardrail: PrivateVault-CFO-Privacy</text>
+<text x="2032" y="318" font-size="13.5" class="muted">Model allowlist: gpt-4.1-mini / nano</text>
+<text x="2032" y="339" font-size="13.5" class="muted">Provider allowlist: Azure</text>
+<text x="2032" y="360" font-size="13.5" class="muted">allow_fallbacks=false · zdr=true</text>
+<text x="2032" y="381" font-size="13.5" class="muted">data_collection=deny · training off</text>
+<rect x="2010" y="470" width="420" height="112" rx="12" class="card"/>
+<rect x="2010" y="470" width="7" height="112" rx="3.5" fill="#b42318"/>
+<text x="2032" y="500" font-size="15.5" font-weight="700" class="t">Provider response (untrusted)</text>
+<text x="2032" y="526" font-size="13.5" class="muted">Structured JSON only · no HTML rendered</text>
+<text x="2032" y="547" font-size="13.5" class="muted">Schema validated locally before use</text>
+<rect x="2010" y="610" width="420" height="91" rx="12" class="card"/>
+<rect x="2010" y="610" width="7" height="91" rx="3.5" fill="#b42318"/>
+<text x="2032" y="640" font-size="15.5" font-weight="700" class="t">Account boundary</text>
+<text x="2032" y="666" font-size="13.5" class="muted">No account-wide ZDR claim; key-scoped only</text>
+<rect x="1170" y="930" width="420" height="154" rx="12" class="card"/>
+<rect x="1170" y="930" width="7" height="154" rx="3.5" fill="#6d28d9"/>
+<text x="1192" y="960" font-size="16" font-weight="700" class="t">Public demo (synthetic)</text>
+<text x="1192" y="986" font-size="13.5" class="muted">demo_mode=true · provider=mock</text>
+<text x="1192" y="1007" font-size="13.5" class="muted">OPENROUTER_API_KEY empty · anonymous API 401</text>
+<text x="1192" y="1028" font-size="13.5" class="muted">Separate Compose project, volumes and login</text>
+<text x="1192" y="1049" font-size="13.5" class="muted">No uploads · no live cloud · no real data</text>
+<rect x="1640" y="930" width="400" height="133" rx="12" class="card"/>
+<rect x="1640" y="930" width="7" height="133" rx="3.5" fill="#6d28d9"/>
+<text x="1662" y="960" font-size="16" font-weight="700" class="t">Ephemeral public tunnel</text>
+<text x="1662" y="986" font-size="13.5" class="muted">HTTPS → 127.0.0.1:28000</text>
+<text x="1662" y="1007" font-size="13.5" class="muted">No paid key · no real data</text>
+<text x="1662" y="1028" font-size="13.5" class="muted">Stop after owner acceptance</text>
+<rect x="2110" y="930" width="320" height="130" rx="12" class="card"/>
+<rect x="2110" y="930" width="7" height="130" rx="3.5" fill="#6d28d9"/>
+<text x="2132" y="960" font-size="15.5" font-weight="700" class="t">Core stack isolation</text>
+<text x="2132" y="986" font-size="13.5" class="muted">Demo is not connected to the</text>
+<text x="2132" y="1007" font-size="13.5" class="muted">private stack, its DB or provider key</text>
+<line x1="230" y1="320" x2="230" y2="388" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<text x="243" y="357" font-size="12.5" font-weight="500" fill="#0f766e" text-anchor="start">loopback UI</text>
+<line x1="380" y1="430" x2="458" y2="410" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<text x="330" y="480" font-size="12.5" font-weight="500" fill="#0f766e" text-anchor="start">127.0.0.1</text>
+<path d="M460 560 L438 560 L438 596 L382 596" fill="none" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<text x="235" y="710" font-size="12.5" font-weight="500" fill="#0f766e" text-anchor="start">raw text stays local</text>
+<line x1="640" y1="420" x2="640" y2="468" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<text x="650" y="450" font-size="12.5" font-weight="500" fill="#0f766e" text-anchor="start">ledger / audit</text>
+<path d="M800 400 L832 400 L832 642 L822 642" fill="none" stroke="#0f766e" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<text x="840" y="540" font-size="12.5" font-weight="500" fill="#0f766e" text-anchor="start">masked context</text>
+<line x1="820" y1="330" x2="1138" y2="330" stroke="#b45309" stroke-width="2.6" marker-end="url(#arrAmber)"/>
+<text x="846" y="305" font-size="14" font-weight="700" fill="#b45309" text-anchor="start">typed DTO only</text>
+<text x="846" y="323" font-size="12.5" font-weight="500" fill="#b45309" text-anchor="start">no raw statements, identifiers or exact balances</text>
+<line x1="1630" y1="330" x2="1718" y2="330" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+<text x="1600" y="368" font-size="12" font-weight="500" fill="#b45309" text-anchor="start">policy-approved</text>
+<line x1="1922" y1="330" x2="2008" y2="330" stroke="#b42318" stroke-width="2.4" marker-end="url(#arrRed)"/>
+<text x="1918" y="305" font-size="12.5" font-weight="600" fill="#b42318" text-anchor="start">HTTPS 443</text>
+<text x="1912" y="380" font-size="12" font-weight="500" fill="#b42318" text-anchor="start">allowlisted host</text>
+<path d="M2010 510 L1740 510 L1740 470 L1632 470" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
+<text x="1760" y="500" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start">response (untrusted)</text>
+<line x1="1400" y1="560" x2="1400" y2="516" stroke="#b45309" stroke-width="2.0" marker-end="url(#arrAmber)"/>
+<text x="1410" y="545" font-size="12" font-weight="500" fill="#b45309" text-anchor="start">decision</text>
+<path d="M1170 620 L1080 620 L1080 760 L900 760 L900 395 L822 395" fill="none" stroke="#b45309" stroke-width="2.0" marker-end="url(#arrAmber)"/>
+<text x="884" y="700" font-size="12.5" font-weight="500" fill="#b45309" text-anchor="start">validated result</text>
+<text x="884" y="718" font-size="12.5" font-weight="500" fill="#b45309" text-anchor="start">→ local recalculation</text>
+<path d="M460 972 L414 972 L414 300 L458 300" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arrBlue)" stroke-dasharray="6 5"/>
+<text x="420" y="890" font-size="12.5" font-weight="600" fill="#1d4ed8" text-anchor="start">n8n → API</text>
+<text x="420" y="907" font-size="12" font-weight="500" fill="#1d4ed8" text-anchor="start">service token</text>
+<path d="M80 980 L58 980 L58 210 L620 210 L620 218" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrBlue)" stroke-dasharray="6 5"/>
+<text x="64" y="856" font-size="12.5" font-weight="500" fill="#1d4ed8" text-anchor="start">local LLM → API (optional)</text>
+<line x1="1640" y1="995" x2="1594" y2="995" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arrPurple)"/>
+<rect x="40" y="1250" width="2420" height="160" rx="14" fill="#0f172a"/>
+<text x="66" y="1290" font-size="13" font-weight="700" fill="#94a3b8" text-anchor="start">TRUST BOUNDARIES</text>
+<text x="66" y="1316" font-size="15" font-weight="600" fill="#e2e8f0" text-anchor="start">B1 loopback-only data plane  ·  B2 typed-DTO-only external reasoning  ·  B2b egress allowlist  ·  B3 provider cloud (untrusted response)  ·  B4 isolated synthetic demo  ·  B5 local orchestration / local LLM</text>
+<text x="66" y="1348" font-size="13.5" font-weight="500" fill="#cbd5e1" text-anchor="start">OpenRouter ZDR is key-scoped: request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested (no Management Key).</text>
+<text x="66" y="1372" font-size="13.5" font-weight="500" fill="#94a3b8" text-anchor="start">No account-wide ZDR, independent-audit or absolute-confidentiality claim. Host firewall is optional; pre-existing UFW allows SSH only. Raw statements, identifiers and exact balances never cross B2.</text>
+<text x="66" y="1396" font-size="12.5" font-weight="500" fill="#94a3b8" text-anchor="start">Evidence: docs/architecture.md · docs/security-final-review.md · docs/openrouter-zdr-owner-actions.md · docs/visual-acceptance.md</text>
+</svg>

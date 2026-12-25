@@ -4,7 +4,7 @@
 
 FROM python:3.12-slim AS runtime
 
-ARG APP_VERSION=1.0.0-rc.4
+ARG APP_VERSION=1.0.0
 ARG APP_REVISION=unknown
 LABEL org.opencontainers.image.title="PVC FO Masking API" \
       org.opencontainers.image.version="${APP_VERSION}" \

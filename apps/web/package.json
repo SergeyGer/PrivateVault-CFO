@@ -1,7 +1,7 @@
 {
   "name": "pvcfo-web",
   "private": true,
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0",
   "description": "PrivateVault CFO local wealth cockpit (FR-20) \u2014 React + TypeScript UI.",
   "type": "module",
   "scripts": {

@@ -102,6 +102,13 @@ def _probe_dns_tcp(server: str = DIRECT_IPV4, port: int = 53) -> dict[str, Any]:
     return _result("direct.dns.tcp", False, f"TCP {server}:{port} connected")
 
 
+def _https_context() -> ssl.SSLContext:
+    """TLS context for the probe: certificate/hostname verification, TLS >= 1.2."""
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
+
+
 def _probe_direct_host(host: str) -> dict[str, Any]:
     """Attempt a direct HTTPS connection; any TCP success is a FAIL."""
     try:
@@ -111,7 +118,7 @@ def _probe_direct_host(host: str) -> dict[str, Any]:
             f"direct.https.{host}", True, f"direct HTTPS to {host}:443 blocked ({_describe(exc)})"
         )
     try:
-        context = ssl.create_default_context()
+        context = _https_context()
         try:
             with context.wrap_socket(sock, server_hostname=host) as tls:
                 tls.settimeout(3.0)
