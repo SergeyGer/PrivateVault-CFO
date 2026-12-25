@@ -959,7 +959,14 @@ def _mandatory_release_gates(
     return gates
 
 
-def _owner_approvals() -> list[str]:
+def _owner_approvals(release: str = "v1.0.0-rc.4") -> list[str]:
+    if release == "v1.0.0":
+        return [
+            "Owner GO for stable v1.0.0 was granted on 2026-12-25 (recorded in evidence/v1.0.0/owner-approval.json).",
+            "Owner accepted the rc.4 demo, 60-second video and screenshots as the v1.0.0 visual baseline; recorded 2026-12-25.",
+            "Owner approved the Social Preview artwork; GitHub REST has no social-preview upload endpoint, so manual upload remains optional.",
+            "Deferred/optional: v2 public-evidence sanitization (owner re-sign), host firewall change with tested rollback, durable demo/video URLs; budget $0.",
+        ]
     return [
         "Explicit owner approval to create the v1.0.0 tag and release (not granted in rc.4; rc.4 only).",
         "Owner visual review/approval of the updated rc.4 screenshots and 60-second video before external promotion.",
@@ -1307,6 +1314,8 @@ def _release_decision(
     criteria: list[dict[str, Any]],
     mandatory_gates: list[dict[str, Any]] | None = None,
     owner_approvals: list[str] | None = None,
+    authorized: bool = False,
+    release_candidate: str = "v1.0.0-rc.4",
 ) -> dict[str, Any]:
     gates = mandatory_gates or []
     approvals = owner_approvals or _owner_approvals()
@@ -1318,18 +1327,24 @@ def _release_decision(
     if ac_blockers:
         blockers.append("Acceptance criteria not PASS: " + ", ".join(ac_blockers))
     release_ready = not blockers
-    if release_ready:
+    if release_ready and not authorized:
         blockers.append("Explicit owner approval for the v1.0.0 tag/release has not been recorded.")
+    authorized_now = bool(release_ready and authorized)
     return {
-        "release_candidate": "v1.0.0-rc.4",
-        "v1_0_0_authorized": False,
-        "owner_approval_required": True,
+        "release_candidate": release_candidate,
+        "v1_0_0_authorized": authorized_now,
+        "owner_approval_required": not authorized,
         "release_ready_for_owner_approval": release_ready,
         "recommendation": (
             "Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner "
             "approval and then tag/release v1.0.0."
             if not release_ready
-            else "All recorded AC and mandatory release gates pass; v1.0.0 still requires separate explicit owner approval before tagging/publishing."
+            else (
+                "All recorded AC and mandatory release gates pass; owner GO for v1.0.0 is recorded in "
+                "evidence/v1.0.0/owner-approval.json; v1.0.0 is authorized for tag and GitHub Release."
+                if authorized_now
+                else "All recorded AC and mandatory release gates pass; v1.0.0 still requires separate explicit owner approval before tagging/publishing."
+            )
         ),
         "blockers": blockers,
         "mandatory_gate_statuses": {gate.get("id"): gate.get("status") for gate in gates},
@@ -1338,8 +1353,8 @@ def _release_decision(
         "note": (
             "AC-01..AC-12 and the additional mandatory release gates (RAG-HARD-01, PV-1302 Arm E, PV-1301 OpenRouter "
             "ZDR, PV-1305 provenance, NET-ENFORCE-01) are reported separately. A 12/12 PASS AC matrix does not authorize "
-            "v1.0.0 while any mandatory release gate is not PASS, and the v1.0.0 tag/release always requires separate "
-            "explicit owner approval. rc.4 is the deliverable of this cycle."
+            "v1.0.0 while any mandatory release gate is not PASS; the v1.0.0 tag/release requires a recorded explicit "
+            "owner GO (evidence/v1.0.0/owner-approval.json for the stable release)."
         ),
     }
 
@@ -2669,7 +2684,14 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
         network=network,
         network_path=network_path,
     )
-    owner_approvals = _owner_approvals()
+    owner_approvals = _owner_approvals(primary_release)
+    owner_approval = _read_json(primary / "owner-approval.json") if (primary / "owner-approval.json").is_file() else None
+    owner_authorized = bool(
+        isinstance(owner_approval, dict)
+        and owner_approval.get("decision") == "GO"
+        and owner_approval.get("approved_by")
+        and owner_approval.get("release") == primary_release
+    )
     report = {
         "schema_version": "1.0",
         "generated_at": _now(),
@@ -2741,6 +2763,8 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
             criteria=enriched,
             mandatory_gates=mandatory_gates,
             owner_approvals=owner_approvals,
+            authorized=owner_authorized,
+            release_candidate=primary_release,
         ),
         "environment": {
             "python": sys.version.split()[0],
