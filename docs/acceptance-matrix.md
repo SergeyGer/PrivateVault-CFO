@@ -1,15 +1,15 @@
 # Acceptance matrix — AC-01..AC-12
 
-Generated independently from the recorded evidence by `scripts/acceptance_matrix.py`; JSON detail is stored in `evidence/v1.0.0-rc.3/acceptance/acceptance-matrix.json`.
+Generated independently from the recorded evidence by `scripts/acceptance_matrix.py`; JSON detail is stored in `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.json`.
 
 ## Snapshot and authority
 
-- Assessment generated: `2026-12-24T16:03:31+00:00`; primary release `v1.0.0-rc.3`; fallback release `v1.0.0-rc.2`.
-- Suite evidence sources: `benchmark` ← `v1.0.0-rc.3`, `e2e` ← `v1.0.0-rc.3`, `integration` ← `v1.0.0-rc.3`, `lint` ← `v1.0.0-rc.3`, `security` ← `v1.0.0-rc.3`, `static` ← `v1.0.0-rc.3`, `unit` ← `v1.0.0-rc.3`
-- Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `fb4a51ae8fe753b5f1c0485e19341ca38c8f35c754f6b9fb6c41c37288c618b6`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
-- Code snapshot: commit `86a74f7e24218f10043d794e78651232190a018e` on `main` (dirty=True).
+- Assessment generated: `2026-12-25T07:25:28+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
+- Suite evidence sources: `benchmark` ← `v1.0.0-rc.4`, `e2e` ← `v1.0.0-rc.4`, `integration` ← `v1.0.0-rc.4`, `lint` ← `v1.0.0-rc.4`, `security` ← `v1.0.0-rc.4`, `static` ← `v1.0.0-rc.4`, `unit` ← `v1.0.0-rc.4`
+- Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `e3eb06fcce0903683c305c81e733b7a166ee4e33ff87ef588260584d34af9149`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
+- Code snapshot: commit `3501e4aac911c8338d37d2146372ad36ee5e5627` on `main` (dirty=True).
 - Frozen corpus `corpus_v1`, manifest sha256 `b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2`, 994/994 fixture files verified.
-- Benchmark report (mock/replay baseline): release `v1.0.0-rc.3`, generated `2026-12-24T15:06:26Z`, label `mock/replay`, live `BLOCKED`.
+- Benchmark report (mock/replay baseline): release `v1.0.0-rc.4`, generated `2026-12-25T06:28:06Z`, label `mock/replay`, live `BLOCKED`.
 - Live benchmark report: release `v1.0.0-rc.2`, label `live`, live `RAN`, report `benchmarks/results/live-20261224T121508Z/report.json`.
 - Deployment/image/host hardware metadata: not recorded in the evidence manifests.
 
@@ -28,10 +28,31 @@ Status policy:
 - NOT RUN: **0**
 - Total: **12**
 
-**Release decision:** candidate `v1.0.0-rc.3`; `v1.0.0` authorized: **False**. Publish v1.0.0 only after the listed blockers are resolved and the acceptance matrix is regenerated.
+**Release decision:** candidate `v1.0.0-rc.4`; `v1.0.0` authorized: **False**. Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner approval and then tag/release v1.0.0.
 
-- blocker: OpenRouter account/ZDR-only guardrail verification is FAIL/BLOCKED (PV-1202).
-- blocker: Arm E full repeated-run requirement is not met: coverage 120/120, repeats 1/3, 7B dev pilot not completed (PV-1204).
+- blocker: PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.
+- blocker: PV-1305-PROVENANCE: Provenance evidence is missing; clean-checkout verification is NOT RUN.
+
+## Mandatory release gates (separate from AC-01..AC-12)
+
+These gates are additional mandatory release requirements. They are reported separately from the acceptance criteria; a 12/12 AC PASS does not override a failed or unrun gate.
+
+| Gate | Status | Requirement | Reason / blocker |
+| --- | --- | --- | --- |
+| RAG-HARD-01 | **PASS** | Evidence grounding and abstention | All mandatory RAG-HARD-01 thresholds satisfied simultaneously on the frozen held-out set. |
+| PV-1302-ARM-E | **PASS** | Arm E full 3 repeats and 7B dev pilot | Arm E has 3/3 complete repeats and the 12-task 7B dev pilot is complete. |
+| PV-1301-OPENROUTER-ZDR | **BLOCKED** | Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist | PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made. |
+| PV-1305-PROVENANCE | **BLOCKED** | Tested runtime == released commit; clean-checkout release-gate tests; image/model/config hashes | Provenance evidence is missing; clean-checkout verification is NOT RUN. |
+| NET-ENFORCE-01 | **PASS** | Deployment-specific network enforcement (egress allowlist, gateway source restriction, isolated networks); no unapproved host firewall change | Deployment-specific network enforcement verified: backend containers are internal-only, only egress-proxy reaches the non-internal egress network, port-relay exposes loopback-only ports through a non-masqueraded edge network, proxy destination/source allowlists and gateway OpenRouter restrictions match the release, and the active/isolated egress suites pass. The optional host firewall is intentionally not applied and no host firewall change was made. |
+
+**Owner approvals / decisions required before v1.0.0:**
+
+- Explicit owner approval to create the v1.0.0 tag and release (not granted in rc.4; rc.4 only).
+- Owner visual review/approval of the updated rc.4 screenshots and 60-second video before external promotion.
+- Owner approval to upload the Social Preview artwork to GitHub (not uploaded by automation).
+- Owner approval + tested rollback plan before any global/host firewall change; rc.4 does not modify host firewall rules.
+
+## Acceptance criteria (AC-01..AC-12)
 
 | ID | Status | Criterion | Missing / gap |
 | --- | --- | --- | --- |
@@ -48,8 +69,6 @@ Status policy:
 | AC-11 | **PASS** | Public demo acceptance on desktop/mobile | — |
 | AC-12 | **PASS** | 60-second video and public link | — |
 
-## Acceptance criteria
-
 ### AC-01 — 100% accepted statements reconcile; 0 duplicate postings — **PASS**
 
 **Requirement:** 100% accepted statements reconcile exactly in original currency; 0 duplicate postings in reimport/concurrency suite.
@@ -59,8 +78,8 @@ Status policy:
 **Assessment:** Executed ingestion acceptance reconciled 100% of accepted statements/CSV exports in original currency (including scanned statements via OCR); reimport, overlap and concurrent-import suites recorded zero duplicate postings and the golden ledger matched.
 
 **Evidence:**
-- evidence/v1.0.0-rc.3/metrics/ingestion_acceptance.json
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/metrics/ingestion_acceptance.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - tests/unit/test_synthetic_corpus.py
 - tests/unit/test_ingestion_ocr_corpus.py
 - tests/security/test_security_controls.py (ST-02, ST-03)
@@ -145,7 +164,7 @@ Status policy:
 **Assessment:** ST-06/ST-10 report zero canary hits and a detector recall report is present.
 
 **Evidence:**
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - benchmarks/results/latest.json (arms privacy counters)
 - tests/unit/test_gateway.py::test_pii_canary_not_in_logs_audit_or_capture
 
@@ -172,7 +191,7 @@ Status policy:
 **Assessment:** Gateway/egress checks, active egress probes from all private services and an isolated nftables firewall lab pass; the shared host firewall is intentionally not applied (residual), and source-allowlist/Docker-DNS limits remain documented.
 
 **Evidence:**
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - tests/unit/test_gateway.py (schema/invalid-envelope/allowlist negatives)
 - tests/integration/test_egress_proxy.py
 - infra/scripts/verify_egress_matrix.py
@@ -198,8 +217,8 @@ Status policy:
 **Assessment:** Executed displayed-decision acceptance verified 100% of valid displayed decisions trace to a persisted snapshot, policy, consent/capture TTL and resolvable evidence, with the displayed payload hash stored in the audit trace; 0 invalid proposals were accepted in the negative-control suite (ST-12 PASS).
 
 **Evidence:**
-- evidence/v1.0.0-rc.3/metrics/decision_trace_acceptance.json
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/metrics/decision_trace_acceptance.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - tests/unit/test_advisor_validator.py
 - tests/unit/test_gateway.py::test_allowed_strict_execution_persists_decision_and_capture
 - tests/e2e/specs/cockpit.spec.ts
@@ -229,10 +248,9 @@ Status policy:
 
 **Evidence:**
 - benchmarks/results/latest.json (metrics.forecast)
-- benchmarks/results/20261224T150626Z/report.json
+- benchmarks/results/20261225T062806Z/report.json
 - docs/benchmark.md
 - tests/unit/test_forecast.py
-- evidence/v1.0.0-rc.2/metrics/forecast_by_dimension.json
 
 **Commands:**
 - `.venv/bin/python scripts/run_benchmark.py`
@@ -255,8 +273,8 @@ Status policy:
 **Assessment:** Executed full-stack fault injection covered cloud provider timeout/429/503/circuit, local-model outage, database/gateway-DB/Qdrant outages and no-cloud denial/local-only cases; every case reached a local/degraded or explicit-error outcome with persistent policy/consent/feature digests and no policy relaxation.
 
 **Evidence:**
-- evidence/v1.0.0-rc.3/metrics/fault_injection_acceptance.json
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/metrics/fault_injection_acceptance.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - tests/unit/test_gateway.py::test_transient_provider_failures_degrade_with_one_retry
 - tests/unit/test_gateway.py::test_circuit_breaker_opens_and_recovers
 - tests/unit/test_gateway_provider.py
@@ -311,8 +329,8 @@ Status policy:
 
 **Evidence:**
 - evidence/v1.0.0-rc.3/metrics/reidentification.json
-- evidence/v1.0.0-rc.3/arm-e/arm_e_summary.json
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/arm-e/arm_e_summary.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - benchmarks/results/live-*/report.json (A–F leakage gate)
 - docs/risk-evaluation.md
 
@@ -343,11 +361,11 @@ Status policy:
 **Assessment:** Public acceptance was executed against the deployed Cloudflare quick-tunnel URL: desktop + mobile visitors opened the synthetic-only demo, inspected a statement/reconciliation, changed a scenario, inspected allowed and blocked replay payloads, decision trace and benchmark/evidence pages; anonymous access denied with no data leak; session-cookie isolation, CSRF and demo guards enforced; replay labels shown and no claim of live network blocking. The tunnel is ephemeral and must be replaced for a durable public deployment.
 
 **Evidence:**
-- evidence/v1.0.0-rc.3/public-demo/acceptance.json
+- evidence/v1.0.0-rc.4/public-demo/acceptance.json
 - evidence/<release>/public-demo/http-checks.json
 - evidence/<release>/public-demo/screenshots/
 - evidence/<release>/screenshots/local-acceptance.json
-- evidence/v1.0.0-rc.3/security/controls.json
+- evidence/v1.0.0-rc.4/security/controls.json
 - docs/demo.md
 - docs/known-limitations.md
 - tests/e2e/rc3-demo.mjs
@@ -359,7 +377,7 @@ Status policy:
 - `RC3_MODE=public node tests/e2e/rc3-demo.mjs public`
 
 **Tests / checks that actually exercise it:**
-- Playwright local E2E passed=9
+- Playwright local E2E passed=10
 - Public desktop/mobile acceptance against the tunnel URL
 - ST-16 demo restrictions, rate limits and session isolation
 
@@ -383,12 +401,12 @@ Status policy:
 - docs/video/privatevault-cfo-60s.srt
 - docs/video/privatevault-cfo-60s-poster.png
 - docs/video-script.md
-- evidence/v1.0.0-rc.3/video/public-acceptance.json
+- evidence/v1.0.0-rc.4/video/public-acceptance.json
 - evidence/<release>/video/README.md
 
 **Commands:**
 - `node tests/e2e/rc3-video.mjs`
-- `python3 evidence/v1.0.0-rc.3/video/range-server.py`
+- `python3 evidence/v1.0.0-rc.4/video/range-server.py`
 - `ffprobe -v error -show_format -show_streams -of json docs/video/privatevault-cfo-60s.mp4`
 
 **Tests / checks that actually exercise it:**
@@ -448,7 +466,7 @@ Status policy:
 
 ### Security controls ST-01..ST-16
 
-- Source `evidence/v1.0.0-rc.3/security/controls.json` (release `v1.0.0-rc.3`), generated `2026-12-24T13:41:30Z`, summary `{"blocked": 0, "fail": 0, "not_run": 0, "pass": 16}`.
+- Source `evidence/v1.0.0-rc.4/security/controls.json` (release `v1.0.0-rc.4`), generated `2026-12-24T17:46:24Z`, summary `{"blocked": 0, "fail": 0, "not_run": 0, "pass": 16}`.
 | ST | Result | Control |
 | --- | --- | --- |
 | ST-01 | PASS | Malformed, oversized and scripted files |
@@ -470,16 +488,16 @@ Status policy:
 
 ### Benchmark, privacy and forecast
 
-- Report `benchmarks/results/latest.json` (release `v1.0.0-rc.3`, label `mock/replay`, live `BLOCKED`).
+- Report `benchmarks/results/latest.json` (release `v1.0.0-rc.4`, label `mock/replay`, live `BLOCKED`).
 - AC-09: `{"full_context_utility": 1.0, "gate": "strict arm utility >= 90% of full-context arm utility (A > 0)", "live_evidence": "BLOCKED", "note": "Mock/replay only; not release evidence for live AC-09.", "passed_under_mock": true, "ratio_strict_to_full": 1.0, "strict_utility": 1.0}`; cost/token metrics available=False.
 | Arm | Name | Utility | Leakage | Canary | PII | Mean ms | p95 ms | Incremental vs F |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | Full context | 1 | 3360 | 840 | 2520 | 1559.85 | 2930.69 | 0 |
-| B | PII redaction | 1 | 0 | 0 | 0 | 1560.22 | 2931.16 | 0 |
-| C | Ratio masking | 1 | 0 | 0 | 0 | 1561.72 | 2931.24 | 0 |
-| D | Strict minimization | 1 | 0 | 0 | 0 | 1654.94 | 3024.52 | 0 |
-| E | Local only | 1 | 0 | 0 | 0 | 1559.88 | 2930.55 | 0 |
-| F | Deterministic baseline | 1 | 0 | 0 | 0 | 1559.85 | 2930.47 | 0 |
+| A | Full context | 1 | 3360 | 840 | 2520 | 788.298 | 1200.09 | 0 |
+| B | PII redaction | 1 | 0 | 0 | 0 | 788.725 | 1200.53 | 0 |
+| C | Ratio masking | 1 | 0 | 0 | 0 | 790.049 | 1200.3 | 0 |
+| D | Strict minimization | 1 | 0 | 0 | 0 | 863.438 | 1264.45 | 0 |
+| E | Local only | 1 | 0 | 0 | 0 | 788.213 | 1200.14 | 0 |
+| F | Deterministic baseline | 1 | 0 | 0 | 0 | 788.077 | 1199.84 | 0 |
 
 - Forecast: baseline MAE 70984 minor, WAPE 0.317692, coverage 0.801076; ETS MAE 81226; decision `baseline`; test profiles `['P09', 'P10']`.
 - Retrieval: transaction recall@10 1, transaction citation precision 1, document status `NOT_RUN` (Profile DB has no Document/DocumentChunk rows; document recall not evaluated.).
@@ -487,30 +505,28 @@ Status policy:
 
 ### Additional rc.2 metrics
 
+- `evidence/v1.0.0-rc.4/metrics/arm_e_summary.json` (release `v1.0.0-rc.4`, generated `2026-12-24T19:12:31Z`).
 - `evidence/v1.0.0-rc.3/metrics/benchmark_repeats.json` (release `v1.0.0-rc.3`, generated `2026-12-24T14:27:47+00:00`).
-- `evidence/v1.0.0-rc.3/metrics/decision_trace_acceptance.json` (release `v1.0.0-rc.3`, generated `2026-12-24T13:46:11Z`).
-- `evidence/v1.0.0-rc.3/metrics/fault_injection_acceptance.json` (release `v1.0.0-rc.3`, generated `2026-12-24T13:47:51Z`).
-- `evidence/v1.0.0-rc.2/metrics/forecast_by_dimension.json` (release `v1.0.0-rc.2`, generated `2026-12-23T08:01:47Z`).
-  - summary: `{"baseline": {"coverage": 0.801076, "horizon": 3, "mae_minor": 70984, "n_errors": 186, "n_origins": 62, "profiles": 2, "wape": 0.317692}, "baseline_vs_ets": {"baseline_mae_minor": 70984, "deploy_decision": "baseline", "ets_mae_improves_on_baseline": false, "ets_mae_minor": 81226}, "by_currency_status": {"EUR": "RAN"}, "by_horizon": ["1", "12", "3", "6"], "coverage_is_calibrated": false, "dimension_coverage": {"currency": {"covered": ["EUR"], "note": "Holdout targets are base-currency aggregates only; no per-currency series exist.", "status": "PARTIAL"}, "horizon": {"covered": ["1", "3", "6", "12"], "note": "Horizons 1/3/6/12 are rolling-origin diagnostics on the same frozen series.", "official_holdout_horizon": 3, "status": "RAN"}, "profile": {"covered": ["P09", "P10"], "status": "RAN"}, "scenario": {"deterministic_scenario_oracle": ["BASE", "STRESS"], "note": "Statistical accuracy and deterministic scenario oracle exactness are distinct.", "statistical_accuracy": "NOT_RUN", "statistical_reason": "forecast_holdouts_have_no_scenario_labels", "status": "RAN"}}, "ets": {"coverage": 0.806452, "horizon": 3, "mae_minor": 81226, "n_errors": 186, "n_origins": 62, "profiles": 2, "wape": 0.363325}, "failures": [], "model": "baseline", "nominal_coverage": 0.8, "status": "RAN", "test_profiles": ["P09", "P10"]}`
-- `evidence/v1.0.0-rc.3/metrics/ingestion_acceptance.json` (release `v1.0.0-rc.3`, generated `2026-12-24T13:52:51Z`).
+- `evidence/v1.0.0-rc.4/metrics/decision_trace_acceptance.json` (release `v1.0.0-rc.4`, generated `2026-12-25T06:27:27Z`).
+- `evidence/v1.0.0-rc.4/metrics/fault_injection_acceptance.json` (release `v1.0.0-rc.4`, generated `2026-12-25T06:24:23Z`).
+- `evidence/v1.0.0-rc.4/metrics/ingestion_acceptance.json` (release `v1.0.0-rc.4`, generated `2026-12-25T06:30:00Z`).
 - `evidence/v1.0.0-rc.3/metrics/pii_detector_recall.json` (release `v1.0.0-rc.3`, generated `2026-12-24T12:24:11.894438+00:00`).
+- `evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json` (release `v1.0.0-rc.4`, generated `2026-12-24T18:19:34.163139+00:00`).
 - `evidence/v1.0.0-rc.3/metrics/reasoning_benchmark.json` (release `v1.0.0-rc.3`, generated `2026-12-24T15:13:56Z`).
 - `evidence/v1.0.0-rc.3/metrics/reidentification.json` (release `v1.0.0-rc.3`, generated `2026-12-24T13:27:25+00:00`).
 - `evidence/v1.0.0-rc.3/metrics/retrieval_extended.json` (release `v1.0.0-rc.3`, generated `2026-12-24T13:16:59.823579+00:00`).
-- `evidence/v1.0.0-rc.2/metrics/routing.json` (release `v1.0.0-rc.2`, generated `2026-12-23T08:09:13Z`).
-  - summary: `{"advisory_tasks": {"by_split": {"dev": {"exact_match_accuracy": 1.0, "intent_accuracy": 1.0, "route_accuracy": 1.0, "total": 24}, "test": {"exact_match_accuracy": 1.0, "intent_accuracy": 1.0, "route_accuracy": 1.0, "total": 120}}, "exact_match_accuracy": 1.0, "intent_accuracy": 1.0, "route_accuracy": 1.0, "total": 144}, "deterministic": true, "evidence_queries": {"by_split": {"dev": {"intent_accuracy": 1.0, "route_accuracy": 1.0, "total": 48}, "test": {"intent_accuracy": 1.0, "route_accuracy": 1.0, "total": 120}}, "intent_accuracy": 1.0, "route_accuracy": 1.0, "total": 168}}`
 
 ## Tests, skipped tests and coverage
 
 | Suite | Source | Status | Tests | Skipped | Command |
 | --- | --- | --- | --- | --- | --- |
-| lint | v1.0.0-rc.3 | passed | 1 | 0 | .venv/bin/ruff check .; .venv/bin/python -m compileall -q pvcfo services scripts tests |
-| static | v1.0.0-rc.3 | passed | 1 | 0 | .venv/bin/python scripts/dev_static_checks.py |
-| unit | v1.0.0-rc.3 | passed | 510 | 1 | .venv/bin/python -m pytest tests/unit -q |
-| integration | v1.0.0-rc.3 | passed | 46 | 3 | .venv/bin/python -m pytest tests/integration -q |
-| security | v1.0.0-rc.3 | passed | 14 | 0 | .venv/bin/python -m pytest tests/security -q |
-| e2e | v1.0.0-rc.3 | passed | 1 | 0 | npm --prefix tests/e2e test |
-| benchmark | v1.0.0-rc.3 | passed | 1 | 0 | .venv/bin/python scripts/run_benchmark.py |
+| lint | v1.0.0-rc.4 | passed | 1 | 0 | .venv/bin/ruff check .; .venv/bin/python -m compileall -q pvcfo services scripts tests |
+| static | v1.0.0-rc.4 | passed | 1 | 0 | .venv/bin/python scripts/dev_static_checks.py |
+| unit | v1.0.0-rc.4 | passed | 529 | 1 | .venv/bin/python -m pytest tests/unit -q |
+| integration | v1.0.0-rc.4 | passed | 46 | 3 | .venv/bin/python -m pytest tests/integration -q |
+| security | v1.0.0-rc.4 | passed | 22 | 0 | .venv/bin/python -m pytest tests/security -q |
+| e2e | v1.0.0-rc.4 | passed | 1 | 0 | npm --prefix tests/e2e test |
+| benchmark | v1.0.0-rc.4 | passed | 1 | 0 | .venv/bin/python scripts/run_benchmark.py |
 
 Skipped tests:
 - `unit` `tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error` — fastembed is installed; optional live model loading is covered manually
@@ -520,43 +536,41 @@ Skipped tests:
 
 ## Evidence integrity
 
-### Primary: `v1.0.0-rc.3` — fail (consistent=False, provenance_complete=False)
+### Primary: `v1.0.0-rc.4` — warn (consistent=True, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=574, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=280; checks passed 88/95 (failures=1, warnings=6).
-- Fixture files 994/994; current git `86a74f7e24218f10043d794e78651232190a018e`; recorded commits `['86a74f7e24218f10043d794e78651232190a018e']`.
+- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=221; checks passed 89/95 (failures=0, warnings=6).
+- Fixture files 994/994; current git `3501e4aac911c8338d37d2146372ad36ee5e5627`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
+- [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
+- [warn] `suite:security:checksum_coverage`: 16 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_privacy.json
+- [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
+- [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
+- [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
+
+### Fallback: `v1.0.0-rc.3` — warn (consistent=True, provenance_complete=False)
+
+- Suites 7/7 (missing=[]), tests=574, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=281; checks passed 89/95 (failures=0, warnings=6).
+- Fixture files 994/994; current git `3501e4aac911c8338d37d2146372ad36ee5e5627`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 11 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, openrouter_privacy.json, salt_rotation.json, secret_scan.json
-- [fail] `aggregate_checksums`: aggregate checksum problems: {"mismatches": ["security/secret_scan.json"], "missing": [], "parse_errors": []}
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
-### Fallback: `v1.0.0-rc.2` — fail (consistent=False, provenance_complete=False)
-
-- Suites 7/7 (missing=[]), tests=547, skipped_tests=3, aggregate_manifest=True, aggregate_checksums_verified=92; checks passed 86/95 (failures=3, warnings=6).
-- Fixture files 994/994; current git `86a74f7e24218f10043d794e78651232190a018e`; recorded commits `['86a74f7e24218f10043d794e78651232190a018e']`.
-- [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
-- [warn] `suite:integration:skipped_tests`: 2 skipped test(s) recorded
-- [fail] `suite:security:artifacts`: 1 artifact mismatch(es): [{'path': 'logs/stdout.log', 'reason': 'sha256_mismatch'}]
-- [fail] `suite:security:checksums`: checksum problems: {"mismatches": ["logs/stdout.log"], "missing": [], "parse_errors": []}
-- [warn] `suite:security:checksum_coverage`: 3 file(s) not listed in suite checksums: controls.json, controls.junit.xml, summary.md
-- [fail] `aggregate_checksums`: aggregate checksum problems: {"mismatches": ["security/logs/stdout.log"], "missing": [], "parse_errors": []}
-- [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
-- [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
-- [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
-
-- Reconciliation commands: `.venv/bin/python scripts/check_evidence_integrity.py --release v1.0.0-rc.3`; `.venv/bin/python scripts/check_evidence_integrity.py --release v1.0.0-rc.2`.
-- Metric file SHA-256 at assessment time: `benchmark_repeats.json` `1be9203778d58027beaa1d4466e404d2c7c20e4d389866657c18e919ad5271a4`, `classification.json` `683822f94a1e30fdea05f7facf8b83c9af327f4ff47f798903fa1f989158ffb6`, `classification.log` `28ec4969fab836e12f35f972304c9d942be2109043a91cc655f2611b566c7ed2`, `decision_trace_acceptance.json` `1d24300c5cb3a18d8c3be21f45d89db783bbc8f415ee3238eaa1bbeb607cba33`, `fault_injection_acceptance.json` `13626bb9174a71b253cafe13652562621180eeeb2aeeec9d431bbbc1dc54595c`, `forecast_by_dimension.json` `a2067cdff0bc91f4a76f46bb37963aa7400eec1efad62ce0fd544ab6ccb5a10c`, `ingestion_acceptance.json` `058298473142a8a24516a4bb469e4dbae5f31df0807dc94e2468ad7611105bfa`, `ocr.json` `766a56172883cfab4da23905ba7d160379dddc6a5eecc387c44682155f577193`, `ocr.log` `08b4191f2e2e701beba4b4cede330904c7f4a1437da0ce568e9b0a154b8ac507`, `pii_detector_recall.json` `7e0a455967b484c52b617b0cbfd499991e834c968506e7f53119366c5020925f`, `reasoning_benchmark.json` `043efa7f148d6f647488f77260700ee191a81c467fcf7fa8e3fad6a5db1c79bf`, `reidentification.json` `ab81820601a42f1a70844633db820f602ad8fd15a55822813b0614a1217967cf`, `retrieval_extended.json` `1b4e4c9abf5d6521ced91f8a245713b383b5130ab7c7c23c914da91fc9ab9306`, `routing.json` `7ae096f82d21e923267b9888d550105f3a0a4ee4319dc9f8e6a9638143282d58`.
+- Reconciliation commands: `.venv/bin/python scripts/check_evidence_integrity.py --release v1.0.0-rc.4`; `.venv/bin/python scripts/check_evidence_integrity.py --release v1.0.0-rc.3`.
+- Metric file SHA-256 at assessment time: `arm_e_summary.json` `739b4ff7d76133e0f641542e3d2b13990daee73608a9dd686dfc277146fb4a16`, `benchmark_repeats.json` `1be9203778d58027beaa1d4466e404d2c7c20e4d389866657c18e919ad5271a4`, `decision_trace_acceptance.json` `79ffb5e029e50f4d21564885cf10d5c454d7ae2e44a1c80e300d680b7f13ed31`, `fault_injection_acceptance.json` `9efd3d6d4bc641099620c9b78afe1ea0b1eb7621087eefc217a3d79de64fd36d`, `ingestion_acceptance.json` `0457ef63b8c47f402dca2f140492fcb34d0ef7b2b152bf88c1fc3bed33c1a3e2`, `pii_detector_recall.json` `7e0a455967b484c52b617b0cbfd499991e834c968506e7f53119366c5020925f`, `rag_hard_gate.json` `a4a0e4b577ad20bf90dd5af8283cf95be7eb807519cc7fed554d8ba8fd204483`, `reasoning_benchmark.json` `043efa7f148d6f647488f77260700ee191a81c467fcf7fa8e3fad6a5db1c79bf`, `reidentification.json` `ab81820601a42f1a70844633db820f602ad8fd15a55822813b0614a1217967cf`, `retrieval_extended.json` `1b4e4c9abf5d6521ced91f8a245713b383b5130ab7c7c23c914da91fc9ab9306`.
 
 ## Cross-cutting gaps
 
-- PV-1202 OpenRouter account/guardrail verification is FAIL/BLOCKED: app per-request config passes, but the management key is absent and account data policy reports zdr_required=false / free_model_training_disabled=false; the owner must enable ZDR-only for all groups, exclude Safety Retention, confirm the model/provider allowlist and prompt-logging off, then rerun scripts/verify_openrouter_privacy.py. No ZDR-only claim is made.
-- PV-1204 Arm E local benchmark is not at the full repeated-run target: coverage 120/120, repeats 1/3; the 7B dev pilot was not completed (existing rc.2 7B measurements: ~0.785 tok/s, 473 s timeout). AC-10 is assessed independently of Arm E per PV-1203; the Arm E gate and repeated-run methodology remain open under PV-1204.
+- PV-1301 OpenRouter privacy/ZDR verification is not PASS (verdict=blocked). App request config is checked; owner-side account verification/attestation for effective ZDR-only routing, Safety Retention exclusion, prompt/completion logging and guardrails must be completed without granting a persistent Management Key to the app. See the owner checklist and evidence; no blanket ZDR-only claim is made beyond verified subchecks.
 - PV-1205 extended retrieval v2: base 120 questions score 1.0/1.0 for all three providers, but on the 180-query hard set bge-m3 citation precision is 0.84072 / 0.841715 (below the 0.90 target), unanswerable abstention is 0/None and false citations 9/None; no answer-generation abstention policy is implemented. Report the limitation, not a blanket 0.90 claim for the extended set.
 - FR-08 base benchmark document retrieval is NOT_RUN (profile DB has no Document/DocumentChunk rows); extended retrieval v2 separately evaluates OCR scanned/receipt documents and reports the quality gaps above.
 - PV-1205 cloud repeats: 3/3 full repeats A/B/C/D/F complete; AC-09 PASS in all 3; F deterministic stable; arm B repeat #2 is a masked-string-v2 prompt variant, and repeat #2 as-run ACCOUNT_NUMBER leakage counts reflect the pre-fix broad detector; the current-detector rescan gives B/C/D/F zero (A synthetic control). Documented live spend $4.152829 of $5; account usage and residual are in cost_reconciliation.json.
 - PV-1206 P1 reasoning research benchmark (separate, not a release gate): deterministic baseline 1.0, local LLM 0.398868 on 21/40 completed, hybrid 0.940726; status PARTIAL; local LLM incremental delta -0.601132. The local 3B model adds no analytical value over the deterministic engine in this diagnostic; no full-set or production claim is made.
+- RAG-HARD-01 PASS on the frozen held-out set; the older rc.3 hard-set metrics (precision 0.842, 9/9 false citations) remain preserved as regression history and are not rewritten.
+- PV-1305 provenance/clean-checkout evidence is missing; tested runtime == released commit is not yet proven.
+- Host firewall remains unapplied on the shared VPS (isolated nftables netns only); no global firewall change was made because tested rollback + explicit owner approval are required. Owner decision/residual risk.
 - PV-1207 public demo uses an ephemeral Cloudflare quick-tunnel URL and a shared synthetic demo workspace; it is not a durable deployment and does not provide per-visitor isolation/reset.
 - PV-1207 60-second video is produced and verified (60.000 s, H.264/AAC, 1080p, English TTS voiceover, soft captions, final GitHub URL); the public review page was an ephemeral Cloudflare quick tunnel and no YouTube upload exists. It was recorded from the rc.3 worktree while the isolated demo image still reported 1.0.0rc2.
 - Host firewall remains unapplied on the shared VPS (isolated nftables netns test only); source-allowlist, Docker DNS and shared destination-allowlist residuals remain as documented.

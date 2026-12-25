@@ -1,12 +1,11 @@
-# Disclosure-risk evaluation (SEC-06 / AC-10, rc.3)
+# Disclosure-risk evaluation (SEC-06 / AC-10; rc.3 evidence retained for rc.4)
 
 > **Policy heuristic, not a privacy proof.** The controls and metrics below report
 > re-identification and membership/linkability risk against a defined attacker
 > baseline. They are not an anonymity proof, a differential-privacy guarantee or a
-> certification. AC-10 evidence is produced independently of the Arm E local-LLM
-> performance gate. The latest generated acceptance matrix records AC-10 PASS on
-> this evidence; the Arm E repeat matrix remains incomplete (repeat 1 of 3 complete, 120/120) and is reported
-> separately.
+> certification. The rc.4 acceptance matrix continues to record AC-10 PASS on
+> this retained rc.3 evidence; rc.4 Arm E is now complete at 3/3 repeats and is
+> reported separately. No rc.4 risk-gate rerun is claimed.
 
 ## Scope and invariants
 
@@ -84,7 +83,7 @@ uses 10 threads; the restart run disposes the cached engine and constructs a new
 service over the same persisted database. Tests and evidence scripts never read
 `.env` or secret files and do not print secrets.
 
-## Held-out results (rc.3 evidence)
+## Held-out results (rc.3 evidence, retained for rc.4)
 
 * High-risk combinations: **16/16 denied**, held-out denial rate **1.0**, with the
   expected reason present in every denial and persisted in the decision/audit chain.
@@ -160,5 +159,6 @@ not match `dev_calibration.json` or if the freeze timestamp is in the future.
 * The held-out suite is synthetic and small (N=16 high-risk combinations). It is not a
   completeness claim and should be extended before any live release decision.
 * These results are independent of Arm E performance and do not by themselves
-  unblock a live release; AC-09 live evidence and the acceptance matrix remain the
-  release integration gate.
+  unblock a live release. rc.4 has Arm E 3/3 complete and RAG-HARD-01 PASS, but
+  OpenRouter PV-1301 and provenance PV-1305 remain BLOCKED; the rc.4 public demo
+  and video pass AC-11/AC-12 via ephemeral tunnels. `v1.0.0` is not authorized.

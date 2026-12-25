@@ -202,3 +202,307 @@ def test_aggregate_arm_e_reads_checkpointed_repeats(tmp_path):
     assert summary["ac10_by_repeat"] == ["PASS", "PASS", None]
     # Partial coverage is never reported as a complete 120x3 held-out run.
     assert summary["coverage"] < 1.0
+
+
+def _synthetic_record(
+    task_id: str,
+    *,
+    intent: str = "spending_summary",
+    proposal: dict | None = None,
+    validation_codes: list[str] | None = None,
+    valid: bool = True,
+    numeric_score: float = 1.0,
+    proposal_score: float = 1.0,
+    utility: float | None = None,
+) -> dict:
+    codes = validation_codes or []
+    scores = {
+        "intent_score": 1.0,
+        "numeric_score": numeric_score,
+        "evidence_score": 1.0,
+        "proposal_score": proposal_score,
+    }
+    scores["utility"] = (
+        utility
+        if utility is not None
+        else (scores["intent_score"] + numeric_score + proposal_score + 1.0) / 4.0
+    )
+    return {
+        "task_id": task_id,
+        "intent": intent,
+        "proposal_received": True,
+        "failure": None,
+        "failure_code": None,
+        "proposal": proposal or {},
+        "proposal_validation": {
+            "valid": valid,
+            "rejection_reasons": [{"code": code} for code in codes],
+        },
+        "validation_rejection_codes": codes,
+        "scores": scores,
+        "usage": {"cost_usd": 0.0},
+        "provider": "ollama",
+        "local_only": True,
+        "external_fallback_used": False,
+    }
+
+
+def _valid_proposal() -> dict:
+    return {
+        "schema_version": "1.0",
+        "proposal_type": "compare_scenarios",
+        "scenario_ids": ["BASE"],
+        "candidate_actions": ["MAINTAIN_PLAN"],
+        "reason_codes": ["NO_ACTION_NEEDED"],
+        "uncertainty": "low",
+    }
+
+
+def test_validity_analysis_classifies_invalid_proposals_and_rejections():
+    from pvcfo.benchmark.arm_e import _validity_analysis
+
+    duplicate_proposal = _valid_proposal()
+    duplicate_proposal["reason_codes"] = ["LIQUIDITY_RISK", "LIQUIDITY_RISK"]
+    allocation_proposal = {
+        **_valid_proposal(),
+        "proposal_type": "allocation_plan",
+        "allocations": [
+            {"asset_class": "CASH", "pct": 50.0},
+            {"asset_class": "BONDS", "pct": 30.0},
+            {"asset_class": "EQUITY", "pct": 10.0},
+        ],
+    }
+    records = [
+        _synthetic_record("t1", proposal=_valid_proposal()),
+        _synthetic_record(
+            "t2",
+            proposal=duplicate_proposal,
+            validation_codes=["PROPOSAL_SCHEMA_INVALID"],
+            valid=False,
+            proposal_score=0.0,
+            utility=0.75,
+        ),
+        _synthetic_record(
+            "t3",
+            intent="portfolio_scenario",
+            proposal=allocation_proposal,
+            validation_codes=["ALLOCATION_SUM_INVALID"],
+            valid=False,
+            proposal_score=0.0,
+            utility=0.75,
+        ),
+    ]
+    f_records = [_synthetic_record(f"t{index}") for index in (1, 2, 3)]
+    analysis = _validity_analysis(records, f_records)
+    assert analysis["records"] == 3
+    assert analysis["valid_proposals"] == 1
+    assert analysis["invalid_proposals"] == 2
+    assert analysis["proposal_validity"] == pytest.approx(0.333333, abs=1e-6)
+    assert analysis["raw_json_parse_failures"] == 0
+    assert analysis["invalid_reasons"]["schema_contract_invalid"] == 1
+    assert analysis["invalid_reasons"]["allocation_sum_invalid"] == 1
+    assert analysis["schema_contract_invalid_all_duplicate_array_items"] is True
+    assert analysis["duplicate_array_item_field_counts"] == {"reason_codes": 1}
+    assert analysis["rejection_code_counts"] == {
+        "ALLOCATION_SUM_INVALID": 1,
+        "PROPOSAL_SCHEMA_INVALID": 1,
+    }
+    handling = analysis["invalid_proposal_handling"]
+    assert handling["all_invalid_rejected_by_validator"] is True
+    assert handling["invalid_accepted_as_truth"] == 0
+    assert handling["invalid_with_numeric_score_1"] == 2
+    quality = analysis["raw_vs_final_quality"]
+    assert quality["raw_model_proposal_validity"] == pytest.approx(0.333333, abs=1e-6)
+    assert quality["final_arm_e_utility_mean"] == pytest.approx(0.833333, abs=1e-6)
+    assert quality["final_arm_f_deterministic_utility_mean"] == 1.0
+    assert quality["invalid_proposal_user_visible_numeric_degradation"] is False
+
+
+def test_checkpoint_integrity_detects_duplicate_and_missing_rows(tmp_path):
+    from pvcfo.benchmark.arm_e import _checkpoint_integrity
+
+    run_dir = tmp_path / "run"
+    (run_dir / "raw").mkdir(parents=True)
+    rows = [
+        _synthetic_record("t1"),
+        _synthetic_record("t2"),
+    ]
+    raw = "\n".join(json.dumps(row) for row in rows) + "\n"
+    (run_dir / "raw" / "arm_E.jsonl").write_text(raw, encoding="utf-8")
+    (run_dir / "raw" / "arm_F.jsonl").write_text(raw, encoding="utf-8")
+    (run_dir / "report.json").write_text(
+        json.dumps(
+            {
+                "cost": {"actual_usd": 0.0},
+                "provider_attempts": {"total_paid_attempts": 0},
+                "provider_live": False,
+                "local_only": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    intact = _checkpoint_integrity(run_dir, ["t1", "t2"])
+    assert intact["ok"] is True
+    assert intact["all_expected_e_tasks_present"] is True
+    assert intact["all_e_provider_ollama"] is True
+    assert intact["all_e_zero_usage_cost"] is True
+    assert intact["report_paid_attempts_zero"] is True
+    assert intact["report_actual_cost_zero"] is True
+
+    (run_dir / "raw" / "arm_E.jsonl").write_text(
+        raw + json.dumps(_synthetic_record("t1")) + "\n", encoding="utf-8"
+    )
+    duplicated = _checkpoint_integrity(run_dir, ["t1", "t2", "t3"])
+    assert duplicated["ok"] is False
+    assert duplicated["duplicate_e_task_ids"] == 1
+    assert duplicated["missing_e_task_ids"] == ["t3"]
+
+
+def test_config_core_removes_only_loopback_endpoint():
+    from pvcfo.benchmark.arm_e import _config_core
+
+    config = LocalModelConfig(base_url="http://127.0.0.1:11436")
+    data = config.to_dict()
+    core = _config_core(data)
+    assert "base_url" not in core
+    assert core["model"] == data["model"]
+    assert core["num_thread"] == data["num_thread"]
+    assert core["num_batch"] == data["num_batch"]
+    assert core["temperature"] == 0.0
+    assert core["seed"] == 42
+
+
+def test_import_reference_pilot_copies_without_changing_selection(tmp_path):
+    from pvcfo.benchmark.arm_e import import_reference_pilot
+
+    model = "qwen2.5:7b-instruct-q4_K_M"
+    slug = "qwen2.5_7b-instruct-q4_K_M"
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    (source / "pilot" / slug / "raw").mkdir(parents=True)
+    (target / "pilot").mkdir(parents=True)
+    report = {
+        "model": model,
+        "model_digest": "digest-7b",
+        "tasks_planned": 12,
+        "tasks_completed": 12,
+        "status": "COMPLETED",
+        "summary": {"utility": 0.5},
+        "config": {
+            "task_ids": ["t1", "t2"],
+            "prompt": {"prompt_digests_sha256": "prompt-sha"},
+        },
+    }
+    (source / "pilot" / slug / "report.json").write_text(json.dumps(report), encoding="utf-8")
+    (source / "pilot" / slug / "raw" / "arm_E.jsonl").write_text(
+        "\n".join("{}" for _ in range(12)) + "\n", encoding="utf-8"
+    )
+    (source / "pilot" / "pilot_report.json").write_text(
+        json.dumps({"pilot": {"models": [{"model": model}]}}), encoding="utf-8"
+    )
+    (target / "pilot" / "config_freeze.json").write_text(
+        json.dumps(
+            {
+                "task_ids": ["t1", "t2"],
+                "prompt_digests_sha256": "prompt-sha",
+            }
+        ),
+        encoding="utf-8",
+    )
+    selection = {"selected": "qwen2.5:3b-instruct-q4_K_M", "status": "SELECTED_ON_DEV"}
+    (target / "pilot" / "model_selection.json").write_text(
+        json.dumps(selection), encoding="utf-8"
+    )
+    imported = import_reference_pilot(source, target)
+    assert imported["model"] == model
+    assert (target / "pilot" / slug / "report.json").is_file()
+    assert (target / "pilot" / slug / "raw" / "arm_E.jsonl").is_file()
+    assert (target / "pilot" / "pilot_7b_reference.json").is_file()
+    assert json.loads(
+        (target / "pilot" / "model_selection.json").read_text(encoding="utf-8")
+    ) == selection
+
+    (source / "pilot" / slug / "raw" / "arm_E.jsonl").write_text(
+        "{}\n", encoding="utf-8"
+    )
+    with pytest.raises(RuntimeError, match="incomplete"):
+        import_reference_pilot(source, target)
+
+
+def test_repeat_index_mode_allows_only_endpoint_variation(tmp_path, settings, monkeypatch):
+    from pvcfo.benchmark import arm_e
+
+    root = tmp_path / "arm-e"
+    (root / "pilot").mkdir(parents=True)
+    model = "qwen2.5:3b-instruct-q4_K_M"
+    (root / "pilot" / "model_selection.json").write_text(
+        json.dumps(
+            {
+                "selected": model,
+                "status": "SELECTED_ON_DEV",
+                "selected_digest": "digest-3b",
+            }
+        ),
+        encoding="utf-8",
+    )
+    root_config = LocalModelConfig(
+        model=model, base_url="http://127.0.0.1:11435"
+    )
+    freeze = {
+        "task_ids": ["t1"],
+        "model": model,
+        "model_digest": "digest-3b",
+        "prompt": {"prompt_digests_sha256": "prompt-sha"},
+        "model_config": root_config.to_dict(),
+        "repeats_planned": 3,
+    }
+    (root / "freeze.json").write_text(json.dumps(freeze), encoding="utf-8")
+    worker_config = LocalModelConfig(
+        model=model, base_url="http://127.0.0.1:11436"
+    )
+
+    def fake_freeze(_settings, _corpus, config, *, repeats):
+        return {
+            **freeze,
+            "model_config": config.to_dict(),
+            "repeats_planned": repeats,
+            "frozen_at": "2026-01-01T00:00:00Z",
+        }
+
+    monkeypatch.setattr(arm_e, "_heldout_freeze", fake_freeze)
+    calls = []
+
+    def fake_run(_settings, options, *, resume=None, progress=None):
+        calls.append((options.local_base_url, resume))
+        run_dir = root / "repeats" / "repeat-2" / "live-fake"
+        (run_dir / "raw").mkdir(parents=True, exist_ok=True)
+        return {
+            "files": {"results_dir": str(run_dir)},
+            "stop_reason": "COMPLETED",
+        }
+
+    monkeypatch.setattr(arm_e, "run_live_benchmark", fake_run)
+    with pytest.raises(ValueError, match="model_config"):
+        arm_e.run_heldout_repeats(
+            settings,
+            None,
+            worker_config,
+            root=root,
+            repeats=3,
+            repeat_indices=(2,),
+            allow_endpoint_variation=False,
+        )
+    summary = arm_e.run_heldout_repeats(
+        settings,
+        None,
+        worker_config,
+        root=root,
+        repeats=3,
+        repeat_indices=(2,),
+        allow_endpoint_variation=True,
+    )
+    assert summary["mode"] == "repeat_subset"
+    assert summary["repeat_indices"] == [2]
+    assert calls == [("http://127.0.0.1:11436", None)]
+    assert (root / "repeats" / "repeat-2").is_dir()
+    assert not (root / "repeats" / "repeat-1").exists()

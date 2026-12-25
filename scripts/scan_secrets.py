@@ -34,8 +34,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "v1.0.0-rc.3"
-DEFAULT_OUTPUT = ROOT / "evidence/v1.0.0-rc.3/security/secret_scan.json"
+RELEASE = "v1.0.0-rc.4"
+DEFAULT_OUTPUT = ROOT / "evidence/v1.0.0-rc.4/security/secret_scan.json"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 SKIP_DIRS = {
     ".git",
@@ -99,6 +99,11 @@ ASSIGNMENT_RE = re.compile(
     r"\s*[:=]\s*(?P<quote>['\"]?)(?P<value>[^\s'\",;#]+)(?P=quote)"
 )
 BEARER_RE = re.compile(r"(?i)\bBearer\s+([A-Za-z0-9._~+/=-]{16,})")
+# Synthetic corpus account keys (for example ``P07-fx-gbp``) and acceptance
+# run/document keys (``acceptance-<run>-<uuid-hex>``) are identifiers, not
+# credentials.  gitleaks' generic-api-key rule matches their JSON field names.
+SYNTHETIC_ACCOUNT_KEY_RE = re.compile(r"^P\d{2}-[A-Za-z0-9-]{2,}$")
+SYNTHETIC_ACCEPTANCE_KEY_RE = re.compile(r"^acceptance-[A-Za-z0-9]{4}-[A-Za-z0-9]{32}$")
 CODE_VALUE_PREFIXES = ("${", "{{", "$", "%(", "os.", "self.", "settings.", "getenv", "env.", "process.env")
 CODE_VALUES = {
     "none",
@@ -175,8 +180,12 @@ def _classify(path: str, value: str, active_baseline: dict[str, str]) -> tuple[s
     value_hash = _sha256(value)
     if value_hash in active_baseline:
         return "real_active_secret_leak", active_baseline[value_hash]
-    if path.startswith("datasets/synthetic/corpus_v1/"):
+    if path.startswith("datasets/synthetic/"):
         return "synthetic_corpus_value", None
+    if SYNTHETIC_ACCOUNT_KEY_RE.fullmatch(value):
+        return "synthetic_corpus_value", None
+    if path.startswith("evidence/") and SYNTHETIC_ACCEPTANCE_KEY_RE.fullmatch(value):
+        return "test_fixture", None
     if _placeholder(value):
         return "placeholder", None
     lowered_path = path.lower()

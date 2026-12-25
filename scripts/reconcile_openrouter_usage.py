@@ -33,8 +33,8 @@ if str(ROOT) not in sys.path:
 from pvcfo.config import reload_settings  # noqa: E402
 
 DEFAULT_RESULTS_ROOT = ROOT / "benchmarks" / "results"
-DEFAULT_EVIDENCE_ROOT = ROOT / "evidence" / "v1.0.0-rc.3"
-DEFAULT_RELEASE = "v1.0.0-rc.3"
+DEFAULT_EVIDENCE_ROOT = ROOT / "evidence" / "v1.0.0-rc.4"
+DEFAULT_RELEASE = "v1.0.0-rc.4"
 DEFAULT_CAP_USD = 5.0
 RC2_EVIDENCE = ROOT / "evidence" / "v1.0.0-rc.2"
 RC2_SPEND_LEDGER = RC2_EVIDENCE / "benchmark-live" / "spend-ledger.json"

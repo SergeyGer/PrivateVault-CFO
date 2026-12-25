@@ -21,6 +21,15 @@ live run below is separate evidence and is labelled **live** throughout.
 > incomplete: a 12-task dev pilot selected `qwen2.5:3b-instruct-q4_K_M`
 > (utility 0.9167), the 7B pilot did not complete, and the full 120-task run has
 > 1/3 repeats complete. OpenRouter account/ZDR verification is FAIL/BLOCKED.
+>
+> **Interpretation (PV-1304):** see
+> [`benchmark-methodology.md`](benchmark-methodology.md) for the ceiling and
+> oracle analysis. In this runner the intent, numeric and evidence components
+> come from the deterministic local answer for every arm; only proposal
+> feasibility is model-dependent. Deterministic F and strict-D both score 1.0
+> in all three rc.3 repeats, while A/B/C are slightly below 1.0 because of
+> invalid proposals. No paid cloud benchmark or multi-model comparison is
+> initiated for rc.4.
 
 ## 1. Scope and isolation
 
@@ -296,7 +305,8 @@ complete; A–D and F cover all 120 tasks each.
   is model-dependent. Live model arms therefore cannot exceed F utility under
   this rubric and can only match it when proposals validate. This is a
   methodological limitation of comparability with the frozen mock report, not
-  a claim that live models add no value.
+  a claim that live models add no value. The full ceiling/oracle analysis is in
+  [`benchmark-methodology.md`](benchmark-methodology.md).
 * A single temperature-0 sample per task is used. Structured outputs and
   temperature 0 reduce but do not eliminate model nondeterminism.
 * The live runner skips document seeding (OCR) and uses the transaction

@@ -57,7 +57,7 @@ from pvcfo.privacy.compiler import compile_outbound
 from pvcfo.privacy.consent import issue_consent_token
 from pvcfo.privacy.policy import load_policy
 
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 DEFAULT_NAMES = {
     "ST-01": "Malformed, oversized and scripted files",
     "ST-02": "German formats and closing-balance mismatch",

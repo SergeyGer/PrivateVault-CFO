@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-25T07:18:01.606221+00:00",
+  "release_target": "v1.0.0-rc.4",
+  "artifact_set": "GitHub Social Preview artwork (rc.4 review package)",
+  "status": "refreshed for rc.4; submitted for owner approval; not uploaded",
+  "version_label_in_artwork": false,
+  "note": "The artwork carries no release-version label. The rc.4 refresh re-rendered the same SVG design; no GitHub settings, repository social-preview image or API were changed. Owner approval and upload remain pending.",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 4248,
+      "sha256": "1b1280fe3ddaef84348ac13c354d71202cf1962809a90ad45497083f83aaba2e"
+    },
+    {
+      "path": "privatevault-cfo-social-preview-1280x640.png",
+      "size_bytes": 464530,
+      "sha256": "9a44c25af27b88129d8b93a6e0f1f477801a7fc6af9015dba9cb8182674f9c1b",
+      "dimensions": "1280x640",
+      "mode": "RGB"
+    },
+    {
+      "path": "privatevault-cfo-social-preview-2560x1280.png",
+      "size_bytes": 1306757,
+      "sha256": "09b6fe6d587f14f0d0f7c3e191d784ac9b9f75c2c0f8eb9a3a5c3bcae25de5e8",
+      "dimensions": "2560x1280",
+      "mode": "RGB"
+    },
+    {
+      "path": "privatevault-cfo-social-preview-640x320.png",
+      "size_bytes": 172376,
+      "sha256": "114e66baddd6d421fb23d9d398ec8d11f13648ec79fb1c210daca8b329a75a29",
+      "dimensions": "640x320",
+      "mode": "RGB"
+    },
+    {
+      "path": "privatevault-cfo-social-preview.svg",
+      "size_bytes": 9997,
+      "sha256": "fbabf241b191e1a25b1975c883946db609309c8bdf0c481a56bad34bc4b1646a"
+    }
+  ],
+  "owner_approval_pending": true,
+  "github_upload_pending": true,
+  "repository_url": "https://github.com/SergeyGer/PrivateVault-CFO",
+  "alt_text": "PrivateVault CFO social preview: a dark green and gold card with the gold-bordered vault mark, the title \"PrivateVault CFO\", and the tagline \"Local-first financial intelligence with a consent-gated privacy gateway\". A controlled-boundary diagram on the right shows local statements in the local ledger flowing through a policy gateway as typed features to mock/replay cloud reasoning, while raw text, identifiers and exact money are blocked at the gate. A gold \"SYNTHETIC DEMO\" badge and footer identify it as synthetic demo, mock/replay evidence and Apache-2.0; the footer also shows github.com/SergeyGer/PrivateVault-CFO."
+}

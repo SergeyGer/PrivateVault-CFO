@@ -1,0 +1,329 @@
+{
+  "active_egress": {
+    "checks": 107,
+    "fail": 0,
+    "failures": 0,
+    "pass": 107,
+    "path": "egress/active-verifier.json",
+    "present": true
+  },
+  "compose_release_config": {
+    "allowlisted_targets": [
+      "api.deepseek.com:443",
+      "openrouter.ai:443",
+      "www.ecb.europa.eu:443"
+    ],
+    "compose_files": [
+      "docker-compose.yml",
+      "docker-compose.hybrid.yml"
+    ],
+    "compose_project": "privatevault-cfo",
+    "denied_targets": [
+      "example.com:443",
+      "1.1.1.1:443",
+      "[2606:4700:4700::1111]:443",
+      "127.0.0.1:443"
+    ],
+    "deployment_config": "deployment_config.json",
+    "edge_network": "pvcfo-edge",
+    "egress_network": "egress-net",
+    "gateway_allowlists": "openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+    "gateway_data_collection": "deny",
+    "gateway_prompt_logging": "false",
+    "gateway_provider_allowlist": "azure",
+    "gateway_request_zdr": "true",
+    "gateway_safety_retention": "false",
+    "internal_backend_network": "pvcfo-net",
+    "loopback_boundaries": {
+      "all_loopback": true,
+      "available": true,
+      "checked_ports": [
+        8000,
+        8001,
+        8002,
+        5678,
+        6333
+      ],
+      "listeners": [
+        {
+          "address": "127.0.0.1",
+          "loopback": true,
+          "port": 5678
+        },
+        {
+          "address": "::1",
+          "loopback": true,
+          "port": 5678
+        },
+        {
+          "address": "127.0.0.1",
+          "loopback": true,
+          "port": 6333
+        },
+        {
+          "address": "127.0.0.1",
+          "loopback": true,
+          "port": 8000
+        },
+        {
+          "address": "127.0.0.1",
+          "loopback": true,
+          "port": 8001
+        },
+        {
+          "address": "127.0.0.1",
+          "loopback": true,
+          "port": 8002
+        }
+      ]
+    },
+    "source_allowlist": [
+      "pvcfo-privacy-gateway",
+      "pvcfo-api",
+      "pvcfo-market-data"
+    ],
+    "verification_checks": [
+      {
+        "check": "compose.pvcfo-net internal",
+        "detail": "pvcfo-net internal flag",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.egress-net non-internal",
+        "detail": "egress-net is not internal",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.pvcfo-edge no masquerade",
+        "detail": "pvcfo-edge masquerade disabled",
+        "status": "PASS"
+      },
+      {
+        "check": "container.api.internal_only",
+        "detail": "networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.service.api.networks",
+        "detail": "compose networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.masking-api.internal_only",
+        "detail": "networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.service.masking-api.networks",
+        "detail": "compose networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.privacy-gateway.internal_only",
+        "detail": "networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.service.privacy-gateway.networks",
+        "detail": "compose networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.postgres.internal_only",
+        "detail": "networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.service.postgres.networks",
+        "detail": "compose networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.qdrant.internal_only",
+        "detail": "networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.service.qdrant.networks",
+        "detail": "compose networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.n8n.internal_only",
+        "detail": "networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "compose.service.n8n.networks",
+        "detail": "compose networks=['pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.egress-proxy.networks",
+        "detail": "networks=['egress-net', 'pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.port-relay.networks",
+        "detail": "networks=['pvcfo-edge', 'pvcfo-net']",
+        "status": "PASS"
+      },
+      {
+        "check": "container.port-relay.loopback_ports",
+        "detail": "published=[('127.0.0.1', '5678'), ('127.0.0.1', '6333'), ('127.0.0.1', '8000'), ('127.0.0.1', '8001'), ('127.0.0.1', '8002')]",
+        "status": "PASS"
+      },
+      {
+        "check": "ports.only_port_relay_publishes",
+        "detail": "other_publishers={}",
+        "status": "PASS"
+      },
+      {
+        "check": "ports.host_listeners_loopback",
+        "detail": "listeners=[{'address': '127.0.0.1', 'port': 5678, 'loopback': True}, {'address': '::1', 'port': 5678, 'loopback': True}, {'address': '127.0.0.1', 'port': 6333, 'loopback': True}, {'address': '127.0.0.1', 'port': 8000, 'loopback': True}, {'address': '127.0.0.1', 'port': 8001, 'loopback': True}, {'address': '127.0.0.1', 'port': 8002, 'loopback': True}]",
+        "status": "PASS"
+      },
+      {
+        "check": "containers.no_privileged",
+        "detail": "privileged=[]",
+        "status": "PASS"
+      },
+      {
+        "check": "containers.no_host_network",
+        "detail": "host_network=[]",
+        "status": "PASS"
+      },
+      {
+        "check": "containers.no_host_pid",
+        "detail": "host_pid=[]",
+        "status": "PASS"
+      },
+      {
+        "check": "containers.no_docker_sock",
+        "detail": "docker_sock=[]",
+        "status": "PASS"
+      },
+      {
+        "check": "proxy.allowlisted_targets",
+        "detail": "targets=['api.deepseek.com:443', 'openrouter.ai:443', 'www.ecb.europa.eu:443']",
+        "status": "PASS"
+      },
+      {
+        "check": "proxy.source_allowlist",
+        "detail": "sources=['pvcfo-privacy-gateway', 'pvcfo-api', 'pvcfo-market-data']",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.model_allowlist",
+        "detail": "value=openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.provider_allowlist",
+        "detail": "value=azure",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.zdr",
+        "detail": "value=true",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.data_collection",
+        "detail": "value=deny",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.safety_retention",
+        "detail": "value=false",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.prompt_logging",
+        "detail": "value=false",
+        "status": "PASS"
+      },
+      {
+        "check": "gateway.egress_proxy",
+        "detail": "value=http://egress-proxy:3128",
+        "status": "PASS"
+      },
+      {
+        "check": "network.egress_members",
+        "detail": "members=['pvcfo-egress-proxy']",
+        "status": "PASS"
+      },
+      {
+        "check": "network.edge_members",
+        "detail": "members=['pvcfo-port-relay']",
+        "status": "PASS"
+      },
+      {
+        "check": "host_firewall.not_applied",
+        "detail": "nft list table inet pvcfo_egress returned non-zero (table absent)",
+        "status": "PASS"
+      }
+    ]
+  },
+  "egress": {
+    "checks": 107,
+    "fail": 0,
+    "failures": 0,
+    "pass": 107,
+    "path": "egress/active-verifier.json",
+    "present": true
+  },
+  "firewall_isolated": {
+    "checks": 8,
+    "failures": 0,
+    "pass": 8,
+    "path": "egress/firewall-isolated.json",
+    "present": true,
+    "skip": 0
+  },
+  "generated_at": "2026-12-24T17:55:33.592963+00:00",
+  "host_firewall": {
+    "applied": false,
+    "evidence": "nft list table inet pvcfo_egress returned non-zero (table absent)",
+    "host_changes_performed": false,
+    "net_ipv4_ip_forward": "1",
+    "note": "Host firewall is optional and intentionally not applied on the shared VPS; Docker network isolation and the egress proxy allowlist/source restriction are the active controls.",
+    "owner_approval_granted": false,
+    "owner_approval_required": true,
+    "rollback_plan": "sudo ./infra/firewall/remove.sh; then verify nft list table inet pvcfo_egress is non-zero",
+    "table": "inet pvcfo_egress"
+  },
+  "isolated_netns": {
+    "checks": 8,
+    "failures": 0,
+    "pass": 8,
+    "path": "egress/firewall-isolated.json",
+    "present": true,
+    "skip": 0
+  },
+  "limitations": [
+    "The host firewall is not applied on the shared VPS; container network isolation and the proxy allowlist/source restriction are the active controls.",
+    "Proxy destination control is hostname allowlisting at connect time; DNS rebinding/pinning is not addressed and a compromised egress-proxy is a full egress bypass.",
+    "Source restriction uses Docker reverse-DNS labels; allowed gateway and market API share one destination allowlist.",
+    "Docker DNS and host-process channels are outside container-level controls; IPv6 container egress is blocked, not proxied.",
+    "This verifier is read-only with respect to Docker and host firewall state; it records the observation rather than changing enforcement."
+  ],
+  "owner_actions": [
+    "No host/global firewall change is approved or applied in rc.4.",
+    "Before applying infra/firewall on any host, obtain explicit owner approval, review ./infra/firewall/apply.sh --print, run --check, and record the tested rollback command sudo ./infra/firewall/remove.sh.",
+    "Re-run this verifier and verify_egress_matrix.py --active after any network, proxy or firewall change."
+  ],
+  "reason": "Deployment-specific network enforcement verified: backend containers are internal-only, only egress-proxy reaches the non-internal egress network, port-relay exposes loopback-only ports through a non-masqueraded edge network, proxy destination/source allowlists and gateway OpenRouter restrictions match the release, and the active/isolated egress suites pass. The optional host firewall is intentionally not applied and no host firewall change was made.",
+  "redirect_lab": {
+    "checks": 16,
+    "failures": 0,
+    "pass": 16,
+    "path": "egress/redirect-lab.json",
+    "present": true,
+    "skip": 0
+  },
+  "release": "v1.0.0-rc.4",
+  "schema_version": "1.0",
+  "status": "PASS",
+  "verdict": "pass"
+}

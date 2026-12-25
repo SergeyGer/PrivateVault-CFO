@@ -1,0 +1,21 @@
+{
+  "status": "SELECTED_ON_DEV",
+  "selected": "qwen2.5:7b-instruct-q4_K_M",
+  "selected_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+  "selected_utility": 0.666667,
+  "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks",
+  "ranking": [
+    "qwen2.5:7b-instruct-q4_K_M"
+  ],
+  "candidates": [
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "utility": 0.666667,
+      "proposal_validity": 0.416667,
+      "e2e_latency_p50_ms": 51294.336,
+      "generation_tok_s_pooled": 3.1082
+    }
+  ],
+  "dev_tasks": 12,
+  "holdout_test_tasks_used": false
+}

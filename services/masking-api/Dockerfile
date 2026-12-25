@@ -4,6 +4,12 @@
 
 FROM python:3.12-slim AS runtime
 
+ARG APP_VERSION=1.0.0-rc.4
+ARG APP_REVISION=unknown
+LABEL org.opencontainers.image.title="PVC FO Masking API" \
+      org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.revision="${APP_REVISION}"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \

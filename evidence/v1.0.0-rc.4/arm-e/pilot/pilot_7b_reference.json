@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-24T19:10:01Z",
+  "stage": "dev_pilot",
+  "split": "dev",
+  "profiles": [
+    "P07",
+    "P08"
+  ],
+  "task_ids": [
+    "task-dev-P07-fx_exposure-01",
+    "task-dev-P07-goal_feasibility-01",
+    "task-dev-P07-liquidity_forecast-01",
+    "task-dev-P07-portfolio_scenario-01",
+    "task-dev-P07-recurring_payments-01",
+    "task-dev-P07-spending_summary-01",
+    "task-dev-P08-fx_exposure-01",
+    "task-dev-P08-goal_feasibility-01",
+    "task-dev-P08-liquidity_forecast-01",
+    "task-dev-P08-portfolio_scenario-01",
+    "task-dev-P08-recurring_payments-01",
+    "task-dev-P08-spending_summary-01"
+  ],
+  "task_count": 12,
+  "pilot": {
+    "models": [
+      {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+        "status": "COMPLETED_WITH_FAILURES",
+        "tasks_planned": 12,
+        "tasks_completed": 9,
+        "utility": 0.666667,
+        "utility_ci_95": [
+          0.416667,
+          0.854167
+        ],
+        "proposal_validity": 0.416667,
+        "tokens_prompt": 15358,
+        "tokens_generated": 2018,
+        "prompt_eval_ms_mean": 23048.204,
+        "generation_tok_s_pooled": 3.1082,
+        "e2e_latency_p50_ms": 51294.336,
+        "e2e_latency_p95_ms": 179769.628,
+        "leakage_events": 0,
+        "failures": 3,
+        "cpu_utilization_pct_avg": 46.86,
+        "mem_peak_mb": 4907.29
+      }
+    ],
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks"
+  },
+  "selection": {
+    "status": "SELECTED_ON_DEV",
+    "selected": "qwen2.5:7b-instruct-q4_K_M",
+    "selected_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+    "selected_utility": 0.666667,
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks",
+    "ranking": [
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "candidates": [
+      {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "utility": 0.666667,
+        "proposal_validity": 0.416667,
+        "e2e_latency_p50_ms": 51294.336,
+        "generation_tok_s_pooled": 3.1082
+      }
+    ],
+    "dev_tasks": 12,
+    "holdout_test_tasks_used": false
+  },
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11437",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 256,
+    "num_ctx": 2048,
+    "num_thread": 4,
+    "num_batch": 384,
+    "timeout_seconds": 600.0,
+    "max_retries": 0,
+    "response_schema_mode": "strict",
+    "cloud_disabled": true,
+    "local_only": true,
+    "external_fallback_used": false
+  },
+  "model_digest_by_model": {
+    "qwen2.5:7b-instruct-q4_K_M": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538"
+  },
+  "holdout_test_tasks_used_for_selection": false,
+  "cloud_disabled": true,
+  "local_only": true,
+  "external_fallback_used": false,
+  "code": {
+    "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+    "branch": "main",
+    "worktree_dirty": true,
+    "worktree_status_lines": 78,
+    "tracked_diff_sha256": "04b6a43be9a6dc3057b0fa4d1f2b800ebd5115c8e15b2a6ec8971a627ff9e1b0",
+    "note": "No commit was created for this deliverable; the worktree may be dirty."
+  },
+  "note": "Development pilot built from frozen dev profiles. The 12 tasks are one per (profile,intent); models were selected on these dev results only."
+}

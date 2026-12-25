@@ -1,0 +1,170 @@
+{
+  "target_release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-25T07:13:27.647618+00:00",
+  "video": {
+    "path": "docs/video/privatevault-cfo-60s.mp4",
+    "duration_s": 60.0,
+    "size_bytes": 6792161,
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": "48000",
+    "embedded_subtitle_codec": "mov_text",
+    "embedded_subtitle_language": "eng",
+    "faststart": true,
+    "title": "PrivateVault CFO \u2014 60-second product demo",
+    "comment": "Recorded from the v1.0.0-rc.4 release-candidate synthetic mock/replay demo build (API 1.0.0rc4); see docs/video-script.md."
+  },
+  "voiceover": {
+    "voice": "en-US-AndrewNeural",
+    "rate": "-4%",
+    "engine": "edge-tts",
+    "loudness_target": "loudnorm I=-16 LUFS, TP=-1.5",
+    "master": "audio-timeline.json",
+    "note": "Narration text/timing unchanged from rc.3; existing TTS segments reused; UI re-recorded from the rc.4 demo."
+  },
+  "edit_segments": [
+    {
+      "order": 1,
+      "name": "opener",
+      "duration_s": 5.0,
+      "kind": "generated card",
+      "source": "docs/video/opener-1920x1080.png",
+      "note": "five-second problem statement, generated from the repository SVG"
+    },
+    {
+      "order": 2,
+      "name": "overview",
+      "duration_s": 9.5,
+      "kind": "motion",
+      "source": "raw WebM 5.50-15.00s",
+      "note": "overview, real demo UI"
+    },
+    {
+      "order": 3,
+      "name": "documents still",
+      "duration_s": 2.5,
+      "kind": "freeze-frame",
+      "source": "raw frame at 17.50s",
+      "note": "loaded documents frame bridging the route transition"
+    },
+    {
+      "order": 4,
+      "name": "documents motion",
+      "duration_s": 5.0,
+      "kind": "motion",
+      "source": "raw WebM 17.50-22.50s",
+      "note": "statement detail, reconciliation and extracted rows"
+    },
+    {
+      "order": 5,
+      "name": "privacy allowed still",
+      "duration_s": 5.0,
+      "kind": "freeze-frame",
+      "source": "raw frame at 27.50s",
+      "note": "loaded privacy capture frame bridging the route transition"
+    },
+    {
+      "order": 6,
+      "name": "privacy allowed motion",
+      "duration_s": 4.5,
+      "kind": "motion",
+      "source": "raw WebM 27.50-32.00s",
+      "note": "allowed mock/replay decision and typed outbound body"
+    },
+    {
+      "order": 7,
+      "name": "blocked still",
+      "duration_s": 1.0,
+      "kind": "freeze-frame",
+      "source": "raw frame at 33.00s",
+      "note": ""
+    },
+    {
+      "order": 8,
+      "name": "blocked motion",
+      "duration_s": 3.5,
+      "kind": "motion",
+      "source": "raw WebM 33.00-36.50s",
+      "note": "FORBIDDEN_FIELD blocked decision"
+    },
+    {
+      "order": 9,
+      "name": "audit still",
+      "duration_s": 0.5,
+      "kind": "freeze-frame",
+      "source": "raw frame at 37.00s",
+      "note": ""
+    },
+    {
+      "order": 10,
+      "name": "audit + scenario motion",
+      "duration_s": 9.0,
+      "kind": "motion",
+      "source": "raw WebM 37.00-46.00s",
+      "note": "audit correlation trace then local Scenario Lab stress run"
+    },
+    {
+      "order": 11,
+      "name": "benchmark report still",
+      "duration_s": 4.5,
+      "kind": "real-UI still",
+      "source": "docs/video/benchmark-report-1920x1080.png",
+      "note": "mock/replay labels and LIVE: BLOCKED"
+    },
+    {
+      "order": 12,
+      "name": "negative controls still",
+      "duration_s": 4.5,
+      "kind": "real-UI still",
+      "source": "docs/video/security-controls-1920x1080.png",
+      "note": "ST-01\u2013ST-16 stored controls"
+    },
+    {
+      "order": 13,
+      "name": "end card",
+      "duration_s": 5.5,
+      "kind": "generated card",
+      "source": "docs/video/end-card-1920x1080.png",
+      "note": "final five seconds show the verified repository URL"
+    }
+  ],
+  "recording": {
+    "raw_recording": "tests/e2e/rc4-video.mjs",
+    "raw_video_not_retained": "The raw WebM remains outside the repository; final MP4 and recording-timeline.json are retained.",
+    "marker_trim": "Magenta pre-roll marker removed at raw 5.5 s; final UI footage starts on the loaded overview.",
+    "recording_timeline": "recording-timeline.json",
+    "build": {
+      "api_version": "1.0.0rc4",
+      "demo_mode": true,
+      "provider": "mock",
+      "image": "pvcfo-api:local (isolated project pvcfo-demo)",
+      "note": "Recorded from the current rc.4 release-candidate worktree and rebuilt isolated demo image; see docs/video-script.md."
+    },
+    "timeline_anchor_t0": "2026-12-25T07:11:01.965Z",
+    "seeded_evidence": {
+      "statement": "doc-P10-eur-checking-2026-11.pdf",
+      "allowed_run_id": "3e0ebc56f5f04adbacb127ca842c6999",
+      "blocked_run_id": "demo-replay-blocked-forbidden-field"
+    },
+    "raw_recording_output": "/tmp/pvcfo-video-rc4/ui.webm"
+  },
+  "public_review": {
+    "url": "https://taken-root-teenage-schools.trycloudflare.com/",
+    "ephemeral": true,
+    "tunnel_pid": 2695395,
+    "static_server": "custom byte-range server on 127.0.0.1:28100 serving docs/video/",
+    "durable_artifact": "docs/video/privatevault-cfo-60s.mp4 and evidence/v1.0.0-rc.4/video/"
+  },
+  "limitations": [
+    "Public video review URL is an ephemeral Cloudflare Quick Tunnel; it has no uptime guarantee and is not a durable video platform or YouTube upload.",
+    "The benchmark and negative-controls shots are real-UI stills with slow zoom, not continuous motion; other scenes are real recorded rc.4 demo UI.",
+    "Voiceover is synthetic TTS (en-US-AndrewNeural), not a human recording. Narration text/timing is unchanged from rc.3; the UI footage was re-recorded from the rc.4 build.",
+    "The stored ST-01\u2013ST-16 security controls view is repository evidence generated under v1.0.0-rc.4 (controls run 2026-12-24T17:46:24Z); demo mode disables new security runs.",
+    "No live provider traffic, real data or credentials appear; all figures are synthetic P10 mock/replay evidence.",
+    "The demo and review URLs are ephemeral; use make demo-up for the local fallback."
+  ]
+}

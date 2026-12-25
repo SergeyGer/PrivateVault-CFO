@@ -1,43 +1,57 @@
 # Limitations
 
-This page lists the limits that matter for interpreting the rc.3 evidence. It is
+This page lists the limits that matter for interpreting the rc.4 evidence. It is
 not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/known-limitations.md).
 
 ## Release status
 
-`v1.0.0-rc.3` is a release candidate, **not `v1.0.0`**. No `v1.0.0` release is
-authorized. The latest generated acceptance matrix records 12 PASS, 0 FAIL,
-0 BLOCKED and 0 NOT RUN; AC-12 PASS is based on the produced and verified video,
-and the release is still withheld on the OpenRouter ZDR account verification and
-the Arm E repeated-run/7B-pilot requirements.
+`v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**. No `v1.0.0` tag or
+release is authorized. The latest generated acceptance matrix records **12 PASS,
+0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 and AC-12 pass on the rc.4 public demo
+and video, while final provenance is pending. Mandatory gates are separate: RAG-HARD-01 PASS,
+PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED,
+PV-1305-PROVENANCE BLOCKED. A 12/12 matrix would still not authorize `v1.0.0`.
 
 ## Still open / blocked
 
-* **60-second video (AC-12):** produced and verified (MP4, English voiceover,
-  SRT/WebVTT, evidence and mobile playback check), but the public review link is
-  an ephemeral Quick Tunnel; no durable video-platform upload has been made and
-  the generated acceptance matrix records AC-12 as PASS.
-* **Arm E local LLM:** repeat 1 complete (120/120; 3B selected on dev at utility
-  0.9167; held-out utility 0.8938, validity 0.575, p50 55.6 s); only 1/3 repeats;
-  7B pilot did not complete. AC-10's latest PASS is on the independent risk gate,
-  not on Arm E.
-* **OpenRouter account/ZDR:** application request config passes; account
-  verification is FAIL/BLOCKED (management key absent, `zdr_required=false`,
-  `free_model_training_disabled=false`). No ZDR-only claim.
-* **Host firewall:** not applied; active egress and redirect tests pass, but
-  this remains a residual layer.
-* **Public demo:** AC-11 passed through an ephemeral Cloudflare quick tunnel;
-  there is no durable public deployment, per-visitor workspace isolation or
-  per-session reset.
-* **Retrieval quality:** extended v2 citation precision is below 0.90 and all
-  providers abstain on 0/9 unanswerable questions while falsely citing 9/9.
+* **rc.4 public demo and video pass (AC-11, AC-12).** Local and public
+  acceptance passed (22 screenshots each, desktop + mobile) against an
+  ephemeral Cloudflare quick tunnel
+  (`https://contests-namespace-indoor-timely.trycloudflare.com`); the
+  tunnel is not durable and there is no per-visitor workspace isolation or
+  per-session reset. The 60-second English video (60.000 s, 1920×1080 H.264/AAC,
+  embedded + SRT/VTT captions) passed media, HTTP 200/206 and mobile playback
+  checks; its review page is another ephemeral tunnel
+  (`https://taken-root-teenage-schools.trycloudflare.com/`), no YouTube upload
+  was made and the durable deliverable is the GitHub-hosted MP4. rc.3 media is
+  historical. Owner visual review and Social Preview upload remain pending.
+* **Provenance (PV-1305):** final clean-checkout run pending the rc.4 commit and
+  image rebuilds; the rc.4 provenance directory is a scaffold.
+* **OpenRouter project-key guardrail (PV-1301):** app request config passes, but
+  the target inference key's effective `zdr_required` is false for all groups
+  (observed noncompliance); paid-model training is disabled. Effective ZDR-only
+  is BLOCKED pending the owner's dedicated PrivateVault CFO project-key
+  Guardrail Policy in the existing Default Workspace (not a workspace-wide
+  default; global account privacy unchanged), key-exclusivity confirmation,
+  sanitized attestation, Safety Retention exclusion and prompt/observability
+  logging confirmation. No ZDR-only or account-wide claim.
+* **Host firewall:** not applied; active egress 107/107, redirect 16/16 and
+  isolated netns 8/8 pass, but this remains a residual layer.
+* **RAG-HARD-01 limits:** the gate passes, but held-out questions were authored
+  after observing the v2 development set (authoring bias), three `FX Transfer`
+  queries add extra citations, and one German query misses the validated
+  document. The gate is a citation-support gate, not a prose-answer generator.
+  The rc.3 extended v2 0.84 precision / 0/9 abstention is historical.
 * **Reasoning benchmark:** 40 frozen tasks/config exist; no results (NOT RUN).
-* **Owner hygiene:** rotate `N8N_OWNER_PASSWORD`; old-salt backup remains.
-* **Release/operations:** rc.3 suite bundles/strict aggregate pending; NFR-02
-  performance and NFR-03 coverage unmeasured; backups/restore not fully tested.
-  The main API image was rebuilt to rc.3 at this snapshot; the isolated demo/video
-  image still reports rc.2 from the same worktree and should be rebuilt before a
-  durable deployment.
+* **Release/operations:** rc.4 suite bundles exist, but strict provenance is
+  pending; NFR-02 performance and NFR-03 coverage are unmeasured;
+  backups/restore are not fully off-host tested. The rc.4 demo/video evidence
+  reports `1.0.0rc4`; the local API image may
+  report `1.0.0rc3` and final local/demo images still need a rebuild from the
+  rc.4 commit.
+* **Resolved in rc.4:** Arm E is complete at 3/3 repeats; N8N owner password was
+  rotated; the obsolete old-salt backup was validated and removed; secret scan
+  has 160 findings/0 real or suspected.
 
 ## Scope and non-claims
 

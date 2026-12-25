@@ -1,0 +1,37 @@
+{
+  "agreement": 1.0,
+  "definition": "Exact deterministic numeric agreement for the 120 frozen P09/P10 advisory test tasks (60 per profile).",
+  "failures": [],
+  "generated_at": "2026-12-24T18:19:33.888260+00:00",
+  "per_intent": {
+    "fx_exposure": {
+      "passed": 20,
+      "total": 20
+    },
+    "goal_feasibility": {
+      "passed": 20,
+      "total": 20
+    },
+    "liquidity_forecast": {
+      "passed": 20,
+      "total": 20
+    },
+    "portfolio_scenario": {
+      "passed": 20,
+      "total": 20
+    },
+    "recurring_payments": {
+      "passed": 20,
+      "total": 20
+    },
+    "spending_summary": {
+      "passed": 20,
+      "total": 20
+    }
+  },
+  "routing_agreement": 1.0,
+  "routing_passed": 120,
+  "routing_total": 120,
+  "tasks_passed": 120,
+  "tasks_total": 120
+}

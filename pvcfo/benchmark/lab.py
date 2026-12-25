@@ -8,7 +8,7 @@ from typing import Any
 from pvcfo.benchmark.harness import run_full_benchmark, run_quick_benchmark
 from pvcfo.config import Settings
 
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 
 
 def latest_benchmark_report(settings: Settings) -> dict[str, Any]:

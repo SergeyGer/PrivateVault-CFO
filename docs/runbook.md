@@ -94,6 +94,11 @@ Compose reports that the network must be recreated, run
   access through n8n's supported password reset/CLI (`docker exec -it pvcfo-n8n
   n8n user-management:reset` resets owner state — this is destructive to the
   owner and not run by project scripts; understand the consequences first).
+  **rc.4:** the exposed owner password was rotated (old `.env` fingerprint
+  `bcf34b43ff56ba66` -> `de47783286c54f39`), new-password login returned HTTP
+  200, the n8n container is healthy and both workflows are active; see
+  `evidence/v1.0.0-rc.4/security/n8n_owner_password_rotation.json`. Do not
+  restore the pre-rotation value; it did not authenticate before the rotation.
 * **API key rejected/missing**: `.venv/bin/python scripts/bootstrap_n8n.py`
   logs in with the owner credentials, creates a new scoped key
   (`pvcfo-automation-full`), writes it to `.env` and
@@ -124,6 +129,13 @@ Compose reports that the network must be recreated, run
   [deployment.md](deployment.md#8-backup-and-restore). After restoring, restart
   API/n8n/gateway, then verify `GET /health/ready`, `GET /v1/audit/verify`, and
   run `make n8n-smoke`.
+* **Salt/recovery note (rc.4):** restore a current PostgreSQL backup plus the
+  current `.env` active salt (`50205bab5ed7b0dd` fingerprint) and the masking
+  vault if historical detokenization is needed. The obsolete old-salt `.env`
+  backup was removed after verification; Qdrant is derived and must be rebuilt
+  or verified against authoritative rows. The rc.4 isolated logical-restore test
+  in `evidence/v1.0.0-rc.4/security/salt_backup_cleanup.json` passed
+  (101/101 documents reproducible, audit chain valid, Qdrant verified).
 
 ### Masking service / token vault
 
@@ -175,9 +187,13 @@ the gateway logs provider unavailability.
    usable.
 
 Host firewall rules (`infra/firewall/apply.sh`) are optional and not applied
-by Compose/Make. If they are installed, verify the matrix after any network
-change; see `infra/firewall/README.md` for limitations (DNS, compromised proxy,
-NAT-less edge, root access, etc.).
+by Compose/Make. **Do not apply or change them without explicit owner approval
+and a tested rollback** (`sudo ./infra/firewall/remove.sh`); rc.4 made no
+host/global firewall change. If they are installed, verify the matrix after any
+network change; see `infra/firewall/README.md` for limitations (DNS,
+compromised proxy, NAT-less edge, root access, etc.) and
+`evidence/v1.0.0-rc.4/security/network_enforcement.json` for the current
+observation.
 
 ## 5. Security incident basics
 
@@ -225,9 +241,9 @@ container; if none is running it seeds the local `.env` database.
 ## 7. Evidence and release gate
 
 ```bash
-make evidence RELEASE=v1.0.0-rc.3
-make verify-release RELEASE=v1.0.0-rc.3
-cd evidence/v1.0.0-rc.3 && sha256sum -c checksums.sha256
+make evidence RELEASE=v1.0.0-rc.4
+make verify-release RELEASE=v1.0.0-rc.4
+cd evidence/v1.0.0-rc.4 && sha256sum -c checksums.sha256
 ```
 
 `make evidence` runs available suites and records skipped suites as SKIPPED;
@@ -235,9 +251,11 @@ cd evidence/v1.0.0-rc.3 && sha256sum -c checksums.sha256
 checks, unit, integration, security, e2e and benchmark suites as available.
 Integration/e2e/benchmark suites need their prerequisites (for example a
 running API stack for e2e, a Qdrant service for RAG integration tests, and
-benchmark-marked tests). CI runs lint, unit, frontend build, static scan and
-integration with a Qdrant service; nightly/manual CI runs integration and
-security suites. Check CI job logs and artifacts for exact failures.
+benchmark-marked tests). CI runs lint, unit (with tesseract), frontend build,
+static scan, new security-controls and rag-gate jobs, and integration with a
+Qdrant service; nightly/manual CI runs integration and security suites. rc.4
+public demo and video pass AC-11/AC-12; final provenance/clean-checkout remains
+pending. Check CI job logs and artifacts for exact failures.
 
 Do not hand-edit evidence bundles; rerun the verifier so manifests, JUnit,
 metrics, logs and checksums stay consistent. Preserve failed bundles for
@@ -261,20 +279,26 @@ wrong.
 
 ## 9. Known gaps and caveats
 
-* The API stack is being completed incrementally; until it is ready,
-  `scripts/n8n_smoke.py` exits with a clear "API is not reachable" message and
-  the full Compose stack is not expected to be fully healthy. n8n workflow
-  import/activation can be completed earlier and was validated against a mock
-  of the documented API contract.
+* **rc.4 release evidence is still being finalized:** the rc.4 public demo
+  and video pass AC-11/AC-12 via ephemeral tunnels, but final provenance
+  clean-checkout (PV-1305) and the OpenRouter project-key guardrail attestation
+  (PV-1301) are pending. rc.4 suite runs exist, but a
+  suite pass is not AC compliance and `v1.0.0` is not authorized. The rc.4
+  demo/video evidence reports `1.0.0rc4`; the local API image may report
+  `1.0.0rc3` and the final local/demo images still need a rebuild from the rc.4
+  commit.
 * The host firewall is documentation + script only; it must be applied by an
-  operator and is not tested in CI. Compose network isolation and the egress
-  proxy allowlist are the always-on controls.
+  operator after explicit owner approval and rollback review, and is not tested
+  in CI. rc.4 did not apply it. Compose network isolation and the egress proxy
+  allowlist are the always-on controls.
 * Qdrant's upstream image runs as root; the gateway minimal image intentionally
   does not include tesseract/PDF/vector libraries, so verify any future
   dependencies before adding imports there.
 * `port-relay` is a raw TCP forwarder with no authentication; it only binds
   127.0.0.1 and the target services perform their own auth. Keep the host
   single-user/trusted.
-* The e2e/benchmark/security suites and full API behaviour must be verified
-  again by the Lead once all modules are integrated; the evidence runner
-  records SKIPPED suites rather than pretending they ran.
+* The rc.4 e2e/public-demo, benchmark and security evidence must be verified
+  again after the final image rebuild and commit; the evidence runner records
+  SKIPPED suites rather than pretending they ran. CI now covers the security
+  suite and RAG gate tests; `main` branch protection is to be enabled after
+  final CI green.

@@ -1,9 +1,12 @@
 # ADR-005: Public synthetic demo and replay default; live evidence kept separate
 
 - **Status:** Accepted for `v1.0.0-rc.1` (implementation baseline; date
-  2026-12-22). rc.3 update: AC-11 passed through an ephemeral public quick
-  tunnel with a real isolated demo; a durable public deployment and AC-12 video
-  remain pending.
+  2026-12-22). rc.3 passed AC-11 through an ephemeral public quick tunnel with a
+  real isolated demo. **rc.4 update:** the rc.4 local and public demo acceptance
+  passed through an ephemeral quick tunnel, so AC-11 is PASS; the rc.4 60-second
+  video also passed public/mobile review (AC-12) via another ephemeral tunnel.
+  rc.3 media is historical and must not be presented as rc.4. A durable public
+  deployment/video platform and final provenance remain pending.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-19`, `FR-21`, `SEC-02`, `SEC-09`, `AC-11`,
   `AC-12`, `T16`
@@ -21,7 +24,7 @@ The repository contains a deterministic synthetic corpus, a demo seeding path,
 demo guards in the API, a demo Compose override and a UI "synthetic data"
 badge. It now also contains rc.3 real-stack demo screenshots, local/public
 quick-tunnel acceptance evidence and social-preview artwork; a durable public
-deployment and the video remain pending. Live benchmark evidence is kept
+deployment and a durable video platform remain pending. Live benchmark evidence is kept
 separately and labelled.
 
 ## Decision
@@ -73,9 +76,12 @@ Negative / accepted:
   benchmark/security API routes exist; recorded benchmark results are
   mock/replay and live status is labelled separately.
 * Dev-mock screenshots may show fabricated benchmark values; they remain
-  non-evidence. rc.3 real-stack screenshots are separate and acceptance-labelled.
-* Video (AC-12) is not produced. Social-preview artwork is produced but owner
-  approval and GitHub upload are pending.
+  non-evidence. rc.4 real-stack screenshots are separate and acceptance-labelled;
+  rc.3 media is historical.
+* The rc.4 video (AC-12) passes media/public/mobile checks, but its review link
+  is ephemeral and no YouTube upload was made; owner visual/real-device review
+  remains pending. rc.3 video is historical. Social-preview artwork is produced
+  but owner approval and GitHub upload are pending.
 
 ## Alternatives considered
 
@@ -102,10 +108,10 @@ Negative / accepted:
 ## Verification
 
 Demo guard code and the separate Compose project exist. The synthetic corpus is
-checked in and tested. rc.3 executed local and public quick-tunnel Playwright
-acceptance (15/15 checks each, 22 screenshots each, 14 curl checks) and ST-16
-guards/session/CSRF checks; the tunnel is ephemeral and the workspace is shared.
-Live-provider evidence is kept separately (rc.2 smoke/benchmark and rc.3
-repeats); the full Arm E local-LLM arm and AC-12 video remain open. See
+checked in and tested. rc.4 executed local and public quick-tunnel Playwright
+acceptance (22 screenshots each, desktop + mobile) and ST-16 guards/session/CSRF
+checks; the tunnel is ephemeral and the workspace is shared. Live-provider
+evidence is kept separately (rc.2 smoke/benchmark, rc.3 repeats, rc.4 Arm E
+3/3); the rc.4 public demo and video pass AC-11/AC-12 via ephemeral tunnels. See
 [../traceability.md](../traceability.md), AC-11/AC-12 and
 [../known-limitations.md](../known-limitations.md).

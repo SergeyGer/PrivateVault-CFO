@@ -1,0 +1,174 @@
+{
+  "checked_at": "2026-12-25T07:18:37.598489+00:00",
+  "release_target": "v1.0.0-rc.4",
+  "git": {
+    "head": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+    "dirty": true,
+    "dirty_files": 131
+  },
+  "local_stack": {
+    "images": [
+      {
+        "tag": "pvcfo-api:local",
+        "id": "sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646",
+        "created": "2026-12-25T07:35:07.696705647+01:00",
+        "image_version": "1.0.0-rc.4",
+        "image_revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree"
+      },
+      {
+        "tag": "pvcfo-masking-api:local",
+        "id": "sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6",
+        "created": "2026-12-25T07:28:14.811719947+01:00",
+        "image_version": "1.0.0-rc.4",
+        "image_revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree"
+      },
+      {
+        "tag": "pvcfo-privacy-gateway:local",
+        "id": "sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e",
+        "created": "2026-12-25T07:26:36.316138546+01:00",
+        "image_version": "1.0.0-rc.4",
+        "image_revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree"
+      }
+    ],
+    "running_containers": {
+      "pvcfo-api": "sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7",
+      "pvcfo-masking-api": "sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295",
+      "pvcfo-privacy-gateway": "sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6"
+    },
+    "health_ready": {
+      "status": "ok",
+      "service": "pvcfo-api",
+      "version": "1.0.0rc4",
+      "time": "2026-12-25T07:18:37Z",
+      "as_of": "2026-12-22",
+      "checks": {
+        "database": {
+          "ok": true,
+          "detail": "ok"
+        },
+        "qdrant": {
+          "ok": true,
+          "detail": "http_200"
+        },
+        "gateway": {
+          "ok": true,
+          "detail": "http_200"
+        },
+        "masking": {
+          "ok": true,
+          "detail": "http_200"
+        },
+        "policies": {
+          "ok": true,
+          "detail": "controlled_hybrid,strict_hybrid"
+        }
+      },
+      "mode": "strict_hybrid",
+      "provider": "openrouter",
+      "demo_mode": false
+    },
+    "frontend_app_version_meta": "1.0.0-rc.4"
+  },
+  "demo_stack": {
+    "images": [
+      {
+        "tag": "pvcfo-api:local",
+        "id": "sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646",
+        "created": "2026-12-25T07:35:07.696705647+01:00",
+        "image_version": "1.0.0-rc.4",
+        "image_revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree"
+      },
+      {
+        "tag": "pvcfo-masking-api:local",
+        "id": "sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6",
+        "created": "2026-12-25T07:28:14.811719947+01:00",
+        "image_version": "1.0.0-rc.4",
+        "image_revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree"
+      },
+      {
+        "tag": "pvcfo-privacy-gateway:local",
+        "id": "sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e",
+        "created": "2026-12-25T07:26:36.316138546+01:00",
+        "image_version": "1.0.0-rc.4",
+        "image_revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree"
+      }
+    ],
+    "running_containers": {
+      "pvcfo-demo-api": "sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646",
+      "pvcfo-demo-masking-api": "sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6",
+      "pvcfo-demo-privacy-gateway": "sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e"
+    },
+    "health_ready": {
+      "status": "ok",
+      "service": "pvcfo-api",
+      "version": "1.0.0rc4",
+      "time": "2026-12-25T07:18:37Z",
+      "as_of": "2026-12-22",
+      "checks": {
+        "database": {
+          "ok": true,
+          "detail": "ok"
+        },
+        "qdrant": {
+          "ok": true,
+          "detail": "http_200"
+        },
+        "gateway": {
+          "ok": true,
+          "detail": "http_200"
+        },
+        "masking": {
+          "ok": true,
+          "detail": "http_200"
+        },
+        "policies": {
+          "ok": true,
+          "detail": "controlled_hybrid,strict_hybrid"
+        }
+      },
+      "mode": "local_only",
+      "provider": "mock",
+      "demo_mode": true
+    },
+    "login_status": 200,
+    "session": {
+      "authenticated": true,
+      "mode": "local_only",
+      "effective_mode": "local_only",
+      "hybrid_enabled": false,
+      "live_cloud_enabled": false,
+      "cloud_provider": "mock",
+      "provider_label": "mock/replay",
+      "demo_mode": true,
+      "as_of": "2026-12-22"
+    },
+    "synthetic_data": null,
+    "frontend_app_version_meta": "1.0.0-rc.4",
+    "session_cookie_flags": {
+      "pvcfo_session": {
+        "httponly": true,
+        "samesite": "lax"
+      },
+      "pvcfo_csrf": {
+        "httponly": false,
+        "samesite": "lax"
+      }
+    },
+    "session_authenticated_after_login": true,
+    "login_session_flags": {
+      "mode": "local_only",
+      "effective_mode": "local_only",
+      "hybrid_enabled": false,
+      "live_cloud_enabled": false,
+      "cloud_provider": "mock",
+      "provider_label": "mock/replay",
+      "demo_mode": true
+    }
+  },
+  "review_page_release_label": "v1.0.0-rc.4",
+  "notes": [
+    "Local stack uses the rc.4 image labels and reports 1.0.0rc4; no provider request was made during this verification.",
+    "Demo stack reports demo_mode=true, provider=mock, live_cloud_enabled=false after authenticated login; session cookies are not recorded.",
+    "Dedicated demo salt and public demo credential come from docker-compose.demo.yml and were preserved across rebuilds/reseed."
+  ]
+}

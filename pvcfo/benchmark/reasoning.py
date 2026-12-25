@@ -1,6 +1,6 @@
 """Advanced financial-reasoning benchmark (PV-1206).
 
-This module implements a **separate research benchmark** for v1.0.0-rc.3.  It
+This module implements a **separate research benchmark** for v1.0.0-rc.4.  It
 is deliberately independent from the frozen privacy-utility acceptance
 benchmark (``pvcfo/benchmark/harness.py``, ``live.py`` and the frozen
 ``corpus_v1`` advisory tasks).  It does not change AC-09/AC-10 or any release
@@ -2370,7 +2370,7 @@ def compact_metrics(
     total = int(report.get("tasks_total") or 0)
     return {
         "benchmark": "reasoning_v1",
-        "release": "v1.0.0-rc.3",
+        "release": "v1.0.0-rc.4",
         "status": "COMPLETE" if total and completed == total else "PARTIAL",
         "tasks_total": report["tasks_total"],
         "tasks_dev": report["tasks_dev"],

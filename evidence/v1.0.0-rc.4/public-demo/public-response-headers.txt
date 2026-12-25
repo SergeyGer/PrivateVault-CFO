@@ -1,0 +1,19 @@
+Date: Fri, 25 Dec 2026 07:20:38 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: close
+CF-Ray: a6f61594592ad3ae-FRA
+CF-Cache-Status: DYNAMIC
+Accept-Ranges: bytes
+Cache-Control: no-store
+Last-Modified: Fri, 25 Dec 2026 06:31:41 GMT
+Server: cloudflare
+X-Robots-Tag: none
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none

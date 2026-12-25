@@ -1,9 +1,12 @@
 # ADR-007: CPU-only local runtime — fastembed for embeddings, Ollama measured
 
 - **Status:** Accepted for `v1.0.0-rc.2` (remediation baseline; date 2026-12-23).
-  rc.3 update: the 12-task dev pilot selected a 3B model, but the 7B pilot did
-  not complete and the full 120-task run is incomplete (0/3 repeats). The real
-  local-LLM benchmark arm remains open.
+  rc.3's 12-task dev pilot selected a 3B model, but repeats and the 7B row were
+  incomplete. **rc.4 update:** Arm E is complete at 3/3 held-out repeats
+  (120/120 E and F each; combined utility 0.867361, validity 0.469444, failures
+  0, outbound leakage 0, response leakage 192); the 7B dev row is a
+  post-selection reference (12 attempted, 9 complete, 3 parse errors). The
+  selected model remains 3B and local LLM default remains `none`.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-08`, `FR-09`, `FR-12`, `FR-19`, `NFR-01`,
   `SEC-02`, `AC-09`, `AC-10`

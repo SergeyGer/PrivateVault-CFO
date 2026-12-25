@@ -47,7 +47,7 @@ services:
       PVC_FO_EVIDENCE_DIR: /app/evidence
     volumes:
       - ./evidence/v1.0.0-rc.2/security:/app/evidence/v1.0.0-rc.2/security:ro
-      - ./evidence/v1.0.0-rc.3/security:/app/evidence/v1.0.0-rc.3/security:ro
+      - ./evidence/v1.0.0-rc.4/security:/app/evidence/v1.0.0-rc.4/security:ro
 
   privacy-gateway:
     environment:

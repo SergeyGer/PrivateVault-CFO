@@ -90,6 +90,27 @@ def main(argv: list[str] | None = None) -> int:
         "suites": suites,
         "note": "Aggregated from per-suite manifests by scripts/assemble_evidence.py; suites were recorded in separate verify_release invocations.",
     }
+    acceptance_path = root / "acceptance" / "acceptance-matrix.json"
+    if acceptance_path.is_file():
+        try:
+            acceptance = json.loads(acceptance_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            acceptance = {}
+        if acceptance:
+            aggregate["acceptance_summary"] = {
+                "generated_at": acceptance.get("generated_at"),
+                "counts": acceptance.get("counts"),
+                "statuses": {item.get("id"): item.get("status") for item in acceptance.get("criteria") or []},
+                "path": str(acceptance_path.relative_to(REPO_ROOT)),
+            }
+            aggregate["mandatory_release_gates"] = acceptance.get("mandatory_release_gates") or []
+            aggregate["release_decision"] = acceptance.get("release_decision") or {}
+            aggregate["owner_approvals_required"] = acceptance.get("owner_approvals_required") or []
+            aggregate["note"] = (
+                "Aggregated from per-suite manifests by scripts/assemble_evidence.py; acceptance summary, mandatory "
+                "release gates and release decision are copied from acceptance/acceptance-matrix.json when present. "
+                "AC-01..AC-12 and mandatory release gates are reported separately; v1.0.0 is not authorized by rc.4."
+            )
     (root / "manifest.json").write_text(json.dumps(aggregate, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     files = sorted(
         path

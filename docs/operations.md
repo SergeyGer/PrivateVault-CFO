@@ -1,17 +1,22 @@
 # Operations: backup, restore, retention, deletion, keys and incidents
 
-Scope: operating the reference Compose stack for `v1.0.0-rc.3` (snapshot
-2026-12-24). Deployment details live in [deployment.md](deployment.md) and the
-day-to-day operator playbook is [runbook.md](runbook.md). This document
-integrates the requirements that are easy to miss: what is backed up, what is
-retained or deletable, how secrets can be rotated safely, how to rebuild the
-vector index, and how to respond to an incident.
+Scope: operating the reference Compose stack for `v1.0.0-rc.4` (snapshot
+2026-12-25; the rc.4 release commit/tag and final provenance are pending).
+Deployment details live in [deployment.md](deployment.md) and the day-to-day
+operator playbook is [runbook.md](runbook.md). This document integrates the
+requirements that are easy to miss: what is backed up, what is retained or
+deletable, how secrets can be rotated safely, how to rebuild the vector index,
+and how to respond to an incident.
 
-**Untested procedures.** Backup/restore, key rotation, workspace deletion and
-index rebuild are documented operator procedures. They were **not** exercised
-end-to-end in this snapshot, no automated backup/retention job exists, and no
-evidence artifact records a successful restore. Test them on a scratch project
-before relying on them. Never use real data for tests.
+**Untested procedures.** Full off-host backup/restore, automated backups/
+retention, workspace deletion and end-to-end operator index rebuild are
+documented operator procedures; no automated backup/retention job exists, and
+no full off-host disaster-recovery restore has been exercised. rc.4 did record
+an isolated logical `pg_dump` restore into a temporary database on the same
+Postgres server (with the active salt, audit chain and Qdrant verified), plus
+the N8N owner-password rotation and old-salt backup cleanup; that is not an
+off-host DR test. Test procedures on a scratch project before relying on them.
+Never use real data for tests.
 
 ## 1. State inventory
 
@@ -190,14 +195,14 @@ Change values in `.env`, then recreate the affected services. Never commit
 | `PVC_FO_UI_PASSWORD`, `PVC_FO_SESSION_SECRET` | API browser sessions | Recreate API. Rotating session secret invalidates all browser sessions; the password should be changed if exposure is suspected. |
 | `PVC_FO_GATEWAY_SERVICE_TOKEN` | API ↔ gateway | Update both, recreate both; pending requests fail closed. |
 | `PVC_FO_CONSENT_SECRET` | API ↔ gateway | Update both, recreate both. Outstanding consent tokens are invalid (expected). Revoke active consents before/after. |
-| `MASKING_SALT` | Masking tokens, account identifier matching, deterministic fingerprints; falls back as vault key if `PVC_FO_ENCRYPTION_KEY` is unset | **Do not rotate casually.** New tokens/hashes will not match existing data; token-vault ciphertext may become unreadable. Plan a re-mask/account re-link/re-index and test on a scratch copy. **rc.3 status:** already rotated in production (fingerprints `033db5b2b7c5d3d8` -> `50205bab5ed7b0dd`; mode-0600 ignored backup retained), services recreated, 101 docs/210 chunks remasked, Qdrant 1,165 points verified, audit chain 403->405. See `evidence/v1.0.0-rc.3/security/salt_rotation.json`; the old-salt backup remains a residual and the demo stack uses its own salt. |
+| `MASKING_SALT` | Masking tokens, account identifier matching, deterministic fingerprints; falls back as vault key if `PVC_FO_ENCRYPTION_KEY` is unset | **Do not rotate casually.** New tokens/hashes will not match existing data; token-vault ciphertext may become unreadable. Plan a re-mask/account re-link/re-index and test on a scratch copy. **rc.3/rc.4 status:** rotated in production (fingerprints `033db5b2b7c5d3d8` -> `50205bab5ed7b0dd`), services recreated, 101 docs/210 chunks remasked, Qdrant 1,165 points verified, audit chain 403->405. The obsolete old-salt `.env` backup was validated and removed in rc.4 (`evidence/v1.0.0-rc.4/security/salt_backup_cleanup.json`); the demo stack uses its own salt. |
 | `PVC_FO_ENCRYPTION_KEY` (if set) | Token vault encryption | Changing it makes entries written under the old key unreadable unless re-encrypted; old and new keys are not both supported by the vault API. Expire/allow TTL expiry before rotation. |
 | `DEEPSEEK_API_KEY` | Gateway (DeepSeek direct; API provider label) | Revoke at the provider, update `.env`, recreate gateway/API. Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until verified. |
-| `OPENROUTER_API_KEY` | Gateway only | Revoke at OpenRouter, update `.env`, recreate only `privacy-gateway` (the API must not receive it). rc.3 account verification is **FAIL/BLOCKED**: add `OPENROUTER_MANAGEMENT_KEY`, require ZDR for all account groups, confirm both Safety Retention flags are false, confirm the exact model allowlist/provider, disable prompt training and attest prompt logging is off. Keep live disabled until verified. |
+| `OPENROUTER_API_KEY` | Gateway only | Revoke at OpenRouter, update `.env`, recreate only `privacy-gateway` (the API must not receive it). rc.4 effective ZDR-only is **BLOCKED (PV-1301)**: the target-key `zdr_required` is false for all groups (observed noncompliance); the owner decision is a dedicated PrivateVault CFO project-key Guardrail Policy in the existing Default Workspace (not a workspace-wide default; global account privacy unchanged). Confirm key exclusivity, guardrail assignment, Safety Retention ZDR-only, exact allowlist/provider, prompt logging off and a sanitized attestation; keep live disabled until verified. |
 | `QDRANT_API_KEY` | Qdrant, API, integration tests | Update `.env`, recreate Qdrant and API; check the key in scripts/CI uses a placeholder only. |
 | `POSTGRES_PASSWORD` | PostgreSQL, API, gateway | Change with `ALTER USER ... PASSWORD ...` (or re-init) and `.env`, then recreate API/gateway. Init scripts set it only on first volume creation. |
 | `N8N_ENCRYPTION_KEY` | n8n data volume | Losing it loses encrypted n8n credentials/state. Do not rotate without a full n8n migration/backup. |
-| `N8N_OWNER_PASSWORD` / `N8N_API_KEY` | n8n | Change owner in the UI first; bootstrap creates a scoped API key only when needed and never resets the owner. Old API keys are not auto-revoked. **rc.3:** rotate the owner password because an active value appeared in an ignored rc.2 stdout log (redacted, not in git). |
+| `N8N_OWNER_PASSWORD` / `N8N_API_KEY` | n8n | Change owner in the UI first; bootstrap creates a scoped API key only when needed and never resets the owner. Old API keys are not auto-revoked. **rc.4:** the exposed owner password was rotated and validated (fingerprints only; `evidence/v1.0.0-rc.4/security/n8n_owner_password_rotation.json`); old sessions were not audited. |
 | TLS private key / reverse-proxy certificate | If an operator adds a reverse proxy | Outside this repository; rotate at the proxy and, if the cookie is enabled, set `PVC_FO_COOKIE_SECURE=true` behind TLS. |
 
 After any rotation: recreate affected containers, check `/health/ready` and
@@ -251,10 +256,12 @@ Notes:
   embedding is still selectable but CPU inference is slow on the reference VPS.
   A collection vector-size mismatch fails rather than silently mixing providers.
 * rc.3 extended retrieval seeded all P09/P10 documents, including scans and
-  receipts (203 docs/448 chunks), but hard-query citation precision is below 0.90
-  and unanswerable questions fail. Re-measure recall/precision after any index
-  or corpus change; do not treat the rc.2 text-only 1.0/1.0 figures as current
-  full-corpus quality.
+  receipts (203 docs/448 chunks); rc.4 **RAG-HARD-01** evaluates a new frozen
+  235-query held-out set plus 58 expanded unanswerables with BGE-M3 primary and
+  passes (Tx R@10 1.000000, Doc R@10 0.994350, precision 0.988701/0.985876,
+  detection 1.000000, false abstention 0.000000, false citations 0, oracle
+  120/120). Re-measure recall/precision after any index or corpus change; the
+  rc.2 text-only 1.0/1.0 figures are not current full-corpus quality.
 
 The integration test `tests/integration/test_rag_qdrant.py` covers rebuild and
 workspace filtering against a real Qdrant when one is available; it is skipped
@@ -271,7 +278,8 @@ otherwise. No standalone rebuild UI/button exists.
 2. Rotate the selected provider key (`OPENROUTER_API_KEY` or
    `DEEPSEEK_API_KEY`) at the provider and revoke it if leakage is possible.
    Rotate service/consent tokens if they may have been exposed. If OpenRouter
-   was involved, verify the account ZDR/Safety Retention guardrail.
+   was involved, verify the project-key ZDR/Safety Retention guardrail and key
+   exclusivity; no account-wide claim is assumed.
 3. Preserve (do not delete) gateway decisions, policy events, capture files,
    audit chain, n8n logs and container logs. Capture files may expire in 24 h;
    copy them to encrypted incident storage if needed.
@@ -354,17 +362,21 @@ captures (24 h), and Qdrant only with the rebuild plan. Do not delete
 
 * `evidence/` contains release-specific artifacts with manifests, JUnit XML,
   logs and checksums. Use the checksums to verify integrity; never place raw
-  private data in evidence. rc.3 evidence includes:
-  `evidence/v1.0.0-rc.3/acceptance/` (ingestion/traceability/fault-injection and
-  the latest generated matrix), `security/` (16/16, ST-09 active 107/107, salt
-  rotation, secret scan, OpenRouter privacy), `benchmark-repeats/` (three live
-  A–D/F repeats, AC-09 PASS), `retrieval/` (extended v2), `risk/` and
-  `screenshots/`/`public-demo/`. The frozen mock/replay benchmark remains under
-  `benchmarks/results/`; rc.1/rc.2 evidence remains valid where not superseded.
-  rc.3 suite bundles/aggregate are being finalized; the acceptance matrix may be
-  regenerated again. Treat the latest generated artifacts as current rather than
-  these prose summaries.
-* There is no automated backup, retention purge, workspace deletion/export,
-  restore test or key-rotation test. These remain known operational gaps. The
-  host firewall is not applied, and the old-salt backup plus
-  `N8N_OWNER_PASSWORD` rotation remain owner actions.
+  private data in evidence. rc.4 evidence includes:
+  `evidence/v1.0.0-rc.4/acceptance/` (generated matrix, ingestion/traceability/
+  fault-injection reruns), `rag-hard/` and `metrics/rag_hard_gate.json`,
+  `arm-e/` and `metrics/arm_e_summary.json`, `security/` (ST-16/16, active
+  egress 107/107, N8N rotation, salt-backup cleanup, secret scan, OpenRouter
+  privacy), `benchmark/` (mock/replay rerun), `public-demo/`, `screenshots/`
+  and `e2e/` (AC-11 PASS), `video/` (AC-12 PASS) and `provenance/` (scaffold).
+  rc.3 evidence includes
+  acceptance, security, the three live A–D/F repeats, extended retrieval v2,
+  risk, screenshots/public demo and the historical video; rc.1/rc.2 evidence
+  remains valid where not superseded. rc.4 suite bundles exist, but final
+  provenance/clean-checkout is pending. Treat the latest generated artifacts as
+  current rather than these prose summaries.
+* There is no automated backup/retention purge or workspace deletion/export;
+  full off-host restore, end-to-end operator index rebuild and routine key
+  rotation remain partially tested/known gaps. The host firewall is not applied
+  and is an optional owner approval; the old-salt backup was removed and the
+  N8N owner password rotated in rc.4.

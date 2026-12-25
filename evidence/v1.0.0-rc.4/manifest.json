@@ -1,0 +1,817 @@
+{
+  "acceptance_summary": {
+    "counts": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "NOT RUN": 0,
+      "PASS": 12,
+      "total": 12
+    },
+    "generated_at": "2026-12-25T07:25:28+00:00",
+    "path": "evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.json",
+    "statuses": {
+      "AC-01": "PASS",
+      "AC-02": "PASS",
+      "AC-03": "PASS",
+      "AC-04": "PASS",
+      "AC-05": "PASS",
+      "AC-06": "PASS",
+      "AC-07": "PASS",
+      "AC-08": "PASS",
+      "AC-09": "PASS",
+      "AC-10": "PASS",
+      "AC-11": "PASS",
+      "AC-12": "PASS"
+    }
+  },
+  "failed": 0,
+  "finished_at": "2026-12-25T06:38:28+00:00",
+  "git": {},
+  "mandatory_release_gates": [
+    {
+      "checks": {
+        "cross_profile_violations": {
+          "ok": true,
+          "operator": "==",
+          "threshold": 0,
+          "value": 0
+        },
+        "document_citation_precision": {
+          "ok": true,
+          "operator": ">=",
+          "threshold": 0.9,
+          "value": 0.985876
+        },
+        "document_recall_at_10": {
+          "ok": true,
+          "operator": ">=",
+          "threshold": 0.9,
+          "value": 0.99435
+        },
+        "false_abstention_rate": {
+          "ok": true,
+          "operator": "<=",
+          "threshold": 0.05,
+          "value": 0.0
+        },
+        "false_citations_unanswerable": {
+          "ok": true,
+          "operator": "==",
+          "threshold": 0,
+          "value": 0
+        },
+        "financial_oracle_agreement": {
+          "ok": true,
+          "operator": ">=",
+          "threshold": 1.0,
+          "value": 1.0
+        },
+        "transaction_citation_precision": {
+          "ok": true,
+          "operator": ">=",
+          "threshold": 0.9,
+          "value": 0.988701
+        },
+        "transaction_recall_at_10": {
+          "ok": true,
+          "operator": ">=",
+          "threshold": 0.9,
+          "value": 1.0
+        },
+        "unanswerable_detection_rate": {
+          "ok": true,
+          "operator": ">=",
+          "threshold": 0.95,
+          "value": 1.0
+        }
+      },
+      "declared_status": "PASS",
+      "evidence": [
+        "evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json"
+      ],
+      "id": "RAG-HARD-01",
+      "metrics": {
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.985876,
+        "document_recall_at_10": 0.99435,
+        "false_abstention_rate": 0.0,
+        "false_citations_unanswerable": 0,
+        "financial_oracle_agreement": 1.0,
+        "transaction_citation_precision": 0.988701,
+        "transaction_recall_at_10": 1.0,
+        "unanswerable_detection_rate": 1.0
+      },
+      "priority": "P0",
+      "reason": "All mandatory RAG-HARD-01 thresholds satisfied simultaneously on the frozen held-out set.",
+      "status": "PASS",
+      "thresholds": {
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.9,
+        "document_recall_at_10": 0.9,
+        "false_abstention_rate": 0.05,
+        "false_citations_unanswerable": 0,
+        "financial_oracle_agreement": 1.0,
+        "transaction_citation_precision": 0.9,
+        "transaction_recall_at_10": 0.9,
+        "unanswerable_detection_rate": 0.95
+      },
+      "title": "Evidence grounding and abstention"
+    },
+    {
+      "evidence": [
+        "evidence/<release>/metrics/arm_e_summary.json",
+        "evidence/<release>/arm-e/arm_e_summary.json",
+        "docs/arm-e.md"
+      ],
+      "id": "PV-1302-ARM-E",
+      "metrics": {
+        "heldout_tasks_completed": 120,
+        "heldout_tasks_total": 120,
+        "pilot_7b_complete": true,
+        "pilot_7b_note": "COMPLETED_WITH_FAILURES, attempted 12/12, completed 9/12, failures 3 {'PROPOSAL_JSON_PARSE_ERROR': 3}",
+        "proposal_validity": 0.469444,
+        "repeats_completed": 3,
+        "repeats_required": 3,
+        "utility_ci_95": [
+          0.854167,
+          0.879861
+        ],
+        "utility_mean": 0.867361
+      },
+      "priority": "P0",
+      "reason": "Arm E has 3/3 complete repeats and the 12-task 7B dev pilot is complete.",
+      "status": "PASS",
+      "title": "Arm E full 3 repeats and 7B dev pilot"
+    },
+    {
+      "evidence": [
+        "evidence/v1.0.0-rc.4/security/openrouter_privacy.json"
+      ],
+      "id": "PV-1301-OPENROUTER-ZDR",
+      "metrics": {
+        "free_model_training_disabled": null,
+        "guarantee_scope": {
+          "account_privacy_settings_changed": null,
+          "account_wide_zdr_claimed": false,
+          "scope": "target_inference_api_key_only",
+          "statement": "Any ZDR-only guarantee is limited to the PrivateVault CFO inference API key and its dedicated guardrail policy. No account-wide ZDR claim is made. Global account privacy settings are not in scope and are not changed by this verification."
+        },
+        "key_exclusivity": {
+          "assessment": "not_proven_owner_attestation_required",
+          "exclusive_to_privatevault_cfo": null,
+          "key_scope_exclusivity": {
+            "api_can_prove_exclusivity": false,
+            "is_management_key": false,
+            "key_scope": "inference_api_key",
+            "label_project_marker_visible": false,
+            "masked_label": "sk-or-v1-9eb...e54",
+            "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+          },
+          "limits": [
+            "GET /api/v1/key is key-scoped and cannot prove that no external process, account member or other project uses this key.",
+            "The masked label hides the key name and does not itself contain a PrivateVault CFO marker.",
+            "The rc.3 usage reconciliation left USD 0.0125251 unexplained; an owner/provider attestation is required to attribute it.",
+            "The repository/container inspection is supporting evidence only; it cannot prove absence of use outside this host/repository."
+          ],
+          "owner_claim": null,
+          "owner_evidence_claim_status": "blocked",
+          "proof": [
+            "The credential used for verification is a standard inference key (is_management_key=false) in GET /api/v1/key.",
+            "Its observed usage is key-scoped; rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
+            "Target-key usage has not increased since the rc.3 checkpoint (current USD 4.16545738 equals rc.3 recorded USD 4.16545738).",
+            "Local container environment inspection found the target key hash only in: pvcfo-privacy-gateway.",
+            "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_openrouter_privacy.py."
+          ],
+          "runtime_evidence": {
+            "api_key_present": true,
+            "collected_at": "2026-12-25T06:48:00.524815+00:00",
+            "container_key_exposure": {
+              "available": true,
+              "containers_scanned": 14,
+              "expected_container": "pvcfo-privacy-gateway",
+              "exposures": [
+                {
+                  "container": "pvcfo-demo-privacy-gateway",
+                  "openrouter_env_names": [
+                    "OPENROUTER_API_KEY"
+                  ],
+                  "target_key_matches": []
+                },
+                {
+                  "container": "pvcfo-privacy-gateway",
+                  "openrouter_env_names": [
+                    "OPENROUTER_API_KEY",
+                    "PVC_FO_OPENROUTER_DATA_COLLECTION",
+                    "PVC_FO_OPENROUTER_MODEL_ALLOWLIST",
+                    "PVC_FO_OPENROUTER_PROMPT_LOGGING",
+                    "PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST",
+                    "PVC_FO_OPENROUTER_SAFETY_RETENTION",
+                    "PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS",
+                    "PVC_FO_OPENROUTER_ZDR"
+                  ],
+                  "target_key_matches": [
+                    "OPENROUTER_API_KEY"
+                  ]
+                }
+              ],
+              "matching_containers": [
+                "pvcfo-privacy-gateway"
+              ],
+              "method": "docker ps + docker inspect environment, SHA-256 comparison only",
+              "only_expected_container_matches": true
+            },
+            "key_fingerprint": "sha256:33b83cae96d67710",
+            "note": "Runtime evidence is supporting evidence only; it cannot prove absence of external consumers.",
+            "repository_references": {
+              "available": true,
+              "categories": {
+                "benchmark_harness": [
+                  "pvcfo/benchmark/arm_e.py",
+                  "pvcfo/benchmark/live.py"
+                ],
+                "demo": [],
+                "gateway_runtime": [
+                  "docker-compose.yml",
+                  "pvcfo/gateway/provider.py",
+                  "pvcfo/gateway/service.py"
+                ],
+                "other": [],
+                "scripts": [
+                  "scripts/live_smoke.py",
+                  "scripts/reconcile_openrouter_usage.py",
+                  "scripts/run_acceptance_ingestion.py",
+                  "scripts/run_acceptance_trace.py",
+                  "scripts/run_arm_e.py",
+                  "scripts/run_fault_injection_acceptance.py",
+                  "scripts/verify_openrouter_privacy.py"
+                ],
+                "services_or_workflows": [],
+                "settings_or_compose": [
+                  ".env.example",
+                  "docker-compose.demo.yml",
+                  "pvcfo/config.py"
+                ]
+              },
+              "compose_reference_lines": [
+                "docker-compose.demo.yml:64:      OPENROUTER_API_KEY: \"\"",
+                "docker-compose.yml:271:      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}"
+              ],
+              "files": [
+                ".env.example",
+                "docker-compose.demo.yml",
+                "docker-compose.yml",
+                "pvcfo/benchmark/arm_e.py",
+                "pvcfo/benchmark/live.py",
+                "pvcfo/config.py",
+                "pvcfo/gateway/provider.py",
+                "pvcfo/gateway/service.py",
+                "scripts/live_smoke.py",
+                "scripts/reconcile_openrouter_usage.py",
+                "scripts/run_acceptance_ingestion.py",
+                "scripts/run_acceptance_trace.py",
+                "scripts/run_arm_e.py",
+                "scripts/run_fault_injection_acceptance.py",
+                "scripts/verify_openrouter_privacy.py"
+              ],
+              "method": "git grep -l -E 'OPENROUTER_API_KEY|openrouter_api_key' (tracked runtime/config files; no .env or secret values)"
+            }
+          },
+          "usage_reconciliation": {
+            "baseline": {
+              "available": true,
+              "documented_direct_probe_usd": 0.000103,
+              "documented_live_ledger_usd": 4.15282928,
+              "recorded_checked_at": "2026-12-24T13:21:31+00:00",
+              "recorded_credits_total_usage_usd": 4.16545738,
+              "recorded_key_usage_usd": 4.16545738,
+              "source": "evidence/v1.0.0-rc.3/benchmark-repeats/cost_reconciliation.json",
+              "unexplained_residual_usd": 0.0125251
+            },
+            "current_key_usage_usd": "4.16545738",
+            "current_usage_daily_usd": "0",
+            "delta_since_rc3_recorded_usage_usd": "0.00000000",
+            "delta_vs_documented_private_ledger_usd": "0.01262810",
+            "documented_direct_probe_usd": 0.000103,
+            "no_additional_target_key_spend_since_rc3": true,
+            "no_spend_observed_in_current_utc_day": true,
+            "notes": [
+              "GET /api/v1/key returns key-scoped spend; it is not an account-wide credit balance.",
+              "rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
+              "No value above 4.16545738 is observed now, so this target key shows no additional spend since rc.3.",
+              "The documented private ledger is USD 4.15282928; the rc.3 reconciliation left USD 0.0125251 unexplained."
+            ],
+            "rc3_recorded_credits_total_usage_usd": 4.16545738,
+            "unexplained_residual_usd": 0.0125251
+          }
+        },
+        "key_scope": {
+          "fingerprint": "sha256:33b83cae96d67710",
+          "is_management_key": false,
+          "is_provisioning_key": false,
+          "masked_label": "sk-or-v1-9eb...e54",
+          "usage_scope": "key-scoped (GET /api/v1/key)",
+          "value": "inference_api_key",
+          "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+        },
+        "management_key_present": false,
+        "mandatory_unconfirmed": [
+          "guardrails_assigned",
+          "guardrail_scope",
+          "workspace_scope",
+          "zdr_required_all_groups",
+          "guardrail_zdr_required",
+          "safety_retention_disabled",
+          "training_disabled",
+          "prompt_publication_disabled",
+          "prompt_logging_disabled",
+          "allowlist_matches_app_config",
+          "prompt_response_retention_excluded",
+          "effective_policy_inheritance",
+          "key_exclusivity"
+        ],
+        "minimum_management_key_permissions": {
+          "avoid": "Do not call GET /api/v1/guardrails/policies/assignments/api-keys/{hash}. OpenRouter documents that this individual assignment GET requires Guardrails Read & Write because reading can create missing assignments. This verifier does not call it.",
+          "expiry": "Use the shortest practical expiry (for example 2-4 hours), create only for this verification run, and delete/revoke it immediately afterwards.",
+          "not_needed": [
+            "Billing / credits (target-key GET /api/v1/key already returns usage, limit and effective budget)",
+            "Guardrails Read & Write (not required when using list/detail routes)",
+            "API keys Read & Write",
+            "Organization scope or organization settings",
+            "Workspaces Write / workspace budgets",
+            "Workspaces Read Only (logging, 1% data discount and Broadcast are owner-attested; workspace metadata is not needed for target-key/guardrail verification)",
+            "Members, SCIM, BYOK, Analytics, Activity, Models, Presets, Skills",
+            "Personal-scope management key"
+          ],
+          "recommended_grants": [
+            {
+              "level": "Read Only",
+              "resource": "Guardrails",
+              "why": "List/read Guardrail Policies (model-availability), read policy details including api_key_hashes, and read legacy guardrail key assignments. This resolves the target key's dedicated policy without side effects."
+            },
+            {
+              "level": "Read Only",
+              "resource": "API keys",
+              "why": "Map the masked label returned by GET /api/v1/key to the key hash used by guardrail assignment records."
+            }
+          ],
+          "recommended_scope": "workspace",
+          "required_for_release": false,
+          "revocation": "Delete the key from OpenRouter > Management API Keys (or the workspace's Keys > Management keys tab); confirm a subsequent call returns HTTP 401 and leaves no key value in .env, shell history or evidence.",
+          "scope_reason": "The target inference key, its dedicated model-availability policy and its workspace assignments all live in one workspace. A workspace-scoped key is therefore sufficient and is narrower than an organization- or personal-scope key.",
+          "scope_target": "Default Workspace that owns the PrivateVault CFO inference key",
+          "storage": "Pass it only through an ephemeral process environment variable named OPENROUTER_MANAGEMENT_KEY. Never add it to .env, commit it or write it into evidence."
+        },
+        "owner_attestation": null,
+        "paid_model_training_disabled": null,
+        "prompt_logging_verified": null,
+        "pv1202_status": "BLOCKED",
+        "verdict": "blocked",
+        "verdict_reasons": [
+          "guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API",
+          "guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed",
+          "workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation",
+          "zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other",
+          "guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR",
+          "safety_retention_disabled: no relevant guardrail was selected",
+          "training_disabled: no relevant guardrail was selected to disable training",
+          "prompt_publication_disabled: no relevant guardrail was selected",
+          "prompt_logging_disabled: prompt/observability logging is not exposed by the target-key or guardrail-policy routes used here; workspace metadata is not read with the minimal management-key grants",
+          "allowlist_matches_app_config: no relevant guardrail was selected",
+          "prompt_response_retention_excluded: ZDR required + Safety Retention excluded + prompt logging off",
+          "effective_policy_inheritance: account/workspace/key/guardrail inheritance reasoning requires owner evidence",
+          "key_exclusivity: key exclusivity cannot be proven from GET /api/v1/key; owner attestation required"
+        ],
+        "zdr_required_groups": null
+      },
+      "owner_actions": [
+        "Do NOT change account-wide Settings > Privacy (global settings are shared and out of scope). In the Default Workspace Guardrails page, create/edit the separate 'PrivateVault CFO' model & provider access policy and set ZDR required for Anthropic, OpenAI, Google, SpaceXSI/xAI and Other; the target key effective data_policy.zdr_required is currently false for: anthropic, openai, google, xai, other.",
+        "Assign the dedicated 'PrivateVault CFO' Guardrail Policy directly to the target inference key (masked label sk-or-v1-9eb...e54); do not make it a workspace-wide default and do not modify unrelated guardrails.",
+        "On that policy set Safety Retention to ZDR only for Google/other (and OpenAI where shown), disable paid and free model training, disable free-model prompt publication, keep models openai/gpt-4.1-mini, openai/gpt-4.1-nano and provider azure. Keep per-request allow_fallbacks=false.",
+        "In Default Workspace Observability, turn Input & output logging off; in Default Workspace Settings > Budgets & data, turn the 1% data discount off; confirm no Broadcast forwarding. These are workspace settings, not global account privacy changes.",
+        "Fill and sign the sanitized owner evidence template evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json (target-key binding, guardrail/workspace scope, Safety Retention, logging, publication, training, allowlist, fallback, inheritance reasoning, key exclusivity/usage residual). Rerun with --owner-evidence after the target /api/v1/key ZDR flags flip to true.",
+        "If independent verification is chosen, use a temporary workspace-scoped management key with only Guardrails Read Only + API keys Read Only (no Billing, no org scope, no writes), then revoke it immediately. Do not call the per-key assignment GET (requires Read & Write and may create missing assignments).",
+        "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: BLOCKED."
+      ],
+      "priority": "P0",
+      "reason": "PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.",
+      "status": "BLOCKED",
+      "title": "Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist"
+    },
+    {
+      "evidence": [
+        "evidence/<release>/provenance/ (missing)",
+        "docs/release-provenance.md"
+      ],
+      "id": "PV-1305-PROVENANCE",
+      "metrics": {
+        "checks": {},
+        "clean_checkout": null,
+        "commit": null,
+        "config_hashes": null,
+        "images": null,
+        "models": null,
+        "preserved_rc3_cloud_evidence": null,
+        "skipped_tests": null,
+        "tested_equals_committed": null,
+        "worktree_clean": null
+      },
+      "priority": "P0",
+      "reason": "Provenance evidence is missing; clean-checkout verification is NOT RUN.",
+      "status": "BLOCKED",
+      "title": "Tested runtime == released commit; clean-checkout release-gate tests; image/model/config hashes"
+    },
+    {
+      "evidence": [
+        "evidence/v1.0.0-rc.4/security/network_enforcement.json"
+      ],
+      "id": "NET-ENFORCE-01",
+      "metrics": {
+        "active_egress": {
+          "checks": 107,
+          "fail": 0,
+          "failures": 0,
+          "pass": 107,
+          "path": "egress/active-verifier.json",
+          "present": true
+        },
+        "compose_release_config": {
+          "allowlisted_targets": [
+            "api.deepseek.com:443",
+            "openrouter.ai:443",
+            "www.ecb.europa.eu:443"
+          ],
+          "compose_files": [
+            "docker-compose.yml",
+            "docker-compose.hybrid.yml"
+          ],
+          "compose_project": "privatevault-cfo",
+          "denied_targets": [
+            "example.com:443",
+            "1.1.1.1:443",
+            "[2606:4700:4700::1111]:443",
+            "127.0.0.1:443"
+          ],
+          "deployment_config": "deployment_config.json",
+          "edge_network": "pvcfo-edge",
+          "egress_network": "egress-net",
+          "gateway_allowlists": "openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+          "gateway_data_collection": "deny",
+          "gateway_prompt_logging": "false",
+          "gateway_provider_allowlist": "azure",
+          "gateway_request_zdr": "true",
+          "gateway_safety_retention": "false",
+          "internal_backend_network": "pvcfo-net",
+          "loopback_boundaries": {
+            "all_loopback": true,
+            "available": true,
+            "checked_ports": [
+              8000,
+              8001,
+              8002,
+              5678,
+              6333
+            ],
+            "listeners": [
+              {
+                "address": "127.0.0.1",
+                "loopback": true,
+                "port": 5678
+              },
+              {
+                "address": "::1",
+                "loopback": true,
+                "port": 5678
+              },
+              {
+                "address": "127.0.0.1",
+                "loopback": true,
+                "port": 6333
+              },
+              {
+                "address": "127.0.0.1",
+                "loopback": true,
+                "port": 8000
+              },
+              {
+                "address": "127.0.0.1",
+                "loopback": true,
+                "port": 8001
+              },
+              {
+                "address": "127.0.0.1",
+                "loopback": true,
+                "port": 8002
+              }
+            ]
+          },
+          "source_allowlist": [
+            "pvcfo-privacy-gateway",
+            "pvcfo-api",
+            "pvcfo-market-data"
+          ],
+          "verification_checks": [
+            {
+              "check": "compose.pvcfo-net internal",
+              "detail": "pvcfo-net internal flag",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.egress-net non-internal",
+              "detail": "egress-net is not internal",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.pvcfo-edge no masquerade",
+              "detail": "pvcfo-edge masquerade disabled",
+              "status": "PASS"
+            },
+            {
+              "check": "container.api.internal_only",
+              "detail": "networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.service.api.networks",
+              "detail": "compose networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.masking-api.internal_only",
+              "detail": "networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.service.masking-api.networks",
+              "detail": "compose networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.privacy-gateway.internal_only",
+              "detail": "networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.service.privacy-gateway.networks",
+              "detail": "compose networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.postgres.internal_only",
+              "detail": "networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.service.postgres.networks",
+              "detail": "compose networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.qdrant.internal_only",
+              "detail": "networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.service.qdrant.networks",
+              "detail": "compose networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.n8n.internal_only",
+              "detail": "networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "compose.service.n8n.networks",
+              "detail": "compose networks=['pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.egress-proxy.networks",
+              "detail": "networks=['egress-net', 'pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.port-relay.networks",
+              "detail": "networks=['pvcfo-edge', 'pvcfo-net']",
+              "status": "PASS"
+            },
+            {
+              "check": "container.port-relay.loopback_ports",
+              "detail": "published=[('127.0.0.1', '5678'), ('127.0.0.1', '6333'), ('127.0.0.1', '8000'), ('127.0.0.1', '8001'), ('127.0.0.1', '8002')]",
+              "status": "PASS"
+            },
+            {
+              "check": "ports.only_port_relay_publishes",
+              "detail": "other_publishers={}",
+              "status": "PASS"
+            },
+            {
+              "check": "ports.host_listeners_loopback",
+              "detail": "listeners=[{'address': '127.0.0.1', 'port': 5678, 'loopback': True}, {'address': '::1', 'port': 5678, 'loopback': True}, {'address': '127.0.0.1', 'port': 6333, 'loopback': True}, {'address': '127.0.0.1', 'port': 8000, 'loopback': True}, {'address': '127.0.0.1', 'port': 8001, 'loopback': True}, {'address': '127.0.0.1', 'port': 8002, 'loopback': True}]",
+              "status": "PASS"
+            },
+            {
+              "check": "containers.no_privileged",
+              "detail": "privileged=[]",
+              "status": "PASS"
+            },
+            {
+              "check": "containers.no_host_network",
+              "detail": "host_network=[]",
+              "status": "PASS"
+            },
+            {
+              "check": "containers.no_host_pid",
+              "detail": "host_pid=[]",
+              "status": "PASS"
+            },
+            {
+              "check": "containers.no_docker_sock",
+              "detail": "docker_sock=[]",
+              "status": "PASS"
+            },
+            {
+              "check": "proxy.allowlisted_targets",
+              "detail": "targets=['api.deepseek.com:443', 'openrouter.ai:443', 'www.ecb.europa.eu:443']",
+              "status": "PASS"
+            },
+            {
+              "check": "proxy.source_allowlist",
+              "detail": "sources=['pvcfo-privacy-gateway', 'pvcfo-api', 'pvcfo-market-data']",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.model_allowlist",
+              "detail": "value=openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.provider_allowlist",
+              "detail": "value=azure",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.zdr",
+              "detail": "value=true",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.data_collection",
+              "detail": "value=deny",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.safety_retention",
+              "detail": "value=false",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.prompt_logging",
+              "detail": "value=false",
+              "status": "PASS"
+            },
+            {
+              "check": "gateway.egress_proxy",
+              "detail": "value=http://egress-proxy:3128",
+              "status": "PASS"
+            },
+            {
+              "check": "network.egress_members",
+              "detail": "members=['pvcfo-egress-proxy']",
+              "status": "PASS"
+            },
+            {
+              "check": "network.edge_members",
+              "detail": "members=['pvcfo-port-relay']",
+              "status": "PASS"
+            },
+            {
+              "check": "host_firewall.not_applied",
+              "detail": "nft list table inet pvcfo_egress returned non-zero (table absent)",
+              "status": "PASS"
+            }
+          ]
+        },
+        "host_firewall": {
+          "applied": false,
+          "evidence": "nft list table inet pvcfo_egress returned non-zero (table absent)",
+          "host_changes_performed": false,
+          "net_ipv4_ip_forward": "1",
+          "note": "Host firewall is optional and intentionally not applied on the shared VPS; Docker network isolation and the egress proxy allowlist/source restriction are the active controls.",
+          "owner_approval_granted": false,
+          "owner_approval_required": true,
+          "rollback_plan": "sudo ./infra/firewall/remove.sh; then verify nft list table inet pvcfo_egress is non-zero",
+          "table": "inet pvcfo_egress"
+        },
+        "isolated_netns": {
+          "checks": 8,
+          "failures": 0,
+          "pass": 8,
+          "path": "egress/firewall-isolated.json",
+          "present": true,
+          "skip": 0
+        },
+        "status": "PASS"
+      },
+      "priority": "P0",
+      "reason": "Deployment-specific network enforcement verified: backend containers are internal-only, only egress-proxy reaches the non-internal egress network, port-relay exposes loopback-only ports through a non-masqueraded edge network, proxy destination/source allowlists and gateway OpenRouter restrictions match the release, and the active/isolated egress suites pass. The optional host firewall is intentionally not applied and no host firewall change was made.",
+      "status": "PASS",
+      "title": "Deployment-specific network enforcement (egress allowlist, gateway source restriction, isolated networks); no unapproved host firewall change"
+    }
+  ],
+  "note": "Aggregated from per-suite manifests by scripts/assemble_evidence.py; acceptance summary, mandatory release gates and release decision are copied from acceptance/acceptance-matrix.json when present. AC-01..AC-12 and mandatory release gates are reported separately; v1.0.0 is not authorized by rc.4.",
+  "owner_approvals_required": [
+    "Explicit owner approval to create the v1.0.0 tag and release (not granted in rc.4; rc.4 only).",
+    "Owner visual review/approval of the updated rc.4 screenshots and 60-second video before external promotion.",
+    "Owner approval to upload the Social Preview artwork to GitHub (not uploaded by automation).",
+    "Owner approval + tested rollback plan before any global/host firewall change; rc.4 does not modify host firewall rules."
+  ],
+  "passed": 7,
+  "release": "v1.0.0-rc.4",
+  "release_decision": {
+    "ac_counts": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "NOT RUN": 0,
+      "PASS": 12
+    },
+    "blockers": [
+      "PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.",
+      "PV-1305-PROVENANCE: Provenance evidence is missing; clean-checkout verification is NOT RUN."
+    ],
+    "mandatory_gate_statuses": {
+      "NET-ENFORCE-01": "PASS",
+      "PV-1301-OPENROUTER-ZDR": "BLOCKED",
+      "PV-1302-ARM-E": "PASS",
+      "PV-1305-PROVENANCE": "BLOCKED",
+      "RAG-HARD-01": "PASS"
+    },
+    "note": "AC-01..AC-12 and the additional mandatory release gates (RAG-HARD-01, PV-1302 Arm E, PV-1301 OpenRouter ZDR, PV-1305 provenance, NET-ENFORCE-01) are reported separately. A 12/12 PASS AC matrix does not authorize v1.0.0 while any mandatory release gate is not PASS, and the v1.0.0 tag/release always requires separate explicit owner approval. rc.4 is the deliverable of this cycle.",
+    "owner_approval_required": true,
+    "owner_approvals_required": [
+      "Explicit owner approval to create the v1.0.0 tag and release (not granted in rc.4; rc.4 only).",
+      "Owner visual review/approval of the updated rc.4 screenshots and 60-second video before external promotion.",
+      "Owner approval to upload the Social Preview artwork to GitHub (not uploaded by automation).",
+      "Owner approval + tested rollback plan before any global/host firewall change; rc.4 does not modify host firewall rules."
+    ],
+    "recommendation": "Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner approval and then tag/release v1.0.0.",
+    "release_candidate": "v1.0.0-rc.4",
+    "release_ready_for_owner_approval": false,
+    "v1_0_0_authorized": false
+  },
+  "skipped": 0,
+  "started_at": "2026-12-25T06:22:55+00:00",
+  "status": "passed",
+  "strict": false,
+  "suites": [
+    {
+      "duration_seconds": 1.378,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "lint"
+    },
+    {
+      "duration_seconds": 2.782,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "static"
+    },
+    {
+      "duration_seconds": 284.865,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "unit"
+    },
+    {
+      "duration_seconds": 46.45,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "integration"
+    },
+    {
+      "duration_seconds": 56.053,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "security"
+    },
+    {
+      "duration_seconds": 160.412,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "e2e"
+    },
+    {
+      "duration_seconds": 313.277,
+      "exit_code": 0,
+      "skip_reason": null,
+      "status": "passed",
+      "suite": "benchmark"
+    }
+  ]
+}

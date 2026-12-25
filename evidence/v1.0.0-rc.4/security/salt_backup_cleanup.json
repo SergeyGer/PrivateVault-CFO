@@ -1,0 +1,267 @@
+{
+  "action": "masking_salt_obsolete_backup_cleanup",
+  "current_env": {
+    "env_mode": "0o600",
+    "salt_fingerprint": "50205bab5ed7b0dd",
+    "salt_length": 64
+  },
+  "generated_at": "2026-12-24T17:34:31.332451+00:00",
+  "live_validation": {
+    "container_salt_fingerprints": {
+      "pvcfo-api": {
+        "matches_env": true,
+        "salt_fingerprint": "50205bab5ed7b0dd",
+        "salt_present": true
+      },
+      "pvcfo-masking-api": {
+        "matches_env": true,
+        "salt_fingerprint": "50205bab5ed7b0dd",
+        "salt_present": true
+      }
+    },
+    "database": {
+      "audit": {
+        "checked_at": "2026-12-24T17:29:24Z",
+        "checkpoint": null,
+        "event_count": 413,
+        "first_broken_seq": null,
+        "head_hash": "9acb9adfc1a176ab40560822abfec740a5f2a7f84f274c52e1719fe41ae21cf6",
+        "head_seq": 413,
+        "reason": null,
+        "valid": true
+      },
+      "chunks_content_hash_invalid": 0,
+      "chunks_content_hash_valid": 210,
+      "counts": {
+        "accounts": 28,
+        "audit_events": 413,
+        "chunks": 210,
+        "documents": 101,
+        "transactions": 955
+      },
+      "document_count_checked": 101,
+      "document_mismatch_ids": [],
+      "documents_reproducible": 101,
+      "generated_at": "2026-12-24T17:29:22.534414+00:00",
+      "identifier_hashes": {
+        "match_current_salt": 4,
+        "mismatch_current_salt": 0,
+        "total_hashed": 4,
+        "unresolved": 0
+      },
+      "qdrant": {
+        "collection": "pvcfo_chunks_v1",
+        "manifest_sha256": "78341ddbb4227cc0",
+        "status": "pass",
+        "verified": true
+      },
+      "salt_fingerprint": "50205bab5ed7b0dd",
+      "synthetic_accounts_file_present": true,
+      "workspace_id": "default"
+    },
+    "identifier_hash_old_vs_current": {
+      "account_count": 45,
+      "all_fingerprints_differ": true
+    },
+    "masking_api_samples": {
+      "generated_at": "2026-12-24T17:32:13.237135+00:00",
+      "samples": [
+        {
+          "current_masked_sha256": "c1f217c90fa9951a",
+          "current_token_sha256": [
+            "a55b962f9f43bc01",
+            "5dd8f330c0153eef"
+          ],
+          "differs_from_old_salt": true,
+          "live_entity_count": 2,
+          "live_http": "ok",
+          "live_masked_sha256": "c1f217c90fa9951a",
+          "live_token_sha256": [
+            "a55b962f9f43bc01",
+            "5dd8f330c0153eef"
+          ],
+          "matches_current_salt": true,
+          "old_masked_sha256": "28c8f24b1dc25401",
+          "old_token_sha256": [
+            "6ba9e25b5a5b2f3f",
+            "f6361c4d0d7cabe3"
+          ],
+          "sample_index": 0
+        },
+        {
+          "current_masked_sha256": "011579548e50bcd3",
+          "current_token_sha256": [
+            "a9377a917490b0ce",
+            "1ef31f3eb9c43c58"
+          ],
+          "differs_from_old_salt": true,
+          "live_entity_count": 2,
+          "live_http": "ok",
+          "live_masked_sha256": "011579548e50bcd3",
+          "live_token_sha256": [
+            "a9377a917490b0ce",
+            "1ef31f3eb9c43c58"
+          ],
+          "matches_current_salt": true,
+          "old_masked_sha256": "a95369aebf253528",
+          "old_token_sha256": [
+            "f1c5a35798951892",
+            "ef8531e762446580"
+          ],
+          "sample_index": 1
+        },
+        {
+          "current_masked_sha256": "1fe9900aeed73443",
+          "current_token_sha256": [
+            "e10fafa17b52930b",
+            "56ceb434115144eb"
+          ],
+          "differs_from_old_salt": true,
+          "live_entity_count": 2,
+          "live_http": "ok",
+          "live_masked_sha256": "1fe9900aeed73443",
+          "live_token_sha256": [
+            "e10fafa17b52930b",
+            "56ceb434115144eb"
+          ],
+          "matches_current_salt": true,
+          "old_masked_sha256": "e5e6e0702b0ede2b",
+          "old_token_sha256": [
+            "1540522ed0fd247a",
+            "ce72ca544256ff40"
+          ],
+          "sample_index": 2
+        }
+      ],
+      "summary": {
+        "live_differs_from_old_salt": 3,
+        "live_matches_current_salt": 3
+      }
+    },
+    "restore_test": {
+      "audit": {
+        "checked_at": "2026-12-24T17:31:27Z",
+        "checkpoint": null,
+        "event_count": 413,
+        "first_broken_seq": null,
+        "head_hash": "9acb9adfc1a176ab40560822abfec740a5f2a7f84f274c52e1719fe41ae21cf6",
+        "head_seq": 413,
+        "reason": null,
+        "valid": true
+      },
+      "chunks_content_hash_invalid": 0,
+      "chunks_content_hash_valid": 210,
+      "counts": {
+        "accounts": 28,
+        "audit_events": 413,
+        "chunks": 210,
+        "documents": 101,
+        "transactions": 955
+      },
+      "document_count_checked": 101,
+      "document_mismatch_ids": [],
+      "documents_reproducible": 101,
+      "generated_at": "2026-12-24T17:31:26.598348+00:00",
+      "identifier_hashes": {
+        "match_current_salt": 4,
+        "mismatch_current_salt": 0,
+        "total_hashed": 4,
+        "unresolved": 0
+      },
+      "qdrant": {
+        "collection": "pvcfo_chunks_v1",
+        "manifest_sha256": "78341ddbb4227cc0",
+        "status": "pass",
+        "verified": true
+      },
+      "salt_fingerprint": "50205bab5ed7b0dd",
+      "synthetic_accounts_file_present": true,
+      "workspace_id": "default"
+    }
+  },
+  "obsolete_backup": {
+    "contains_masking_salt": true,
+    "contains_other_assertion_credentials": true,
+    "directory_mode": "0o700",
+    "env_var_count": 57,
+    "file_sha256_prefix": "8fc799b2ad02e306",
+    "is_current_salt": false,
+    "mode": "0o600",
+    "path": "data/backups/env/.env.20261224T131030Z.bak",
+    "salt_fingerprint": "033db5b2b7c5d3d8",
+    "salt_length": 48,
+    "size_bytes": 2872
+  },
+  "recovery_assessment": {
+    "authoritative_store": "PostgreSQL (main pvcfo database)",
+    "derived_store": "Qdrant collection pvcfo_chunks_v1; rebuildable from authoritative rows",
+    "old_backup_needed": false,
+    "reason": "All 101 documents were remasked, 210 chunks carry valid content hashes, 4/4 salt-bound account identifier hashes match the active salt, the audit chain is valid, and Qdrant verifies against authoritative rows. The active .env salt matches the running api and masking-api containers. The old salt would generate different tokens and identifier hashes, so it cannot reproduce or decrypt the migrated workspace data.",
+    "recovery_requirements": [
+      "Restore PostgreSQL from a current backup/snapshot.",
+      "Restore the current .env (active MASKING_SALT and service credentials) from the owner secret store; do not restore the obsolete old-salt backup.",
+      "If needed, rebuild the derived Qdrant collection from authoritative rows with the active salt.",
+      "Keep the masking token vault volume if historical detokenization is required."
+    ]
+  },
+  "release": "v1.0.0-rc.4",
+  "removal": {
+    "method": "overwrite with zeros, fsync, unlink (after validation and evidence capture)",
+    "obsolete_backup_removed": true,
+    "remaining_env_backups": [],
+    "removed_at": "2026-12-24T17:34:41.034618+00:00"
+  },
+  "residual_risks": [
+    "The restore test used a logical dump on the same Postgres server; it is not an off-host disaster-recovery test and does not restore the Qdrant volume from backup (Qdrant is derived and verified/rebuildable).",
+    "Historical external artifacts embedding pre-rotation tokens or identifier hashes cannot be re-derived after the obsolete backup is removed. Current workspace rows, audit chain and Qdrant were verified under the active salt.",
+    "The obsolete backup also contained older copies of other env credentials. Removing it removes that copy; any credential that is still active in .env was not rotated by this cleanup.",
+    "The empty data/backups/env directory remains mode 0700 for future rotation backups; no current-salt .env backup is kept by this cleanup."
+  ],
+  "restore_test": {
+    "description": "Logical pg_dump of the production database restored into an isolated temporary Postgres database on the same server, then verified read-only with the active salt; the temporary database was dropped after the test.",
+    "result": {
+      "audit": {
+        "checked_at": "2026-12-24T17:31:27Z",
+        "checkpoint": null,
+        "event_count": 413,
+        "first_broken_seq": null,
+        "head_hash": "9acb9adfc1a176ab40560822abfec740a5f2a7f84f274c52e1719fe41ae21cf6",
+        "head_seq": 413,
+        "reason": null,
+        "valid": true
+      },
+      "chunks_content_hash_invalid": 0,
+      "chunks_content_hash_valid": 210,
+      "counts": {
+        "accounts": 28,
+        "audit_events": 413,
+        "chunks": 210,
+        "documents": 101,
+        "transactions": 955
+      },
+      "document_count_checked": 101,
+      "document_mismatch_ids": [],
+      "documents_reproducible": 101,
+      "generated_at": "2026-12-24T17:31:26.598348+00:00",
+      "identifier_hashes": {
+        "match_current_salt": 4,
+        "mismatch_current_salt": 0,
+        "total_hashed": 4,
+        "unresolved": 0
+      },
+      "qdrant": {
+        "collection": "pvcfo_chunks_v1",
+        "manifest_sha256": "78341ddbb4227cc0",
+        "status": "pass",
+        "verified": true
+      },
+      "salt_fingerprint": "50205bab5ed7b0dd",
+      "synthetic_accounts_file_present": true,
+      "workspace_id": "default"
+    },
+    "temp_database_dropped": true,
+    "temporary_database": "pvcfo_restore_rc4_20261224"
+  },
+  "schema_version": "1.0",
+  "status": "pass"
+}

@@ -30,7 +30,7 @@ from pvcfo.config import reload_settings  # noqa: E402
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default=str(ROOT / "evidence/v1.0.0-rc.3/benchmark-repeats/leakage_rescan_current_detector.json"))
+    parser.add_argument("--output", default=str(ROOT / "evidence/v1.0.0-rc.4/benchmark-repeats/leakage_rescan_current_detector.json"))
     args = parser.parse_args()
     settings = reload_settings()
     corpus = load_corpus(settings)
@@ -59,7 +59,7 @@ def main() -> int:
     payload = {
         "schema_version": "1.0",
         "generated_at": datetime.now(UTC).isoformat(),
-        "release": "v1.0.0-rc.3",
+        "release": "v1.0.0-rc.4",
         "purpose": "Current-detector/no-paid-call rescan of frozen 120-task outbound contexts; explains repeat#2 ACCOUNT_NUMBER false positives.",
         "method": "prepare_run + leakage_scan with current detector and masking; 120 frozen test tasks; no provider calls.",
         "detector_note": "Standalone ACCOUNT_NUMBER now excludes ratio numerators/denominators and bare JSON numeric literals; labelled/string account numbers remain detectable and masked.",

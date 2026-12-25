@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-24T19:12:32Z",
+  "stage": "arm_e_evidence",
+  "summary": "arm_e_summary.json",
+  "metrics_summary": "metrics/arm_e_summary.json",
+  "metrics_summary_sha256": "739b4ff7d76133e0f641542e3d2b13990daee73608a9dd686dfc277146fb4a16",
+  "files": [
+    {
+      "path": "freeze.json",
+      "sha256": "bb2f6dd05f585bdf11c5625ca3c7e454d39e980ab509f19f53c516d520d187ea",
+      "bytes": 8505
+    },
+    {
+      "path": "arm_e_summary.json",
+      "sha256": "739b4ff7d76133e0f641542e3d2b13990daee73608a9dd686dfc277146fb4a16",
+      "bytes": 40018
+    },
+    {
+      "path": "pilot/pilot_report.json",
+      "sha256": "c006502864d50a8edd47cd10c415197586bc3677561d6bed5b5cfb59444ad811",
+      "bytes": 4856
+    },
+    {
+      "path": "pilot/pilot_7b_reference.json",
+      "sha256": "03dd76f828fe5c783474ad78a58c60a59ce3050777d000843245cbc65fe5cc39",
+      "bytes": 3785
+    },
+    {
+      "path": "pilot/pilot_7b_prior_attempts.json",
+      "sha256": "810cfaa80575dd274ef5186204c517ec68062acb74b6c70b6e44878f1f2a1e97",
+      "bytes": 1610
+    },
+    {
+      "path": "pilot/model_selection.json",
+      "sha256": "8a60e907fb7ac512b0d97edb0daab24b7e163ee14969ff0bdd7e0d2ea97fcb78",
+      "bytes": 994
+    },
+    {
+      "path": "pilot/config_freeze.json",
+      "sha256": "aefdcfea32449ef62e2b9e73defc29f040e8c58168543cd3439b6faad010e426",
+      "bytes": 2517
+    },
+    {
+      "path": "logs/orchestrator.log",
+      "sha256": "99e53604cedd7a2cc33a29f2407e344b4898d46b80f7db45be74d13acb95828a",
+      "bytes": 3645
+    },
+    {
+      "path": "pilot/qwen2.5_3b-instruct-q4_K_M/report.json",
+      "sha256": "2d8696fac1ea5fd1b77c3d5c1291249fb034cd0c1692a3cf64d9af9c85bae963",
+      "bytes": 7236
+    },
+    {
+      "path": "pilot/qwen2.5_3b-instruct-q4_K_M/config.json",
+      "sha256": "e308543a6c99daa87e16df38f2846849ebaa1d26a4c781950589421125ed21d9",
+      "bytes": 4464
+    },
+    {
+      "path": "pilot/qwen2.5_3b-instruct-q4_K_M/freeze.json",
+      "sha256": "ee9f134c4c79aed5a6cf626973fc4e7d4e0d3147047d99fe0182558c54d0f8cd",
+      "bytes": 982
+    },
+    {
+      "path": "pilot/qwen2.5_3b-instruct-q4_K_M/logs/run.log",
+      "sha256": "9c257af65e3afa12ec1666208739a133c1240e8fa4013482adb0fb015017523a",
+      "bytes": 4118
+    },
+    {
+      "path": "pilot/qwen2.5_3b-instruct-q4_K_M/raw/arm_E.jsonl",
+      "sha256": "1b4098cb2489a7308730f52465901c9d05ccd9838fd7d61c4a7819d30dc4d72d",
+      "bytes": 52683
+    },
+    {
+      "path": "pilot/qwen2.5_7b-instruct-q4_K_M/report.json",
+      "sha256": "62052a52f976823dc81521c5d613a4b00d5bb5c00f149bedb2b6311700637cc5",
+      "bytes": 7310
+    },
+    {
+      "path": "pilot/qwen2.5_7b-instruct-q4_K_M/config.json",
+      "sha256": "588ec8224b3ae704a72610b54e2633929884daf75419e91e6e1300969a581a22",
+      "bytes": 4466
+    },
+    {
+      "path": "pilot/qwen2.5_7b-instruct-q4_K_M/freeze.json",
+      "sha256": "291bc7ebbf893ddaa2e500edd2d1cd61ec172b444b34d1312580d65b5c32104e",
+      "bytes": 982
+    },
+    {
+      "path": "pilot/qwen2.5_7b-instruct-q4_K_M/logs/run.log",
+      "sha256": "a58f7e11474abe69a9904f863dcd8139de19d7467ddf8b113071db56fbd77dd0",
+      "bytes": 3663
+    },
+    {
+      "path": "pilot/qwen2.5_7b-instruct-q4_K_M/raw/arm_E.jsonl",
+      "sha256": "0eccb3b6886392cc9dfa030d1987fdc4c627f0315a674072f16bdb16257b04e5",
+      "bytes": 49833
+    },
+    {
+      "path": "pilot/qwen3_4b-instruct-2507/report.json",
+      "sha256": "d377693f1f9ac6c3fd148c32fd44cbc59d2e0ce6c048897b1881909344afb566",
+      "bytes": 7273
+    },
+    {
+      "path": "pilot/qwen3_4b-instruct-2507/config.json",
+      "sha256": "be2f38d42a29ad6553a965f61dac806f5fe7485bb388b6bc370d1839b7cfca3d",
+      "bytes": 4448
+    },
+    {
+      "path": "pilot/qwen3_4b-instruct-2507/freeze.json",
+      "sha256": "45490bb9229c94e06f3e83a4ba66002b545b3a8a946347fda84c789c732f934d",
+      "bytes": 978
+    },
+    {
+      "path": "pilot/qwen3_4b-instruct-2507/logs/run.log",
+      "sha256": "76e0340b09c0d7db76cdae33c97bda905ee028e2da22c758870ebd5dbecedd95",
+      "bytes": 3568
+    },
+    {
+      "path": "pilot/qwen3_4b-instruct-2507/raw/arm_E.jsonl",
+      "sha256": "4fe6d130ab2106db167eb3116c6df356381a11dcab4c98be52bbd3cd2408da6d",
+      "bytes": 48837
+    },
+    {
+      "path": "repeats/repeat-1/report.json",
+      "sha256": "b1acda2bad327c2d55522b52a75a7cbc4c195ab8df05454092d66418a46e86f5",
+      "bytes": 47005
+    },
+    {
+      "path": "repeats/repeat-1/config.json",
+      "sha256": "15b2a715f56f43ba2f43b66fe83e82ae3aced6a563503868de4e0ec4c635d0dc",
+      "bytes": 13924
+    },
+    {
+      "path": "repeats/repeat-1/freeze.json",
+      "sha256": "c44cc5d2f25f6adff408f96f41b88ac798403b6f12a7f11485b3c2e4712c06f6",
+      "bytes": 8465
+    },
+    {
+      "path": "repeats/repeat-1/prompt_digests.json",
+      "sha256": "b8333ca721b9edbf27c51cff5946424940e2eed7a4613734603178b8ce386293",
+      "bytes": 78194
+    },
+    {
+      "path": "repeats/repeat-1/metrics.json",
+      "sha256": "7634f009e70ae0e06ef28e848c6fa4b15eafb366078d3a7adaa919a50d9d521c",
+      "bytes": 23904
+    },
+    {
+      "path": "repeats/repeat-1/README.md",
+      "sha256": "598693181461def1fe6f9a6546c192ef479dc68bffb848f40d0c295a68e7a512",
+      "bytes": 1209
+    },
+    {
+      "path": "repeats/repeat-1/logs/run.log",
+      "sha256": "91a7bcc2d4e928fb352ae0a5cdadafed0a48b055feb44df0e0f59accc2891c18",
+      "bytes": 44608
+    },
+    {
+      "path": "repeats/repeat-1/raw/arm_E.jsonl",
+      "sha256": "23a1647efe6df3c20462a1270534c718bf86042d9cbcd5d4fbfbd960b618a430",
+      "bytes": 515600
+    },
+    {
+      "path": "repeats/repeat-1/raw/arm_F.jsonl",
+      "sha256": "daa28b7be21de6bdad225cd8aa66010bc0cfbaf508ca8133a084fccb4d59724d",
+      "bytes": 361113
+    },
+    {
+      "path": "repeats/repeat-2/report.json",
+      "sha256": "5171b1008dcdb5acaaaf50eff65d0139495f8cbd907dd358348a9bf9abaaf605",
+      "bytes": 46691
+    },
+    {
+      "path": "repeats/repeat-2/config.json",
+      "sha256": "58c3c804ccc68cd026fce4fbe7f15c189fed7820004b33960116f7f233760086",
+      "bytes": 13925
+    },
+    {
+      "path": "repeats/repeat-2/freeze.json",
+      "sha256": "3320943f939cdba2f213d0fff8c83388ffe1c4f45409de45244eca87ad5c79ef",
+      "bytes": 8465
+    },
+    {
+      "path": "repeats/repeat-2/prompt_digests.json",
+      "sha256": "b8333ca721b9edbf27c51cff5946424940e2eed7a4613734603178b8ce386293",
+      "bytes": 78194
+    },
+    {
+      "path": "repeats/repeat-2/metrics.json",
+      "sha256": "3afd20120b4fd13835bac4b89df8702fe90b3e090a1d078626144d7b7ff38aaa",
+      "bytes": 23909
+    },
+    {
+      "path": "repeats/repeat-2/README.md",
+      "sha256": "10da583a847c700445ddf1c87ad36121207850b1f9b0612f74e983d15699da9e",
+      "bytes": 1209
+    },
+    {
+      "path": "repeats/repeat-2/logs/run.log",
+      "sha256": "ba1b408a7620287165907c809718ca3feaf7716b295a3df3e19db3b567389b37",
+      "bytes": 44817
+    },
+    {
+      "path": "repeats/repeat-2/raw/arm_E.jsonl",
+      "sha256": "b276a0d4ed43db1825ba6e31c233497aadefa46e770d0c529e512d7662dbedfe",
+      "bytes": 510941
+    },
+    {
+      "path": "repeats/repeat-2/raw/arm_F.jsonl",
+      "sha256": "969153f7b360af2e42ef5a079f14045821ff83f391cee9f88d9b9f11d11ceffc",
+      "bytes": 361115
+    },
+    {
+      "path": "repeats/repeat-3/report.json",
+      "sha256": "f17c19dd49976f9ebdf88d0a8e211fe3263359737eecd7a4691ce3a1f623fca0",
+      "bytes": 47033
+    },
+    {
+      "path": "repeats/repeat-3/config.json",
+      "sha256": "613aac5e1373cd096d3ef020778ad17cb9013ca243958aff4d93775791954b30",
+      "bytes": 13946
+    },
+    {
+      "path": "repeats/repeat-3/freeze.json",
+      "sha256": "65a554410f10958ffddc0ff52217bf0aaa5f889269141252a4024549083a0e3a",
+      "bytes": 8465
+    },
+    {
+      "path": "repeats/repeat-3/prompt_digests.json",
+      "sha256": "b8333ca721b9edbf27c51cff5946424940e2eed7a4613734603178b8ce386293",
+      "bytes": 78194
+    },
+    {
+      "path": "repeats/repeat-3/metrics.json",
+      "sha256": "17874f178ae24e52cb556353239607829e299981716aa069533c96cec2be84d4",
+      "bytes": 23908
+    },
+    {
+      "path": "repeats/repeat-3/README.md",
+      "sha256": "dbc2e181d03afe90cb820d6f493627e7ea9ce47a66aebc35263dd956cdd65ca4",
+      "bytes": 1209
+    },
+    {
+      "path": "repeats/repeat-3/logs/run.log",
+      "sha256": "edc679edcfc81b62ce735c75157789e833511211dbe3eac76d4ea18255ec59a7",
+      "bytes": 44646
+    },
+    {
+      "path": "repeats/repeat-3/raw/arm_E.jsonl",
+      "sha256": "0bb2789661f4ac95cd14ae1e65fbbab6dfa3a433272068b461b42e9cae49285a",
+      "bytes": 510942
+    },
+    {
+      "path": "repeats/repeat-3/raw/arm_F.jsonl",
+      "sha256": "99df70adc56149b65a7d0aad91bb89142b02d7687c4ffc1807c6984e68bf1975",
+      "bytes": 361132
+    },
+    {
+      "path": "model/modelfile.txt",
+      "sha256": "d8790a554239fda077a87f792bca3deb86d401d225f4ecf7d7baba4b3f93f8fe",
+      "bytes": 9228
+    },
+    {
+      "path": "model/digest.json",
+      "sha256": "e38f9abc27bcf7dbc98ac9751b2fba3894a390a4635399d6130cb51405bd5dac",
+      "bytes": 330
+    },
+    {
+      "path": "README.md",
+      "sha256": "b21d406758ff0894b74e99663971e92b76d8a67fa34f1a47199dc3e2f73d25f7",
+      "bytes": 8291
+    }
+  ],
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "local_only": true,
+  "cloud_disabled": true,
+  "external_fallback_used": false,
+  "integrity": {
+    "checkpoint_integrity_all_ok": true,
+    "checkpoint_integrity_by_repeat": [
+      {
+        "repeat": 1,
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      {
+        "repeat": 2,
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      {
+        "repeat": 3,
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      }
+    ],
+    "root_freeze_sha256": "bb2f6dd05f585bdf11c5625ca3c7e454d39e980ab509f19f53c516d520d187ea",
+    "root_model_config_core_sha256": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+    "repeat_config_core_sha256": {
+      "1": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "2": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "3": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7"
+    },
+    "all_repeat_config_core_match_root": true,
+    "prompt_digests_by_repeat": {
+      "1": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "2": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "3": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74"
+    },
+    "root_prompt_digests_sha256": "b10224536d2bc92fdf34b96b3ccb541d99058b09679b4922cc9c64c5bcc2c4dd",
+    "all_prompt_digests_match_root": false,
+    "all_repeat_prompt_digests_consistent": true,
+    "prompt_digest_note": "Root freeze prompt digest is order-sensitive and was computed in corpus order in rc.3; the runner executes the same 120 tasks in stratified order. Per-task prompt specs and task set are identical; all repeats share the actual run digest. This ordering-only metadata difference is preserved and reported rather than silently rewritten.",
+    "endpoints_by_repeat": {
+      "1": "http://127.0.0.1:11435",
+      "2": "http://127.0.0.1:11435",
+      "3": "http://127.0.0.1:11436"
+    },
+    "endpoints_used": [
+      "http://127.0.0.1:11435",
+      "http://127.0.0.1:11436"
+    ],
+    "endpoint_variation_present": true,
+    "model_digest_by_repeat": {
+      "1": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "2": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "3": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "all_model_digests_match_root": true,
+    "no_external_fallback": true,
+    "no_paid_calls": true,
+    "all_e_provider_ollama": true
+  },
+  "validity_analysis_present": true,
+  "pilot_7b_present": true,
+  "source_results_dir": "benchmarks/results/arm-e-20261224T130500Z",
+  "note": "Raw per-task JSONL, prompt digests, configs, freezes, logs and checksums for the dev pilot and held-out Arm E repeats. No cloud inference was used. checksums.sha256 covers every file except itself, including this manifest."
+}

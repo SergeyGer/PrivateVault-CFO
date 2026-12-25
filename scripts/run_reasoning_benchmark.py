@@ -5,8 +5,8 @@ Example (local Ollama only, resumable):
 
   .venv/bin/python scripts/run_reasoning_benchmark.py \
     --model qwen3:4b-instruct-2507 \
-    --output-dir evidence/v1.0.0-rc.3/reasoning \
-    --metrics-output evidence/v1.0.0-rc.3/metrics/reasoning_benchmark.json \
+    --output-dir evidence/v1.0.0-rc.4/reasoning \
+    --metrics-output evidence/v1.0.0-rc.4/metrics/reasoning_benchmark.json \
     --resume
 
 No cloud provider is used.  The script refuses non-loopback Ollama URLs and has
@@ -55,8 +55,8 @@ from pvcfo.config import Settings  # noqa: E402
 from pvcfo.core.canonical import canonical_json, sha256_hex  # noqa: E402
 
 DEFAULT_TASKS = ROOT / "datasets" / "synthetic" / "reasoning_v1" / "tasks.jsonl"
-DEFAULT_OUTPUT = ROOT / "evidence" / "v1.0.0-rc.3" / "reasoning"
-DEFAULT_METRICS = ROOT / "evidence" / "v1.0.0-rc.3" / "metrics" / "reasoning_benchmark.json"
+DEFAULT_OUTPUT = ROOT / "evidence" / "v1.0.0-rc.4" / "reasoning"
+DEFAULT_METRICS = ROOT / "evidence" / "v1.0.0-rc.4" / "metrics" / "reasoning_benchmark.json"
 CORPUS_DIR = ROOT / "datasets" / "synthetic" / "corpus_v1"
 
 
@@ -136,7 +136,7 @@ def _freeze_payload(
     }
     return {
         "benchmark": "reasoning_v1",
-        "release": "v1.0.0-rc.3",
+        "release": "v1.0.0-rc.4",
         "created_at": utc_now_iso(),
         "tasks_path": str(tasks_path),
         "tasks_file_sha256": file_sha256(tasks_path),
@@ -691,7 +691,7 @@ def main(argv: list[str] | None = None) -> int:
             )
         report = {
             "benchmark": "reasoning_v1",
-            "release": "v1.0.0-rc.3",
+            "release": "v1.0.0-rc.4",
             "label": "local-only research benchmark",
             "generated_at": generated_at,
             "commit": _git_info().get("commit"),

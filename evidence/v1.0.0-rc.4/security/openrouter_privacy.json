@@ -1,0 +1,893 @@
+{
+  "app_config": {
+    "cloud_model": "openai/gpt-4.1-mini",
+    "cloud_provider": "openrouter",
+    "openrouter_base_url": "https://openrouter.ai/api/v1",
+    "openrouter_data_collection": "deny",
+    "openrouter_model_allowlist": [
+      "openai/gpt-4.1-mini",
+      "openai/gpt-4.1-nano"
+    ],
+    "openrouter_prompt_logging": false,
+    "openrouter_provider_allowlist": [
+      "azure"
+    ],
+    "openrouter_safety_retention": false,
+    "openrouter_structured_outputs": true,
+    "openrouter_zdr": true,
+    "source": "docker:pvcfo-privacy-gateway"
+  },
+  "app_request_config": {
+    "approved_allowlists": true,
+    "expected_request": {
+      "model": "openai/gpt-4.1-mini",
+      "prompt_logging": false,
+      "provider": "openrouter",
+      "provider_routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "safety_retention": false
+    },
+    "observed_request": {
+      "model": "openai/gpt-4.1-mini",
+      "prompt_logging": false,
+      "provider": "openrouter",
+      "provider_routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "safety_retention": false
+    },
+    "resolve_error": null,
+    "resolve_status": "pass",
+    "resolved_config": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "openai/gpt-4.1-mini",
+      "model_allowlist": [
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4.1-nano"
+      ],
+      "prompt_logging": false,
+      "provider_allowlist": [
+        "azure"
+      ],
+      "provider_routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "safety_retention": false,
+      "structured_output_mode": "json_schema",
+      "structured_outputs": true
+    },
+    "status": "pass"
+  },
+  "checks": {
+    "allowlist_matches_app_config": {
+      "owner_evidence_allowed": true,
+      "reason": "no relevant guardrail was selected",
+      "status": "blocked"
+    },
+    "app_request_config": {
+      "approved_allowlists": true,
+      "expected_request": {
+        "model": "openai/gpt-4.1-mini",
+        "prompt_logging": false,
+        "provider": "openrouter",
+        "provider_routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "safety_retention": false
+      },
+      "observed_request": {
+        "model": "openai/gpt-4.1-mini",
+        "prompt_logging": false,
+        "provider": "openrouter",
+        "provider_routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "safety_retention": false
+      },
+      "resolve_error": null,
+      "resolve_status": "pass",
+      "resolved_config": {
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": "openai/gpt-4.1-mini",
+        "model_allowlist": [
+          "openai/gpt-4.1-mini",
+          "openai/gpt-4.1-nano"
+        ],
+        "prompt_logging": false,
+        "provider_allowlist": [
+          "azure"
+        ],
+        "provider_routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "safety_retention": false,
+        "structured_output_mode": "json_schema",
+        "structured_outputs": true
+      },
+      "status": "pass"
+    },
+    "effective_policy_inheritance": {
+      "owner_evidence_allowed": true,
+      "reason": "account/workspace/key/guardrail inheritance reasoning requires owner evidence",
+      "status": "blocked"
+    },
+    "free_model_training_disabled": {
+      "observed": false,
+      "reason": "target-key free-model training is not disabled, but the approved model allowlist contains paid models only; no free model is routed",
+      "source": "GET /api/v1/key (target inference key effective policy)",
+      "status": "not_applicable"
+    },
+    "guardrail_scope": {
+      "api_inventory_complete": false,
+      "owner_evidence_allowed": true,
+      "reason": "dedicated PrivateVault CFO key guardrail assignment is not confirmed",
+      "status": "blocked"
+    },
+    "guardrail_zdr_required": {
+      "owner_evidence_allowed": true,
+      "reason": "no relevant guardrail was selected to enforce key-specific ZDR",
+      "status": "blocked"
+    },
+    "guardrails_assigned": {
+      "api_inventory_complete": false,
+      "owner_evidence_allowed": true,
+      "reason": "no PrivateVault CFO guardrail assignment could be confirmed from the API",
+      "selected": [],
+      "status": "blocked"
+    },
+    "key_exclusivity": {
+      "owner_evidence_allowed": true,
+      "reason": "key exclusivity cannot be proven from GET /api/v1/key; owner attestation required",
+      "status": "blocked"
+    },
+    "management_credits": {
+      "observed": {
+        "budgets": [
+          {
+            "budget_id": null,
+            "guardrail_id": null,
+            "include_byok": false,
+            "limit_usd": 30,
+            "remaining_usd": 25.83454262,
+            "reset_interval": "weekly",
+            "resets_at": "2026-12-28T00:00:00.000Z",
+            "scope": "key_limit",
+            "spend_usd": 4.16545738
+          }
+        ],
+        "effective_budget": {
+          "budget_id": null,
+          "guardrail_id": null,
+          "include_byok": false,
+          "limit_usd": 30,
+          "remaining_usd": 25.83454262,
+          "reset_interval": "weekly",
+          "resets_at": "2026-12-28T00:00:00.000Z",
+          "scope": "key_limit",
+          "spend_usd": 4.16545738
+        },
+        "fields": {
+          "limit": 30,
+          "limit_remaining": 25.83454262,
+          "limit_reset": "weekly",
+          "usage": 4.16545738,
+          "usage_daily": 0,
+          "usage_monthly": 4.16545738,
+          "usage_weekly": 4.16545738
+        },
+        "usage_scope": "key-scoped (GET /api/v1/key); not account-wide credit balance"
+      },
+      "reason": "key budget observed via target GET /api/v1/key; no management /credits or Billing grant needed",
+      "status": "pass",
+      "verification": "verified_non_management"
+    },
+    "management_guardrail_inventory": {
+      "status": "not_applicable"
+    },
+    "management_key": {
+      "present": false,
+      "reason": "management key intentionally absent; owner evidence path available",
+      "status": "not_applicable",
+      "target_key_is_standard_inference_key": true
+    },
+    "no_fallbacks": {
+      "reason": "application request config sets allow_fallbacks=false, zdr=true and data_collection=deny",
+      "status": "pass"
+    },
+    "non_management_key_info": {
+      "error": null,
+      "http_status": 200,
+      "present": true,
+      "status": "pass"
+    },
+    "paid_model_training_disabled": {
+      "observed": true,
+      "reason": "paid-model training is disabled for the target key",
+      "source": "GET /api/v1/key (target inference key effective policy)",
+      "status": "pass"
+    },
+    "prompt_logging_disabled": {
+      "owner_evidence_allowed": true,
+      "reason": "prompt/observability logging is not exposed by the target-key or guardrail-policy routes used here; workspace metadata is not read with the minimal management-key grants",
+      "status": "blocked"
+    },
+    "prompt_publication_disabled": {
+      "owner_evidence_allowed": true,
+      "reason": "no relevant guardrail was selected",
+      "status": "blocked"
+    },
+    "prompt_response_retention_excluded": {
+      "components": {
+        "prompt_logging_disabled": "blocked",
+        "safety_retention_disabled": "blocked",
+        "zdr_required_all_groups": "fail"
+      },
+      "reason": "ZDR required + Safety Retention excluded + prompt logging off",
+      "status": "fail"
+    },
+    "safety_retention_disabled": {
+      "owner_evidence_allowed": true,
+      "reason": "no relevant guardrail was selected",
+      "status": "blocked"
+    },
+    "target_key_identity": {
+      "expected": {
+        "fingerprint": "sha256:33b83cae96d67710",
+        "masked_label": "sk-or-v1-9eb...e54",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+      },
+      "issues": [],
+      "observed": {
+        "fingerprint": "sha256:33b83cae96d67710",
+        "is_management_key": false,
+        "key_scope": "inference_api_key",
+        "masked_label": "sk-or-v1-9eb...e54",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+      },
+      "reason": "target is a standard inference key with the expected fingerprint/label/workspace",
+      "status": "pass",
+      "verification": "verified_non_management"
+    },
+    "training_disabled": {
+      "owner_evidence_allowed": true,
+      "reason": "no relevant guardrail was selected to disable training",
+      "status": "blocked"
+    },
+    "workspace_scope": {
+      "owner_evidence_allowed": true,
+      "reason": "key-only workspace scope and unchanged global privacy settings require owner confirmation",
+      "status": "blocked"
+    },
+    "zdr_required_all_groups": {
+      "observed": [
+        {
+          "group": "anthropic",
+          "path": "data.data_policy.zdr_required.anthropic",
+          "value": false
+        },
+        {
+          "group": "openai",
+          "path": "data.data_policy.zdr_required.openai",
+          "value": false
+        },
+        {
+          "group": "google",
+          "path": "data.data_policy.zdr_required.google",
+          "value": false
+        },
+        {
+          "group": "xai",
+          "path": "data.data_policy.zdr_required.xai",
+          "value": false
+        },
+        {
+          "group": "other",
+          "path": "data.data_policy.zdr_required.other",
+          "value": false
+        }
+      ],
+      "reason": "target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other",
+      "source": "GET /api/v1/key (target inference key effective policy)",
+      "status": "fail"
+    }
+  },
+  "evidence_classes": {
+    "not_applicable": [
+      "free_model_training_disabled",
+      "management_guardrail_inventory",
+      "management_key"
+    ],
+    "observed_noncompliance": [
+      "prompt_response_retention_excluded",
+      "zdr_required_all_groups"
+    ],
+    "owner_attested": [],
+    "unverified": [
+      "allowlist_matches_app_config",
+      "effective_policy_inheritance",
+      "guardrail_scope",
+      "guardrail_zdr_required",
+      "guardrails_assigned",
+      "key_exclusivity",
+      "prompt_logging_disabled",
+      "prompt_publication_disabled",
+      "safety_retention_disabled",
+      "training_disabled",
+      "workspace_scope"
+    ],
+    "verified": [
+      "app_request_config",
+      "management_credits",
+      "no_fallbacks",
+      "non_management_key_info",
+      "paid_model_training_disabled",
+      "target_key_identity"
+    ]
+  },
+  "generated_at": "2026-12-25T06:48:04.329226+00:00",
+  "guarantee_scope": {
+    "account_privacy_settings_changed": null,
+    "account_wide_zdr_claimed": false,
+    "scope": "target_inference_api_key_only",
+    "statement": "Any ZDR-only guarantee is limited to the PrivateVault CFO inference API key and its dedicated guardrail policy. No account-wide ZDR claim is made. Global account privacy settings are not in scope and are not changed by this verification."
+  },
+  "guardrail_name": "PrivateVault CFO",
+  "guardrail_resolution": {
+    "ignored": [],
+    "inventory_complete": false,
+    "not_selected": [],
+    "per_key_assignment_get_called": false,
+    "selected": [],
+    "selected_detail": [],
+    "source_used": "none",
+    "target_key_assignment_known": false
+  },
+  "key_exclusivity": {
+    "assessment": "not_proven_owner_attestation_required",
+    "exclusive_to_privatevault_cfo": null,
+    "key_scope_exclusivity": {
+      "api_can_prove_exclusivity": false,
+      "is_management_key": false,
+      "key_scope": "inference_api_key",
+      "label_project_marker_visible": false,
+      "masked_label": "sk-or-v1-9eb...e54",
+      "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+    },
+    "limits": [
+      "GET /api/v1/key is key-scoped and cannot prove that no external process, account member or other project uses this key.",
+      "The masked label hides the key name and does not itself contain a PrivateVault CFO marker.",
+      "The rc.3 usage reconciliation left USD 0.0125251 unexplained; an owner/provider attestation is required to attribute it.",
+      "The repository/container inspection is supporting evidence only; it cannot prove absence of use outside this host/repository."
+    ],
+    "owner_claim": null,
+    "owner_evidence_claim_status": "blocked",
+    "proof": [
+      "The credential used for verification is a standard inference key (is_management_key=false) in GET /api/v1/key.",
+      "Its observed usage is key-scoped; rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
+      "Target-key usage has not increased since the rc.3 checkpoint (current USD 4.16545738 equals rc.3 recorded USD 4.16545738).",
+      "Local container environment inspection found the target key hash only in: pvcfo-privacy-gateway.",
+      "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_openrouter_privacy.py."
+    ],
+    "runtime_evidence": {
+      "api_key_present": true,
+      "collected_at": "2026-12-25T06:48:00.524815+00:00",
+      "container_key_exposure": {
+        "available": true,
+        "containers_scanned": 14,
+        "expected_container": "pvcfo-privacy-gateway",
+        "exposures": [
+          {
+            "container": "pvcfo-demo-privacy-gateway",
+            "openrouter_env_names": [
+              "OPENROUTER_API_KEY"
+            ],
+            "target_key_matches": []
+          },
+          {
+            "container": "pvcfo-privacy-gateway",
+            "openrouter_env_names": [
+              "OPENROUTER_API_KEY",
+              "PVC_FO_OPENROUTER_DATA_COLLECTION",
+              "PVC_FO_OPENROUTER_MODEL_ALLOWLIST",
+              "PVC_FO_OPENROUTER_PROMPT_LOGGING",
+              "PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST",
+              "PVC_FO_OPENROUTER_SAFETY_RETENTION",
+              "PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS",
+              "PVC_FO_OPENROUTER_ZDR"
+            ],
+            "target_key_matches": [
+              "OPENROUTER_API_KEY"
+            ]
+          }
+        ],
+        "matching_containers": [
+          "pvcfo-privacy-gateway"
+        ],
+        "method": "docker ps + docker inspect environment, SHA-256 comparison only",
+        "only_expected_container_matches": true
+      },
+      "key_fingerprint": "sha256:33b83cae96d67710",
+      "note": "Runtime evidence is supporting evidence only; it cannot prove absence of external consumers.",
+      "repository_references": {
+        "available": true,
+        "categories": {
+          "benchmark_harness": [
+            "pvcfo/benchmark/arm_e.py",
+            "pvcfo/benchmark/live.py"
+          ],
+          "demo": [],
+          "gateway_runtime": [
+            "docker-compose.yml",
+            "pvcfo/gateway/provider.py",
+            "pvcfo/gateway/service.py"
+          ],
+          "other": [],
+          "scripts": [
+            "scripts/live_smoke.py",
+            "scripts/reconcile_openrouter_usage.py",
+            "scripts/run_acceptance_ingestion.py",
+            "scripts/run_acceptance_trace.py",
+            "scripts/run_arm_e.py",
+            "scripts/run_fault_injection_acceptance.py",
+            "scripts/verify_openrouter_privacy.py"
+          ],
+          "services_or_workflows": [],
+          "settings_or_compose": [
+            ".env.example",
+            "docker-compose.demo.yml",
+            "pvcfo/config.py"
+          ]
+        },
+        "compose_reference_lines": [
+          "docker-compose.demo.yml:64:      OPENROUTER_API_KEY: \"\"",
+          "docker-compose.yml:271:      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}"
+        ],
+        "files": [
+          ".env.example",
+          "docker-compose.demo.yml",
+          "docker-compose.yml",
+          "pvcfo/benchmark/arm_e.py",
+          "pvcfo/benchmark/live.py",
+          "pvcfo/config.py",
+          "pvcfo/gateway/provider.py",
+          "pvcfo/gateway/service.py",
+          "scripts/live_smoke.py",
+          "scripts/reconcile_openrouter_usage.py",
+          "scripts/run_acceptance_ingestion.py",
+          "scripts/run_acceptance_trace.py",
+          "scripts/run_arm_e.py",
+          "scripts/run_fault_injection_acceptance.py",
+          "scripts/verify_openrouter_privacy.py"
+        ],
+        "method": "git grep -l -E 'OPENROUTER_API_KEY|openrouter_api_key' (tracked runtime/config files; no .env or secret values)"
+      }
+    },
+    "usage_reconciliation": {
+      "baseline": {
+        "available": true,
+        "documented_direct_probe_usd": 0.000103,
+        "documented_live_ledger_usd": 4.15282928,
+        "recorded_checked_at": "2026-12-24T13:21:31+00:00",
+        "recorded_credits_total_usage_usd": 4.16545738,
+        "recorded_key_usage_usd": 4.16545738,
+        "source": "evidence/v1.0.0-rc.3/benchmark-repeats/cost_reconciliation.json",
+        "unexplained_residual_usd": 0.0125251
+      },
+      "current_key_usage_usd": "4.16545738",
+      "current_usage_daily_usd": "0",
+      "delta_since_rc3_recorded_usage_usd": "0.00000000",
+      "delta_vs_documented_private_ledger_usd": "0.01262810",
+      "documented_direct_probe_usd": 0.000103,
+      "no_additional_target_key_spend_since_rc3": true,
+      "no_spend_observed_in_current_utc_day": true,
+      "notes": [
+        "GET /api/v1/key returns key-scoped spend; it is not an account-wide credit balance.",
+        "rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
+        "No value above 4.16545738 is observed now, so this target key shows no additional spend since rc.3.",
+        "The documented private ledger is USD 4.15282928; the rc.3 reconciliation left USD 0.0125251 unexplained."
+      ],
+      "rc3_recorded_credits_total_usage_usd": 4.16545738,
+      "unexplained_residual_usd": 0.0125251
+    }
+  },
+  "key_scope": {
+    "fingerprint": "sha256:33b83cae96d67710",
+    "is_management_key": false,
+    "is_provisioning_key": false,
+    "masked_label": "sk-or-v1-9eb...e54",
+    "usage_scope": "key-scoped (GET /api/v1/key)",
+    "value": "inference_api_key",
+    "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+  },
+  "keys": {
+    "management": {
+      "fingerprint": null,
+      "present": false
+    },
+    "non_management": {
+      "fingerprint": "sha256:33b83cae96d67710",
+      "present": true
+    }
+  },
+  "limitations": [
+    "No inference request or paid cloud call is made; only read-only GET requests are issued.",
+    "GET /api/v1/key is effective for the target key. It cannot isolate account-level privacy flags from guardrail inheritance.",
+    "Owner attestations are labelled owner_attested and are never presented as independent API verification.",
+    "ZDR guarantee scope is key/guardrail-only; no account-wide ZDR is claimed.",
+    "The management guardrail inventory uses list/detail endpoints only; the per-key assignment GET that requires Read & Write and may create missing assignments is not called.",
+    "Key exclusivity is owner-attested; runtime/repository evidence cannot exclude external or other-project consumers.",
+    "OPENROUTER_MANAGEMENT_KEY is absent; guardrail assignment and guardrail settings remain unverified unless covered by owner evidence."
+  ],
+  "management_api": {
+    "attempted": false
+  },
+  "management_api_base": "https://openrouter.ai/api/v1",
+  "mandatory_checks": [
+    "app_request_config",
+    "non_management_key_info",
+    "target_key_identity",
+    "guardrails_assigned",
+    "guardrail_scope",
+    "workspace_scope",
+    "zdr_required_all_groups",
+    "guardrail_zdr_required",
+    "safety_retention_disabled",
+    "paid_model_training_disabled",
+    "training_disabled",
+    "prompt_publication_disabled",
+    "prompt_logging_disabled",
+    "allowlist_matches_app_config",
+    "no_fallbacks",
+    "prompt_response_retention_excluded",
+    "effective_policy_inheritance",
+    "key_exclusivity"
+  ],
+  "mandatory_confirmation": false,
+  "mandatory_unconfirmed": [
+    "guardrails_assigned",
+    "guardrail_scope",
+    "workspace_scope",
+    "zdr_required_all_groups",
+    "guardrail_zdr_required",
+    "safety_retention_disabled",
+    "training_disabled",
+    "prompt_publication_disabled",
+    "prompt_logging_disabled",
+    "allowlist_matches_app_config",
+    "prompt_response_retention_excluded",
+    "effective_policy_inheritance",
+    "key_exclusivity"
+  ],
+  "minimum_management_key_permissions": {
+    "avoid": "Do not call GET /api/v1/guardrails/policies/assignments/api-keys/{hash}. OpenRouter documents that this individual assignment GET requires Guardrails Read & Write because reading can create missing assignments. This verifier does not call it.",
+    "expiry": "Use the shortest practical expiry (for example 2-4 hours), create only for this verification run, and delete/revoke it immediately afterwards.",
+    "not_needed": [
+      "Billing / credits (target-key GET /api/v1/key already returns usage, limit and effective budget)",
+      "Guardrails Read & Write (not required when using list/detail routes)",
+      "API keys Read & Write",
+      "Organization scope or organization settings",
+      "Workspaces Write / workspace budgets",
+      "Workspaces Read Only (logging, 1% data discount and Broadcast are owner-attested; workspace metadata is not needed for target-key/guardrail verification)",
+      "Members, SCIM, BYOK, Analytics, Activity, Models, Presets, Skills",
+      "Personal-scope management key"
+    ],
+    "recommended_grants": [
+      {
+        "level": "Read Only",
+        "resource": "Guardrails",
+        "why": "List/read Guardrail Policies (model-availability), read policy details including api_key_hashes, and read legacy guardrail key assignments. This resolves the target key's dedicated policy without side effects."
+      },
+      {
+        "level": "Read Only",
+        "resource": "API keys",
+        "why": "Map the masked label returned by GET /api/v1/key to the key hash used by guardrail assignment records."
+      }
+    ],
+    "recommended_scope": "workspace",
+    "required_for_release": false,
+    "revocation": "Delete the key from OpenRouter > Management API Keys (or the workspace's Keys > Management keys tab); confirm a subsequent call returns HTTP 401 and leaves no key value in .env, shell history or evidence.",
+    "scope_reason": "The target inference key, its dedicated model-availability policy and its workspace assignments all live in one workspace. A workspace-scoped key is therefore sufficient and is narrower than an organization- or personal-scope key.",
+    "scope_target": "Default Workspace that owns the PrivateVault CFO inference key",
+    "storage": "Pass it only through an ephemeral process environment variable named OPENROUTER_MANAGEMENT_KEY. Never add it to .env, commit it or write it into evidence."
+  },
+  "notes": [
+    "No API key value is stored or printed; key identity is retained as SHA-256 fingerprints and masked labels only.",
+    "The app-side check mirrors the request-level fields enforced by privacy-gateway; no inference request is sent.",
+    "A target-key effective ZDR failure is observed noncompliance and cannot be overridden by owner evidence.",
+    "Unrelated guardrails and other-project workspace defaults are excluded from target-policy evaluation.",
+    "PV-1202 remains BLOCKED until the target key's effective ZDR flags are true and every mandatory check is confirmed.",
+    "This report does not claim account-wide ZDR."
+  ],
+  "observed_api_fields": {
+    "guardrail_inventory": {
+      "attempted": false,
+      "inventory_complete": false,
+      "reason": "OPENROUTER_MANAGEMENT_KEY intentionally absent; owner evidence path in use",
+      "status": "not_attempted"
+    },
+    "key_info": {
+      "allowed_data_regions": [
+        "global"
+      ],
+      "budget_fields": {
+        "limit": 30,
+        "limit_remaining": 25.83454262,
+        "limit_reset": "weekly",
+        "usage": 4.16545738,
+        "usage_daily": 0,
+        "usage_monthly": 4.16545738,
+        "usage_weekly": 4.16545738
+      },
+      "budgets": [
+        {
+          "budget_id": null,
+          "guardrail_id": null,
+          "include_byok": false,
+          "limit_usd": 30,
+          "remaining_usd": 25.83454262,
+          "reset_interval": "weekly",
+          "resets_at": "2026-12-28T00:00:00.000Z",
+          "scope": "key_limit",
+          "spend_usd": 4.16545738
+        }
+      ],
+      "creator_user_id_fingerprint": "sha256:0c0ad25e883532f1",
+      "data_policy": {
+        "free_model_training_disabled": false,
+        "paid_model_training_disabled": true,
+        "zdr_required": {
+          "anthropic": false,
+          "google": false,
+          "openai": false,
+          "other": false,
+          "xai": false
+        }
+      },
+      "effective_budget": {
+        "budget_id": null,
+        "guardrail_id": null,
+        "include_byok": false,
+        "limit_usd": 30,
+        "remaining_usd": 25.83454262,
+        "reset_interval": "weekly",
+        "resets_at": "2026-12-28T00:00:00.000Z",
+        "scope": "key_limit",
+        "spend_usd": 4.16545738
+      },
+      "expires_at": "2027-06-15T16:25:01.027Z",
+      "fingerprint": "sha256:33b83cae96d67710",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "key_scope": "inference_api_key",
+      "limit": 30,
+      "limit_remaining": 25.83454262,
+      "limit_reset": "weekly",
+      "masked_label": "sk-or-v1-9eb...e54",
+      "observed_at": "2026-12-25T06:48:04.329226+00:00",
+      "organization_id_fingerprint": null,
+      "usage": 4.16545738,
+      "usage_daily": 0,
+      "usage_monthly": 4.16545738,
+      "usage_weekly": 4.16545738,
+      "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+    }
+  },
+  "observed_noncompliance": [
+    "zdr_required_all_groups",
+    "prompt_response_retention_excluded"
+  ],
+  "owner_actions": [
+    "Do NOT change account-wide Settings > Privacy (global settings are shared and out of scope). In the Default Workspace Guardrails page, create/edit the separate 'PrivateVault CFO' model & provider access policy and set ZDR required for Anthropic, OpenAI, Google, SpaceXSI/xAI and Other; the target key effective data_policy.zdr_required is currently false for: anthropic, openai, google, xai, other.",
+    "Assign the dedicated 'PrivateVault CFO' Guardrail Policy directly to the target inference key (masked label sk-or-v1-9eb...e54); do not make it a workspace-wide default and do not modify unrelated guardrails.",
+    "On that policy set Safety Retention to ZDR only for Google/other (and OpenAI where shown), disable paid and free model training, disable free-model prompt publication, keep models openai/gpt-4.1-mini, openai/gpt-4.1-nano and provider azure. Keep per-request allow_fallbacks=false.",
+    "In Default Workspace Observability, turn Input & output logging off; in Default Workspace Settings > Budgets & data, turn the 1% data discount off; confirm no Broadcast forwarding. These are workspace settings, not global account privacy changes.",
+    "Fill and sign the sanitized owner evidence template evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json (target-key binding, guardrail/workspace scope, Safety Retention, logging, publication, training, allowlist, fallback, inheritance reasoning, key exclusivity/usage residual). Rerun with --owner-evidence after the target /api/v1/key ZDR flags flip to true.",
+    "If independent verification is chosen, use a temporary workspace-scoped management key with only Guardrails Read Only + API keys Read Only (no Billing, no org scope, no writes), then revoke it immediately. Do not call the per-key assignment GET (requires Read & Write and may create missing assignments).",
+    "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: BLOCKED."
+  ],
+  "owner_evidence": {
+    "applied_checks": [],
+    "conflicts": [],
+    "fingerprint": null,
+    "issues": [],
+    "provided": false,
+    "source": null,
+    "valid": false
+  },
+  "policy_layers": {
+    "account_privacy": {
+      "account_global_privacy_changed": null,
+      "allow_safety_retention": null,
+      "notes": "Account privacy settings are shared and were not independently read via the API. No account-wide ZDR claim is made. Owner evidence may document the account layer, while the key-specific guardrail must still enforce the required controls.",
+      "source": "not_independently_available",
+      "zdr_required": null
+    },
+    "effective": {
+      "authoritative_source": "GET /api/v1/key (target inference API key effective policy)",
+      "free_model_training_disabled": false,
+      "note": "This is the effective key observation. If it shows ZDR false, that is observed noncompliance and cannot be overridden by owner evidence.",
+      "paid_model_training_disabled": true,
+      "zdr_required": {
+        "anthropic": false,
+        "google": false,
+        "openai": false,
+        "other": false,
+        "xai": false
+      }
+    },
+    "guardrail": {
+      "effective_values": null,
+      "ignored": [],
+      "not_selected": [],
+      "selected": []
+    },
+    "rules": {
+      "allowlists": "intersection across applicable policies; unrelated other-project guardrails are excluded from this evaluation",
+      "effective_key_observation": "GET /api/v1/key is the authoritative observed effective policy for the target key",
+      "safety_retention": "most restrictive allow/deny choice wins; false excludes Safety Retention endpoints",
+      "training_publication": "a guardrail can only tighten; the dedicated policy must disable both paid/free training and free prompt publication",
+      "zdr": "enforced if any applicable layer (account, workspace/guardrail, key effective, request) requires it; strictest wins"
+    },
+    "target_key": {
+      "fingerprint": "sha256:33b83cae96d67710",
+      "key_scope": "inference_api_key",
+      "masked_label": "sk-or-v1-9eb...e54",
+      "observed_effective_data_policy": {
+        "free_model_training_disabled": false,
+        "paid_model_training_disabled": true,
+        "zdr_required": {
+          "anthropic": false,
+          "google": false,
+          "openai": false,
+          "other": false,
+          "xai": false
+        }
+      },
+      "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+    },
+    "workspace": {
+      "guardrail_name": "PrivateVault CFO",
+      "ignored_workspace_default_policies": [],
+      "note": "Other-project/other-workspace guardrails are recorded but never aggregated into the target-key policy.",
+      "target_workspace_default_policy_selected": [],
+      "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+    }
+  },
+  "pv1202_status": "BLOCKED",
+  "recommended_owner_actions": [],
+  "release": "v1.0.0-rc.4",
+  "schema_version": "2.0",
+  "target_key": {
+    "allowed_data_regions": [
+      "global"
+    ],
+    "budget_fields": {
+      "limit": 30,
+      "limit_remaining": 25.83454262,
+      "limit_reset": "weekly",
+      "usage": 4.16545738,
+      "usage_daily": 0,
+      "usage_monthly": 4.16545738,
+      "usage_weekly": 4.16545738
+    },
+    "budgets": [
+      {
+        "budget_id": null,
+        "guardrail_id": null,
+        "include_byok": false,
+        "limit_usd": 30,
+        "remaining_usd": 25.83454262,
+        "reset_interval": "weekly",
+        "resets_at": "2026-12-28T00:00:00.000Z",
+        "scope": "key_limit",
+        "spend_usd": 4.16545738
+      }
+    ],
+    "creator_user_id_fingerprint": "sha256:0c0ad25e883532f1",
+    "data_policy": {
+      "free_model_training_disabled": false,
+      "paid_model_training_disabled": true,
+      "zdr_required": {
+        "anthropic": false,
+        "google": false,
+        "openai": false,
+        "other": false,
+        "xai": false
+      }
+    },
+    "effective_budget": {
+      "budget_id": null,
+      "guardrail_id": null,
+      "include_byok": false,
+      "limit_usd": 30,
+      "remaining_usd": 25.83454262,
+      "reset_interval": "weekly",
+      "resets_at": "2026-12-28T00:00:00.000Z",
+      "scope": "key_limit",
+      "spend_usd": 4.16545738
+    },
+    "expires_at": "2027-06-15T16:25:01.027Z",
+    "fingerprint": "sha256:33b83cae96d67710",
+    "is_management_key": false,
+    "is_provisioning_key": false,
+    "key_scope": "inference_api_key",
+    "limit": 30,
+    "limit_remaining": 25.83454262,
+    "limit_reset": "weekly",
+    "masked_label": "sk-or-v1-9eb...e54",
+    "observed_at": "2026-12-25T06:48:04.329226+00:00",
+    "organization_id_fingerprint": null,
+    "usage": 4.16545738,
+    "usage_daily": 0,
+    "usage_monthly": 4.16545738,
+    "usage_weekly": 4.16545738,
+    "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+  },
+  "unverified_checks": [
+    "guardrails_assigned",
+    "guardrail_scope",
+    "workspace_scope",
+    "guardrail_zdr_required",
+    "safety_retention_disabled",
+    "training_disabled",
+    "prompt_publication_disabled",
+    "prompt_logging_disabled",
+    "allowlist_matches_app_config",
+    "effective_policy_inheritance",
+    "key_exclusivity"
+  ],
+  "verdict": "blocked",
+  "verdict_class": "observed_noncompliance",
+  "verdict_reasons": [
+    "guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API",
+    "guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed",
+    "workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation",
+    "zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other",
+    "guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR",
+    "safety_retention_disabled: no relevant guardrail was selected",
+    "training_disabled: no relevant guardrail was selected to disable training",
+    "prompt_publication_disabled: no relevant guardrail was selected",
+    "prompt_logging_disabled: prompt/observability logging is not exposed by the target-key or guardrail-policy routes used here; workspace metadata is not read with the minimal management-key grants",
+    "allowlist_matches_app_config: no relevant guardrail was selected",
+    "prompt_response_retention_excluded: ZDR required + Safety Retention excluded + prompt logging off",
+    "effective_policy_inheritance: account/workspace/key/guardrail inheritance reasoning requires owner evidence",
+    "key_exclusivity: key exclusivity cannot be proven from GET /api/v1/key; owner attestation required"
+  ]
+}

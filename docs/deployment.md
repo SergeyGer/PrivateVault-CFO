@@ -7,14 +7,29 @@ hybrid profile adds a single allowlisted egress proxy. This document covers
 profiles, trust boundaries, configuration, n8n bootstrap, builds, backups,
 secret rotation and evidence.
 
-**Current snapshot:** `v1.0.0-rc.3` (2026-12-24; package metadata `1.0.0rc3`).
-The main API container was rebuilt and reports `1.0.0rc3` at this snapshot. The
-isolated public demo image used for the rc.3 screenshots/video was built from the
-same worktree while package metadata still reported `1.0.0rc2`; rebuild the demo
-images to align version labels before a durable public deployment. rc.3 includes the frozen
-disclosure-risk gate, extended retrieval evidence, salt rotation and security
-remediation. The host firewall is **not applied**; OpenRouter account/ZDR
-verification is **FAIL/BLOCKED** (see [security-testing.md](security-testing.md)).
+**Current snapshot:** `v1.0.0-rc.4` (2026-12-25; package metadata `1.0.0rc4`).
+The rc.4 release commit/tag and final provenance are pending. rc.4 adds the
+RAG-HARD-01 evidence/abstention gate, the completed Arm E repeat matrix (3/3
+repeats plus a 7B post-selection reference), and security hardening. The
+OpenRouter app request config passes, but the target inference key's effective
+`data_policy.zdr_required` is **false for all model groups** (observed
+noncompliance); paid-model training is disabled. Effective ZDR-only is
+**BLOCKED (PV-1301)** pending the owner's dedicated **PrivateVault CFO**
+project-key Guardrail Policy in the existing Default Workspace (not a
+workspace-wide default), key-exclusivity confirmation, sanitized attestation
+and prompt/observability logging confirmation; global account privacy is
+unchanged and no ZDR-only or account-wide claim is made.
+`OPENROUTER_MANAGEMENT_KEY` stays intentionally absent. The exposed n8n owner password was rotated and validated,
+and the obsolete old-salt `.env` backup was validated and removed. The host
+firewall is **not applied** and no host change was made. The rc.4 demo/video
+evidence reports `1.0.0rc4`; the local API image may still report
+`1.0.0rc3` and the final local/demo images still need a rebuild from the rc.4
+commit. The latest acceptance
+matrix records 12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN; the rc.4 public demo and
+video pass AC-11/AC-12 via ephemeral quick tunnels. `v1.0.0` is not authorized.
+See
+[security-testing.md](security-testing.md) and
+[release-provenance.md](release-provenance.md).
 
 Related documents: [n8n workflows](n8n-workflows.md),
 [operator runbook](runbook.md), [firewall/egress notes](../infra/firewall/README.md),
@@ -173,7 +188,7 @@ Important variables (see `.env.example` for the full list):
 | `PVC_FO_HYBRID_CLOUD_PROVIDER`, `PVC_FO_HYBRID_CLOUD_MODEL` | hybrid override defaults: `openrouter` / `openai/gpt-4.1-mini` |
 | `OPENROUTER_API_KEY` | injected **only** into `privacy-gateway`; required for live OpenRouter calls |
 | `PVC_FO_OPENROUTER_MODEL_ALLOWLIST`, `PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST` | runtime model allowlist (reference: `openai/gpt-4.1-mini,openai/gpt-4.1-nano`) and provider allowlist (`azure`) |
-| `PVC_FO_OPENROUTER_ZDR`, `PVC_FO_OPENROUTER_DATA_COLLECTION`, `PVC_FO_OPENROUTER_PROMPT_LOGGING`, `PVC_FO_OPENROUTER_SAFETY_RETENTION`, `PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS` | OpenRouter routing/privacy flags; defaults `true`, `deny`, `false`, `false`, `true`. Account guardrail must be ZDR-only with Safety Retention excluded. |
+| `PVC_FO_OPENROUTER_ZDR`, `PVC_FO_OPENROUTER_DATA_COLLECTION`, `PVC_FO_OPENROUTER_PROMPT_LOGGING`, `PVC_FO_OPENROUTER_SAFETY_RETENTION`, `PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS` | OpenRouter routing/privacy flags; defaults `true`, `deny`, `false`, `false`, `true`. The owner's project-key guardrail must enforce ZDR-only with Safety Retention excluded; effective ZDR-only is BLOCKED (PV-1301) pending that guardrail/attestation. |
 | `PVC_FO_EMBEDDING_PROVIDER`, `PVC_FO_EMBEDDING_MODEL`, `PVC_FO_EMBEDDING_DIM` | local embedding provider (`hashing` default, optional `fastembed`/`ollama`) |
 | `PVC_FO_LOCAL_LLM_PROVIDER`, `PVC_FO_LOCAL_LLM_BASE_URL` | optional local Ollama chat provider; default `none` |
 | `PVC_FO_MARKET_PROVIDER`, `PVC_FO_MARKET_PROXY_URL` | `fixture` default; hybrid ECB refresh uses the egress proxy |
@@ -305,13 +320,24 @@ controlled policy instead of `strict_hybrid`. `PVC_FO_OPENROUTER_ZDR` must be
 `true`, `PVC_FO_OPENROUTER_DATA_COLLECTION` must be `deny`, and
 `PVC_FO_OPENROUTER_SAFETY_RETENTION` must remain `false`; the gateway rejects
 invalid provider/model allowlists or Safety Retention providers before egress.
-The OpenRouter account/guardrail must itself be ZDR-only (Safety Retention
-excluded), because request-level `zdr` follows the account setting. **rc.3
-check is FAIL/BLOCKED** (`evidence/v1.0.0-rc.3/security/openrouter_privacy.json`):
-`OPENROUTER_MANAGEMENT_KEY` is absent, the key info reports
-`zdr_required=false` and `free_model_training_disabled=false`, and prompt
-logging/safety-retention acceptance needs owner attestation. Complete the owner
-actions in [security-testing.md](security-testing.md) before claiming ZDR-only.
+Effective ZDR-only requires the owner's **separate project-key Guardrail
+Policy in the existing Default Workspace** (owner decision; global account
+privacy unchanged), because request-level `zdr` follows that guardrail/account
+setting. **rc.4 status is BLOCKED (PV-1301)**
+(`evidence/v1.0.0-rc.4/security/openrouter_privacy.json`): the app request
+config passes, but the target inference key's effective `zdr_required` is
+**false for all five groups** (observed noncompliance);
+`paid_model_training_disabled=true`; `free_model_training_disabled=false` is
+reported `not_applicable` because the app allowlist is paid-only.
+`OPENROUTER_MANAGEMENT_KEY` is intentionally absent, so guardrail assignment,
+key exclusivity, Safety Retention exclusion, the exact allowlist and
+prompt/observability logging remain owner-attested, not independently verified.
+The owner must create/assign a dedicated **PrivateVault CFO** Guardrail Policy
+to the target key and not make it a workspace-wide default. Complete the
+sanitized owner attestation steps in
+[openrouter-zdr-owner-actions.md](openrouter-zdr-owner-actions.md) before
+claiming any ZDR-only or account-wide outcome, and rerun after the target-key
+flags flip true.
 
 ### Local model runtime (reference VPS)
 
@@ -332,7 +358,9 @@ separate Qdrant collection:
 
 That command reproduces the historical rc.2 text-only run. The rc.3 extended
 run uses the 180-question v2 set and does not skip scans/receipts; see
-[retrieval-extended.md](retrieval-extended.md) for the exact reproduction path.
+[retrieval-extended.md](retrieval-extended.md). The rc.4 release gate is
+RAG-HARD-01 on the frozen 235-query held-out set plus 58 expanded unanswerables;
+see [rag-hard-gate.md](rag-hard-gate.md).
 
 The reference VPS is CPU-only (12 vCPU AMD EPYC, 47 GiB RAM, no GPU, AVX2). An
 Ollama 0.40.25 systemd service listens on `127.0.0.1:11434` with
@@ -342,14 +370,17 @@ batch 292.8 s including load; qwen7B ~0.04 tok/s; 7B load >3 min; 4B loads often
 >300 s). A dedicated local Ollama instance with reduced `num_thread`/`num_ctx`/
 `num_batch` and a resumable server pool completed the rc.2 text-only bge-m3
 evaluation; rc.3 extended retrieval re-ran all providers with OCR-seeded scans
-and receipts (203 docs/448 chunks) and found lower citation precision
-(0.8407/0.8417 for bge-m3) and 0/9 unanswerable abstention. The rc.3 Arm E
-12-task dev pilot selected `qwen2.5:3b-instruct-q4_K_M` (utility 0.9167), but
-the full 120-task run is incomplete (1/3 repeats) and the 7B pilot did not
-complete, so arm E remains blocked. The Ollama provider code/tests are retained;
-no Ollama container is part of Compose. An ASUS NUC is an optional secondary
-reference platform, not required. See [retrieval-extended.md](retrieval-extended.md)
-and [benchmark-live-repeats.md](benchmark-live-repeats.md).
+and receipts (203 docs/448 chunks); rc.4 RAG-HARD-01 passes on a new frozen
+235-query set plus 58 expanded unanswerables (BGE-M3 primary; Tx R@10
+1.000000, Doc R@10 0.994350, precision 0.988701/0.985876, detection 1.000000,
+false abstention 0.000000, false citations 0, oracle 120/120). rc.4 Arm E
+completed 3/3 held-out repeats (120/120 E+F each, combined utility 0.867361;
+7B post-selection reference, 12 attempted/9 complete/3 parse errors); the
+selected model remains `qwen2.5:3b-instruct-q4_K_M`. The Ollama provider
+code/tests are retained; no Ollama container is part of Compose. An ASUS NUC is
+an optional secondary reference platform, not required. See
+[rag-hard-gate.md](rag-hard-gate.md), [arm-e.md](arm-e.md) and
+[retrieval-extended.md](retrieval-extended.md).
 
 ### Demo
 
@@ -415,11 +446,14 @@ Verify the running topology and active egress checks:
 .venv/bin/python infra/scripts/verify_egress_matrix.py            # read-only
 .venv/bin/python infra/scripts/verify_egress_matrix.py --active --json
 .venv/bin/python scripts/active_egress_tests.py --json \
-  --evidence-dir evidence/v1.0.0-rc.3/egress
+  --evidence-dir evidence/v1.0.0-rc.4/security/egress
+.venv/bin/python scripts/verify_network_enforcement.py
 ```
 
-The rc.3 active matrix passed **107/107** checks (17 read-only + 90 active),
-plus redirect 16/16 and isolated nftables netns 8/8:
+The rc.4 active matrix passed **107/107** checks (17 read-only + 90 active),
+plus redirect 16/16 and isolated nftables netns 8/8; `network_enforcement.json`
+and `deployment_config.json` record loopback-only published ports and the
+proxy/gateway allowlists:
 direct DNS/HTTPS/IP/IPv6 denied, proxy CONNECT denied for example/IP/IPv6/
 loopback/plain HTTP, source restriction enforced, allowed gateway OpenRouter
 models and API ECB paths reachable only via the proxy, market sidecar wrote
@@ -499,12 +533,12 @@ Rotate by editing `.env`, then recreating the affected containers. Never commit
 | `PVC_FO_CONSENT_SECRET` | Shared by API and gateway: rotate together, recreate both. Outstanding consent tokens become invalid (expected). |
 | `MASKING_SALT` | Rotating changes deterministic tokens/fingerprints and account matching. Plan a re-mask/re-index; do not rotate casually. `masking_data` vault is keyed from salt/encryption key. |
 | `DEEPSEEK_API_KEY` | Rotate at the provider, update `.env`, recreate `privacy-gateway` (and `api` for provider labels). Keep live disabled until verified. |
-| `OPENROUTER_API_KEY` | Rotate at OpenRouter, update `.env`, recreate `privacy-gateway` only (the key is not mounted in `api`). Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until the new key and account ZDR guardrail are verified. |
+| `OPENROUTER_API_KEY` | Rotate at OpenRouter, update `.env`, recreate `privacy-gateway` only (the key is not mounted in `api`). Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until the new key and the project-key ZDR-only guardrail are verified. **rc.4:** app request config passes, but the target key's effective `zdr_required` is false for all groups (observed noncompliance); effective ZDR-only is BLOCKED pending the owner's dedicated PrivateVault CFO project-key Guardrail Policy, attestation, key-exclusivity and Safety Retention/logging evidence. |
 | `QDRANT_API_KEY` | Update Qdrant and API together (Qdrant reads `QDRANT__SERVICE__API_KEY` from `.env`); recreate both. |
 | `POSTGRES_PASSWORD` | Change in `.env` and in the database (`ALTER USER ... PASSWORD ...`) then recreate API/gateway; role password is set on first init only. |
 | `N8N_ENCRYPTION_KEY` | Do not rotate without a full n8n data migration; losing it loses encrypted data. |
 | `N8N_API_KEY` | If invalid, `make n8n-bootstrap` logs in as owner and creates a new scoped key, saving it to `.env` and the key file. Old keys are not deleted automatically (remove unused ones in n8n). |
-| `N8N_OWNER_PASSWORD` | Change in the n8n UI first, then update `.env`. The bootstrap never resets the owner. **rc.3:** rotate because an active value appeared in an ignored rc.2 stdout log (redacted, not in git). |
+| `N8N_OWNER_PASSWORD` | Change in the n8n UI first, then update `.env`. The bootstrap never resets the owner. **rc.4:** the exposed owner password was rotated (bcrypt hash updated in the n8n volume, `.env` updated atomically, new login 200 and both workflows active; evidence `evidence/v1.0.0-rc.4/security/n8n_owner_password_rotation.json`). |
 
 For the UI, use a strong password; basic-auth env variables in `.env` are legacy
 and not required for owner login. Set `PVC_FO_COOKIE_SECURE=true` only when a
@@ -512,9 +546,14 @@ TLS-terminating reverse proxy is in front of the API. The production
 `MASKING_SALT` was rotated in rc.3 (fingerprints `033db5b2b7c5d3d8` ->
 `50205bab5ed7b0dd`; old backup under ignored `data/backups/env/`, mode 0600),
 services recreated with `up -d --no-build`, default workspace 101 docs/210
-chunks remasked, Qdrant 1,165 points verified and audit chain 403->405. The old
-salt backup remains a residual; rotate any remaining exposed values and the
-N8N owner password.
+chunks remasked, Qdrant 1,165 points verified and audit chain 403->405. In rc.4
+the obsolete backup was validated (101/101 documents reproducible, 210/210
+chunk hashes valid, 4/4 identifier hashes match, audit chain valid at 413
+events, Qdrant verified; isolated logical-restore test passed) and securely
+removed. Recovery uses a current PostgreSQL backup plus the current `.env`
+active salt; the old-salt backup is not needed. See
+`evidence/v1.0.0-rc.4/security/salt_backup_cleanup.json` and rotate any
+remaining exposed values.
 
 ## 10. Evidence and release verification
 
@@ -532,8 +571,8 @@ Suites are `lint`, `static`, `unit`, `integration`, `security`, `e2e`,
 
 ```bash
 make evidence                          # all suites, skips allowed; RELEASE defaults to package version
-make evidence RELEASE=v1.0.0-rc.3 SUITE=unit
-make verify-release RELEASE=v1.0.0-rc.3   # strict release gate
+make evidence RELEASE=v1.0.0-rc.4 SUITE=unit
+make verify-release RELEASE=v1.0.0-rc.4   # strict release gate
 ```
 
 `lint` runs `ruff check .` plus `compileall`; `static` runs
@@ -541,24 +580,30 @@ make verify-release RELEASE=v1.0.0-rc.3   # strict release gate
 validation, egress allowlist alignment); `unit`/`integration`/`security` run
 pytest suites (JUnit XML is captured); `e2e` drives the Playwright project in
 `tests/e2e` against `E2E_BASE_URL`; `benchmark` runs `scripts/run_benchmark.py`
-(deterministic mock/replay A–F report). The rc.3 live repeats,
-acceptance, security/egress, retrieval, risk and reasoning evidence are separate
-artifacts under `evidence/v1.0.0-rc.3/{acceptance,benchmark-repeats,retrieval,risk,security,screenshots,reasoning}/`
-and are not produced by the `benchmark` suite; the rc.2 smoke/benchmark remains
-under `evidence/v1.0.0-rc.2/`. Integration/e2e suites expect the appropriate
-stack or services to be running; offline suites may skip. Verify artifact
-integrity with:
+(deterministic mock/replay A–F report). The rc.4 RAG-HARD-01, Arm E, acceptance,
+security/egress and provenance evidence are separate artifacts under
+`evidence/v1.0.0-rc.4/{acceptance,rag-hard,arm-e,security,benchmark,public-demo,screenshots,e2e,video,provenance}/`
+and are not produced by the `benchmark` suite. The rc.3 live repeats, extended
+retrieval, risk and reasoning evidence remain under `evidence/v1.0.0-rc.3/`;
+the rc.2 smoke/benchmark remains under `evidence/v1.0.0-rc.2/`. Integration/e2e
+suites expect the appropriate stack or services to be running; offline suites
+may skip. rc.4 final provenance is pending; the rc.4 public demo and video pass
+AC-11/AC-12. Verify artifact integrity
+with:
 
 ```bash
 cd evidence/<release>
 sha256sum -c checksums.sha256
 ```
 
-CI (`.github/workflows/ci.yml`) runs Python lint/compile, unit tests, frontend
-`npm ci`/typecheck/build, the static schema/secret scan, and integration tests
-with a Qdrant service; a scheduled/manual job runs nightly
+CI (`.github/workflows/ci.yml`) runs Python lint/compile, unit tests (with
+tesseract installed), frontend `npm ci`/typecheck/build, the static
+schema/secret scan, new `security-controls` and `rag-gate` jobs, and
+integration tests with a Qdrant service; a scheduled/manual job runs nightly
 integration/security suites. No real secrets are stored in CI; Qdrant uses a
-CI-only placeholder key.
+CI-only placeholder key. `main` branch protection (PR + required checks +
+linear history, no force pushes/deletions) is to be enabled after final CI
+green.
 
 ## 11. Troubleshooting
 
@@ -582,7 +627,8 @@ CI-only placeholder key.
 * **Hybrid returns mock**: `PVC_FO_LIVE_CLOUD_ENABLED` must be `true`, the
   selected provider key (`OPENROUTER_API_KEY` or `DEEPSEEK_API_KEY`) must be a
   real key, and the hybrid override must be in use. For OpenRouter, also confirm
-  the model/provider allowlists and that the account guardrail is ZDR-only.
+  the model/provider allowlists and the owner's project-key ZDR-only guardrail
+  (PV-1301 remains blocked without its attestation/key-exclusivity evidence).
 * **OpenRouter preflight failure**: check `/health/ready`, gateway logs for
   `PROVIDER_CONFIG_INVALID`/`DESTINATION_NOT_CONFIGURED`, the model allowlist,
   provider slug `azure`, and the gateway-only key; do not bypass the privacy

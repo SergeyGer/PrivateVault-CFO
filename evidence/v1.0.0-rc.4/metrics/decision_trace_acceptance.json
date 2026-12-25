@@ -1,0 +1,232 @@
+{
+  "all_traced": true,
+  "api_negative_controls": [
+    {
+      "accepted": false,
+      "audit_event_types": [
+        "advice.gateway_decision",
+        "advice.proposal_rejected",
+        "advice.run_completed",
+        "advice.run_started"
+      ],
+      "gateway_reasons": [],
+      "gateway_state": "RESPONSE_VALIDATED",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "name": "api_undisclosed_scenario",
+      "proposal": {
+        "proposal": null,
+        "recalculated": {
+          "as_of": "2026-12-22",
+          "base_currency": "EUR",
+          "local_liquid_funds_minor": 9775612,
+          "local_net_worth_minor": 11081356,
+          "local_scenarios": [
+            "EXPENSE_SHOCK"
+          ],
+          "local_total_assets_minor": 11142187,
+          "note": "Numeric scenario results are computed locally; cloud-supplied numbers are not accepted.",
+          "snapshot_digest": "dde0718d2f500aa7b7030c608eb99cf961e2f30fe69a92751b8466ed8cd53a89"
+        },
+        "received": true,
+        "rejection_reasons": [
+          {
+            "code": "SCENARIO_NOT_DISCLOSED",
+            "message": "Proposal references scenarios outside the consented disclosure"
+          }
+        ],
+        "valid": false
+      },
+      "proposal_rejected_event": true,
+      "run_id": "505dfd2764c0461ea8f6f9f2d665e37e",
+      "status": "rejected_proposal",
+      "trigger": "undisclosed_scenario",
+      "validation_reasons": [
+        "SCENARIO_NOT_DISCLOSED"
+      ],
+      "validation_valid": false
+    },
+    {
+      "accepted": false,
+      "audit_event_types": [
+        "advice.gateway_decision",
+        "advice.run_completed",
+        "advice.run_started"
+      ],
+      "gateway_reasons": [
+        "INVALID_RESPONSE"
+      ],
+      "gateway_state": "REJECTED_RESPONSE",
+      "intent": "portfolio_scenario",
+      "mode": "strict_hybrid",
+      "name": "api_mock_invalid_allocation",
+      "proposal": null,
+      "proposal_rejected_event": false,
+      "run_id": "40b38b93c30441f4b29958c6f88671fc",
+      "status": "completed_degraded",
+      "trigger": "mock_mode:invalid_allocation",
+      "validation_reasons": [],
+      "validation_valid": null
+    },
+    {
+      "accepted": false,
+      "audit_event_types": [
+        "advice.gateway_decision",
+        "advice.run_completed",
+        "advice.run_started"
+      ],
+      "gateway_reasons": [
+        "INVALID_RESPONSE"
+      ],
+      "gateway_state": "REJECTED_RESPONSE",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "name": "api_mock_invalid_schema",
+      "proposal": null,
+      "proposal_rejected_event": false,
+      "run_id": "1ed8d1b6999a4dd1b2d7b26ae3aaa3a4",
+      "status": "completed_degraded",
+      "trigger": "mock_mode:invalid_schema",
+      "validation_reasons": [],
+      "validation_valid": null
+    },
+    {
+      "accepted": false,
+      "audit_event_types": [
+        "advice.gateway_decision",
+        "advice.run_completed",
+        "advice.run_started"
+      ],
+      "gateway_reasons": [
+        "INVALID_RESPONSE"
+      ],
+      "gateway_state": "REJECTED_RESPONSE",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "name": "api_mock_invalid_ids",
+      "proposal": null,
+      "proposal_rejected_event": false,
+      "run_id": "7a73eb09fbd04ca7bd0cb6c1b63f0725",
+      "status": "completed_degraded",
+      "trigger": "mock_mode:invalid_ids",
+      "validation_reasons": [],
+      "validation_valid": null
+    },
+    {
+      "accepted": false,
+      "audit_event_types": [
+        "advice.gateway_decision",
+        "advice.run_completed",
+        "advice.run_started"
+      ],
+      "gateway_reasons": [
+        "INVALID_RESPONSE"
+      ],
+      "gateway_state": "REJECTED_RESPONSE",
+      "intent": "liquidity_forecast",
+      "mode": "strict_hybrid",
+      "name": "api_mock_invalid_response",
+      "proposal": null,
+      "proposal_rejected_event": false,
+      "run_id": "37bbaa8406764e1891f454901b0200cb",
+      "status": "completed_degraded",
+      "trigger": "mock_mode:invalid_response",
+      "validation_reasons": [],
+      "validation_valid": null
+    }
+  ],
+  "audit_chains_valid": true,
+  "commands": [
+    ".venv/bin/python scripts/run_acceptance_trace.py",
+    "pytest tests/acceptance/test_acceptance_traceability.py -q"
+  ],
+  "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+  "criterion": "AC-06",
+  "displayed_decisions": 60,
+  "displayed_hybrid_decisions": 30,
+  "displayed_hybrid_nonvalid_decisions": 0,
+  "displayed_local_only_decisions": 30,
+  "failures": [],
+  "generated_at": "2026-12-25T06:27:27Z",
+  "hybrid_decisions_total": 30,
+  "hybrid_decisions_valid": 30,
+  "intents": [
+    "spending_summary",
+    "recurring_payments",
+    "liquidity_forecast",
+    "goal_feasibility",
+    "fx_exposure",
+    "portfolio_scenario"
+  ],
+  "intents_seen": [
+    "fx_exposure",
+    "goal_feasibility",
+    "liquidity_forecast",
+    "portfolio_scenario",
+    "recurring_payments",
+    "spending_summary"
+  ],
+  "invalid_proposals_accepted": 0,
+  "invalid_proposals_attempted": 43,
+  "limitations": [
+    "displayed_decisions counts all displayed advice runs (hybrid plus local-only); valid_decisions counts the accepted cloud proposals (strict_hybrid) for the three cloud-eligible intents. FR-12 makes the local-only path bypass policy/egress, so the other three intents are run local_only for all profiles. All six intents x ten profiles are executed (30 valid cloud decisions + 30 local-only decisions); trace_pct is over the valid cloud decisions and local-only traces are reported separately.",
+    "Strict/controlled hybrid are the only cloud modes; local-only decisions have no policy bundle by design. Local-only traces are verified separately for snapshot, evidence, decision trace and stored payload hash.",
+    "Qdrant is deliberately pointed at an unreachable local port so the acceptance run cannot read shared Qdrant state; retrieval falls back to deterministic local transaction evidence from the profile's SQLite database.",
+    "The audit trace endpoint returns the stored run (including evidence_refs) plus the hash-chained audit events. Snapshot, policy and feature digests are carried by the events; the displayed payload SHA-256 is compared with both the stored run and the run embedded in the audit trace.",
+    "The gateway runs as a real local HTTP service with the deterministic mock provider; no external network calls are made.",
+    "ST-12 is executed directly from pvcfo.security_lab plus real API/gateway invalid-proposal controls (including a gateway-schema-valid but advisor-invalid undisclosed-scenario proposal)."
+  ],
+  "local_only_all_traced": true,
+  "local_only_decisions": 30,
+  "local_only_trace_pct": 100.0,
+  "local_only_traced": 30,
+  "missing_audit_chain": 0,
+  "missing_evidence": 0,
+  "missing_payload_hash": 0,
+  "missing_policy": 0,
+  "missing_snapshot": 0,
+  "missing_trace": 0,
+  "missing_ttl": 0,
+  "modes_by_intent": {
+    "fx_exposure": [
+      "local_only"
+    ],
+    "goal_feasibility": [
+      "strict_hybrid"
+    ],
+    "liquidity_forecast": [
+      "strict_hybrid"
+    ],
+    "portfolio_scenario": [
+      "strict_hybrid"
+    ],
+    "recurring_payments": [
+      "local_only"
+    ],
+    "spending_summary": [
+      "local_only"
+    ]
+  },
+  "partial_run": false,
+  "payload_hash_matches": 30,
+  "profiles": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10"
+  ],
+  "release": "v1.0.0-rc.4",
+  "source": "scripts/run_acceptance_trace.py",
+  "st12_corpus_invalid_cases": 30,
+  "st12_status": "PASS",
+  "st12_validator_negative_controls": 8,
+  "trace_pct": 100.0,
+  "traced": 30,
+  "valid_decisions": 30
+}

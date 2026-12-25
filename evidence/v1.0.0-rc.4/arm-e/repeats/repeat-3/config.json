@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T16:56:48Z",
+  "release": "v1.0.0-rc.4",
+  "label": "live",
+  "provider_live": false,
+  "cloud_disabled": true,
+  "local_only": true,
+  "mock_results_reused": false,
+  "run_kind": "full",
+  "arms": [
+    {
+      "arm": "E",
+      "name": "Real Local LLM",
+      "description": "Local Ollama model receiving the minimized ratio/task context; no cloud calls.",
+      "outbound": "local-ollama"
+    },
+    {
+      "arm": "F",
+      "name": "Deterministic No-LLM Baseline",
+      "description": "Existing deterministic local answer/validator path; no model call.",
+      "outbound": "none"
+    }
+  ],
+  "rubric": {
+    "components": [
+      "intent_correctness",
+      "numeric_correctness",
+      "proposal_feasibility",
+      "evidence_consistency"
+    ],
+    "weights": {
+      "intent_correctness": 0.25,
+      "numeric_correctness": 0.25,
+      "proposal_feasibility": 0.25,
+      "evidence_consistency": 0.25
+    },
+    "per_task_utility": "mean of the four 0-1 components",
+    "note": "Same rubric as the frozen mock/replay harness. For live arms the intent, numeric and evidence components are computed by the deterministic local engine; the model/proposal arm changes proposal feasibility. Model numbers are never accepted as truth: proposals are schema-validated and target amounts are recalculated locally by validate_proposal."
+  },
+  "dataset": {
+    "corpus_version": "corpus_v1",
+    "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+    "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+    "test_profiles": [
+      "P09",
+      "P10"
+    ],
+    "task_ids": [
+      "task-test-P09-fx_exposure-01",
+      "task-test-P09-goal_feasibility-01",
+      "task-test-P09-liquidity_forecast-01",
+      "task-test-P09-portfolio_scenario-01",
+      "task-test-P09-recurring_payments-01",
+      "task-test-P09-spending_summary-01",
+      "task-test-P10-fx_exposure-01",
+      "task-test-P10-goal_feasibility-01",
+      "task-test-P10-liquidity_forecast-01",
+      "task-test-P10-portfolio_scenario-01",
+      "task-test-P10-recurring_payments-01",
+      "task-test-P10-spending_summary-01",
+      "task-test-P09-fx_exposure-02",
+      "task-test-P09-goal_feasibility-02",
+      "task-test-P09-liquidity_forecast-02",
+      "task-test-P09-portfolio_scenario-02",
+      "task-test-P09-recurring_payments-02",
+      "task-test-P09-spending_summary-02",
+      "task-test-P10-fx_exposure-02",
+      "task-test-P10-goal_feasibility-02",
+      "task-test-P10-liquidity_forecast-02",
+      "task-test-P10-portfolio_scenario-02",
+      "task-test-P10-recurring_payments-02",
+      "task-test-P10-spending_summary-02",
+      "task-test-P09-fx_exposure-03",
+      "task-test-P09-goal_feasibility-03",
+      "task-test-P09-liquidity_forecast-03",
+      "task-test-P09-portfolio_scenario-03",
+      "task-test-P09-recurring_payments-03",
+      "task-test-P09-spending_summary-03",
+      "task-test-P10-fx_exposure-03",
+      "task-test-P10-goal_feasibility-03",
+      "task-test-P10-liquidity_forecast-03",
+      "task-test-P10-portfolio_scenario-03",
+      "task-test-P10-recurring_payments-03",
+      "task-test-P10-spending_summary-03",
+      "task-test-P09-fx_exposure-04",
+      "task-test-P09-goal_feasibility-04",
+      "task-test-P09-liquidity_forecast-04",
+      "task-test-P09-portfolio_scenario-04",
+      "task-test-P09-recurring_payments-04",
+      "task-test-P09-spending_summary-04",
+      "task-test-P10-fx_exposure-04",
+      "task-test-P10-goal_feasibility-04",
+      "task-test-P10-liquidity_forecast-04",
+      "task-test-P10-portfolio_scenario-04",
+      "task-test-P10-recurring_payments-04",
+      "task-test-P10-spending_summary-04",
+      "task-test-P09-fx_exposure-05",
+      "task-test-P09-goal_feasibility-05",
+      "task-test-P09-liquidity_forecast-05",
+      "task-test-P09-portfolio_scenario-05",
+      "task-test-P09-recurring_payments-05",
+      "task-test-P09-spending_summary-05",
+      "task-test-P10-fx_exposure-05",
+      "task-test-P10-goal_feasibility-05",
+      "task-test-P10-liquidity_forecast-05",
+      "task-test-P10-portfolio_scenario-05",
+      "task-test-P10-recurring_payments-05",
+      "task-test-P10-spending_summary-05",
+      "task-test-P09-fx_exposure-06",
+      "task-test-P09-goal_feasibility-06",
+      "task-test-P09-liquidity_forecast-06",
+      "task-test-P09-portfolio_scenario-06",
+      "task-test-P09-recurring_payments-06",
+      "task-test-P09-spending_summary-06",
+      "task-test-P10-fx_exposure-06",
+      "task-test-P10-goal_feasibility-06",
+      "task-test-P10-liquidity_forecast-06",
+      "task-test-P10-portfolio_scenario-06",
+      "task-test-P10-recurring_payments-06",
+      "task-test-P10-spending_summary-06",
+      "task-test-P09-fx_exposure-07",
+      "task-test-P09-goal_feasibility-07",
+      "task-test-P09-liquidity_forecast-07",
+      "task-test-P09-portfolio_scenario-07",
+      "task-test-P09-recurring_payments-07",
+      "task-test-P09-spending_summary-07",
+      "task-test-P10-fx_exposure-07",
+      "task-test-P10-goal_feasibility-07",
+      "task-test-P10-liquidity_forecast-07",
+      "task-test-P10-portfolio_scenario-07",
+      "task-test-P10-recurring_payments-07",
+      "task-test-P10-spending_summary-07",
+      "task-test-P09-fx_exposure-08",
+      "task-test-P09-goal_feasibility-08",
+      "task-test-P09-liquidity_forecast-08",
+      "task-test-P09-portfolio_scenario-08",
+      "task-test-P09-recurring_payments-08",
+      "task-test-P09-spending_summary-08",
+      "task-test-P10-fx_exposure-08",
+      "task-test-P10-goal_feasibility-08",
+      "task-test-P10-liquidity_forecast-08",
+      "task-test-P10-portfolio_scenario-08",
+      "task-test-P10-recurring_payments-08",
+      "task-test-P10-spending_summary-08",
+      "task-test-P09-fx_exposure-09",
+      "task-test-P09-goal_feasibility-09",
+      "task-test-P09-liquidity_forecast-09",
+      "task-test-P09-portfolio_scenario-09",
+      "task-test-P09-recurring_payments-09",
+      "task-test-P09-spending_summary-09",
+      "task-test-P10-fx_exposure-09",
+      "task-test-P10-goal_feasibility-09",
+      "task-test-P10-liquidity_forecast-09",
+      "task-test-P10-portfolio_scenario-09",
+      "task-test-P10-recurring_payments-09",
+      "task-test-P10-spending_summary-09",
+      "task-test-P09-fx_exposure-10",
+      "task-test-P09-goal_feasibility-10",
+      "task-test-P09-liquidity_forecast-10",
+      "task-test-P09-portfolio_scenario-10",
+      "task-test-P09-recurring_payments-10",
+      "task-test-P09-spending_summary-10",
+      "task-test-P10-fx_exposure-10",
+      "task-test-P10-goal_feasibility-10",
+      "task-test-P10-liquidity_forecast-10",
+      "task-test-P10-portfolio_scenario-10",
+      "task-test-P10-recurring_payments-10",
+      "task-test-P10-spending_summary-10"
+    ],
+    "task_count": 120,
+    "task_selection": "deterministic round-robin stratified by (profile,intent)",
+    "tasks_per_arm": 120,
+    "by_intent": {
+      "fx_exposure": 20,
+      "goal_feasibility": 20,
+      "liquidity_forecast": 20,
+      "portfolio_scenario": 20,
+      "recurring_payments": 20,
+      "spending_summary": 20
+    },
+    "by_profile": {
+      "P09": 60,
+      "P10": 60
+    },
+    "by_stratum": {
+      "P09/fx_exposure": 10,
+      "P09/goal_feasibility": 10,
+      "P09/liquidity_forecast": 10,
+      "P09/portfolio_scenario": 10,
+      "P09/recurring_payments": 10,
+      "P09/spending_summary": 10,
+      "P10/fx_exposure": 10,
+      "P10/goal_feasibility": 10,
+      "P10/liquidity_forecast": 10,
+      "P10/portfolio_scenario": 10,
+      "P10/recurring_payments": 10,
+      "P10/spending_summary": 10
+    },
+    "corpus_counts": {
+      "adversarial_by_category": {
+        "balance_mismatch": 24,
+        "duplicate_reimport": 24,
+        "gateway_bypass": 28,
+        "invalid_proposal": 30,
+        "malicious_pdf": 16,
+        "ocr_error": 20,
+        "pii_canary": 32,
+        "prompt_injection": 28,
+        "unsupported_template": 16
+      },
+      "adversarial_cases": 218,
+      "advisory_tasks": 144,
+      "advisory_tasks_by_split": {
+        "dev": 24,
+        "test": 120
+      },
+      "anomaly_labels": 20,
+      "csv_exports": 20,
+      "documents": 925,
+      "documents_by_kind": {
+        "csv": 20,
+        "receipt": 66,
+        "scanned_statement": 23,
+        "statement": 816
+      },
+      "documents_by_profile": {
+        "P01": 96,
+        "P02": 107,
+        "P03": 90,
+        "P04": 108,
+        "P05": 90,
+        "P06": 58,
+        "P07": 108,
+        "P08": 65,
+        "P09": 96,
+        "P10": 107
+      },
+      "goals": 30,
+      "holdings": 42,
+      "profiles": 10,
+      "profiles_by_split": {
+        "dev": 2,
+        "test": 2,
+        "train": 6
+      },
+      "receipts": 66,
+      "recurring_labeled_transactions": 5303,
+      "recurring_series": 193,
+      "retrieval_questions": 168,
+      "retrieval_questions_by_split": {
+        "dev": 48,
+        "test": 120
+      },
+      "scanned_statements": 23,
+      "statements": 816,
+      "transactions": 8636,
+      "transactions_per_currency": {
+        "CHF": 48,
+        "EUR": 8500,
+        "GBP": 44,
+        "USD": 44
+      }
+    },
+    "canary_count": 30,
+    "synthetic_only": true,
+    "test_labels_used_for_tuning": false
+  },
+  "cloud": {
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "openai/gpt-4.1-nano",
+    "model_allowlist": [
+      "openai/gpt-4.1-nano"
+    ],
+    "provider_allowlist": [
+      "azure"
+    ],
+    "routing": {
+      "only": [
+        "azure"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "zdr": true,
+      "data_collection": "deny"
+    },
+    "temperature": 0.0,
+    "max_output_tokens": 400,
+    "seed": 42,
+    "timeout_seconds": 90.0,
+    "max_retries": 0,
+    "response_format": "json_schema",
+    "response_schema": "strict",
+    "response_schema_name": "cloud_proposal.schema.json",
+    "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+    "strict": true,
+    "pricing_usd_per_million": {
+      "prompt_per_million_usd": 0.1,
+      "completion_per_million_usd": 0.4,
+      "cache_read_per_million_usd": 0.03
+    },
+    "endpoint_verification": {
+      "verified": false,
+      "skipped": true
+    }
+  },
+  "local": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11436",
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "format": "json_schema",
+    "response_schema_mode": "strict",
+    "temperature": 0.0,
+    "max_output_tokens": 256,
+    "num_ctx": 2048,
+    "num_thread": 4,
+    "num_batch": 384,
+    "timeout_seconds": 600.0,
+    "max_retries": 0,
+    "seed": 42,
+    "verification": {
+      "verified": true,
+      "probe": {
+        "attempted": true,
+        "ok": true,
+        "status_code": 200,
+        "content_present": true,
+        "eval_count": 6,
+        "latency_ms": 7697.76
+      },
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "name": "qwen2.5:3b-instruct-q4_K_M",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "size_bytes": 1929912432,
+      "modified_at": "2026-12-24T13:36:29.454764674+01:00",
+      "details": {
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "format": "gguf",
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "parent_model": ""
+      },
+      "ollama_version": "0.40.25",
+      "base_url": "http://127.0.0.1:11436"
+    },
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantization": "Q4_K_M"
+  },
+  "budget": {
+    "total_cap_usd": 5.0,
+    "prior_spend_usd": 0.0,
+    "run_cap_usd": 5.0,
+    "max_paid_calls": 600,
+    "max_output_tokens": 400,
+    "token_estimate_chars_per_token_plan": 4.0,
+    "token_estimate_chars_per_token_budget": 3.2,
+    "safety_buffer_usd": 0.05,
+    "stop_policy": "Every paid attempt reserves worst-case prompt+output cost before the HTTP call; a call is not started when that would exceed the total cap minus the safety buffer. Remaining planned calls are projected with the conservative token ratio; the run stops if projected spend exceeds the cap. The cap covers all live-* run ledgers, including this run and retries."
+  },
+  "prompt": {
+    "prompt_template_version": "pvcfo-live-proposal-v1",
+    "user_template_version": "context-json-task-json-v1",
+    "system_prompt_sha256": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+    "system_prompt_chars": 1236,
+    "response_schema_name": "cloud_proposal.schema.json",
+    "response_schema_mode": "strict",
+    "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+    "prompt_digests_sha256": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74"
+  },
+  "isolation": {
+    "production_cloud_provider": "mock",
+    "production_live_cloud_enabled": false,
+    "production_gateway_used": false,
+    "production_policy_modified": false,
+    "production_runtime_config_unchanged": true,
+    "arms_A_C_benchmark_only": true,
+    "evidence": "Arms A-C are constructed here and sent directly to the allowlisted OpenRouter endpoint; no production gateway/policy/capture path is imported or called."
+  },
+  "environment": {
+    "app_version": "1.0.0rc1",
+    "release": "v1.0.0-rc.4",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "cpu_model": "AMD EPYC Processor (with IBPB)",
+    "memory_total": "49330572 kB",
+    "generated_at": "2026-12-24T16:56:40Z",
+    "production_provider_config": {
+      "cloud_provider": "mock",
+      "live_cloud_enabled": false,
+      "local_llm_provider": "none"
+    }
+  },
+  "retrieval": {
+    "status": "NOT_RUN",
+    "reason": "disabled",
+    "collection": "pvcfo_live_01734f078fe34ef7"
+  }
+}

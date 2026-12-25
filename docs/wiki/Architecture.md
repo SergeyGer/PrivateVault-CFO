@@ -29,38 +29,69 @@ Browser (127.0.0.1) -> API (ledger, engine, compiler, ingestion, RAG)
 * **Separate gateway.** The Financial Privacy Gateway has its own service,
   image and database, with no ledger or token-vault access.
 
-## rc.3 additions
+## rc.4 additions
+
+* **RAG evidence/abstention gate (RAG-HARD-01, PASS).** `pvcfo/rag/gate.py` is
+  shared by the held-out harness and runtime; it validates relevance, metadata,
+  source identifiers, workspace/profile isolation, required entities and target
+  document kind, and returns explicit `SUPPORTED`, `NOT_FOUND`,
+  `REQUIRES_CLARIFICATION` or `INSUFFICIENT_EVIDENCE` statuses. It never uses
+  LLM confidence or fabricates citations. Frozen 235 held-out queries (177
+  answerable/58 unanswerable) plus a separate 58-question unanswerable set;
+  BGE-M3 primary: Tx R@10 1.000000, Doc R@10 0.994350, precision
+  0.988701/0.985876, detection 1.000000, false abstention 0.000000, false
+  citations 0, cross-profile 0, oracle 120/120. `POST /v1/rag/answer` exposes
+  the same decision. Limits: authoring bias, three `FX Transfer` extra-citation
+  queries and one German document-recall miss.
+* **Arm E completion (PV-1302, PASS).** 3/3 held-out repeats, 120/120 E and F
+  each, combined utility 0.867361, validity 0.469444, failures 0, outbound
+  leakage 0, response leakage 192; 7B post-selection reference (12 attempted,
+  9 complete, 3 parse errors). Selected model remains 3B.
+* **Version metadata.** `pyproject.toml` and `pvcfo/__init__.py` report
+  `1.0.0rc4`; evidence labels use `v1.0.0-rc.4`. The rc.4 release commit/tag is
+  pending.
+
+## rc.3 additions (retained)
 
 * **Disclosure-risk gate (PV-1203).** `pvcfo/privacy/risk.py` plus frozen
   `pv-risk-v1` thresholds; compiler hook and gateway deny-before-budget with
   audit. Held-out 16/16 high-risk combinations denied, 17/17 ordinary allowed,
-  0 false denials. Policy heuristic, not an anonymity proof.
+  0 false denials. Policy heuristic, not an anonymity proof. AC-10 continues to
+  cite this retained evidence.
 * **Extended retrieval (PV-1205).** 180-question v2 set, 203 docs/448 chunks
-  including 5 scanned statements and 14 receipts, 0 skipped.
-* **Local LLM pilot (PV-1204).** 3B dev pilot selected; full 120-task run is
-  incomplete (1/3 repeats).
-* **Version metadata.** `pyproject.toml` and `pvcfo/__init__.py` report
-  `1.0.0rc3`; evidence labels use `v1.0.0-rc.3`.
+  including 5 scanned statements and 14 receipts, 0 skipped; historical, with
+  lower precision and 0/9 unanswerable abstention. RAG-HARD-01 supersedes it as
+  the rc.4 release gate.
+* **Security remediation.** Salt rotation, account-number detector, secret scan;
+  rc.4 rotates the N8N owner password and removes the obsolete salt backup.
 
 ## Cloud path
 
 OpenRouter is the hybrid default; DeepSeek direct is preserved. The key is
 injected only into `privacy-gateway`. The request carries explicit provider
 routing (`only=["azure"]`, `allow_fallbacks=false`, `require_parameters=true`,
-`zdr=true`, `data_collection="deny"`) and strict structured outputs. The
-account/guardrail must itself be ZDR-only; rc.3 account verification is
-FAIL/BLOCKED, so no ZDR-only claim is made.
+`zdr=true`, `data_collection="deny"`) and strict structured outputs. The rc.4
+owner decision is a **dedicated PrivateVault CFO project-key Guardrail Policy in
+the existing Default Workspace** (not a workspace-wide default; global account
+privacy unchanged). App request config passes, but the target inference key's effective
+`zdr_required` is **false for all groups** (observed noncompliance); paid-model
+training is disabled. Effective ZDR-only is **BLOCKED (PV-1301)** pending the
+dedicated project-key guardrail assignment, key-exclusivity confirmation,
+Safety Retention exclusion, exact allowlist and prompt/observability logging
+attestation. No ZDR-only or account-wide claim is made.
 
 ## Network model
 
 Compose uses an internal backend network, a NAT-disabled relay edge and a
-proxy-only egress network. Active egress checks passed 107/107, redirect 16/16
-and isolated nftables netns 8/8. The host firewall is **not applied**.
+proxy-only egress network. rc.4 active egress checks passed 107/107, redirect
+16/16 and isolated nftables netns 8/8. The host firewall is **not applied** and
+no host change was made.
 
 ## References
 
 * [docs/architecture.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/architecture.md)
 * [docs/privacy-gateway.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/privacy-gateway.md)
+* [docs/rag-hard-gate.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/rag-hard-gate.md)
 * [ADR-002](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/adr/ADR-002-separate-compiler-gateway-local-default.md)
 * [ADR-008](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/adr/ADR-008-risk-gate-threshold-freeze.md)
 * [ADR-009](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/adr/ADR-009-retrieval-v2-ocr-coverage.md)

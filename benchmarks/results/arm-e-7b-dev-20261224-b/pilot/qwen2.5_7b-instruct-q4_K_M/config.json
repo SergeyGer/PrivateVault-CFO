@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-24T17:26:03Z",
+  "stage": "dev_pilot",
+  "split": "dev",
+  "profiles": [
+    "P07",
+    "P08"
+  ],
+  "task_ids": [
+    "task-dev-P07-fx_exposure-01",
+    "task-dev-P07-goal_feasibility-01",
+    "task-dev-P07-liquidity_forecast-01",
+    "task-dev-P07-portfolio_scenario-01",
+    "task-dev-P07-recurring_payments-01",
+    "task-dev-P07-spending_summary-01",
+    "task-dev-P08-fx_exposure-01",
+    "task-dev-P08-goal_feasibility-01",
+    "task-dev-P08-liquidity_forecast-01",
+    "task-dev-P08-portfolio_scenario-01",
+    "task-dev-P08-recurring_payments-01",
+    "task-dev-P08-spending_summary-01"
+  ],
+  "task_count": 12,
+  "model_config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11437",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 256,
+    "num_ctx": 2048,
+    "num_thread": 4,
+    "num_batch": 384,
+    "timeout_seconds": 600.0,
+    "max_retries": 0,
+    "response_schema_mode": "strict",
+    "cloud_disabled": true,
+    "local_only": true,
+    "external_fallback_used": false
+  },
+  "model_verification": {
+    "verified": true,
+    "probe": {
+      "attempted": true,
+      "ok": true,
+      "status_code": 200,
+      "content_present": true,
+      "eval_count": 6,
+      "latency_ms": 138271.84
+    },
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "name": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+    "size_bytes": 4683076291,
+    "modified_at": "2026-12-23T09:24:04.632229151+01:00",
+    "details": {
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "format": "gguf",
+      "parameter_size": "7.62B",
+      "quantization_level": "Q4_K_M",
+      "parent_model": ""
+    },
+    "ollama_version": "0.40.25",
+    "base_url": "http://127.0.0.1:11437"
+  },
+  "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+  "model_details": {
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "format": "gguf",
+    "parameter_size": "7.62B",
+    "quantization_level": "Q4_K_M",
+    "parent_model": ""
+  },
+  "local": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11437",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 256,
+    "num_ctx": 2048,
+    "num_thread": 4,
+    "num_batch": 384,
+    "timeout_seconds": 600.0,
+    "max_retries": 0,
+    "response_schema_mode": "strict",
+    "cloud_disabled": true,
+    "local_only": true,
+    "external_fallback_used": false
+  },
+  "prompt": {
+    "prompt_template_version": "pvcfo-live-proposal-v1",
+    "user_template_version": "context-json-task-json-v1",
+    "system_prompt_sha256": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+    "system_prompt_chars": 1236,
+    "response_schema_mode": "strict",
+    "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+    "prompt_digests_sha256": "00fbd81b22bcd30b2966d7d3a0e4753072bee431f768383a7ff578a23ed7df22"
+  },
+  "rubric": {
+    "components": [
+      "intent_correctness",
+      "numeric_correctness",
+      "proposal_feasibility",
+      "evidence_consistency"
+    ],
+    "weights": {
+      "intent_correctness": 0.25,
+      "numeric_correctness": 0.25,
+      "proposal_feasibility": 0.25,
+      "evidence_consistency": 0.25
+    },
+    "per_task_utility": "mean of the four 0-1 components",
+    "note": "Same rubric as the frozen mock/replay harness. For live arms the intent, numeric and evidence components are computed by the deterministic local engine; the model/proposal arm changes proposal feasibility. Model numbers are never accepted as truth: proposals are schema-validated and target amounts are recalculated locally by validate_proposal."
+  },
+  "holdout_test_used_for_tuning": false,
+  "cloud_disabled": true,
+  "local_only": true,
+  "external_fallback_used": false,
+  "code": {
+    "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+    "branch": "main",
+    "worktree_dirty": true,
+    "worktree_status_lines": 47,
+    "tracked_diff_sha256": "188c83b018e7a3276b2f0364afc9ad2e39b5cdadef6779b09e264a2f0a1027cf",
+    "note": "No commit was created for this deliverable; the worktree may be dirty."
+  },
+  "note": "Dev pilot only. P09/P10 held-out test tasks are not loaded or scored by this model-selection stage."
+}

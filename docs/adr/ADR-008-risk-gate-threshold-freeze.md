@@ -1,6 +1,8 @@
 # ADR-008: High-risk disclosure gate with a frozen DEV-calibrated threshold file
 
-- **Status:** Accepted for `v1.0.0-rc.3` (date 2026-12-24).
+- **Status:** Accepted for `v1.0.0-rc.3` (date 2026-12-24); rc.4 retains this
+  evidence for AC-10 and reports it separately from the now-complete Arm E
+  matrix.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `SEC-06`, `FR-12`, `AC-10`, `ST-11`
 

@@ -1,0 +1,25 @@
+{
+  "browser": "Playwright Chromium (headless)",
+  "checked_at": "2026-12-25T07:14:02.801Z",
+  "started_at": "2026-12-25T07:13:55.918Z",
+  "http_status": 200,
+  "viewport": "390x844@2x",
+  "can_play_type": "probably",
+  "ready_state": 4,
+  "duration_s": 60,
+  "video_width": 1920,
+  "video_height": 1080,
+  "play_result": {
+    "currentTime": 2.06,
+    "paused": false,
+    "readyState": 4,
+    "networkState": 1,
+    "error": null
+  },
+  "page_errors": [],
+  "console_errors": [],
+  "screenshot": "evidence/v1.0.0-rc.4/video/public-mobile.png",
+  "review_page_title": "PrivateVault CFO — 60-second product demo",
+  "review_page_release": "PRIVATEVAULT CFO · V1.0.0-RC.4",
+  "caption_track": "privatevault-cfo-60s.vtt"
+}

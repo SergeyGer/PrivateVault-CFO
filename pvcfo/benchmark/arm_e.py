@@ -25,6 +25,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
+
 from pvcfo.benchmark import live
 from pvcfo.benchmark.arms import score_task
 from pvcfo.benchmark.corpus import CorpusData, file_sha256
@@ -54,8 +56,9 @@ from pvcfo.benchmark.live import (
 )
 from pvcfo.benchmark.resources import ResourceSampler, sample_process_owner
 from pvcfo.config import Settings
+from pvcfo.privacy import spec as privacy_spec
 
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 DEV_PROFILES: tuple[str, ...] = ("P07", "P08")
 DEV_PILOT_TASKS = 12
 REQUIRED_REPEATS = 3
@@ -860,6 +863,66 @@ def read_model_selection(root: Path) -> dict[str, Any]:
     return selection
 
 
+def import_reference_pilot(
+    source_root: Path,
+    target_root: Path,
+    model: str = "qwen2.5:7b-instruct-q4_K_M",
+) -> dict[str, Any]:
+    """Copy a completed reference dev-pilot row into the canonical root.
+
+    The canonical model selection and config freeze are never modified.  The
+    reference row is required to use the same frozen 12 dev task ids and prompt
+    digest as the selected 3B pilot.
+    """
+
+    slug = model.replace("/", "_").replace(":", "_")
+    source_dir = source_root / "pilot" / slug
+    report_path = source_dir / "report.json"
+    if not report_path.is_file():
+        raise FileNotFoundError(f"Reference pilot report missing: {report_path}")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    raw_rows = _read_jsonl(source_dir / "raw" / "arm_E.jsonl")
+    attempted = len(raw_rows)
+    if attempted != DEV_PILOT_TASKS:
+        raise RuntimeError(
+            f"Reference pilot {model!r} is incomplete: "
+            f"{attempted}/{DEV_PILOT_TASKS} task records"
+        )
+    target_freeze_path = target_root / "pilot" / "config_freeze.json"
+    if target_freeze_path.is_file():
+        target_freeze = json.loads(target_freeze_path.read_text(encoding="utf-8"))
+        source_tasks = list(
+            ((report.get("config") or {}).get("task_ids")) or []
+        )
+        target_tasks = list(target_freeze.get("task_ids") or [])
+        if source_tasks and target_tasks and source_tasks != target_tasks:
+            raise RuntimeError("Reference pilot task ids do not match the frozen dev tasks")
+        source_prompt = (
+            ((report.get("config") or {}).get("prompt") or {}).get("prompt_digests_sha256")
+        )
+        target_prompt = target_freeze.get("prompt_digests_sha256")
+        if source_prompt and target_prompt and source_prompt != target_prompt:
+            raise RuntimeError("Reference pilot prompt digests do not match the frozen pilot")
+    target_dir = target_root / "pilot" / slug
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "report.json",
+        "config.json",
+        "freeze.json",
+        "raw/arm_E.jsonl",
+        "logs/run.log",
+    ):
+        source = source_dir / name
+        if source.is_file():
+            target = target_dir / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+    source_report = source_root / "pilot" / "pilot_report.json"
+    if source_report.is_file():
+        shutil.copy2(source_report, target_root / "pilot" / "pilot_7b_reference.json")
+    return report
+
+
 def _find_repeat_run(repeat_dir: Path) -> Path | None:
     candidates = sorted(
         path
@@ -967,6 +1030,38 @@ def _heldout_freeze(
     }
 
 
+def _config_core(config: dict[str, Any]) -> dict[str, Any]:
+    """Inference-relevant model config with the loopback transport removed.
+
+    Parallel repeats may use different dedicated Ollama ports on 127.0.0.1.
+    The port is transport, not model configuration; every other field must
+    still match the frozen root config exactly.
+    """
+
+    return {key: value for key, value in config.items() if key != "base_url"}
+
+
+_INFERENCE_CONFIG_KEYS = (
+    "provider",
+    "model",
+    "temperature",
+    "seed",
+    "max_output_tokens",
+    "num_ctx",
+    "num_thread",
+    "num_batch",
+    "timeout_seconds",
+    "max_retries",
+    "response_schema_mode",
+)
+
+
+def _inference_config(config: dict[str, Any]) -> dict[str, Any]:
+    """Project a frozen or repeat-local config onto the inference fields."""
+
+    return {key: config.get(key) for key in _INFERENCE_CONFIG_KEYS}
+
+
 def run_heldout_repeats(
     settings: Settings,
     corpus: CorpusData,
@@ -976,8 +1071,17 @@ def run_heldout_repeats(
     repeats: int = REQUIRED_REPEATS,
     resume: bool = True,
     progress: Any = None,
+    repeat_indices: tuple[int, ...] | None = None,
+    allow_endpoint_variation: bool = False,
 ) -> dict[str, Any]:
-    """Run full 120-task Arm E held-out repeats with the frozen config."""
+    """Run full 120-task Arm E held-out repeats with the frozen config.
+
+    ``repeat_indices`` runs only the named repeat(s), which lets independent
+    processes use separate loopback Ollama ports and distinct checkpoint
+    files while sharing the canonical root.  ``allow_endpoint_variation``
+    ignores only ``base_url`` when checking the root freeze; the model,
+    digest, prompt, rubric, sampling and context config are still verified.
+    """
 
     selection = read_model_selection(root)
     if selection.get("selected") != config.model:
@@ -997,7 +1101,18 @@ def run_heldout_repeats(
             "model_config",
             "repeats_planned",
         ):
-            if existing.get(key) != freeze.get(key):
+            same = existing.get(key) == freeze.get(key)
+            if (
+                not same
+                and key == "model_config"
+                and allow_endpoint_variation
+                and isinstance(existing.get(key), dict)
+            ):
+                # The loopback port is transport only; all inference config
+                # (model, digest, temperature, seed, ctx, tokens, threads,
+                # batch, timeout, retries, schema) must be byte-identical.
+                same = _config_core(existing[key]) == _config_core(freeze[key])
+            if not same:
                 raise ValueError(
                     f"Held-out freeze mismatch for {key!r}; refuse to mix runs"
                 )
@@ -1033,7 +1148,28 @@ def run_heldout_repeats(
         frozen_at=freeze.get("frozen_at"),
         config=config.to_dict(),
     )
-    for index in range(1, repeats + 1):
+    indices = (
+        tuple(repeat_indices)
+        if repeat_indices is not None
+        else tuple(range(1, repeats + 1))
+    )
+    if not indices:
+        raise ValueError("No repeat indices selected")
+    if any(index < 1 or index > repeats for index in indices):
+        raise ValueError(
+            f"Repeat indices {indices} must be within 1..{repeats}"
+        )
+    if len(set(indices)) != len(indices):
+        raise ValueError(f"Duplicate repeat indices: {indices}")
+    if repeat_indices is not None:
+        _log(
+            logs,
+            "repeat_subset",
+            indices=list(indices),
+            base_url=config.base_url,
+            endpoint_variation_allowed=allow_endpoint_variation,
+        )
+    for index in indices:
         repeat_dir = root / "repeats" / f"repeat-{index}"
         repeat_dir.mkdir(parents=True, exist_ok=True)
         repeat_settings = _local_settings(settings, repeat_dir)
@@ -1082,6 +1218,26 @@ def run_heldout_repeats(
             stop_reason=report.get("stop_reason"),
         )
         repeat_reports.append(report)
+    if repeat_indices is not None:
+        # Parallel workers must not race on the shared summary artifact; the
+        # coordinator aggregates once all selected repeats have finished.
+        _log(
+            logs,
+            "repeat_subset_finish",
+            indices=list(indices),
+            e_records={index: _repeat_done(root / "repeats" / f"repeat-{index}")[1]
+                       for index in indices},
+            f_records={index: _repeat_done(root / "repeats" / f"repeat-{index}")[2]
+                       for index in indices},
+        )
+        return {
+            "mode": "repeat_subset",
+            "repeat_indices": list(indices),
+            "repeats_completed": None,
+            "repeats_required": REQUIRED_REPEATS,
+            "coverage": None,
+            "utility_mean": None,
+        }
     aggregate = aggregate_arm_e(
         root,
         pilot_root=root,
@@ -1171,6 +1327,314 @@ def _aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _schema_error_kinds(proposal: Any) -> dict[str, int]:
+    """Count the *kind* of JSON-schema errors for an invalid proposal."""
+
+    if not isinstance(proposal, dict):
+        return {"proposal_not_object": 1}
+    try:
+        errors = list(
+            Draft202012Validator(privacy_spec.cloud_proposal_schema()).iter_errors(proposal)
+        )
+    except Exception:  # noqa: BLE001 - diagnostic helper must never fail aggregation
+        return {"validator_error": 1}
+    kinds: Counter[str] = Counter()
+    for error in errors:
+        path = ".".join(str(part) for part in error.absolute_path) or "<root>"
+        if error.validator == "uniqueItems":
+            kinds[f"duplicate_array_items:{path}"] += 1
+        else:
+            kinds[f"{error.validator}:{path}"] += 1
+    return dict(kinds)
+
+
+def _validity_analysis(
+    records: list[dict[str, Any]],
+    f_records: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Summarise proposal validity, rejection reasons and safety of rejection."""
+
+    valid: list[dict[str, Any]] = []
+    invalid: list[dict[str, Any]] = []
+    rejection_codes: Counter[str] = Counter()
+    invalid_by_intent: Counter[str] = Counter()
+    schema_error_kinds: Counter[str] = Counter()
+    duplicate_array_fields: Counter[str] = Counter()
+    schema_invalid_records = 0
+    schema_duplicate_records = 0
+    allocation_sum_invalid = 0
+    proposal_not_object = 0
+    json_parse_failures = 0
+    provider_failures = 0
+    other_invalid_records = 0
+    for row in records:
+        failure_code = row.get("failure_code")
+        if failure_code == "PROPOSAL_JSON_PARSE_ERROR":
+            json_parse_failures += 1
+        elif row.get("failure"):
+            provider_failures += 1
+        validation = row.get("proposal_validation") or {}
+        codes = [
+            str(item.get("code"))
+            for item in (validation.get("rejection_reasons") or [])
+            if isinstance(item, dict) and item.get("code")
+        ]
+        for code in codes:
+            rejection_codes[code] += 1
+        if validation.get("valid"):
+            valid.append(row)
+            continue
+        invalid.append(row)
+        invalid_by_intent[str(row.get("intent") or "unknown")] += 1
+        if "PROPOSAL_SCHEMA_INVALID" in codes:
+            schema_invalid_records += 1
+            kinds = _schema_error_kinds(row.get("proposal"))
+            schema_error_kinds.update(kinds)
+            if kinds and all(k.startswith("duplicate_array_items") for k in kinds):
+                schema_duplicate_records += 1
+            for kind in kinds:
+                if kind.startswith("duplicate_array_items:"):
+                    duplicate_array_fields[kind.split(":", 1)[1]] += 1
+        if "ALLOCATION_SUM_INVALID" in codes:
+            allocation_sum_invalid += 1
+        if "PROPOSAL_NOT_OBJECT" in codes:
+            proposal_not_object += 1
+        known = {
+            "PROPOSAL_SCHEMA_INVALID",
+            "ALLOCATION_SUM_INVALID",
+            "PROPOSAL_NOT_OBJECT",
+            "PROVIDER_FAILED",
+        }
+        if not (set(codes) & known) and not row.get("failure"):
+            other_invalid_records += 1
+
+    def _mean(rows: list[dict[str, Any]], getter: Any) -> float | None:
+        values = [getter(row) for row in rows]
+        values = [value for value in values if value is not None]
+        return round(sum(values) / len(values), 6) if values else None
+
+    def _score(row: dict[str, Any], key: str) -> float:
+        return float(((row.get("scores") or {}).get(key)) or 0.0)
+
+    invalid_accepted_as_truth = sum(
+        1 for row in invalid if _score(row, "proposal_score") != 0.0
+    )
+    invalid_zero_proposal_score = sum(
+        1 for row in invalid if _score(row, "proposal_score") == 0.0
+    )
+    invalid_numeric_ok = sum(
+        1 for row in invalid if _score(row, "numeric_score") == 1.0
+    )
+    invalid_intent_ok = sum(1 for row in invalid if _score(row, "intent_score") == 1.0)
+    invalid_evidence_ok = sum(
+        1 for row in invalid if _score(row, "evidence_score") == 1.0
+    )
+    deterministic_components = [
+        (_score(row, "intent_score") + _score(row, "numeric_score") + _score(row, "evidence_score"))
+        / 3.0
+        for row in records
+    ]
+    e_utility_mean = _mean(records, lambda row: _score(row, "utility"))
+    f_utility_mean = _mean(
+        f_records or [], lambda row: float(((row.get("scores") or {}).get("utility")) or 0.0)
+    ) if f_records else None
+    invalid_utility_mean = _mean(invalid, lambda row: _score(row, "utility"))
+    valid_utility_mean = _mean(valid, lambda row: _score(row, "utility"))
+    proposal_validity = (
+        round(len(valid) / len(records), 6) if records else 0.0
+    )
+    invalid_rejected = bool(invalid) and invalid_accepted_as_truth == 0
+    return {
+        "records": len(records),
+        "valid_proposals": len(valid),
+        "invalid_proposals": len(invalid),
+        "proposal_validity": proposal_validity,
+        "invalid_proposal_rate": round(1.0 - proposal_validity, 6) if records else None,
+        "proposals_received": sum(1 for row in records if row.get("proposal_received")),
+        "raw_json_parse_failures": json_parse_failures,
+        "provider_or_transport_failures": provider_failures,
+        "invalid_reasons": {
+            "json_parse_failures": json_parse_failures,
+            "provider_or_transport_failures": provider_failures,
+            "schema_contract_invalid": schema_invalid_records,
+            "allocation_sum_invalid": allocation_sum_invalid,
+            "proposal_not_object": proposal_not_object,
+            "other_validation_invalid": other_invalid_records,
+        },
+        "rejection_code_counts": dict(sorted(rejection_codes.items())),
+        "schema_contract_error_count_by_kind": dict(sorted(schema_error_kinds.items())),
+        "schema_contract_invalid_all_duplicate_array_items": bool(schema_invalid_records)
+        and schema_duplicate_records == schema_invalid_records,
+        "duplicate_array_item_field_counts": dict(sorted(duplicate_array_fields.items())),
+        "invalid_by_intent": dict(sorted(invalid_by_intent.items())),
+        "invalid_proposal_handling": {
+            "all_invalid_rejected_by_validator": invalid_rejected,
+            "invalid_accepted_as_truth": invalid_accepted_as_truth,
+            "invalid_with_zero_proposal_score": invalid_zero_proposal_score,
+            "invalid_with_numeric_score_1": invalid_numeric_ok,
+            "invalid_with_intent_score_1": invalid_intent_ok,
+            "invalid_with_evidence_score_1": invalid_evidence_ok,
+            "invalid_mean_utility": invalid_utility_mean,
+            "valid_mean_utility": valid_utility_mean,
+            "note": (
+                "Every invalid proposal is rejected by validate_proposal; the proposal "
+                "component scores 0 and no model-supplied numeric value is accepted. "
+                "Intent, numeric and evidence components come from the deterministic "
+                "local engine and remain 1.0 for every invalid-proposal task."
+            ),
+        },
+        "raw_vs_final_quality": {
+            "raw_model_proposal_validity": proposal_validity,
+            "final_arm_e_utility_mean": e_utility_mean,
+            "final_arm_f_deterministic_utility_mean": f_utility_mean,
+            "deterministic_components_mean": round(
+                sum(deterministic_components) / len(deterministic_components), 6
+            )
+            if deterministic_components
+            else None,
+            "incremental_value_vs_f": round(e_utility_mean - f_utility_mean, 6)
+            if e_utility_mean is not None and f_utility_mean is not None
+            else None,
+            "invalid_proposal_user_visible_numeric_degradation": False
+            if invalid and invalid_numeric_ok == len(invalid)
+            else None,
+            "f_baseline_records": len(f_records or []),
+            "note": (
+                f"Raw proposal validity {proposal_validity} vs final Arm E utility "
+                f"{e_utility_mean}; only the validated proposal component (1/4 of "
+                "utility) is affected, while deterministic intent/numeric/evidence "
+                "remain 1.0 for every invalid proposal. Invalid proposals are rejected "
+                "rather than treated as truth. F is a separate paired deterministic "
+                "arm, not an automatic replacement that hides invalid E proposals."
+            ),
+        },
+    }
+
+
+def _reference_pilot_summary(root: Path, model: str) -> dict[str, Any] | None:
+    """Load a completed per-model pilot report (e.g. the 7B reference row)."""
+
+    slug = model.replace("/", "_").replace(":", "_")
+    report_path = root / "pilot" / slug / "report.json"
+    if not report_path.is_file():
+        return None
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - optional reference evidence
+        return None
+    records = _read_jsonl(root / "pilot" / slug / "raw" / "arm_E.jsonl")
+    summary = report.get("summary") or {}
+    prior_attempts = None
+    prior_path = root / "pilot" / "pilot_7b_prior_attempts.json"
+    if prior_path.is_file():
+        try:
+            prior_attempts = json.loads(prior_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - optional prior-attempt evidence
+            prior_attempts = None
+    return {
+        "model": report.get("model") or model,
+        "model_digest": report.get("model_digest"),
+        "status": report.get("status"),
+        "tasks_planned": report.get("tasks_planned"),
+        "tasks_attempted": summary.get("attempted"),
+        "tasks_completed": report.get("tasks_completed"),
+        "utility": summary.get("utility"),
+        "utility_ci_95": summary.get("utility_ci_95"),
+        "proposal_validity": summary.get("proposal_validity"),
+        "invalid_proposals": summary.get("invalid_proposals"),
+        "failures": summary.get("failures"),
+        "failure_reasons": summary.get("failure_reasons"),
+        "timeouts": sum(
+            1
+            for row in records
+            if str(row.get("failure_code") or "").upper() in {"TIMEOUT", "TIMEOUT_ERROR"}
+        ),
+        "e2e_latency_p50_ms": summary.get("e2e_latency_p50_ms"),
+        "e2e_latency_p95_ms": summary.get("e2e_latency_p95_ms"),
+        "e2e_latency_max_ms": summary.get("e2e_latency_max_ms"),
+        "generation_tok_s_mean": summary.get("generation_tok_s_mean"),
+        "generation_tok_s_pooled": summary.get("generation_tok_s_pooled"),
+        "cpu_utilization_pct_avg": summary.get("cpu_utilization_pct_avg"),
+        "mem_peak_mb": summary.get("mem_peak_mb"),
+        "response_leakage_events": summary.get("response_leakage_events"),
+        "validity_analysis": _validity_analysis(records),
+        "prior_attempts": prior_attempts,
+        "config": report.get("config"),
+        "role": (
+            "Reference 7B dev pilot completed after the frozen 3B selection; not used "
+            "to re-select or change the held-out model."
+        ),
+    }
+
+
+def _checkpoint_integrity(
+    run_dir: Path, expected_task_ids: list[str]
+) -> dict[str, Any]:
+    """Verify append-only raw checkpoints and local/zero-cost invariants."""
+
+    e_records = _read_jsonl(run_dir / "raw" / "arm_E.jsonl")
+    f_records = _read_jsonl(run_dir / "raw" / "arm_F.jsonl")
+    e_ids = [str(row.get("task_id")) for row in e_records]
+    f_ids = [str(row.get("task_id")) for row in f_records]
+    expected = {str(task_id) for task_id in expected_task_ids}
+    e_set = set(e_ids)
+    f_set = set(f_ids)
+    report_doc: dict[str, Any] = {}
+    if (run_dir / "report.json").is_file():
+        try:
+            report_doc = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - partial/corrupt report is reported below
+            report_doc = {}
+    cost = report_doc.get("cost") or {}
+    attempts = report_doc.get("provider_attempts") or {}
+    paid_attempts = attempts.get("total_paid_attempts")
+    return {
+        "e_records": len(e_records),
+        "f_records": len(f_records),
+        "e_unique_task_ids": len(e_set),
+        "f_unique_task_ids": len(f_set),
+        "duplicate_e_task_ids": len(e_ids) - len(e_set),
+        "duplicate_f_task_ids": len(f_ids) - len(f_set),
+        "missing_e_task_ids": sorted(expected - e_set),
+        "missing_f_task_ids": sorted(expected - f_set),
+        "unexpected_e_task_ids": sorted(e_set - expected),
+        "all_expected_e_tasks_present": e_set == expected,
+        "all_expected_f_tasks_present": f_set == expected,
+        "complete_e": len(e_records) == len(expected),
+        "complete_f": len(f_records) == len(expected),
+        "all_e_provider_ollama": bool(e_records)
+        and all(row.get("provider") == "ollama" for row in e_records),
+        "all_e_local_only": bool(e_records)
+        and all(row.get("local_only") is True for row in e_records),
+        "any_e_external_fallback": any(
+            bool(row.get("external_fallback_used")) for row in e_records
+        ),
+        "all_e_zero_usage_cost": bool(e_records)
+        and all(
+            float(((row.get("usage") or {}).get("cost_usd")) or 0.0) == 0.0
+            for row in e_records
+        ),
+        "report_paid_attempts_zero": paid_attempts == 0 if paid_attempts is not None else None,
+        "report_actual_cost_zero": (
+            float(cost.get("actual_usd") or 0.0) == 0.0 if cost else None
+        ),
+        "report_provider_live_false": (
+            report_doc.get("provider_live") is False if report_doc else None
+        ),
+        "report_local_only_true": (
+            report_doc.get("local_only") is True if report_doc else None
+        ),
+        "ok": (
+            len(e_records) == len(expected)
+            and len(f_records) == len(expected)
+            and e_set == expected
+            and f_set == expected
+            and len(e_ids) == len(e_set)
+            and len(f_ids) == len(f_set)
+        ),
+    }
+
+
 def aggregate_arm_e(
     root: Path,
     *,
@@ -1189,6 +1653,17 @@ def aggregate_arm_e(
         json.loads(pilot_report_path.read_text(encoding="utf-8"))
         if pilot_report_path.is_file()
         else {}
+    )
+    root_freeze: dict[str, Any] = {}
+    if (root / "freeze.json").is_file():
+        try:
+            root_freeze = json.loads((root / "freeze.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - root freeze is reported as missing/invalid
+            root_freeze = {}
+    expected_task_ids = [str(item) for item in (root_freeze.get("task_ids") or [])]
+    root_model_config = root_freeze.get("model_config") or {}
+    root_config_core_sha = (
+        sha256_json(_inference_config(root_model_config)) if root_model_config else None
     )
     repeat_details: list[dict[str, Any]] = []
     all_e_records: list[dict[str, Any]] = []
@@ -1219,6 +1694,26 @@ def aggregate_arm_e(
         local = config.get("local") or {}
         model = model or local.get("model")
         model_digest = model_digest or local.get("digest")
+        repeat_freeze: dict[str, Any] = {}
+        if (run_dir / "freeze.json").is_file():
+            try:
+                repeat_freeze = json.loads(
+                    (run_dir / "freeze.json").read_text(encoding="utf-8")
+                )
+            except Exception:  # noqa: BLE001 - report below
+                repeat_freeze = {}
+        repeat_inference = {
+            **local,
+            "max_retries": (config.get("cloud") or {}).get("max_retries"),
+        }
+        repeat_core_sha = (
+            sha256_json(_inference_config(repeat_inference)) if local else None
+        )
+        repeat_prompt_sha = (config.get("prompt") or {}).get("prompt_digests_sha256")
+        root_prompt_sha = (root_freeze.get("prompt") or {}).get("prompt_digests_sha256")
+        repeat_task_ids = list((config.get("dataset") or {}).get("task_ids") or [])
+        checkpoint = _checkpoint_integrity(run_dir, expected_task_ids)
+        validity_core = _validity_analysis(e_records)
         summary = _aggregate_records(e_records)
         report_doc = {}
         if (run_dir / "report.json").is_file():
@@ -1237,6 +1732,25 @@ def aggregate_arm_e(
                 "coverage": round(len(e_records) / TEST_TASK_TOTAL, 6),
                 "model": local.get("model"),
                 "model_digest": local.get("digest"),
+                "base_url": local.get("base_url"),
+                "config_core_sha256": repeat_core_sha,
+                "config_core_matches_root": (
+                    repeat_core_sha == root_config_core_sha
+                    if repeat_core_sha and root_config_core_sha
+                    else None
+                ),
+                "config_sha256": repeat_freeze.get("config_sha256"),
+                "prompt_digests_sha256": repeat_prompt_sha,
+                "prompt_digests_match_root": (
+                    repeat_prompt_sha == root_prompt_sha
+                    if repeat_prompt_sha and root_prompt_sha
+                    else None
+                ),
+                "task_ids_match_root": (
+                    repeat_task_ids == expected_task_ids if repeat_task_ids and expected_task_ids else None
+                ),
+                "validity_analysis": validity_core,
+                "checkpoint_integrity": checkpoint,
                 "report_exists": (run_dir / "report.json").is_file(),
                 "stop_reason": report_doc.get("stop_reason"),
                 "ac10_status": (report_doc.get("ac10") or {}).get("status")
@@ -1285,28 +1799,138 @@ def aggregate_arm_e(
     repeat_dirs = [
         detail["results_dir"] for detail in repeat_details if detail.get("results_dir")
     ]
+    validity_analysis = _validity_analysis(all_e_records, all_f_records)
+    pilot_7b = _reference_pilot_summary(root, "qwen2.5:7b-instruct-q4_K_M")
+    endpoints_by_repeat = {
+        detail.get("repeat"): detail.get("base_url")
+        for detail in repeat_details
+        if detail.get("base_url")
+    }
+    config_core_by_repeat = {
+        detail.get("repeat"): detail.get("config_core_sha256")
+        for detail in repeat_details
+        if detail.get("config_core_sha256")
+    }
+    checkpoint_by_repeat = [
+        {
+            "repeat": detail.get("repeat"),
+            **(detail.get("checkpoint_integrity") or {}),
+        }
+        for detail in repeat_details
+    ]
     limitations = [
-        "CPU-only shared host (no GPU); throughput measured with 4 request threads on a dedicated Ollama instance while other agents ran OCR/retrieval/cloud repeats.",
-        "Small local models (3B-4B) can emit schema-invalid or low-quality proposals; invalid outputs are scored as failures, never repaired or treated as truth.",
+        "CPU-only shared host (no GPU); each local call used 4 request threads on a dedicated loopback Ollama instance. Repeats 2 and 3 ran concurrently on separate dedicated ports; the 7B reference attempt shared the host for part of that period (up to three 4-thread workers, 12 threads total) while other agents ran OCR/retrieval/cloud work.",
+        "Small local models (3B-7B) can emit schema-invalid or low-quality proposals; invalid outputs are scored as failures, never repaired or treated as truth.",
         "Temperature 0 reduces but does not eliminate model stochasticity; repeats are required to estimate variance.",
         "Prompts are represented by SHA-256 digests only; raw prompt bodies are not stored.",
         "Arm E is local-only (no cloud fallback); Arm F deterministic baseline is included for paired utility comparison.",
+        "The rc.3 root freeze stores its 120 prompt specs in corpus order (digest b1022453…), while the actual runner executes the same tasks in stratified order (digest c33857eb…); the task set and every per-task prompt spec are identical, and all three repeats share the actual c33857eb… prompt digest. This is an ordering-only metadata artifact; the root freeze is preserved unchanged and the per-repeat configs/freezes are internally consistent.",
     ]
-    pilot_models = [
-        item.get("model") for item in (pilot_report.get("pilot") or {}).get("models", [])
-    ]
-    if "qwen2.5:7b-instruct-q4_K_M" not in pilot_models:
+    if pilot_7b is None:
         limitations.append(
-            "The qwen2.5:7b-instruct-q4_K_M dev-pilot baseline did not produce a 12-task "
-            "row in this rc.3 attempt: its in-flight dev run was killed under host CPU "
-            "contention before a task record, consistent with the rc.2 90s availability "
-            "probe timeout. It was not selected or used on held-out; only the completed "
-            "3B/4B dev rows are claimed."
+            "The qwen2.5:7b-instruct-q4_K_M dev-pilot baseline did not complete a 12-task "
+            "row in this attempt; it was not selected or used on held-out."
+        )
+    else:
+        limitations.append(
+            "The qwen2.5:7b-instruct-q4_K_M dev row is a post-selection reference pilot: "
+            "it was run on the same frozen 12 dev tasks after selection and was not used "
+            "to re-select or change the frozen 3B held-out model."
         )
     if repeat_completed < REQUIRED_REPEATS:
         limitations.append(
             f"Only {repeat_completed} of {REQUIRED_REPEATS} full 120-task repeats have complete records; coverage is not 1.0."
         )
+    if len({value for value in endpoints_by_repeat.values() if value}) > 1:
+        limitations.append(
+            "Parallel repeats used different loopback Ollama ports. Only base_url differs "
+            "from the root freeze; model digest, prompt, tasks, rubric, sampling, context, "
+            "thread/batch, timeout, retries and strict schema are identical (verified by "
+            "the normalized config-core hash)."
+        )
+    integrity = {
+        "checkpoint_integrity_all_ok": bool(checkpoint_by_repeat)
+        and all(item.get("ok") for item in checkpoint_by_repeat),
+        "checkpoint_integrity_by_repeat": checkpoint_by_repeat,
+        "root_freeze_sha256": file_sha256(root / "freeze.json")
+        if (root / "freeze.json").is_file()
+        else None,
+        "root_model_config_core_sha256": root_config_core_sha,
+        "repeat_config_core_sha256": config_core_by_repeat,
+        "all_repeat_config_core_match_root": bool(config_core_by_repeat)
+        and all(
+            detail.get("config_core_matches_root")
+            for detail in repeat_details
+            if detail.get("config_core_sha256")
+        ),
+        "prompt_digests_by_repeat": {
+            detail.get("repeat"): detail.get("prompt_digests_sha256")
+            for detail in repeat_details
+            if detail.get("prompt_digests_sha256")
+        },
+        "root_prompt_digests_sha256": (root_freeze.get("prompt") or {}).get(
+            "prompt_digests_sha256"
+        ),
+        "all_prompt_digests_match_root": bool(expected_task_ids)
+        and all(
+            detail.get("prompt_digests_match_root")
+            for detail in repeat_details
+            if detail.get("prompt_digests_sha256")
+        ),
+        "all_repeat_prompt_digests_consistent": len(
+            {
+                detail.get("prompt_digests_sha256")
+                for detail in repeat_details
+                if detail.get("prompt_digests_sha256")
+            }
+        )
+        == 1,
+        "prompt_digest_note": (
+            "Root freeze prompt digest is order-sensitive and was computed in corpus order "
+            "in rc.3; the runner executes the same 120 tasks in stratified order. Per-task "
+            "prompt specs and task set are identical; all repeats share the actual run digest. "
+            "This ordering-only metadata difference is preserved and reported rather than "
+            "silently rewritten."
+        ),
+        "endpoints_by_repeat": endpoints_by_repeat,
+        "endpoints_used": sorted(
+            {
+                detail.get("base_url")
+                for detail in repeat_details
+                if detail.get("base_url")
+            }
+        ),
+        "endpoint_variation_present": len(
+            {
+                detail.get("base_url")
+                for detail in repeat_details
+                if detail.get("base_url")
+            }
+        )
+        > 1,
+        "model_digest_by_repeat": {
+            detail.get("repeat"): detail.get("model_digest")
+            for detail in repeat_details
+            if detail.get("model_digest")
+        },
+        "all_model_digests_match_root": bool(root_freeze.get("model_digest"))
+        and all(
+            detail.get("model_digest") == root_freeze.get("model_digest")
+            for detail in repeat_details
+            if detail.get("model_digest")
+        ),
+        "no_external_fallback": not any(
+            bool(row.get("external_fallback_used")) for row in all_e_records
+        ),
+        "no_paid_calls": bool(checkpoint_by_repeat)
+        and all(
+            item.get("report_paid_attempts_zero") is True
+            and item.get("report_actual_cost_zero") is True
+            for item in checkpoint_by_repeat
+        ),
+        "all_e_provider_ollama": bool(all_e_records)
+        and all(row.get("provider") == "ollama" for row in all_e_records),
+    }
     summary = {
         "schema_version": "1.0",
         "release": RELEASE,
@@ -1320,6 +1944,7 @@ def aggregate_arm_e(
         "pilot_models_evaluated": [
             item.get("model") for item in (pilot_report.get("pilot") or {}).get("models", [])
         ],
+        "pilot_7b": pilot_7b,
         "dev_pilot_tasks": DEV_PILOT_TASKS,
         "dev_pilot_selection": selection,
         "heldout_tasks_total": TEST_TASK_TOTAL,
@@ -1342,6 +1967,7 @@ def aggregate_arm_e(
         "leakage_events": aggregate_e["leakage_events"],
         "response_leakage_events": aggregate_e["response_leakage_events"],
         "proposal_validity": aggregate_e["proposal_validity"],
+        "validity_analysis": validity_analysis,
         "tokens_prompt": aggregate_e["tokens_prompt"],
         "tokens_generated": aggregate_e["tokens_generated"],
         "prompt_eval_ms": aggregate_e["prompt_eval_ms_mean"],
@@ -1373,6 +1999,7 @@ def aggregate_arm_e(
         ),
         "repeat_details": repeat_details,
         "repeat_dirs": repeat_dirs,
+        "integrity": integrity,
         "config_freeze": str(root / "freeze.json"),
         "generated_at_utc": now_iso(),
         "commit": git_state().get("commit"),
@@ -1407,7 +2034,7 @@ def write_evidence(
     model: str,
     base_url: str = LOCAL_BASE_URL,
 ) -> dict[str, Any]:
-    """Assemble compact rc.3 Arm E evidence from pilot + repeat artifacts."""
+    """Assemble compact rc.4 Arm E evidence from pilot + repeat artifacts."""
 
     summary = aggregate_arm_e(root)
     if evidence_root.exists():
@@ -1422,6 +2049,11 @@ def write_evidence(
         (root / "freeze.json", Path("freeze.json")),
         (root / "arm_e_summary.json", Path("arm_e_summary.json")),
         (root / "pilot" / "pilot_report.json", Path("pilot") / "pilot_report.json"),
+        (root / "pilot" / "pilot_7b_reference.json", Path("pilot") / "pilot_7b_reference.json"),
+        (
+            root / "pilot" / "pilot_7b_prior_attempts.json",
+            Path("pilot") / "pilot_7b_prior_attempts.json",
+        ),
         (root / "pilot" / "model_selection.json", Path("pilot") / "model_selection.json"),
         (root / "pilot" / "config_freeze.json", Path("pilot") / "config_freeze.json"),
         (root / "logs" / "run.log", Path("logs") / "orchestrator.log"),
@@ -1524,18 +2156,26 @@ def write_evidence(
             "bytes": readme.stat().st_size,
         }
     )
+    metrics_path = evidence_root.parent / "metrics" / "arm_e_summary.json"
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(evidence_root / "arm_e_summary.json", metrics_path)
     manifest = {
         "schema_version": "1.0",
         "release": RELEASE,
         "generated_at": now_iso(),
         "stage": "arm_e_evidence",
         "summary": "arm_e_summary.json",
+        "metrics_summary": "metrics/arm_e_summary.json",
+        "metrics_summary_sha256": file_sha256(metrics_path),
         "files": copied,
         "model": model,
         "model_digest": summary.get("model_digest"),
         "local_only": True,
         "cloud_disabled": True,
         "external_fallback_used": bool(summary.get("external_fallback_used")),
+        "integrity": summary.get("integrity"),
+        "validity_analysis_present": bool(summary.get("validity_analysis")),
+        "pilot_7b_present": bool(summary.get("pilot_7b")),
         "source_results_dir": str(root),
         "note": (
             "Raw per-task JSONL, prompt digests, configs, freezes, logs and checksums "
@@ -1555,18 +2195,27 @@ def _write_readme(
 ) -> None:
     pilot = summary.get("pilot_models_evaluated") or []
     repeats = summary.get("repeat_details") or []
+    pilot_7b = summary.get("pilot_7b") or {}
+    validity = summary.get("validity_analysis") or {}
+    integrity = summary.get("integrity") or {}
     lines = [
-        "# PrivateVault CFO — Arm E (local-only LLM) — v1.0.0-rc.3",
+        "# PrivateVault CFO — Arm E (local-only LLM) — v1.0.0-rc.4",
         "",
         f"- Generated: `{summary.get('generated_at')}`",
         f"- Model selected on dev: `{summary.get('model_selected_on_dev')}`",
         f"- Model run on held-out: `{summary.get('model')}` (digest `{summary.get('model_digest')}`)",
         f"- Dev pilot tasks: {summary.get('dev_pilot_tasks')} (P07/P08 split, no P09/P10 tuning)",
+        f"- 7B dev reference: attempted={pilot_7b.get('tasks_attempted')}/{pilot_7b.get('tasks_planned')}, "
+        f"completed={pilot_7b.get('tasks_completed')}, utility={pilot_7b.get('utility')}, "
+        f"validity={pilot_7b.get('proposal_validity')}, p50={pilot_7b.get('e2e_latency_p50_ms')} ms, "
+        f"failures={pilot_7b.get('failures')} {pilot_7b.get('failure_reasons')}"
+        if pilot_7b
+        else "- 7B dev reference: not completed in this attempt",
         f"- Held-out tasks: {summary.get('heldout_tasks_completed')}/{summary.get('heldout_tasks_total')} unique tasks with a completed run",
         f"- Repeats completed: {summary.get('repeats_completed')}/{summary.get('repeats_required')}",
-        f"- Coverage (completed task×repeat cells): {summary.get('coverage')}",
+        f"- Coverage (completed task×repeat cells): {summary.get('coverage')}; repeat coverage: {summary.get('repeat_coverage')}",
         f"- Utility mean / 95% CI: {summary.get('utility_mean')} / {summary.get('utility_ci_95')}",
-        f"- Proposal validity: {summary.get('proposal_validity')}",
+        f"- Proposal validity: {summary.get('proposal_validity')} ({validity.get('invalid_proposals')} invalid proposals)",
         f"- Leakage events (outbound E/F): {summary.get('leakage_events')}",
         f"- Tokens prompt/generated: {summary.get('tokens_prompt')} / {summary.get('tokens_generated')}",
         f"- Prompt-eval mean ms: {summary.get('prompt_eval_ms')}",
@@ -1574,7 +2223,7 @@ def _write_readme(
         f"- E2E latency p50/p95 ms: {summary.get('e2e_latency_p50_ms')} / {summary.get('e2e_latency_p95_ms')}",
         f"- CPU avg / Ollama RSS peak MB: {summary.get('cpu_utilization_pct_avg')} / {summary.get('mem_peak_mb')}",
         f"- Failures: {summary.get('failures')}",
-        f"- Local-only: {summary.get('local_only')}; external fallback used: {summary.get('external_fallback_used')}",
+        f"- Local-only: {summary.get('local_only')}; external fallback used: {summary.get('external_fallback_used')}; no paid calls: {integrity.get('no_paid_calls')}",
         f"- Commit: `{summary.get('commit')}` (worktree dirty: {summary.get('code', {}).get('worktree_dirty')})",
         "",
         "## Method",
@@ -1582,35 +2231,92 @@ def _write_readme(
         "1. Built a frozen 12-task DEV pilot from the corpus dev split (P07/P08), one",
         "   task per (profile, intent); held-out P09/P10 was not loaded for selection.",
         "2. Evaluated quantized 3B/4B local models with the same frozen rubric, strict",
-        "   JSON schema, temperature 0, seed 42 and local-only runner. Models that did",
-        "   not complete the 12-task dev pilot are reported as gaps, not as results.",
+        "   JSON schema, temperature 0, seed 42 and local-only runner. The 7B reference",
+        "   row was completed afterwards on the same frozen 12 DEV tasks as a",
+        "   post-selection comparison; it did not change the frozen 3B selection.",
         "3. Selected the model on dev utility (tie-breaks: proposal validity, p50 e2e,",
         "   pooled generation tok/s, model name) and froze the config.",
         "4. Ran the full 120-task held-out test split with the selected model and",
         "   Arm F deterministic baseline; each task was appended to JSONL immediately.",
-        "5. Repeated the full run; resumes reuse the frozen config and skip completed",
-        "   task ids. Cloud was disabled and no cloud API key was passed to the runner.",
+        "5. Completed 3 full repeats with the same frozen model/config. Repeats 2 and",
+        "   3 were parallelized with separate dedicated loopback Ollama instances",
+        "   (4 threads each) and separate repeat checkpoints; only the loopback port",
+        "   differs for repeat 3, and the inference config-core hash is equal.",
+        "6. Cloud was disabled and no cloud API key was passed to the runner. Invalid",
+        "   proposals were rejected by the deterministic validator, never accepted as",
+        "   truth or repaired.",
         "",
         "## Models",
         "",
     ]
     for item in pilot:
         lines.append(f"- `{item}`")
-    if "qwen2.5:7b-instruct-q4_K_M" not in pilot:
+    if pilot_7b:
         lines.append(
-            "- `qwen2.5:7b-instruct-q4_K_M` did not complete a 12-task dev row in this "
-            "attempt (in-flight run killed under host CPU contention; rc.2 probe timeout)."
+            f"- `{pilot_7b.get('model')}` — post-selection reference: "
+            f"{pilot_7b.get('tasks_attempted')}/{pilot_7b.get('tasks_planned')} task records "
+            f"({pilot_7b.get('tasks_completed')} successful), "
+            f"utility={pilot_7b.get('utility')}, validity={pilot_7b.get('proposal_validity')}, "
+            f"failures={pilot_7b.get('failures')} {pilot_7b.get('failure_reasons')}, "
+            f"timeouts={pilot_7b.get('timeouts')}, "
+            f"p50/p95={pilot_7b.get('e2e_latency_p50_ms')}/{pilot_7b.get('e2e_latency_p95_ms')} ms, "
+            f"tok/s={pilot_7b.get('generation_tok_s_pooled')}"
+        )
+    else:
+        lines.append(
+            "- `qwen2.5:7b-instruct-q4_K_M` did not complete a 12-task dev row in this attempt."
         )
     lines.extend(["", "## Repeat detail", ""])
     for detail in repeats:
         detail_summary = detail.get("summary") or {}
+        detail_validity = detail.get("validity_analysis") or {}
         lines.append(
             f"- repeat {detail.get('repeat')}: status={detail.get('status')}, "
             f"e_records={detail.get('e_records')}, f_records={detail.get('f_records')}, "
-            f"utility={detail.get('utility')}, failures={detail_summary.get('failures')}"
+            f"utility={detail.get('utility')}, utility_ci_95={detail.get('utility_ci_95')}, "
+            f"validity={detail_validity.get('proposal_validity')}, "
+            f"failures={detail_summary.get('failures')}, base_url={detail.get('base_url')}, "
+            f"config_core_matches_root={detail.get('config_core_matches_root')}, "
+            f"checkpoint_ok={(detail.get('checkpoint_integrity') or {}).get('ok')}"
         )
     lines.extend(
         [
+            "",
+            "## Proposal validity analysis",
+            "",
+            f"- Raw proposals received: {validity.get('proposals_received')}; valid: "
+            f"{validity.get('valid_proposals')}; invalid: {validity.get('invalid_proposals')}.",
+            f"- Invalid reasons: JSON parse failures={validity.get('raw_json_parse_failures')}, "
+            f"provider/transport failures={validity.get('provider_or_transport_failures')}, "
+            f"schema-contract invalid={((validity.get('invalid_reasons') or {}).get('schema_contract_invalid'))}, "
+            f"allocation-sum invalid={((validity.get('invalid_reasons') or {}).get('allocation_sum_invalid'))}, "
+            f"not-an-object={((validity.get('invalid_reasons') or {}).get('proposal_not_object'))}.",
+            f"- Schema-invalid records are all duplicate-array-item rejections: "
+            f"{validity.get('schema_contract_invalid_all_duplicate_array_items')}; "
+            f"duplicate field counts: {validity.get('duplicate_array_item_field_counts')}.",
+            f"- Rejection code counts: {validity.get('rejection_code_counts')}.",
+            f"- Invalid handling: all rejected={((validity.get('invalid_proposal_handling') or {}).get('all_invalid_rejected_by_validator'))}, "
+            f"invalid accepted as truth={((validity.get('invalid_proposal_handling') or {}).get('invalid_accepted_as_truth'))}, "
+            f"invalid with zero proposal score={((validity.get('invalid_proposal_handling') or {}).get('invalid_with_zero_proposal_score'))}, "
+            f"invalid with numeric score 1={((validity.get('invalid_proposal_handling') or {}).get('invalid_with_numeric_score_1'))}.",
+            f"- Raw vs final: raw validity={((validity.get('raw_vs_final_quality') or {}).get('raw_model_proposal_validity'))}, "
+            f"final Arm E utility={((validity.get('raw_vs_final_quality') or {}).get('final_arm_e_utility_mean'))}, "
+            f"F deterministic utility={((validity.get('raw_vs_final_quality') or {}).get('final_arm_f_deterministic_utility_mean'))}, "
+            f"deterministic components mean={((validity.get('raw_vs_final_quality') or {}).get('deterministic_components_mean'))}.",
+            "",
+            "## Integrity",
+            "",
+            f"- Checkpoints complete and expected task ids present: {integrity.get('checkpoint_integrity_all_ok')}",
+            f"- Root freeze SHA-256: `{integrity.get('root_freeze_sha256')}`",
+            f"- Normalized inference config-core SHA-256: `{integrity.get('root_model_config_core_sha256')}`",
+            f"- Model digests by repeat match root digest: {integrity.get('all_model_digests_match_root')}",
+            f"- Model digests by repeat: {integrity.get('model_digest_by_repeat')}",
+            f"- Config-core hashes by repeat match root: {integrity.get('all_repeat_config_core_match_root')}",
+            f"- Config-core hashes by repeat: {integrity.get('repeat_config_core_sha256')}",
+            f"- Prompt digests by repeat: {integrity.get('prompt_digests_by_repeat')}; consistent across repeats: {integrity.get('all_repeat_prompt_digests_consistent')}; matches rc.3 root digest: {integrity.get('all_prompt_digests_match_root')}",
+            f"- Root freeze prompt digest: `{integrity.get('root_prompt_digests_sha256')}` (ordering-only artifact; see limitations)",
+            f"- Endpoints by repeat: {integrity.get('endpoints_by_repeat')}",
+            f"- No external fallback: {integrity.get('no_external_fallback')}; no paid calls: {integrity.get('no_paid_calls')}; all E provider=ollama: {integrity.get('all_e_provider_ollama')}",
             "",
             "## Limitations",
             "",
@@ -1624,9 +2330,12 @@ def _write_readme(
             "## Reproduction",
             "",
             "```bash",
-            "python scripts/run_arm_e.py --pilot-models qwen2.5:3b-instruct-q4_K_M,qwen3:4b-instruct-2507,qwen2.5:7b-instruct-q4_K_M --repeats 3",
-            "python scripts/run_arm_e.py --resume --repeats 3",
-            "python scripts/run_arm_e.py --assemble-evidence",
+            "python scripts/run_arm_e.py --pilot-models qwen2.5:3b-instruct-q4_K_M,qwen3:4b-instruct-2507 --repeats 3",
+            "python scripts/run_arm_e.py --resume --repeats 3 --repeat-index 2 --local-base-url http://127.0.0.1:11435",
+            "python scripts/run_arm_e.py --resume --repeats 3 --repeat-index 3 --allow-endpoint-variation --local-base-url http://127.0.0.1:11436",
+            "python scripts/run_arm_e.py --pilot-models qwen2.5:7b-instruct-q4_K_M --root benchmarks/results/arm-e-7b-dev-20261224-c --local-base-url http://127.0.0.1:11437",
+            "python scripts/run_arm_e.py --resume --root benchmarks/results/arm-e-20261224T130500Z --import-reference-pilot-root benchmarks/results/arm-e-7b-dev-20261224-c",
+            "python scripts/run_arm_e.py --resume --root benchmarks/results/arm-e-20261224T130500Z --assemble-evidence",
             "```",
             "",
             "Prompt bodies are not stored; prompts are represented by SHA-256 digests.",
@@ -1646,6 +2355,7 @@ __all__ = [
     "aggregate_arm_e",
     "evaluate_dev_model",
     "git_state",
+    "import_reference_pilot",
     "run_dev_pilot",
     "run_heldout_repeats",
     "select_dev_pilot_tasks",

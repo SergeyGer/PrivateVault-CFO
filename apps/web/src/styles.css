@@ -706,6 +706,14 @@ summary:focus-visible,
   color: var(--text-2);
 }
 
+.topbar-version {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
 .mobile-only {
   display: none !important;
 }
@@ -3266,7 +3274,8 @@ fieldset {
     gap: 5px;
   }
 
-  .topbar-user {
+  .topbar-user,
+  .topbar-version {
     display: none;
   }
 

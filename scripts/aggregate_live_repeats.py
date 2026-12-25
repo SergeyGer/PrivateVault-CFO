@@ -30,9 +30,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_ROOT = ROOT / "benchmarks" / "results"
-DEFAULT_EVIDENCE_ROOT = ROOT / "evidence" / "v1.0.0-rc.3"
+DEFAULT_EVIDENCE_ROOT = ROOT / "evidence" / "v1.0.0-rc.4"
 DEFAULT_CANONICAL_RUN = "live-20261223T085808Z"
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 REQUIRED_ARMS = ("A", "B", "C", "D", "F")
 STOCHASTIC_ARMS = ("A", "B", "C", "D")
 REPEATS_REQUIRED = 3
@@ -1103,7 +1103,7 @@ def _aggregate_markdown(aggregate: dict[str, Any]) -> str:
 
 def _readme(aggregate: dict[str, Any]) -> str:
     requirement = aggregate["repeat_requirement"]
-    return f"""# Live benchmark repeats (v1.0.0-rc.3 / PV-1205)
+    return f"""# Live benchmark repeats (v1.0.0-rc.4 / PV-1205)
 
 This directory aggregates the canonical rc.2 live run and the two approved
 additional full repeats of arms A, B, C, D and F (arm E remains skipped).

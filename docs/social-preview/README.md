@@ -1,7 +1,8 @@
 # PrivateVault CFO — Social Preview artwork
 
-**Status: produced for `v1.0.0-rc.3` on 2026-12-24 UTC; owner upload/approval
-still required.** No GitHub settings, repository social-preview image, or API
+**Status: refreshed for `v1.0.0-rc.4` on 2026-12-25 UTC and submitted for
+owner approval; upload still required.** The artwork has no release-version label;
+the rc.4 refresh re-rendered the same design from the SVG source. No GitHub settings, repository social-preview image, or API
 were changed by this work.
 
 ## Files
@@ -37,7 +38,7 @@ Sans fallback).
 
 1. Confirm the final repository URL and that you approve the claims/artwork;
    the repository `https://github.com/SergeyGer/PrivateVault-CFO` is public and
-   was verified on 2026-12-24, but the rc.3 content push is still a Lead action.
+   was verified on 2026-12-25, but the rc.4 content push is still a Lead action.
 2. Open the repository on GitHub, then **Settings → General → Social preview →
    Edit → Upload an image**.
 3. Upload
@@ -71,5 +72,5 @@ Sans fallback).
   (device scale 1 for 1280 × 640 and 2 for 2560 × 1280); the 640 × 320 variant is
   a Lanczos downscale.
 * Artifact manifest/checksums:
-  `evidence/v1.0.0-rc.3/social-preview/`.
+  `evidence/v1.0.0-rc.4/social-preview/`.
 * Documentation status: [`../social-preview.md`](../social-preview.md).

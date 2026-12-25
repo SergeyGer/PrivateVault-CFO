@@ -1,0 +1,33 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+  "note": "Bounded 7B attempts made while the two 3B held-out repeats were running. Attempt 1 recorded one 600s timeout; attempt 2 was aborted under host contention before any task record. A fresh attempt on the same frozen 12 DEV tasks was then run on a dedicated loopback endpoint after the held-out repeats finished.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "root": "benchmarks/results/arm-e-7b-dev-20261224",
+      "raw_record": "benchmarks/results/arm-e-7b-dev-20261224/pilot/qwen2.5_7b-instruct-q4_K_M/raw/arm_E.jsonl",
+      "log": "benchmarks/results/arm-e-7b-dev-20261224/pilot/qwen2.5_7b-instruct-q4_K_M/logs/run.log",
+      "started_at": "2026-12-24T16:55:19Z",
+      "status": "PAUSED_AFTER_FIRST_TIMEOUT",
+      "task_id": "task-dev-P07-fx_exposure-01",
+      "failure": "timeout: timeout",
+      "failure_code": "TIMEOUT",
+      "end_to_end_ms": 600288.1344,
+      "tokens_generated": 0,
+      "proposal_received": false,
+      "host_cpu_utilization_pct_avg": 96.57,
+      "mem_peak_mb": 4824.4,
+      "raw_records": 1
+    },
+    {
+      "attempt": 2,
+      "root": "benchmarks/results/arm-e-7b-dev-20261224-b",
+      "started_at": "2026-12-24T17:26:03Z",
+      "aborted_at": "2026-12-24T17:32:39Z",
+      "status": "ABORTED_UNDER_HOST_CONTENTION",
+      "raw_records": 0,
+      "note": "No task record was produced within ~6.5 minutes while the two 3B repeats and other host work ran; the runner was stopped to let the held-out repeats finish."
+    }
+  ]
+}

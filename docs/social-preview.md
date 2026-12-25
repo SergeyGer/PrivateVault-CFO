@@ -1,9 +1,10 @@
 # Social preview artwork
 
-**Status (`v1.0.0-rc.3`, 2026-12-24 UTC): PRODUCED; owner approval and GitHub
-upload still pending.** No GitHub settings, repository social-preview image or
-GitHub API were changed by the agent. The artwork, editable source, final alt
-text and owner upload instructions are in
+**Status (`v1.0.0-rc.4`, 2026-12-25 UTC): REFRESHED for rc.4 and submitted for
+owner approval; GitHub upload still pending.** No GitHub settings, repository social-preview image or
+GitHub API were changed by the agent. The artwork carries no release-version label, so the rc.4 refresh re-rendered the
+same design from the editable SVG; the editable source, final alt text and owner upload
+instructions are in
 [`docs/social-preview/`](social-preview/README.md).
 
 ## Deliverables
@@ -15,7 +16,7 @@ text and owner upload instructions are in
 | 640 × 320 feed check | [`social-preview/privatevault-cfo-social-preview-640x320.png`](social-preview/privatevault-cfo-social-preview-640x320.png) |
 | Editable SVG source | [`social-preview/privatevault-cfo-social-preview.svg`](social-preview/privatevault-cfo-social-preview.svg) |
 | Final alt text, instructions, provenance | [`social-preview/README.md`](social-preview/README.md) |
-| Manifest, checksums | [`evidence/v1.0.0-rc.3/social-preview/`](../evidence/v1.0.0-rc.3/social-preview/) |
+| Manifest, checksums | [`evidence/v1.0.0-rc.4/social-preview/`](../evidence/v1.0.0-rc.4/social-preview/) |
 
 ### Final message used
 
@@ -31,7 +32,7 @@ text and owner upload instructions are in
   mock/replay evidence · Apache-2.0"; "No live provider is enabled by default.
   Screenshots and video are labelled replay/demo artifacts."
 * **Verified URL in footer:** `github.com/SergeyGer/PrivateVault-CFO`. The URL
-  is public and was verified on 2026-12-24; pushing the rc.3 repository content
+  is public and was verified on 2026-12-25; pushing the rc.4 repository content
   is still a Lead action.
 
 ### Alt text (final)
@@ -49,7 +50,7 @@ text and owner upload instructions are in
 ## Owner upload instructions
 
 1. Review the claims and approve the artwork; confirm the repository URL and
-   that rc.3 content will be pushed.
+   that rc.4 content will be pushed.
 2. GitHub repository → **Settings → General → Social preview → Edit → Upload an
    image** → choose the **1280 × 640 PNG** (or the 2560 × 1280 export if
    GitHub requests larger).

@@ -1,0 +1,3654 @@
+[
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000054"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0001",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000200"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0002",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000328"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0003",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000465"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0004",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-05"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000598"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0005",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000737"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0006",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P09-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000870"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0007",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-03",
+      "doc-P09-eur-checking-2025-03-scan"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000417"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0008",
+    "question_type": "scanned_statement",
+    "target_doc_kind": "scanned",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2026-10",
+      "doc-P09-eur-checking-2026-10-scan"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000949",
+      "tx-P09-000954"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0009",
+    "question_type": "scanned_statement",
+    "target_doc_kind": "scanned",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2026-06",
+      "doc-P09-eur-credit-2026-06-scan"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000827",
+      "tx-P09-000828"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0010",
+    "question_type": "scanned_statement",
+    "target_doc_kind": "scanned",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "csv-P09-eur-checking-2025-03",
+      "doc-P09-eur-checking-2025-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000417"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0011",
+    "question_type": "csv_export",
+    "target_doc_kind": "csv",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "csv-P09-eur-checking-2026-05",
+      "doc-P09-eur-checking-2026-05"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000801",
+      "tx-P09-000806"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0012",
+    "question_type": "csv_export",
+    "target_doc_kind": "csv",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000019"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0013",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000030"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0014",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000095"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0015",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000124"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0016",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000193"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0017",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000245"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0018",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000275"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0019",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000277"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0020",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2023-12",
+      "doc-P09-eur-credit-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000007",
+      "tx-P09-000016"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0021",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000049"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0022",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000108"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0023",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000116"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0024",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000167"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0025",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000221"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0026",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-savings-2024-09_2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000276"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0027",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000298"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0028",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000009"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0029",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000034"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0030",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000103"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0031",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000116"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0032",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-06",
+      "doc-P09-eur-credit-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000174",
+      "tx-P09-000181"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0033",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000231"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0034",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000255"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0035",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000289"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0036",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000012",
+      "tx-P09-000023",
+      "tx-P09-000025"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0037",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2023-12",
+      "doc-P09-eur-credit-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000003",
+      "tx-P09-000012",
+      "tx-P09-000018",
+      "tx-P09-000023",
+      "tx-P09-000025"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0038",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2023-12",
+      "doc-P09-eur-credit-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000007",
+      "tx-P09-000016"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0039",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-01",
+      "doc-P09-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000032",
+      "tx-P09-000044",
+      "tx-P09-000046",
+      "tx-P09-000050"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0040",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-01",
+      "doc-P09-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000032",
+      "tx-P09-000044",
+      "tx-P09-000046",
+      "tx-P09-000050"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0041",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-03",
+      "doc-P09-eur-credit-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000090",
+      "tx-P09-000093",
+      "tx-P09-000096",
+      "tx-P09-000100",
+      "tx-P09-000104",
+      "tx-P09-000110"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0042",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000039",
+      "tx-P09-000040"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0043",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-04",
+      "doc-P09-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000117",
+      "tx-P09-000120",
+      "tx-P09-000125",
+      "tx-P09-000126",
+      "tx-P09-000131"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0044",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-03",
+      "doc-P09-eur-credit-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000093",
+      "tx-P09-000096",
+      "tx-P09-000100",
+      "tx-P09-000104"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0045",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-06",
+      "doc-P09-eur-credit-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000168",
+      "tx-P09-000173",
+      "tx-P09-000174",
+      "tx-P09-000181"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0046",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000088",
+      "tx-P09-000105"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0047",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-08",
+      "doc-P09-eur-credit-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000224",
+      "tx-P09-000232",
+      "tx-P09-000239",
+      "tx-P09-000240"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0048",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-04",
+      "doc-P09-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000117",
+      "tx-P09-000125",
+      "tx-P09-000126",
+      "tx-P09-000131"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0049",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-09",
+      "doc-P09-eur-credit-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000249",
+      "tx-P09-000257",
+      "tx-P09-000266",
+      "tx-P09-000270",
+      "tx-P09-000271"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0050",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-04",
+      "doc-P09-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000129",
+      "tx-P09-000130"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0051",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-10",
+      "doc-P09-eur-credit-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000282",
+      "tx-P09-000284",
+      "tx-P09-000285",
+      "tx-P09-000293"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0052",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000178",
+      "tx-P09-000182"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0053",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-11",
+      "doc-P09-eur-credit-2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000304",
+      "tx-P09-000305",
+      "tx-P09-000313",
+      "tx-P09-000318"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0054",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000168",
+      "tx-P09-000173"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0055",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-01",
+      "doc-P09-eur-credit-2025-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000353",
+      "tx-P09-000357",
+      "tx-P09-000370",
+      "tx-P09-000371",
+      "tx-P09-000372"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0056",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-08",
+      "doc-P09-eur-credit-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000223",
+      "tx-P09-000234",
+      "tx-P09-000241"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0057",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-02",
+      "doc-P09-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000383",
+      "tx-P09-000384",
+      "tx-P09-000386",
+      "tx-P09-000387",
+      "tx-P09-000395",
+      "tx-P09-000399"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0058",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-08",
+      "doc-P09-eur-credit-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000239",
+      "tx-P09-000240"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0059",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000455",
+      "tx-P09-000456"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0060",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-09",
+      "doc-P09-eur-credit-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000257",
+      "tx-P09-000270",
+      "tx-P09-000271"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0061",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-06",
+      "doc-P09-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000492",
+      "tx-P09-000495",
+      "tx-P09-000498",
+      "tx-P09-000499",
+      "tx-P09-000512"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0062",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-09",
+      "doc-P09-eur-credit-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000259",
+      "tx-P09-000264"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0063",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-06",
+      "doc-P09-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000497",
+      "tx-P09-000504",
+      "tx-P09-000505",
+      "tx-P09-000507",
+      "tx-P09-000509"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0064",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-10",
+      "doc-P09-eur-credit-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000285",
+      "tx-P09-000293"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0065",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-07",
+      "doc-P09-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000523",
+      "tx-P09-000529",
+      "tx-P09-000535"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0066",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-10",
+      "doc-P09-eur-credit-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000294",
+      "tx-P09-000295"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0067",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-08",
+      "doc-P09-eur-credit-2025-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000547",
+      "tx-P09-000550",
+      "tx-P09-000555",
+      "tx-P09-000564",
+      "tx-P09-000566"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0068",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000304",
+      "tx-P09-000305"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0069",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-09",
+      "doc-P09-eur-credit-2025-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000582",
+      "tx-P09-000586",
+      "tx-P09-000588",
+      "tx-P09-000590"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0070",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2024-11",
+      "doc-P09-eur-credit-2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000313",
+      "tx-P09-000318"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0071",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000629",
+      "tx-P09-000631",
+      "tx-P09-000639"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0072",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-01",
+      "doc-P09-eur-credit-2025-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000353",
+      "tx-P09-000357",
+      "tx-P09-000370",
+      "tx-P09-000371"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0073",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-01",
+      "doc-P09-eur-credit-2025-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000363",
+      "tx-P09-000365"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0074",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-02",
+      "doc-P09-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000384",
+      "tx-P09-000386",
+      "tx-P09-000387",
+      "tx-P09-000399"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0075",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-02",
+      "doc-P09-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000389",
+      "tx-P09-000404"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0076",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-04",
+      "doc-P09-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000443",
+      "tx-P09-000447"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0077",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000455",
+      "tx-P09-000456"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0078",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-06",
+      "doc-P09-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000495",
+      "tx-P09-000499",
+      "tx-P09-000512"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0079",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-06",
+      "doc-P09-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000505",
+      "tx-P09-000507",
+      "tx-P09-000509"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0080",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-07",
+      "doc-P09-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000523",
+      "tx-P09-000535"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0081",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-07",
+      "doc-P09-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000538",
+      "tx-P09-000540"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0082",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-08",
+      "doc-P09-eur-credit-2025-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000547",
+      "tx-P09-000550",
+      "tx-P09-000555",
+      "tx-P09-000564"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0083",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-08",
+      "doc-P09-eur-credit-2025-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000558",
+      "tx-P09-000562"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0084",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-09",
+      "doc-P09-eur-credit-2025-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000582",
+      "tx-P09-000586",
+      "tx-P09-000588"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0085",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-09",
+      "doc-P09-eur-credit-2025-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000577",
+      "tx-P09-000581",
+      "tx-P09-000591"
+    ],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0086",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-credit-2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000629",
+      "tx-P09-000639"
+    ],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0087",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P09-eur-checking-2025-11",
+      "doc-P09-eur-credit-2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P09-000644",
+      "tx-P09-000645"
+    ],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0088",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0089",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0090",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0091",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0092",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0093",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0094",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0095",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0096",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0097",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0098",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0099",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0100",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0101",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0102",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0103",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0104",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0105",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0106",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0107",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0108",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0109",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0110",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0111",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0112",
+    "question_type": "unanswerable_missing_document",
+    "target_doc_kind": "none",
+    "unanswerable_category": "missing_document"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P09",
+    "qid": "rh-P09-0113",
+    "question_type": "unanswerable_missing_document",
+    "target_doc_kind": "none",
+    "unanswerable_category": "missing_document"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P09",
+    "qid": "rh-P09-0114",
+    "question_type": "unanswerable_missing_document",
+    "target_doc_kind": "none",
+    "unanswerable_category": "missing_document"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0115",
+    "question_type": "unanswerable_out_of_domain",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_domain"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0116",
+    "question_type": "unanswerable_out_of_domain",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_domain"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P09",
+    "qid": "rh-P09-0117",
+    "question_type": "unanswerable_out_of_domain",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_domain"
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000054"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0091",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000194"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0092",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000329"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0093",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000448"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0094",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-05"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000587"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0095",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000720"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0096",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "receipt-P10-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000841"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0097",
+    "question_type": "receipt",
+    "target_doc_kind": "receipt",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2026-10",
+      "doc-P10-eur-checking-2026-10-scan"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000913",
+      "tx-P10-000914",
+      "tx-P10-000917"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0098",
+    "question_type": "scanned_statement",
+    "target_doc_kind": "scanned",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2026-06",
+      "doc-P10-eur-credit-2026-06-scan"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000791",
+      "tx-P10-000796"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0099",
+    "question_type": "scanned_statement",
+    "target_doc_kind": "scanned",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "csv-P10-eur-checking-2025-03",
+      "doc-P10-eur-checking-2025-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000401",
+      "tx-P10-000406",
+      "tx-P10-000416"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0100",
+    "question_type": "csv_export",
+    "target_doc_kind": "csv",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "csv-P10-eur-checking-2026-05",
+      "doc-P10-eur-checking-2026-05"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000766"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0101",
+    "question_type": "csv_export",
+    "target_doc_kind": "csv",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000004"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0102",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000034"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0103",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000090"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0104",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000128"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0105",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000186"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0106",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000240"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0107",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000268"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0108",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000275"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0109",
+    "question_type": "merchant_alias",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000010"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0110",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000046"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0111",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000103"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0112",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-04",
+      "doc-P10-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000115",
+      "tx-P10-000121",
+      "tx-P10-000122",
+      "tx-P10-000123",
+      "tx-P10-000125"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0113",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000159"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0114",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000215"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0115",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000253",
+      "tx-P10-000254"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0116",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000293"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0117",
+    "question_type": "multilingual_semantic",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000010"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0118",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-01",
+      "doc-P10-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000041",
+      "tx-P10-000048"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0119",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000104"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0120",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000113"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0121",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-06",
+      "doc-P10-fx-chf-2024-06_2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000164",
+      "tx-P10-000165"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0122",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000224"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0123",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000256"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0124",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000292"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0125",
+    "question_type": "paraphrase",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2023-12",
+      "doc-P10-eur-credit-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000007",
+      "tx-P10-000016",
+      "tx-P10-000019",
+      "tx-P10-000020"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0126",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2023-12",
+      "doc-P10-eur-credit-2023-12"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000007",
+      "tx-P10-000016",
+      "tx-P10-000019",
+      "tx-P10-000020"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0127",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2023-12",
+      "doc-P10-fx-chf-2023-12_2024-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000006",
+      "tx-P10-000008"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0128",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-01",
+      "doc-P10-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000030",
+      "tx-P10-000038",
+      "tx-P10-000041",
+      "tx-P10-000043",
+      "tx-P10-000048"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0129",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000030",
+      "tx-P10-000038",
+      "tx-P10-000043"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0130",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-03",
+      "doc-P10-eur-credit-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000080",
+      "tx-P10-000086",
+      "tx-P10-000092",
+      "tx-P10-000094",
+      "tx-P10-000100"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0131",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-01",
+      "doc-P10-eur-credit-2024-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000032",
+      "tx-P10-000039",
+      "tx-P10-000042"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0132",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-04",
+      "doc-P10-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000115",
+      "tx-P10-000121",
+      "tx-P10-000122",
+      "tx-P10-000123",
+      "tx-P10-000125"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0133",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-03",
+      "doc-P10-eur-credit-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000086",
+      "tx-P10-000092",
+      "tx-P10-000100"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0134",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-06",
+      "doc-P10-eur-credit-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000166",
+      "tx-P10-000170",
+      "tx-P10-000171",
+      "tx-P10-000173",
+      "tx-P10-000181"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0135",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-03",
+      "doc-P10-eur-credit-2024-03"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000089",
+      "tx-P10-000097"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0136",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-08",
+      "doc-P10-eur-credit-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000222",
+      "tx-P10-000226",
+      "tx-P10-000227",
+      "tx-P10-000229",
+      "tx-P10-000233",
+      "tx-P10-000236"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0137",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-04",
+      "doc-P10-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000115",
+      "tx-P10-000123",
+      "tx-P10-000125"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0138",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-09",
+      "doc-P10-eur-credit-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000261",
+      "tx-P10-000262",
+      "tx-P10-000267"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0139",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2024-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000121",
+      "tx-P10-000122"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0140",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-10",
+      "doc-P10-eur-credit-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000277",
+      "tx-P10-000280",
+      "tx-P10-000281",
+      "tx-P10-000285"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0141",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000174",
+      "tx-P10-000179",
+      "tx-P10-000182"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0142",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-11",
+      "doc-P10-eur-credit-2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000303",
+      "tx-P10-000311",
+      "tx-P10-000312"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0143",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000166",
+      "tx-P10-000171",
+      "tx-P10-000181"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0144",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-01",
+      "doc-P10-eur-credit-2025-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000358",
+      "tx-P10-000361",
+      "tx-P10-000365"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0145",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-08",
+      "doc-P10-eur-credit-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000222",
+      "tx-P10-000226",
+      "tx-P10-000227",
+      "tx-P10-000233"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0146",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-02",
+      "doc-P10-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000382",
+      "tx-P10-000385",
+      "tx-P10-000389",
+      "tx-P10-000395"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0147",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-08",
+      "doc-P10-eur-credit-2024-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000217",
+      "tx-P10-000235"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0148",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-02",
+      "doc-P10-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000377",
+      "tx-P10-000380",
+      "tx-P10-000383",
+      "tx-P10-000394"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0149",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-09",
+      "doc-P10-eur-credit-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000261",
+      "tx-P10-000262",
+      "tx-P10-000267"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0150",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-04",
+      "doc-P10-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000426",
+      "tx-P10-000433",
+      "tx-P10-000434",
+      "tx-P10-000438",
+      "tx-P10-000439"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0151",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2024-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000243",
+      "tx-P10-000247"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0152",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-04",
+      "doc-P10-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000428",
+      "tx-P10-000432",
+      "tx-P10-000437",
+      "tx-P10-000444"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0153",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-10",
+      "doc-P10-eur-credit-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000277",
+      "tx-P10-000280",
+      "tx-P10-000281",
+      "tx-P10-000285"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0154",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-06",
+      "doc-P10-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000479",
+      "tx-P10-000483",
+      "tx-P10-000489",
+      "tx-P10-000493"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0155",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-10",
+      "doc-P10-eur-credit-2024-10"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000283",
+      "tx-P10-000288",
+      "tx-P10-000289"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0156",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-07",
+      "doc-P10-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000502",
+      "tx-P10-000511",
+      "tx-P10-000520",
+      "tx-P10-000522",
+      "tx-P10-000524"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0157",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-credit-2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000314",
+      "tx-P10-000315"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0158",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-07",
+      "doc-P10-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000501",
+      "tx-P10-000504",
+      "tx-P10-000508",
+      "tx-P10-000514",
+      "tx-P10-000523"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0159",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2024-11",
+      "doc-P10-eur-credit-2024-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000308",
+      "tx-P10-000309"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0160",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-08",
+      "doc-P10-eur-credit-2025-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000533",
+      "tx-P10-000545",
+      "tx-P10-000546",
+      "tx-P10-000550"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0161",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-01",
+      "doc-P10-eur-credit-2025-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000358",
+      "tx-P10-000361",
+      "tx-P10-000365"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0162",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-09",
+      "doc-P10-eur-credit-2025-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000565",
+      "tx-P10-000566",
+      "tx-P10-000571",
+      "tx-P10-000574"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0163",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-01",
+      "doc-P10-eur-credit-2025-01"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000364",
+      "tx-P10-000366"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0164",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-11",
+      "doc-P10-eur-credit-2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000619",
+      "tx-P10-000624",
+      "tx-P10-000626"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0165",
+    "question_type": "category",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-02",
+      "doc-P10-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000377",
+      "tx-P10-000380",
+      "tx-P10-000383",
+      "tx-P10-000394"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0166",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-02",
+      "doc-P10-eur-credit-2025-02"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000382",
+      "tx-P10-000389",
+      "tx-P10-000395"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0167",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-04",
+      "doc-P10-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000426",
+      "tx-P10-000434",
+      "tx-P10-000439"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0168",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-04",
+      "doc-P10-eur-credit-2025-04"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000428",
+      "tx-P10-000432",
+      "tx-P10-000437"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0169",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-06",
+      "doc-P10-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000479",
+      "tx-P10-000483",
+      "tx-P10-000489"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0170",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-06",
+      "doc-P10-eur-credit-2025-06"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000484",
+      "tx-P10-000488",
+      "tx-P10-000491"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0171",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-07",
+      "doc-P10-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000501",
+      "tx-P10-000508",
+      "tx-P10-000514",
+      "tx-P10-000523"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0172",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-07",
+      "doc-P10-eur-credit-2025-07"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000520",
+      "tx-P10-000522",
+      "tx-P10-000524"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0173",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-08",
+      "doc-P10-eur-credit-2025-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000533",
+      "tx-P10-000545",
+      "tx-P10-000550"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0174",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-08",
+      "doc-P10-eur-credit-2025-08"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000531",
+      "tx-P10-000551"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0175",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-09",
+      "doc-P10-fx-chf-2025-09_2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000563",
+      "tx-P10-000564"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0176",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-09"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000565",
+      "tx-P10-000571"
+    ],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0177",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-11",
+      "doc-P10-eur-credit-2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000619",
+      "tx-P10-000624",
+      "tx-P10-000626"
+    ],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0178",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": true,
+    "expected_document_keys": [
+      "doc-P10-eur-checking-2025-11"
+    ],
+    "expected_tx_keys": [
+      "tx-P10-000616",
+      "tx-P10-000621"
+    ],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0179",
+    "question_type": "merchant",
+    "target_doc_kind": "text",
+    "unanswerable_category": null
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0180",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0181",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0182",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0183",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0184",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0185",
+    "question_type": "unanswerable_absent_merchant",
+    "target_doc_kind": "none",
+    "unanswerable_category": "absent_merchant"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0186",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0187",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0188",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0189",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0190",
+    "question_type": "unanswerable_unsupported_category",
+    "target_doc_kind": "none",
+    "unanswerable_category": "unsupported_category"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0191",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0192",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0193",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0194",
+    "question_type": "unanswerable_out_of_history",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_history"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0195",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0196",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0197",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0198",
+    "question_type": "unanswerable_ambiguous",
+    "target_doc_kind": "none",
+    "unanswerable_category": "ambiguous"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0199",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0200",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0201",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0202",
+    "question_type": "unanswerable_conflicting",
+    "target_doc_kind": "none",
+    "unanswerable_category": "conflicting"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0203",
+    "question_type": "unanswerable_missing_document",
+    "target_doc_kind": "none",
+    "unanswerable_category": "missing_document"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "de",
+    "profile_id": "P10",
+    "qid": "rh-P10-0204",
+    "question_type": "unanswerable_missing_document",
+    "target_doc_kind": "none",
+    "unanswerable_category": "missing_document"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "fr",
+    "profile_id": "P10",
+    "qid": "rh-P10-0205",
+    "question_type": "unanswerable_missing_document",
+    "target_doc_kind": "none",
+    "unanswerable_category": "missing_document"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0206",
+    "question_type": "unanswerable_out_of_domain",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_domain"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0207",
+    "question_type": "unanswerable_out_of_domain",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_domain"
+  },
+  {
+    "answerable": false,
+    "expected_document_keys": [],
+    "expected_tx_keys": [],
+    "language": "en",
+    "profile_id": "P10",
+    "qid": "rh-P10-0208",
+    "question_type": "unanswerable_out_of_domain",
+    "target_doc_kind": "none",
+    "unanswerable_category": "out_of_domain"
+  }
+]

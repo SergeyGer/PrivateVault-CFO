@@ -62,7 +62,7 @@ from pvcfo.db.models import Workspace
 from pvcfo.ledger.snapshot import build_financial_snapshot
 from pvcfo.privacy.compiler import compile_outbound
 
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 LABEL = "live"
 MODEL = "openai/gpt-4.1-nano"
 MODEL_ALLOWLIST = (MODEL,)

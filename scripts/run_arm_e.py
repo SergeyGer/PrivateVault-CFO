@@ -7,8 +7,10 @@ explicit loopback Ollama URL.  The frozen config, selected model digest, prompt
 digests, per-task raw JSONL and repeat checkpoints are preserved.
 
 Examples:
-  python scripts/run_arm_e.py --pilot-models qwen2.5:3b-instruct-q4_K_M,qwen3:4b-instruct-2507,qwen2.5:7b-instruct-q4_K_M
-  python scripts/run_arm_e.py --resume --repeats 3
+  python scripts/run_arm_e.py --pilot-models qwen2.5:3b-instruct-q4_K_M,qwen3:4b-instruct-2507
+  python scripts/run_arm_e.py --resume --repeats 3 --repeat-index 2
+  python scripts/run_arm_e.py --resume --repeats 3 --repeat-index 3 --allow-endpoint-variation
+  python scripts/run_arm_e.py --resume --import-reference-pilot-root <7b-root>
   python scripts/run_arm_e.py --resume --repeats 3 --assemble-evidence
 """
 
@@ -29,6 +31,7 @@ from pvcfo.benchmark.arm_e import (  # noqa: E402
     PILOT_MODELS,
     REQUIRED_REPEATS,
     LocalModelConfig,
+    import_reference_pilot,
     read_model_selection,  # noqa: E402
     run_dev_pilot,
     run_heldout_repeats,
@@ -38,20 +41,27 @@ from pvcfo.benchmark.corpus import load_corpus  # noqa: E402
 from pvcfo.config import reload_settings  # noqa: E402
 
 LIST_ROOT = ROOT / "benchmarks" / "results"
-EVIDENCE_ROOT = ROOT / "evidence" / "v1.0.0-rc.3" / "arm-e"
+EVIDENCE_ROOT = ROOT / "evidence" / "v1.0.0-rc.4" / "arm-e"
 
 
 def _csv(value: str) -> tuple[str, ...]:
     return tuple(part.strip() for part in value.split(",") if part.strip())
 
 
-def _config_from_freeze(root: Path, model: str) -> LocalModelConfig:
+def _config_from_freeze(
+    root: Path, model: str, base_url: str | None = None
+) -> LocalModelConfig:
     path = root / "pilot" / "config_freeze.json"
     if not path.is_file():
         raise FileNotFoundError(f"Pilot config freeze missing: {path}")
     frozen = json.loads(path.read_text(encoding="utf-8"))
     data = dict(frozen.get("config") or {})
     data["model"] = model
+    if base_url is not None:
+        # Explicit loopback endpoint override for a parallel repeat worker.
+        # Only the transport endpoint changes; run_heldout_repeats verifies
+        # every other frozen config field against the root freeze.
+        data["base_url"] = base_url
     allowed = {
         "model",
         "base_url",
@@ -112,11 +122,32 @@ def build_parser() -> argparse.ArgumentParser:
         help="run the 12-task dev pilot (default models if --pilot-models is omitted)",
     )
     parser.add_argument("--repeats", type=int, default=None, help="held-out full 120-task repeats")
+    parser.add_argument(
+        "--repeat-index",
+        type=int,
+        default=None,
+        help="run only this repeat index (1-based) so repeats can run in parallel on separate Ollama ports",
+    )
+    parser.add_argument(
+        "--allow-endpoint-variation",
+        action="store_true",
+        help="allow only the loopback base_url to differ from the root freeze for a parallel repeat",
+    )
     parser.add_argument("--heldout", action="store_true", help="run held-out repeats (requires dev selection)")
-    parser.add_argument("--assemble-evidence", action="store_true", help="assemble rc.3 evidence after completion")
+    parser.add_argument("--assemble-evidence", action="store_true", help="assemble rc.4 evidence after completion")
     parser.add_argument("--no-evidence", action="store_true", help="do not auto-assemble evidence")
     parser.add_argument("--evidence-root", default=str(EVIDENCE_ROOT))
-    parser.add_argument("--local-base-url", default="http://127.0.0.1:11434")
+    parser.add_argument(
+        "--import-reference-pilot-root",
+        default=None,
+        help="copy a completed reference dev pilot (7B) from this isolated root into --root without changing selection",
+    )
+    parser.add_argument(
+        "--local-base-url",
+        default=None,
+        help="loopback Ollama URL (default: 127.0.0.1:11434 for a new pilot; "
+        "frozen endpoint for resumes unless explicitly overridden)",
+    )
     parser.add_argument("--max-output-tokens", type=int, default=256)
     parser.add_argument("--num-ctx", type=int, default=2048)
     parser.add_argument("--num-thread", type=int, default=4)
@@ -134,8 +165,16 @@ def main(argv: list[str] | None = None) -> int:
     settings = _local_only_settings()
     corpus = load_corpus(settings)
     pilot_requested = args.pilot or args.pilot_models is not None
-    heldout_requested = args.heldout or args.repeats is not None
-    if not (pilot_requested or heldout_requested or args.assemble_evidence):
+    heldout_requested = (
+        args.heldout or args.repeats is not None or args.repeat_index is not None
+    )
+    reference_import_requested = args.import_reference_pilot_root is not None
+    if not (
+        pilot_requested
+        or heldout_requested
+        or args.assemble_evidence
+        or reference_import_requested
+    ):
         # Default to the complete flow.
         pilot_requested = True
         heldout_requested = True
@@ -150,8 +189,17 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
     root.mkdir(parents=True, exist_ok=True)
+    if args.import_reference_pilot_root:
+        reference_report = import_reference_pilot(
+            Path(args.import_reference_pilot_root), root
+        )
+        print(
+            f"[arm-e] imported reference pilot model={reference_report.get('model')} "
+            f"task_ids_unchanged=True",
+            file=sys.stderr,
+        )
     config = LocalModelConfig(
-        base_url=args.local_base_url,
+        base_url=args.local_base_url or "http://127.0.0.1:11434",
         max_output_tokens=args.max_output_tokens,
         num_ctx=args.num_ctx,
         num_thread=args.num_thread,
@@ -188,12 +236,13 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError("No model selected on dev; refusing held-out run")
         # The held-out config must be the same frozen non-model config used in
         # the dev pilot; only the model name changes after selection.
-        config = _config_from_freeze(root, str(selected))
+        config = _config_from_freeze(root, str(selected), args.local_base_url)
         if heldout_requested:
             repeats = args.repeats if args.repeats is not None else REQUIRED_REPEATS
             print(
                 f"[arm-e] held-out model={selected} repeats={repeats} "
-                f"threads={config.num_thread} ctx={config.num_ctx} root={root}",
+                f"threads={config.num_thread} ctx={config.num_ctx} root={root} "
+                f"base_url={config.base_url} repeat_index={args.repeat_index}",
                 file=sys.stderr,
             )
 
@@ -212,6 +261,10 @@ def main(argv: list[str] | None = None) -> int:
                 repeats=repeats,
                 resume=args.resume or args.heldout,
                 progress=progress,
+                repeat_indices=(args.repeat_index,)
+                if args.repeat_index is not None
+                else None,
+                allow_endpoint_variation=args.allow_endpoint_variation,
             )
             print(
                 f"[arm-e] held-out completed repeats={summary.get('repeats_completed')}/"

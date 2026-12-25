@@ -1,0 +1,73 @@
+{
+  "release": "v1.0.0-rc.3",
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11435",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 256,
+    "num_ctx": 2048,
+    "num_thread": 4,
+    "num_batch": 384,
+    "timeout_seconds": 600.0,
+    "max_retries": 0,
+    "response_schema_mode": "strict",
+    "cloud_disabled": true,
+    "local_only": true,
+    "external_fallback_used": false
+  },
+  "task_ids": [
+    "task-dev-P07-fx_exposure-01",
+    "task-dev-P07-goal_feasibility-01",
+    "task-dev-P07-liquidity_forecast-01",
+    "task-dev-P07-portfolio_scenario-01",
+    "task-dev-P07-recurring_payments-01",
+    "task-dev-P07-spending_summary-01",
+    "task-dev-P08-fx_exposure-01",
+    "task-dev-P08-goal_feasibility-01",
+    "task-dev-P08-liquidity_forecast-01",
+    "task-dev-P08-portfolio_scenario-01",
+    "task-dev-P08-recurring_payments-01",
+    "task-dev-P08-spending_summary-01"
+  ],
+  "prompt_digests_sha256": "00fbd81b22bcd30b2966d7d3a0e4753072bee431f768383a7ff578a23ed7df22",
+  "selection": {
+    "status": "SELECTED_ON_DEV",
+    "selected": "qwen2.5:3b-instruct-q4_K_M",
+    "selected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "selected_utility": 0.916667,
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks",
+    "ranking": [
+      "qwen2.5:3b-instruct-q4_K_M",
+      "qwen3:4b-instruct-2507"
+    ],
+    "candidates": [
+      {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "utility": 0.916667,
+        "proposal_validity": 0.666667,
+        "e2e_latency_p50_ms": 72968.637,
+        "generation_tok_s_pooled": 1.8891
+      },
+      {
+        "model": "qwen3:4b-instruct-2507",
+        "utility": 0.6875,
+        "proposal_validity": 0.0,
+        "e2e_latency_p50_ms": 125664.594,
+        "generation_tok_s_pooled": 1.5175
+      }
+    ],
+    "dev_tasks": 12,
+    "holdout_test_tasks_used": false
+  },
+  "generated_at": "2026-12-24T13:48:04Z",
+  "code": {
+    "commit": "86a74f7e24218f10043d794e78651232190a018e",
+    "branch": "main",
+    "worktree_dirty": true,
+    "worktree_status_lines": 102,
+    "tracked_diff_sha256": "aad6807040616c802ea45880cd7a229900d965ea8eddd6963c1d55478f3c564f",
+    "note": "No commit was created for this deliverable; the worktree may be dirty."
+  }
+}

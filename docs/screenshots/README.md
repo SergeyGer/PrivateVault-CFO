@@ -1,34 +1,42 @@
 # Screenshots
 
-## v1.0.0-rc.3 real-demo set (current evidence)
+## v1.0.0-rc.4 real-demo set (current evidence)
 
-Status (`v1.0.0-rc.3`): **produced and verified on 2026-12-24 UTC.** The 22 new
-PNGs in [`rc3/`](rc3/README.md) were captured from the **real isolated
-`pvcfo-demo` Compose stack** at `http://127.0.0.1:28000`, not from the dev mock.
-They use the seeded synthetic corpus v1 profile **P10** (`as_of=2026-12-22`)
-with `mock/replay` and demo-mode labels. Desktop images are exactly 1440 × 900;
-mobile images are exactly 390 × 844. The set covers login, overview, synthetic
+Status (`v1.0.0-rc.4`): **produced and verified on 2026-12-25 UTC.** The 22
+PNGs in [`rc4/`](rc4/README.md) were captured from the **real isolated
+`pvcfo-demo` Compose stack** rebuilt from the rc.4 worktree at
+`http://127.0.0.1:28000`, not from the dev mock. They use the seeded synthetic
+corpus v1 profile **P10** (`as_of=2026-12-22`) with `mock/replay`, demo-mode and
+`v1.0.0-rc.4` release labels. Desktop images are exactly 1440 × 900; mobile
+images are exactly 390 × 844. The set covers login, overview, synthetic
 statement/transactions, reconciliation, Scenario Lab, allowed and blocked
 privacy payloads, decision trace, benchmark evidence and security controls, plus
 extra allowed-payload body views.
 
 * Captions, provenance, build/image state and limitations:
-  [rc3/README.md](rc3/README.md).
+  [rc4/README.md](rc4/README.md).
 * Per-image manifest and SHA-256 checksums:
-  [`evidence/v1.0.0-rc.3/screenshots/manifest.json`](../../evidence/v1.0.0-rc.3/screenshots/manifest.json)
+  [`evidence/v1.0.0-rc.4/screenshots/manifest.json`](../../evidence/v1.0.0-rc.4/screenshots/manifest.json)
   and
-  [`checksums.sha256`](../../evidence/v1.0.0-rc.3/screenshots/checksums.sha256).
+  [`checksums.sha256`](../../evidence/v1.0.0-rc.4/screenshots/checksums.sha256).
 * Local acceptance JSON (all checks passed for desktop and mobile):
-  [`evidence/v1.0.0-rc.3/screenshots/local-acceptance.json`](../../evidence/v1.0.0-rc.3/screenshots/local-acceptance.json).
+  [`evidence/v1.0.0-rc.4/screenshots/local-acceptance.json`](../../evidence/v1.0.0-rc.4/screenshots/local-acceptance.json).
 * Public-tunnel acceptance evidence:
-  [`evidence/v1.0.0-rc.3/public-demo/`](../../evidence/v1.0.0-rc.3/public-demo/).
+  [`evidence/v1.0.0-rc.4/public-demo/`](../../evidence/v1.0.0-rc.4/public-demo/).
 
 The login uses the dedicated public synthetic-demo credential documented in
 [demo.md](../demo.md), not the private `.env` login. The allowed replay capture
 is the typed/masked DTO only; headers and raw request bodies are not exposed.
 The security-controls view shows stored repository evidence (release
-`v1.0.0-rc.2` at capture time); the demo disables new benchmark/security runs.
+`v1.0.0-rc.4` at capture time); the demo disables new benchmark/security runs.
 The public demo uses replay evidence and does not claim live network blocking.
+
+## v1.0.0-rc.3 real-demo set (historical evidence)
+
+The 22 PNGs in [`rc3/`](rc3/README.md) remain intact as historical evidence
+from the rc.3 candidate (captured 2026-12-24 UTC, API `1.0.0rc2` at capture and
+the dedicated demo login). Its evidence bundle remains under
+`evidence/v1.0.0-rc.3/`. The rc.4 set supersedes it for current release review.
 
 ## Historical rc.1 dev-mock set (not evidence)
 
@@ -132,7 +140,7 @@ the manifest and do not imply that screenshots verify correctness.
   labels change, recapture and update the captions.
 * The 60-second video (AC-12) is produced and verified: see
   [`../video-script.md`](../video-script.md) and
-  [`evidence/v1.0.0-rc.3/video/README.md`](../../evidence/v1.0.0-rc.3/video/README.md).
+  [`evidence/v1.0.0-rc.4/video/README.md`](../../evidence/v1.0.0-rc.4/video/README.md).
   The public review link is an ephemeral Cloudflare Quick Tunnel; no durable
   video-platform upload has been performed. Social-preview artwork is produced
   under [`../social-preview/`](../social-preview/); owner upload is pending. See
@@ -140,7 +148,7 @@ the manifest and do not imply that screenshots verify correctness.
 
 ## Known gaps
 
-The rc.3 manifest/checksums cover the 22 real-stack images, and local/public
+The rc.4 manifest/checksums cover the 22 real-stack images, and local/public
 acceptance evidence exists, but the public URL is an ephemeral quick tunnel and
 the demo shares one synthetic workspace. Screenshots cannot establish
 cross-browser behaviour or any backend/security property beyond the recorded

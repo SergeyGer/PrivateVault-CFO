@@ -1,57 +1,76 @@
 # Known limitations
 
-Snapshot: `v1.0.0-rc.3` (2026-12-24). This file lists limits of the
-implementation and of the evidence. Absence from this list is not proof of
-completeness. See [traceability.md](traceability.md) for requirement-level
-status and [testing.md](testing.md) for executed vs unexecuted checks.
+Snapshot: `v1.0.0-rc.4` (2026-12-25; the rc.4 release commit/tag is pending).
+This file lists limits of the implementation and of the evidence. Absence from
+this list is not proof of completeness. See [traceability.md](traceability.md)
+for requirement-level status and [testing.md](testing.md) for executed vs
+unexecuted checks.
 
-## rc.3 changes
+## rc.4 changes
 
-* **Acceptance evidence expanded (PV-1201):** executed ingestion, decision-trace
-  and fault-injection acceptance now exists. The **latest generated acceptance
-  matrix** at the time of writing shows **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
-  RUN** (including AC-12). Use the generated file rather than stale counts.
-  Full ingestion acceptance covers 859/859 frozen statements/CSV
-  equivalents (23/23 scans via OCR), 8,636/8,636 ledger transactions and zero
-  duplicate postings; decision trace covers 60 decisions (30 valid, all traced)
-  with 43 invalid proposals and 0 accepted; fault injection covers 10/10 cases
-  and 126/126 policy-relaxation checks.
-* **AC-09 passes on three live repeats:** all three A–D/F repeats complete, D
-  utility 1.0 vs A 0.9896/0.9917/0.9896 (ratios 1.010527/1.008403/1.010527,
-  mean 1.009819), documented spend $4.15282928 of $5.00. The latest generated
-  matrix records **AC-10 PASS** on the independent frozen risk gate (PV-1203:
-  16/16 held-out high-risk denied, 17/17 ordinary allowed). That assessment is
-  explicitly independent of the Arm E performance run. Arm E has repeat 1
-  complete (120/120 tasks; mean utility 0.8938, 95% CI 0.8729–0.9146) but only
-  1/3 repeats; the 7B dev pilot did not complete. No three-repeat or 7B utility
-  claim is made.
-* **AC-05 evidence improved, host firewall still not applied:** ST-09 active is
-  107/107, redirect lab 16/16, firewall netns 8/8, but the host firewall table is
-  still absent.
-* **OpenRouter account/ZDR is not compliant:** request-level config passes but
-  `OPENROUTER_MANAGEMENT_KEY` is absent, `data_policy.zdr_required` is false and
-  `free_model_training_disabled=false`; owner actions are required. Do not claim
-  ZDR-only.
-* **AC-11 passes; AC-12 video produced:** local acceptance and 22 rc.3 screenshots
-  passed, and public desktop/mobile acceptance passed through an **ephemeral
-  Cloudflare quick tunnel** (15/15 checks, 22 public screenshots, 14 curl
-  checks). The tunnel is not a durable deployment, all visitors share one
-  synthetic workspace, and there is no per-session reset. The 60-second video
-  (AC-12) is produced and verified: 60.000 s, 1920 × 1080, H.264/AAC, English
-  voiceover + SRT/VTT, the verified repository URL in the final 5 s, and a public
-  review page with a mobile playback check; the review link is another ephemeral
-  Quick Tunnel and there is no durable video-platform upload. The generated
-  acceptance matrix records AC-12 as PASS. Social-preview artwork is produced under
-  `docs/social-preview/` with manifest/checksums under
-  `evidence/v1.0.0-rc.3/social-preview/`; owner approval and GitHub upload are
-  pending.
-* **Retrieval coverage improved, quality lower than rc.2:** extended v2 seeds
-  all 203 documents/448 chunks including 5 scans and 14 receipts, but best
-  citation precision is 0.84 and all providers give 0/9 abstention and 9/9 false
-  citations on unanswerable questions. See [retrieval-extended.md](retrieval-extended.md).
-* **Reasoning benchmark:** 40 frozen tasks/config exist, no results; treat as
-  NOT RUN and separate from release gates. The Arm E 7B 12-task dev pilot did
-  not complete. See [rag.md](rag.md#9-limitations-and-test-status).
+* **Acceptance matrix current:** the latest generated matrix
+  (2026-12-25T06:48:55Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
+  RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public
+  review evidence (the review link is an ephemeral Quick Tunnel). A 12/12 AC
+  matrix would still not authorize `v1.0.0`; use
+  [docs/acceptance-matrix.md](../docs/acceptance-matrix.md) for the current
+  assessment.
+* **RAG-HARD-01 passes, with documented limits:** the frozen 235-query held-out
+  set (177 answerable, 58 unanswerable) plus the separate 58-question
+  unanswerable set yields Tx Recall@10 1.000000, Doc Recall@10 0.994350, Tx
+  precision 0.988701, Doc precision 0.985876, unanswerable detection 1.000000,
+  false abstention 0.000000, false citations 0, cross-profile 0 and oracle
+  120/120. Residual limits: held-out questions were authored after observing
+  the v2 development set (authoring bias); three `FX Transfer` queries add
+  extra citations; one German query misses the validated document; the gate is a
+  citation-support gate, not a prose-answer generator. MiniLM/hashing make the
+  same final decisions on this set, so the gate rules dominate the decision.
+  See [rag-hard-gate.md](rag-hard-gate.md).
+* **Arm E repeat matrix complete:** 3/3 repeats, 120/120 E and 120/120 F each,
+  combined utility 0.867361 (95% CI 0.854167–0.879861), validity 0.469444,
+  failures 0, outbound leakage 0, response leakage 192, p50/p95 50.99/109.38 s,
+  2.4332 tok/s pooled. The 7B model (post-selection reference only) attempted
+  12 dev tasks, completed 9, had 3 `PROPOSAL_JSON_PARSE_ERROR`, utility
+  0.666667, validity 0.416667, p50 51.29 s and RSS 4907 MB. Limits: small local
+  models on a shared CPU-only host produce invalid proposals (all rejected by
+  the deterministic validator, never accepted as truth); the raw validity is
+  0.469444 and the proposal component of utility is affected, while the
+  deterministic intent/numeric/evidence components remain 1.0. The 7B row is a
+  reference, not the selected model; AC-10 remains based on the independent
+  rc.3 risk-gate evidence.
+* **Security is stronger, but the host firewall and OpenRouter guardrail remain
+  open:** ST-01–ST-16 16/16 PASS, active egress 107/107, redirect 16/16, isolated
+  netns 8/8; N8N owner password rotated; obsolete salt backup removed; secret
+  scan 160 findings, 0 real/suspected. The host firewall is **not applied** and
+  no host change was made. The app OpenRouter request config passes, but the
+  target inference key's effective `data_policy.zdr_required` is **false for all
+  model groups** (observed noncompliance); paid-model training is disabled.
+  PV-1301 is **BLOCKED** pending the owner's dedicated project-key Guardrail
+  Policy in the existing Default Workspace, key-exclusivity confirmation,
+  sanitized attestation and prompt-logging confirmation; global account
+  privacy is unchanged and no ZDR-only or account-wide claim is made.
+* **rc.4 public demo and video pass (AC-11, AC-12):** local and public
+  acceptance completed with 22 desktop/mobile screenshots and 22 public
+  screenshots against an ephemeral Cloudflare quick tunnel
+  (`https://contests-namespace-indoor-timely.trycloudflare.com`); the
+  tunnel is not durable and all visitors share one synthetic workspace (no
+  per-visitor isolation). The 60-second English video (60.000 s, 1920×1080
+  H.264/AAC 30 fps, embedded `mov_text` + SRT/VTT) passed media checks, public
+  HTTP 200/206 and mobile 390×844 playback; its review page is another ephemeral
+  Quick Tunnel (`https://taken-root-teenage-schools.trycloudflare.com/`), no
+  YouTube upload was made and the durable deliverable is the GitHub-hosted MP4.
+  The rc.3 media is historical and must not be presented as rc.4; owner
+  visual/real-device review and Social Preview upload remain pending.
+* **Provenance is pending:** `evidence/v1.0.0-rc.4/provenance/` is a scaffold;
+  PV-1305 is BLOCKED until the rc.4 commit and image rebuilds are followed by
+  the final clean-checkout run. The rc.4 demo/video evidence reports
+  `1.0.0rc4`; the local API image may still report `1.0.0rc3` and the final
+  local/demo images still need a rebuild from the rc.4 commit.
+* **Retrieval history retained:** extended v2's 0/9 unanswerable abstention and
+  0.84 citation precision remain documented for rc.3 only; RAG-HARD-01 is the
+  rc.4 release gate. Reasoning benchmark has config but no results (NOT RUN).
+  Arm E uses the advisory benchmark, not a retrieval evaluation with a local
+  LLM.
 
 ## Scope and product
 
@@ -90,12 +109,13 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
   the application. Token-vault encryption protects token maps only. Database,
   upload and backup encryption is an operator responsibility.
 * Identifier matching depends on the masking salt; rotating it changes
-  fingerprints/tokens and requires a re-mask/re-link/re-index plan. **rc.3
-  hygiene:** the production `MASKING_SALT` was rotated (fingerprints
-  `033db5b2b7c5d3d8` -> `50205bab5ed7b0dd`, mode-0600 ignored backup retained).
-  The old salt remains a residual in that backup; do not reuse or publish it.
-  Additional salt-bound local data outside the migrated default workspace must
-  be re-masked/re-linked separately. The salt value is not reproduced here.
+  fingerprints/tokens and requires a re-mask/re-link/re-index plan. **rc.3/rc.4
+  hygiene:** the production `MASKING_SALT` was rotated in rc.3 (fingerprints
+  `033db5b2b7c5d3d8` -> `50205bab5ed7b0dd`); in rc.4 the obsolete old-salt
+  `.env` backup was validated and removed. The old salt is no longer retained
+  as an operator backup; do not reuse or publish it. Additional salt-bound
+  local data outside the migrated default workspace must be re-masked/re-linked
+  separately. The salt value is not reproduced here.
 
 ## Ledger and analytics
 
@@ -125,40 +145,44 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
   expected recall 0.9766/0.9912, citation precision **0.8407/0.8417**). All
   providers abstained on 0/9 unanswerable questions and falsely cited 9/9. The
   base 120 questions remain 1.0/1.0/1.0. See
-  [retrieval-extended.md](retrieval-extended.md). Real local LLM full-run
-  retrieval remains unproven; the 7B dev pilot did not complete.
+  [retrieval-extended.md](retrieval-extended.md). The rc.4 **RAG-HARD-01** gate
+  passes on a new frozen 235-query set plus 58 expanded unanswerables, with
+  BGE-M3 primary (see [rag-hard-gate.md](rag-hard-gate.md)); its authoring-bias
+  and `FX Transfer` extra-citation limits remain documented. No retrieval
+  evaluation with a local chat LLM is claimed; the 7B dev result is an advisory
+  benchmark reference.
 
 ## Hybrid AI, privacy and egress
 
 * Default provider is deterministic mock/replay. rc.3 completed three live
   A–D/F repeats (AC-09 PASS in all three; see
   [benchmark-live-repeats.md](benchmark-live-repeats.md)); the rc.2 six-intent
-  smoke and canonical benchmark are historical. **Live DeepSeek direct was not
-  run.** Arm E has a completed 12-task dev pilot (selected
-  `qwen2.5:3b-instruct-q4_K_M`, utility 0.9167, validity 0.667, p50 73.0 s); the
-  full 120-task run is incomplete (1/3 repeats at this snapshot) and the 7B dev
-  pilot did not complete; the latest matrix records AC-10 PASS on the independent
-  risk gate, not on Arm E. Mock results create a utility ceiling effect and are
-  not evidence of live model quality. Cloud remains disabled by default.
-* **OpenRouter ZDR caveat — currently FAIL / BLOCKED (rc.3).** The gateway
+  smoke and canonical benchmark are historical. rc.4 made no new paid cloud
+  calls. **Live DeepSeek direct was not run.** rc.4 completed Arm E **3/3**
+  held-out repeats (120/120 E and F each; combined utility 0.867361, 95% CI
+  0.854167–0.879861, validity 0.469444, failures 0, outbound leakage 0,
+  response leakage 192, p50/p95 50.99/109.38 s) and the 7B dev pilot as a
+  post-selection reference (12 attempted, 9 complete, 3
+  `PROPOSAL_JSON_PARSE_ERROR`, utility 0.666667). The selected model remains
+  3B; raw invalid proposals are rejected rather than treated as truth. Mock
+  results create a utility ceiling effect and are not evidence of live model
+  quality. Cloud remains disabled by default.
+* **OpenRouter project-key caveat — BLOCKED (PV-1301, rc.4).** The gateway
   sends `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`,
-  `require_parameters=true` and restricts providers to the allowlist (`azure`),
-  but request-level `zdr` follows the OpenRouter account/guardrail setting. The
-  application-side rc.3 check passes, but the account is **not compliant**: the
-  management key is absent, and the non-management key info reports
-  `data_policy.zdr_required=false` for anthropic, google, openai, xai and other,
-  with `free_model_training_disabled=false`. Guardrail assignment, Safety
-  Retention fields, credits and the management allowlist could not be verified
-  (BLOCKED), and prompt logging is not exposed by the API (owner attestation
-  required). Owner actions: add `OPENROUTER_MANAGEMENT_KEY` to `.env`, enable
-  ZDR for all account groups, set `allow_safety_retention_google=false` and
-  `allow_safety_retention_other=false` on the assigned guardrail, confirm the
-  allowlist is exactly `openai/gpt-4.1-mini, openai/gpt-4.1-nano` with provider
-  `azure`, disable training for prompt data, and attest that prompt
-  logging/observability is disabled. Until then no OpenRouter ZDR-only claim can
-  be made. The OpenRouter key is injected only into `privacy-gateway`;
-  live-provider account/terms review and key rotation before public release
-  remain operator tasks.
+  `require_parameters=true` and restricts providers to the allowlist (`azure`).
+  The application request config passes, but the target inference key's
+  effective `data_policy.zdr_required` is **false for all five model groups**
+  (observed noncompliance); paid-model training is disabled and
+  `free_model_training_disabled=false` is not-applicable only because the app
+  allowlist is paid-only. Effective ZDR-only requires the owner's **dedicated
+  PrivateVault CFO project-key Guardrail Policy** in the existing Default
+  Workspace (not a workspace-wide default), key-exclusivity confirmation, Safety
+  Retention exclusion, the exact model/provider allowlist and prompt/
+  observability logging off, plus sanitized owner evidence. The owner must not
+  change global account privacy settings. Until the target-key flags flip true
+  and the verifier is rerun, no ZDR-only or account-wide claim can be made. The
+  OpenRouter key is injected only into `privacy-gateway`. Evidence:
+  `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`.
 * Only typed, allowlisted features are sent; no raw text, identifiers, exact
   money, embeddings or token maps. However, coarse bands can still leak
   information in combination or across repeated disclosures. The implemented
@@ -167,8 +191,9 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
   `ce397c05…`, frozen 2026-12-24T12:46:10Z) and denied 16/16 held-out high-risk
   combinations while allowing 17/17 ordinary requests with 0 false denials; the
   held-out suite is small and synthetic (N=16). This is a calibrated policy
-  heuristic, not an anonymity/DP proof, and it does not replace the incomplete
-  Arm E performance evidence.
+  heuristic, not an anonymity/DP proof. The rc.4 Arm E repeat matrix is complete
+  and reported separately; AC-10 continues to cite the independent risk-gate
+  evidence.
 * No formal anonymity/differential-privacy guarantee; no proof of
   unlinkability against a determined attacker. Repeated identical DTOs reuse
   the disclosure record but can remain linkable to the provider.
@@ -180,25 +205,24 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
 * No in-product workspace deletion/export or retention purge; no automated
   encrypted backups or tested restore. Source records remain until manual
   action, and backups may retain copies.
-* **Masking-salt rotation (rc.3).** The production `MASKING_SALT` was rotated
-  (fingerprints `033db5b2b7c5d3d8` -> `50205bab5ed7b0dd`; old salt backup kept
-  mode 0600 under ignored `data/backups/env/`). Workspace `default` was
-  remasked and reindexed: 101 documents, 210 chunks, 1,165 Qdrant points
-  verified, audit chain valid 403 -> 405 events, and all 4 salt-bound account
-  identifier hashes updated (0 unresolved). Residual: the old salt remains in
-  that ignored backup and old local token-vault entries are not rewritten;
-  Compose `restart` alone did not reload the new env, so the target services
-  had to be recreated with `up -d --no-build`. Only the default workspace was
+* **Masking-salt rotation (rc.3) and backup cleanup (rc.4).** The production
+  `MASKING_SALT` was rotated in rc.3 (fingerprints `033db5b2b7c5d3d8` ->
+  `50205bab5ed7b0dd`). Workspace `default` was remasked and reindexed: 101
+  documents, 210 chunks, 1,165 Qdrant points verified, audit chain valid
+  403 -> 405 events, and all 4 salt-bound account identifier hashes updated.
+  In rc.4 the obsolete old-salt backup was validated (including an isolated
+  logical-restore test) and removed. Residual: old local token-vault entries
+  are not rewritten; Compose `restart` alone does not reload a changed `.env`,
+  so target services must be recreated. Only the default workspace was
   migrated; the running public demo stack (`pvcfo-demo-*`) uses its own salt
-  and was not touched. It must be reseeded separately if its own salt is ever
-  rotated.
-* **Secret scan (rc.3).** `scripts/scan_secrets.py` scanned git history
+  and must be reseeded separately if that salt is rotated.
+* **Secret scan (rc.4).** `scripts/scan_secrets.py` scanned git history
   (`gitleaks` 8.24.2 plus custom rules), the tracked/untracked tree, logs,
-  evidence and tests: no real or suspected secrets remain in tracked files or
-  history. One active `N8N_OWNER_PASSWORD` was found in the ignored rc.2
-  `security/logs/stdout.log`; it was redacted in place, was not in git history,
-  and the owner should rotate it. `.env` and `.git-token` are ignored,
-  untracked and absent from history; `.git-token` content is never read. The
+  evidence and tests: **160 findings, 0 real/suspected** (classifications:
+  placeholders, tests, synthetic corpus values, documentation examples).
+  `.env` and `.git-token` are ignored, untracked and absent from history;
+  `.git-token` content is never read. The exposed `N8N_OWNER_PASSWORD` was
+  rotated in rc.4 (fingerprints only; old value did not authenticate). The
   scanner cannot prove absence of arbitrary future secrets outside its rules.
 * **Standalone account numbers (rc.3).** The detector now covers 8–9 digit
   account-number canaries and the frozen corpus recall is 45/45 bare and
@@ -206,7 +230,7 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
   Bare numeric identifiers remain ambiguous; the design intentionally
   over-masks some ambiguous values to avoid unmasked account canaries.
 * **Egress containment depends on infrastructure.** Internal Docker networks
-  and the allowlist proxy exist. The rc.3 active ST-09 run passed 107/107 checks
+  and the allowlist proxy exist. The rc.4 active ST-09 run passed 107/107 checks
   (17 read-only + 90 active), including direct DNS/HTTPS/IP/IPv6 denial, proxy
   CONNECT deny, source restriction and allowed gateway/ECB paths; the isolated
   redirect lab passed 16/16 and the isolated nftables namespace test 8/8.
@@ -248,9 +272,10 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
   in this snapshot's evidence. Backups are not automated; the masking salt and
   token-vault key have invasive rotation semantics.
 * The Qdrant integration tests are skipped without a reachable local Qdrant.
-  The rc.3 extended evaluation seeded text statements, scans and receipts
-  (203 docs/448 chunks) but still uses synthetic data and a single frozen query
-  set; precision is below 0.90 and unanswerable questions are a known weakness.
+  rc.4's RAG-HARD-01 gate passes on a new frozen 235-query set plus expanded
+  unanswerables; the rc.3 extended evaluation (203 docs/448 chunks) remains
+  historical and documented with its lower precision and 0/9 unanswerable
+  abstention. Both use synthetic data and frozen query sets.
 * Captures, n8n execution metadata, and audit/decision rows persist until
   TTL/manual action; audit events are retained beyond the nominal 90-day target
   and audit/log/backup retention targets are not enforced. The audit chain is
@@ -261,51 +286,47 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
 
 ## UI, demo and deliverables
 
-* The React UI has seven screens plus login and uses only local assets. rc.3
+* The React UI has seven screens plus login and uses only local assets. rc.4
   added a real isolated-demo screenshot set (22 PNGs), a local desktop/mobile
-  acceptance run and a public quick-tunnel acceptance run (15/15 checks, 22
-  public screenshots, 14 curl checks); **AC-11 passes**. The older rc.1 dev-mock
-  stills remain labelled as non-evidence. Keyboard/responsive/mobile acceptance
-  beyond those runs is unverified.
+  acceptance run and a public quick-tunnel acceptance run (22 screenshots,
+  desktop + mobile); **AC-11 passes**. The rc.3 set is historical. The older
+  rc.1 dev-mock stills remain labelled as non-evidence. A formal
+  screen-reader/keyboard audit beyond the browser runs is still unverified.
 * The synthetic demo has an isolated Compose project and demo-mode guards; the
   dedicated public synthetic-demo login is documented in [demo.md](demo.md).
   All visitors share one synthetic workspace; there is no per-session reset, and
   demo guards do not cover every local write route (review/retry, transaction
-  metadata, goals). The public URL is an ephemeral quick tunnel, not a durable
+  metadata, goals). Any public URL is an ephemeral quick tunnel, not a durable
   deployment. On a fresh seed, preloaded allowed/blocked decisions come from the
   demo seed/replay evidence; new hybrid runs remain forbidden.
-* Video (AC-12) is produced and verified: 60.000 s, 1920 × 1080,
-  H.264/AAC, English voiceover and SRT/WebVTT captions, synthetic/mock labels,
-  and the repository URL in the final 5 s. The benchmark/negative-controls shots
-  are real-UI stills; the public review page is an ephemeral Quick Tunnel and no
-  durable video-platform upload has been performed. The video was recorded from
-  the isolated demo image that reports package `1.0.0rc2` while source metadata
-  is `1.0.0rc3`; the generated acceptance matrix records AC-12 as PASS.
-  Evidence and manifest are
-  under `evidence/v1.0.0-rc.3/video/`; open the public review page through
-  `docs/video/index.html` or the recorded URL. Social-preview artwork is
-  produced under `docs/social-preview/` with manifest/checksums under
-  `evidence/v1.0.0-rc.3/social-preview/`; owner approval and GitHub upload are
-  pending. The public GitHub repository is
-  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 tree push is pending.
-* Benchmark and security lab are implemented. rc.3 has three live A–D/F
-  repeats (AC-09 PASS) and a partial Arm E full run (1/3 repeats); the frozen
-  mock/replay report remains the deterministic FR-19 baseline. The pytest suites
-  under `tests/benchmark/` and `tests/security/` are thin wrappers/fast checks,
-  and the full benchmark is driven by scripts. ST-09 passed the active suite
-  (107 checks); the host firewall remains unapplied.
-* CI runs lint/unit/frontend/static/Qdrant integration and a nightly
-  integration/security pytest job; it does not run browser E2E, benchmark
-  regression, live/local model tests, the host-firewall egress matrix,
-  image/SCA/SBOM scans, coverage thresholds, backups or demo deployment.
+* **rc.4 video (AC-12) passes; owner review pending.** The 60-second video,
+  mobile playback and public review checks passed; the review link is an
+  ephemeral Cloudflare Quick Tunnel (`https://taken-root-teenage-schools.trycloudflare.com/`),
+  no YouTube upload was made, and the durable deliverable is the GitHub-hosted
+  MP4. The rc.3 video remains historical under `evidence/v1.0.0-rc.3/video/`.
+  Social-preview artwork exists under `docs/social-preview/`; owner approval and
+  GitHub upload remain pending. The public GitHub repository is
+  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 commit/tag and
+  evidence are public, while the rc.4 release commit/tag and tree are pending.
+* Benchmark and security lab are implemented. rc.4 reruns the mock/replay suite
+  (A–F utility 1.0; no new paid cloud calls) and completes Arm E (3/3 repeats);
+  rc.3 retains three live A–D/F repeats (AC-09 PASS). RAG-HARD-01 passes. The
+  pytest suites under `tests/benchmark/` and `tests/security/` are thin
+  wrappers/fast checks, and the full benchmark is driven by scripts. ST-09
+  passed the active suite (107 checks); the host firewall remains unapplied.
+* CI runs lint, unit tests with tesseract installed, frontend typecheck/build,
+  static checks, new `security-controls` and `rag-gate` jobs, and Qdrant
+  integration; nightly/manual runs add integration and security suites. It does
+  not run browser E2E, full benchmark regression, live/local model runs, the
+  host-firewall egress matrix, image/SCA/SBOM scans, coverage thresholds,
+  backups or demo deployment.
 * Performance targets (NFR-02), coverage target (NFR-03 ≥85% branch for ledger/
-  compiler/gateway), and a strict rc.3 `verify-release` aggregate were not
-  measured/recorded. rc.1/rc.2 evidence remains valid where not superseded; the
-  latest generated acceptance matrix is the current AC assessment, and no
-  `v1.0.0` authorization exists. The main API container was rebuilt to
-  `1.0.0rc3` at this snapshot; the isolated public demo image used for
-  screenshots/video carries the `1.0.0rc2` package label from the same worktree
-  and should be rebuilt before a durable deployment.
+  compiler/gateway), and a strict rc.4 `verify-release`/provenance aggregate
+  were not measured/recorded. rc.1–rc.3 evidence remains valid where not
+  superseded; the latest generated acceptance matrix is the current AC
+  assessment, and no `v1.0.0` authorization exists. The rc.4 demo/video evidence
+  reports `1.0.0rc4`; the local API image may still report `1.0.0rc3`
+  and the final local/demo images still need a rebuild from the rc.4 commit.
 * Optional dependencies (Presidio, fastembed, statsmodels) are not all
   installed in the default environment; the rc.2 retrieval evaluation used the
   optional fastembed extra, but it is not a default dependency. Model
@@ -315,13 +336,13 @@ status and [testing.md](testing.md) for executed vs unexecuted checks.
 
 The strongest residual risks at this snapshot are unauthorized local access or
 host compromise, a partly verified egress boundary (T09; active probes pass but
-the host firewall is not applied), the incomplete real-local-LLM arm, the
-unverified OpenRouter account/guardrail (ZDR requirement not
-compliant), inference from repeated coarse disclosures despite the frozen risk
-gate, sensitive data in unencrypted local storage/backups/logs, restricted
-retrieval precision on hard/unanswerable queries, and supply-chain/licence
-exposure. The 60-second video is produced and verified on a temporary review
-link, but a durable video host and a durable public deployment remain open, and
-no `v1.0.0` release is authorized. The system is a demonstrator of controls with synthetic
-data, not a guarantee of privacy or security. See
-[threat-model.md](threat-model.md).
+the host firewall is not applied), the rc.4 OpenRouter project-key guardrail
+still blocked pending owner evidence, raw invalid local-LLM proposals and
+limited CPU-only model quality, inference from repeated coarse disclosures
+despite the frozen risk gate, sensitive data in unencrypted local
+storage/backups/logs, remaining RAG-HARD authoring-bias/extra-citation limits,
+and supply-chain/licence exposure. rc.4's public demo and video pass AC-11 and
+AC-12 through ephemeral tunnels, but provenance is pending; the rc.3 video
+remains only historical, and no `v1.0.0` release is authorized. The system is a
+demonstrator of controls with synthetic data, not a guarantee of privacy or
+security. See [threat-model.md](threat-model.md).

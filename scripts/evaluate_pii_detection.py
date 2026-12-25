@@ -27,7 +27,7 @@ from pvcfo.masking.detectors import detect_pii  # noqa: E402
 from pvcfo.masking.masking import mask_text  # noqa: E402
 
 SALT = "detector-recall-report-salt"
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 
 
 def _sha256(value: str) -> str:
@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--output",
-        default=str(ROOT / "evidence/v1.0.0-rc.3/metrics/pii_detector_recall.json"),
+        default=str(ROOT / "evidence/v1.0.0-rc.4/metrics/pii_detector_recall.json"),
     )
     args = parser.parse_args(argv)
     root = Path(args.corpus)

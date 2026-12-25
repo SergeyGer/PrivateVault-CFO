@@ -229,10 +229,14 @@ which materially increased latency and is why full coverage was not reached.
 
 - **Baseline is an engine oracle, not a human baseline.** Expected answers are
   produced by the same deterministic engine the baseline calls. The baseline
-  therefore scores near the rubric ceiling by construction; incremental value
-  for the local LLM is bounded above by zero. The benchmark still measures
-  whether a small local model can match that analytical output and where it
-  fails (numbers, citations, ambiguity, abstention, verbosity/timeouts).
+  therefore scores at the rubric ceiling (1.0) by construction; incremental
+  value for the local LLM is bounded above by zero. The benchmark still
+  measures whether a small local model can match that analytical output and
+  where it fails (numbers, citations, ambiguity, abstention,
+  verbosity/timeouts). The separate advisory oracle and the general
+  oracle-independence analysis are in
+  [`benchmark-methodology.md`](benchmark-methodology.md); neither the 1.0
+  baseline nor the 21/40 local score is an independent quality estimate.
 - **Asymmetric information.** The deterministic arm receives the typed
   reference; the local LLM receives only the natural-language prompt and
   minimized evidence. This is intentional (production typed computation versus

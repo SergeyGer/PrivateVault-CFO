@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -700,6 +701,7 @@ def search_hybrid_reranked(
     month: str | int | None = None,
     category: str | None = None,
     merchant: str | None = None,
+    query_vector: Sequence[float] | None = None,
 ) -> list[dict[str, Any]]:
     """Semantic + lexical hybrid retrieval with deterministic local reranking.
 
@@ -779,10 +781,16 @@ def search_hybrid_reranked(
             entry["lexical"] = max(float(entry.get("lexical") or 0.0), float(lexical))
 
     vector: list[float] | None = None
-    try:
-        vector = _embed_query(index, query)
-    except RagUnavailableError:
-        vector = None
+    if query_vector is not None:
+        # Precomputed query vectors are an evaluation/runtime optimisation.  The
+        # vector must come from the same frozen embedding space as the index;
+        # callers own that consistency check.
+        vector = [float(value) for value in np.asarray(query_vector, dtype=np.float32).reshape(-1)]
+    else:
+        try:
+            vector = _embed_query(index, query)
+        except RagUnavailableError:
+            vector = None
     if vector is not None:
         metadata = {"category": resolved_category} if resolved_category and kind == "transaction" else None
         try:
@@ -895,6 +903,7 @@ def search_hybrid_reranked(
             "document_id": payload.get("document_id"),
             "document_sha256": payload.get("document_sha256"),
             "workspace_id": payload.get("workspace_id"),
+            "source": payload.get("source"),
             "snippet": mask_text_for_index(
                 payload.get("text_masked") or "", settings=settings
             ),

@@ -1,6 +1,6 @@
 # 60-second product video (AC-12)
 
-**Status (`v1.0.0-rc.3`, 2026-12-24): PRODUCED and VERIFIED.** The finished
+**Status (`v1.0.0-rc.4`, 2026-12-25): PRODUCED and VERIFIED.** The finished
 video, poster, English captions, source script and evidence are in the
 repository. This file now documents the delivered cut, not a future storyboard.
 
@@ -10,8 +10,8 @@ repository. This file now documents the delivered cut, not a future storyboard.
 | Poster | [`docs/video/privatevault-cfo-60s-poster.png`](video/privatevault-cfo-60s-poster.png) |
 | SRT / WebVTT captions | [`docs/video/privatevault-cfo-60s.srt`](video/privatevault-cfo-60s.srt), [`docs/video/privatevault-cfo-60s.vtt`](video/privatevault-cfo-60s.vtt) |
 | Review page | [`docs/video/index.html`](video/index.html) |
-| Evidence, manifest, checksums | [`evidence/v1.0.0-rc.3/video/`](../evidence/v1.0.0-rc.3/video/README.md) |
-| Temporary public review page | [answering-metallica-toronto-dust.trycloudflare.com](https://answering-metallica-toronto-dust.trycloudflare.com/) (ephemeral Quick Tunnel) |
+| Evidence, manifest, checksums | [`evidence/v1.0.0-rc.4/video/`](../evidence/v1.0.0-rc.4/video/README.md) |
+| Temporary public review page | [taken-root-teenage-schools.trycloudflare.com](https://taken-root-teenage-schools.trycloudflare.com/) (ephemeral Quick Tunnel) |
 
 Acceptance target (`AC-12`): 60 ± 2 s, the first 5 s describe the problem, the
 final 5 s show the verified repository URL, English voiceover, optional separate
@@ -26,12 +26,16 @@ repository URL is <https://github.com/SergeyGer/PrivateVault-CFO>.
   `as_of=2026-12-22`, `mock/replay`, `demo_mode=true`, `local_only`, with no live
   cloud configured. The demo stack is the same isolated `pvcfo-demo` project
   used for AC-11.
-* **Build:** the isolated demo API image reports package version `1.0.0rc2`;
-  current source metadata is `1.0.0rc3` (`86a74f7` plus uncommitted rc.3 work).
-  The UI labels and evidence target rc.3. Rebuild and re-record if exact
-  deployed-image parity is required.
+* **Build:** the isolated demo API image was rebuilt from the rc.4 worktree and
+  reports package version `1.0.0rc4` (`3501e4a` plus uncommitted rc.4 work);
+  the frontend meta/package is `1.0.0-rc.4` and the image label is
+  `org.opencontainers.image.version=1.0.0-rc.4`. The UI and evidence target
+  rc.4; the topbar shows `v1.0.0-rc.4`.
 * **Labels:** `SYNTHETIC DATA`, `DEMO MODE` and `MOCK/REPLAY` remain visible;
   nothing is cropped out. The benchmark report still shows `LIVE: BLOCKED`.
+* **Narration:** the documented narration text and timing are unchanged from
+  rc.3; the existing synthetic TTS segments were reused, and only the UI
+  footage/stills were re-recorded from the rc.4 demo build.
 * **Capture:** 1920 × 1080, 30 fps, real UI with a synthetic cursor overlay.
   Raw recording is a Playwright WebM; the raw pre-roll is trimmed at a magenta
   marker placed over the loaded overview. No credentials, `.env`, real names,
@@ -39,7 +43,7 @@ repository URL is <https://github.com/SergeyGer/PrivateVault-CFO>.
 * **Stills:** route-loading gaps are bridged with real-UI freeze-frame inserts.
   The benchmark report and negative-controls shots are real-UI stills with slow
   zoom. The rest is continuous recorded UI. See
-  [`final-timeline.json`](../evidence/v1.0.0-rc.3/video/final-timeline.json).
+  [`final-timeline.json`](../evidence/v1.0.0-rc.4/video/final-timeline.json).
 
 ## 2. Delivered timed script
 
@@ -65,29 +69,31 @@ The end card also carries "Synthetic demo · mock/replay evidence · Apache-2.0"
 * Segment starts (seconds): `0.0, 5.3, 14.65, 22.1, 31.7, 40.2, 48.0, 54.55`.
   Durations: `5.0, 9.1, 7.35, 9.35, 6.7, 4.75, 5.05, 5.45`. The segment map and
   timings are in
-  [`audio-timeline.json`](../evidence/v1.0.0-rc.3/video/audio-timeline.json).
+  [`audio-timeline.json`](../evidence/v1.0.0-rc.4/video/audio-timeline.json).
 * Captions are supplied as a sidecar **SRT** (17 cues, split at audible pauses)
   and **WebVTT**, and as an embedded English `mov_text` track. There are no
   burned-in subtitles.
-* The voice is synthetic, not a human narrator. No transcript or narration
-  contains credentials or live-provider claims.
+* The voice is synthetic, not a human narrator; the narration text/timing is
+  unchanged from rc.3 while the UI was re-recorded from rc.4. No transcript or
+  narration contains credentials or live-provider claims.
 
 ## 4. Verification
 
 * `ffprobe`: duration `60.000000` s, 1920 × 1080, 30/1 fps, H.264 video, AAC
   audio 48 kHz stereo, English `mov_text` subtitle stream. Full output:
-  [`ffprobe.json`](../evidence/v1.0.0-rc.3/video/ffprobe.json).
+  [`ffprobe.json`](../evidence/v1.0.0-rc.4/video/ffprobe.json).
 * Public review page over HTTPS: page and index return 200; MP4 HEAD returns
   200 with `Accept-Ranges: bytes`; a byte-range request returns 206; poster,
   SRT and WebVTT return 200. See
-  [`public-acceptance.json`](../evidence/v1.0.0-rc.3/video/public-acceptance.json).
+  [`public-acceptance.json`](../evidence/v1.0.0-rc.4/video/public-acceptance.json).
 * Mobile playback check: Playwright Chromium at 390 × 844 @2× reports
   `canPlayType` = `probably`, `readyState` = 4, `duration` = 60 s, video
   1920 × 1080, playback advancing with no page or console errors; screenshot in
-  [`public-mobile.png`](../evidence/v1.0.0-rc.3/video/public-mobile.png).
-* The repository URL was checked as a public repository before the final card
-  was built. The rc.3 documentation/evidence push is handled separately by the
-  Lead; the URL is the same repository.
+  [`public-mobile.png`](../evidence/v1.0.0-rc.4/video/public-mobile.png).
+* The repository URL `https://github.com/SergeyGer/PrivateVault-CFO` was
+  checked as reachable/public (HTTP 200) on 2026-12-25 before publication. The
+  rc.4 documentation/evidence push is handled separately by the Lead; the URL
+  is the same repository.
 * The public review link is a **temporary Cloudflare Quick Tunnel**, not a
   durable video platform or CDN. No YouTube/video-platform upload was performed.
   The durable artifacts are the MP4, poster, captions, source script and
@@ -119,12 +125,11 @@ The end card also carries "Synthetic demo · mock/replay evidence · Apache-2.0"
 
 * The public review URL is ephemeral and kept running only for this review
   window; it will stop when the session/tunnel ends.
-* The isolated demo image used for the recording reports `1.0.0rc2` while the
-  source package is `1.0.0rc3`; exact deployed-image parity requires a rebuild
-  and, if the footprint changes, a re-record.
-* The security-controls view in the video was generated under `v1.0.0-rc.2`;
-  demo mode blocks new security-lab runs. Do not present it as a fresh rc.3
-  security run.
+* The recording used the rebuilt rc.4 isolated demo images (API `1.0.0rc4`,
+  image label `1.0.0-rc.4`); exact deployed-image parity is now established.
+  The narration audio/timing is unchanged from rc.3 and was reused.
+* The security-controls view shows stored repository evidence generated under
+  `v1.0.0-rc.4` (2026-12-24T17:46:24Z); demo mode blocks new security-lab runs.
 * Benchmark and negative-controls shots are real-UI stills, not continuous
   motion; route-loading frames in the other scenes are freeze-frame inserts.
 * The social-preview artwork is produced separately under `docs/social-preview/`;
@@ -145,8 +150,8 @@ The end card also carries "Synthetic demo · mock/replay evidence · Apache-2.0"
 
 ## References
 
-* [Public demo acceptance (AC-11)](../evidence/v1.0.0-rc.3/public-demo/README.md)
-* [Screenshots (AC-11)](screenshots/rc3/README.md)
+* [Public demo acceptance (AC-11)](../evidence/v1.0.0-rc.4/public-demo/README.md)
+* [Screenshots (AC-11)](screenshots/rc4/README.md)
 * [Social preview](social-preview.md)
-* [Video evidence (AC-12)](../evidence/v1.0.0-rc.3/video/README.md)
+* [Video evidence (AC-12)](../evidence/v1.0.0-rc.4/video/README.md)
 * [Known limitations](known-limitations.md)

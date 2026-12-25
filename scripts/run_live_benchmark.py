@@ -219,7 +219,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--response-schema-mode", choices=["contract", "strict"], default="strict")
     parser.add_argument("--local-schema-mode", choices=["contract", "strict"], default="strict")
     parser.add_argument("--run-kind", choices=["full", "smoke", "custom"], default="full")
-    parser.add_argument("--no-evidence", action="store_true", help="do not update evidence/v1.0.0-rc.3/benchmark-live")
+    parser.add_argument("--no-evidence", action="store_true", help="do not update evidence/v1.0.0-rc.4/benchmark-live")
     parser.add_argument(
         "--retry-failed",
         action="store_true",

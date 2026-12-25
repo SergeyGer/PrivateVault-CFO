@@ -1,0 +1,33 @@
+{
+  "command": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/ruff",
+      "check",
+      "."
+    ],
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "compileall",
+      "-q",
+      "pvcfo",
+      "services",
+      "scripts",
+      "tests"
+    ]
+  ],
+  "description": "ruff check + python -m compileall",
+  "duration_seconds": 1.378,
+  "exit_code": 0,
+  "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "skip_reason": null,
+  "status": "passed",
+  "suite": "lint",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  }
+}

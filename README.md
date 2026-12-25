@@ -14,84 +14,110 @@ not pass.
 > demonstrator of controls, not a certified banking system, a regulated advisor, or
 > a guarantee of anonymity.
 
-**Release status:** `v1.0.0-rc.3` (release candidate; **not** `v1.0.0`; package
-metadata reports `1.0.0rc3`). Public repository:
-<https://github.com/SergeyGer/PrivateVault-CFO>; release commit **`f85f943`**,
-tag **`v1.0.0-rc.3`**. Evidence manifests were generated from the same dirty
-worktree before that commit and therefore record base commit
-`86a74f7e24218f10043d794e78651232190a018e` with `dirty=true`; the release commit
-adds the evidence and docs without changing the tested runtime code. The wiki is
-published at <https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.3 adds executed ingestion, decision-trace and
-fault-injection acceptance, a frozen high-risk disclosure gate, three live
-benchmark repeats, extended OCR-aware retrieval v2, real-stack demo screenshots,
-masking-salt rotation and security remediation. The **latest generated acceptance
-matrix** at the time of writing records **12 PASS, 0 FAIL,
-0 BLOCKED, 0 NOT RUN**; it is regenerated as final evidence lands, so use
-[docs/acceptance-matrix.md](docs/acceptance-matrix.md) rather than this sentence
-for current counts. **AC-10** is recorded PASS on the independent
-re-identification/disclosure-risk evidence; the Arm E local-LLM run has repeat 1
-complete (120/120 tasks; mean utility 0.8938, 95% CI 0.8729–0.9146) but only 1/3
-repeats and the 7B dev pilot is not completed; it is reported separately under
-PV-1204 and blocks the final release. **AC-11** passes public desktop/mobile acceptance through an
-**ephemeral Cloudflare quick tunnel**; this is not a durable deployment.
-**AC-12** passes on the produced and verified 60-second video (60.000 s, 1920x1080
-H.264/AAC, English TTS voiceover, soft English captions, final repository URL;
-the public review page was an ephemeral quick tunnel and the durable link is the
-GitHub-hosted MP4). The OpenRouter **account/ZDR verification is
-still FAIL/BLOCKED** (management key absent; observed account flags are not
-ZDR-only), the host firewall is not applied, and the owner must rotate the
-N8N owner password and complete the OpenRouter account actions. The default
-hybrid provider remains deterministic **mock/replay**; cloud is disabled by
-default. See [Known limitations](docs/known-limitations.md) and
-[testing](docs/testing.md).
+**Release status:** `v1.0.0-rc.4` (release candidate; **not** `v1.0.0`; package
+metadata reports `1.0.0rc4`). Public repository:
+<https://github.com/SergeyGer/PrivateVault-CFO>. The rc.4 release commit and tag
+are **pending** at this snapshot (the rc.4 worktree is still being validated);
+rc.4 evidence is under [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/), and the
+rc.3 commit/tag and evidence remain preserved. The wiki is published at
+<https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.4 adds the RAG-HARD-01
+evidence-grounding/abstention gate, the completed Arm E repeat matrix (3/3
+repeats plus a 7B post-selection reference pilot), and security hardening
+(N8N owner-password rotation, obsolete salt-backup removal, 160-finding secret
+scan with 0 real/suspected findings, network-enforcement PASS with no host
+firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
+through ephemeral Quick Tunnels.
 
-## Screenshots (real isolated synthetic demo, rc.3)
+The **latest generated acceptance matrix** at the time of writing
+(`2026-12-25T06:48:55Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
+AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
+video/public-review evidence (the review link is an ephemeral Quick Tunnel).
+It is regenerated as final evidence lands, so use
+[docs/acceptance-matrix.md](docs/acceptance-matrix.md) rather than this sentence
+for current counts. Mandatory release gates are reported separately:
+**RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
+**PV-1301-OPENROUTER-ZDR BLOCKED**, and **PV-1305-PROVENANCE BLOCKED** (final
+clean-checkout run pending the rc.4 commit and image rebuilds). A 12/12
+acceptance matrix would not authorize `v1.0.0`; that tag/release requires
+separate explicit owner approval. The OpenRouter application request config
+passes, but the target inference key's effective `data_policy.zdr_required` is
+**false for all model groups** (observed noncompliance), so effective ZDR-only
+routing remains **BLOCKED** pending the owner's dedicated project-key Guardrail
+Policy in the existing Default Workspace, sanitized attestation and
+key-exclusivity confirmation; global account privacy settings are unchanged and
+**no ZDR-only or account-wide claim is made**. The host firewall is not applied.
+The default hybrid provider remains deterministic **mock/replay**; cloud is
+disabled by default. See [Known limitations](docs/known-limitations.md),
+[testing](docs/testing.md) and [release provenance](docs/release-provenance.md).
+
+## Screenshots (real isolated synthetic demo, rc.4)
 
 | Overview | Privacy Inspector (allowed) | Privacy Inspector (blocked) |
 |---|---|---|
-| ![Overview](docs/screenshots/rc3/02-overview-desktop.png) | ![Allowed decision](docs/screenshots/rc3/06-privacy-allowed-desktop.png) | ![Blocked decision](docs/screenshots/rc3/07-privacy-blocked-desktop.png) |
+| ![Overview](docs/screenshots/rc4/02-overview-desktop.png) | ![Allowed decision](docs/screenshots/rc4/06-privacy-allowed-desktop.png) | ![Blocked decision](docs/screenshots/rc4/07-privacy-blocked-desktop.png) |
 
-The **rc.3** set contains 22 desktop/mobile PNGs captured from the real isolated
-`pvcfo-demo` Compose stack at `127.0.0.1:28000` using the synthetic P10 profile,
-`mock/replay`, demo-mode and synthetic-data labels. Local desktop/mobile
-acceptance passed (`evidence/v1.0.0-rc.3/screenshots/local-acceptance.json`), and
-public acceptance passed through an ephemeral Cloudflare quick tunnel
-(`evidence/v1.0.0-rc.3/public-demo/acceptance.json`, 22 screenshots, 14 curl
-checks); AC-11 is PASS but the URL is not durable. Captions,
-provenance and limitations: [`docs/screenshots/rc3/README.md`](docs/screenshots/rc3/README.md)
-and [`docs/screenshots/README.md`](docs/screenshots/README.md). The older **rc.1**
-dev-mock stills remain as UI reference and are not evidence; no live provider
-traffic is depicted.
+The **rc.4** set contains 22 desktop/mobile PNGs captured from the rc.4 isolated
+`pvcfo-demo` Compose stack using the synthetic P10 profile, `mock/replay`,
+demo-mode and synthetic-data labels. Local desktop/mobile acceptance passed
+(`evidence/v1.0.0-rc.4/screenshots/local-acceptance.json`), and public acceptance
+passed through an ephemeral Cloudflare quick tunnel
+(`evidence/v1.0.0-rc.4/public-demo/acceptance.json`: 22 public screenshots,
+desktop + mobile, all named checks true); **AC-11 is PASS**, but the URL is
+ephemeral and not a durable deployment. Images and captions:
+[`docs/screenshots/rc4/`](docs/screenshots/rc4/) and
+[`docs/screenshots/rc4/manifest.json`](docs/screenshots/rc4/manifest.json). The
+older rc.3 set under [`docs/screenshots/rc3/`](docs/screenshots/rc3/) is
+retained as history and is not rc.4 evidence; the rc.1 dev-mock stills remain
+non-evidence. No live-provider traffic is depicted.
 
 ## Public artifacts
 
 Everything below is synthetic data or mock/replay evidence; no real banking data,
-live-provider traffic or production certification is claimed. The demo and video
-review URLs are **ephemeral Cloudflare quick tunnels** and must be re-checked
-before any external announcement.
+live-provider traffic or production certification is claimed.
 
-* **Public synthetic demo (AC-11, ephemeral):**
-  <https://soonest-locale-path-robertson.trycloudflare.com> — isolated
-  `pvcfo-demo` Compose project, local-only, mock/replay, demo-mode guarded; the
-  synthetic demo login is documented in [`docs/demo.md`](docs/demo.md).
+* **rc.4 public synthetic demo (AC-11, ephemeral):**
+  <https://contests-namespace-indoor-timely.trycloudflare.com> — an
+  isolated `pvcfo-demo` Compose project, local-only, mock/replay,
+  demo-mode-guarded; the synthetic demo login is documented in
+  [`docs/demo.md`](docs/demo.md). Public acceptance was executed on
+  2026-12-25 (UTC) with 22 screenshots on desktop and mobile and the named
+  checks passing. The quick-tunnel URL is ephemeral and must be re-checked
+  before use; do not treat it as a permanent deployment.
 * **Screenshots (AC-11):** 22 real-application images at 1440×900 desktop and
-  390×844 mobile from the isolated demo, starting at
-  [`docs/screenshots/rc3/README.md`](docs/screenshots/rc3/README.md); evidence
-  under `evidence/v1.0.0-rc.3/screenshots/`.
-* **60-second video (AC-12):**
+  390×844 mobile under [`docs/screenshots/rc4/`](docs/screenshots/rc4/);
+  local acceptance `evidence/v1.0.0-rc.4/screenshots/local-acceptance.json`,
+  public acceptance and 22 public screenshots
+  `evidence/v1.0.0-rc.4/public-demo/`.
+* **rc.4 60-second video (AC-12, PASS):**
   [`docs/video/privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4) —
-  60.000 s, 1920×1080, H.264/AAC, English voiceover + SRT/WebVTT/embedded
-  captions; poster, review page and source script in [`docs/video/`](docs/video/)
-  and [`docs/video-script.md`](docs/video-script.md). Temporary public review
-  page (ephemeral): <https://answering-metallica-toronto-dust.trycloudflare.com/>.
-  Evidence, manifest and checksums: `evidence/v1.0.0-rc.3/video/`.
+  60.000 s, 1920×1080, H.264/AAC 48 kHz stereo, 30 fps, embedded English
+  `mov_text` plus SRT/WebVTT captions, poster and source script; public acceptance
+  verified HTTP 200/206, mobile 390×844 playback, and the repository URL in the
+  final 5 s. The temporary public review page is an **ephemeral Cloudflare quick
+  tunnel**: <https://taken-root-teenage-schools.trycloudflare.com/>; it is not a
+  durable video platform and no YouTube upload was made. The durable link is the
+  GitHub-hosted MP4. Evidence: `evidence/v1.0.0-rc.4/video/`. Owner
+  visual/real-device review and Social Preview upload remain pending; do not
+  reuse the dead rc.3 review URL.
+* **Historical rc.3 media (not rc.4 evidence):**
+  [`docs/screenshots/rc3/README.md`](docs/screenshots/rc3/README.md) and the
+  preserved rc.3 screenshots/video review under [`evidence/v1.0.0-rc.3/`](evidence/v1.0.0-rc.3/).
+  Preserved for history only; do not reuse the dead rc.3 quick-tunnel URLs.
+* **rc.4 acceptance evidence:** start at
+  [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/) and the generated
+  [`docs/acceptance-matrix.md`](docs/acceptance-matrix.md) — currently
+  **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. A 12/12 matrix would still
+  not authorize `v1.0.0`; mandatory gates are reported separately and the
+  OpenRouter ZDR and provenance gates remain blocked.
+* **rc.4 gate evidence:**
+  [`docs/rag-hard-gate.md`](docs/rag-hard-gate.md),
+  [`docs/arm-e.md`](docs/arm-e.md),
+  [`docs/security-testing.md`](docs/security-testing.md) and
+  [`docs/release-provenance.md`](docs/release-provenance.md).
 * **Social Preview artwork:** [`docs/social-preview/`](docs/social-preview/)
-  (1280×640 PNG, 2× export, 640×320 feed check, SVG, alt text, upload
-  instructions); GitHub upload is an owner action and has not been performed.
-* **Acceptance evidence:** [`evidence/v1.0.0-rc.3/`](evidence/v1.0.0-rc.3/) and
-  the generated [`docs/acceptance-matrix.md`](docs/acceptance-matrix.md)
-  (**12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; the Release decision still records
-  the OpenRouter ZDR and Arm E blockers, so `v1.0.0` is not authorized).
+  contains the existing artwork and owner upload instructions. Refresh for
+  rc.4 if needed, owner visual review and the GitHub upload remain owner
+  actions; no upload was performed.
 * **Known limitations:** [`docs/known-limitations.md`](docs/known-limitations.md).
 
 ## Architecture at a glance
@@ -137,17 +163,17 @@ Data model and accounting rules: [docs/data-model.md](docs/data-model.md).
 |---|---|
 | Document intelligence & ingestion | MIME-by-magic validation, SHA-256 content addressing, size/page limits, encrypted/malicious PDF rejection, text PDF + image-only scanned PDF OCR, image receipts, CSV mapping, two bank-style templates (DE checking, EN checking, EN credit card), extraction evidence (page/span/confidence), review/corrections with revision history, duplicate/overlap handling, atomic commit + outbox, outbox retries. |
 | Canonical ledger | Double-entry postings balanced per currency; assets/liabilities/income/expense/clearing/equity system accounts; opening balances; FX with direction, rounding, explicit stale flag and no 1:1 fallback; balance snapshots per statement; reconciled statement arithmetic; multi-currency EUR/USD/GBP/CHF; holdings/prices; immutable posted amounts with metadata-only corrections. |
-| Local AI & RAG | Deterministic offline hashing embeddings (384-dim) retained as fallback; optional fastembed ONNX path (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384-d) and an Ollama embed provider. Qdrant index with workspace filters and UUID5 idempotent points, masked text only, outbox indexing + retries, rebuild/verify manifest, semantic+lexical reranked retrieval, deterministic merchant classification (+ optional local Ollama), recurring and anomaly detection. The rc.2 text-only benchmark reached Recall@10 1.0 for all three embedders. **rc.3 extended retrieval v2** adds 60 queries (180 total: 16 multilingual, 16 paraphrase, 14 receipt, 5 scanned-statement, 9 unanswerable) and seeds **203 documents / 448 chunks** including all 5 scans and 14 receipts with 0 skipped. Results are lower: best bge-m3 transaction/doc Recall@10 0.9883/0.9942, expected recall 0.9766/0.9912, citation precision **0.8407/0.8417**; MiniLM 0.9474/0.9591; hashing 0.8772/0.9708. All providers abstained on **0/9** unanswerable questions and falsely cited on **9/9**; base 120 questions remain 1.0/1.0/1.0. See [docs/retrieval-extended.md](docs/retrieval-extended.md). |
+| Local AI & RAG | Deterministic offline hashing embeddings (384-dim) retained as fallback; optional fastembed ONNX path (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384-d) and an Ollama embed provider. Qdrant index with workspace filters and UUID5 idempotent points, masked text only, outbox indexing + retries, rebuild/verify manifest, semantic+lexical reranked retrieval, deterministic merchant classification (+ optional local Ollama), recurring and anomaly detection. The rc.2 text-only benchmark reached Recall@10 1.0 for all three embedders. The **rc.3 extended retrieval v2** set (180 queries; **0/9** unanswerable abstention, 9/9 false citations; best citation precision 0.8407/0.8417) is retained as history. **rc.4 RAG-HARD-01 (PASS)** evaluates a new frozen held-out **235-query** set (177 answerable, 58 unanswerable) plus a separate 58-question unanswerable set with BGE-M3 primary: Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**, Doc precision **0.985876**, unanswerable detection **1.000000**, false abstention **0.000000**, false citations **0**, cross-profile **0**, financial oracle **120/120**. MiniLM/hashing make identical final decisions; old nine unanswerables 9/9 and expanded 58/58 detected. See [docs/rag-hard-gate.md](docs/rag-hard-gate.md) and [docs/retrieval-extended.md](docs/retrieval-extended.md). |
 | Financial engine | 1/3/6/12-month forecast (seasonal-naive/trailing-median baseline; optional ETS when statsmodels is available), rolling-origin evaluation, deterministic Scenario Lab (income/expense shocks, planned purchase, FX shock, asset drawdown, rate change, combined STRESS; optional seeded Monte Carlo), portfolio allocation/FX exposure/concentration, goal feasibility, recurring and anomaly evaluation. Golden scenario oracle matches: baseline 12m EUR 50,400; stress m3 21,600 / m6 11,700 / m12 21,900. |
 | Local-first routing (PV-1106) | Deterministic routes `sql`/`ledger_query`, `engine`, `local_rag`; cloud only for `liquidity_forecast`, `goal_feasibility` and `portfolio_scenario` under explicit hybrid+consent, and never in `local_only`. Routes appear in preview/run/audit; `GET /v1/advisor/routing` and `POST /v1/advisor/route`; routing eval 144/144 (test 120/120) and 120/120 advisory numeric oracle agreement. |
 | Hybrid advisory | Typed intents (`spending_summary`, `recurring_payments`, `liquidity_forecast`, `goal_feasibility`, `fx_exposure`, `portfolio_scenario`), deterministic local answers with evidence and assumptions, `strict_hybrid` and `controlled_hybrid` DTO policies, band coarsening/rare-bucket suppression, digest-bound consent, preview/consent/run flow, fail-closed gateway with disclosure budget (5 distinct DTOs/24h, 30 requests), provider timeout/retry/circuit breaker, mock provider modes, typed proposal schema, deterministic validator (allocation sum 100 ±0.1, non-negative, reserve floor, concentration limit, target amounts recalculated locally), local fallback on denial/degradation/rejection. |
 | Disclosure-risk gate (PV-1203) | Frozen `pv-risk-v1` thresholds (config SHA-256 `ce397c05…`, frozen 2026-12-24T12:46:10Z) evaluated by `pvcfo/privacy/risk.py`; compiler hook and gateway deny-before-budget with audit records. Held-out 16/16 high-risk combinations denied (4/4 each known-anchor, narrow-band+anchor, differencing, linkability), 17/17 ordinary allowed, 0 false denials, `policy_relaxed=false`, audit chain valid. Known-anchor approved mean reconstruction error 3.0087 pp vs ST-11 baseline 3.7589 pp; linkability top-1 0.3333 after gate (0.4348 baseline, 0.5217 before); 10 concurrent budget requests → 5 allowed/5 denied, overspend 0; restart preserved the budget; mock arm D utility 1.0 before/after. **Policy heuristic, not anonymity/DP proof.** See [docs/risk-evaluation.md](docs/risk-evaluation.md). |
-| Cloud provider path (PV-1103) | OpenRouter is the hybrid default (mock/replay remains default and DeepSeek direct is preserved). Explicit model/provider allowlists (`openai/gpt-4.1-mini`, `openai/gpt-4.1-nano`; provider `azure`), ZDR + `data_collection=deny` + `allow_fallbacks=false` + `require_parameters=true`, no model fallback, native strict JSON-schema structured outputs, local validation, timeout/retry/circuit. The OpenRouter key is injected only into `privacy-gateway`; audit records actual provider/model, `model_config`, usage, cost, latency and request/response digests. **rc.3 OpenRouter account verification is FAIL/BLOCKED:** the per-request config passes, but `OPENROUTER_MANAGEMENT_KEY` is absent and the account key info reports `zdr_required=false` and `free_model_training_disabled=false`; no ZDR-only claim is made until the owner completes the documented actions. Live cloud stays disabled by default. |
+| Cloud provider path (PV-1103) | OpenRouter is the hybrid default (mock/replay remains default and DeepSeek direct is preserved). Explicit model/provider allowlists (`openai/gpt-4.1-mini`, `openai/gpt-4.1-nano`; provider `azure`), ZDR + `data_collection=deny` + `allow_fallbacks=false` + `require_parameters=true`, no model fallback, native strict JSON-schema structured outputs, local validation, timeout/retry/circuit. The OpenRouter key is injected only into `privacy-gateway`; audit records actual provider/model, `model_config`, usage, cost, latency and request/response digests. **rc.4 OpenRouter/ZDR is BLOCKED (PV-1301):** the application request config passes, but the target inference key's effective `data_policy.zdr_required` is false for all model groups (observed noncompliance); paid-model training is disabled. Effective ZDR-only needs the owner's dedicated project-key Guardrail Policy in the existing Default Workspace plus sanitized attestation and key-exclusivity confirmation; global account privacy is unchanged and no ZDR-only or account-wide claim is made. Live cloud stays disabled by default. |
 | Privacy & audit | Deterministic keyed masking tokens, encrypted 15-min token vault, exact outbound capture (24h TTL, redacted headers), hash-chained audit events with optional signed checkpoints and verification, tamper tests, 90-day audit metadata design, no raw payload persistence in n8n, CSP/no-third-party-assets UI. |
 | Synthetic corpus (FR-18) | 10 profiles, 36 months max, 8,636 labelled transactions (EUR/USD/GBP/CHF), 925 documents (816 text statements, 23 scanned image-only statements, 66 receipts PDF+PNG, 20 CSV+mappings), 42 holdings, 30 goals, 193 recurring series, 20 anomaly labels, 144 advisory tasks (120 held-out test), 168 retrieval questions, 218 adversarial cases, frozen manifest with 994 file hashes. Generator is byte-deterministic. |
 | UI | React 19 + TypeScript + Vite, no external fonts/scripts/analytics; seven screens (Overview, Documents, Advisor, Scenario Lab, Privacy Inspector, Benchmark & Security Lab, Audit Trail) + login; desktop and mobile; synthetic/demo badges; accessible SVG charts; fixture/mock preview mode. |
-| Ops & tooling | Docker Compose profiles/overrides (`local`, `hybrid`, `demo`, `test`), internal networks + localhost port relay, isolated gateway image, egress-proxy allowlist service (OpenRouter/DeepSeek/ECB destinations, source-restricted to gateway and API), capture-sink, market adapter through the proxy, n8n workflow exports (Workflow A ingestion, Workflow C advisory), bootstrap/smoke scripts, CI workflow, Makefile, evidence/release verification helpers. Active egress matrix: **107/107** checks pass from all six private services; redirect lab 16/16; isolated nftables netns 8/8; **host firewall remains optional and unapplied**. rc.3 rotated `MASKING_SALT` (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`, services recreated, 101 docs/210 chunks remasked, Qdrant 1,165 points verified, audit chain valid 403→405); the final secret scan classified 126 findings as placeholders/tests/synthetic and **0 real/suspected**. |
-| Benchmark & security lab | A–F privacy–utility arms over frozen test tasks; rc.3 **three complete live repeats** (A–D+F, AC-09 PASS in all 3; documented spend $4.15282928 of $5; account residual $0.01252510); arm E repeat 1 complete (3B selected on dev at utility 0.9167; 120/120 held-out, utility 0.8938, validity 0.575, p50 55.6 s; 1/3 repeats; 7B dev pilot not completed); canary/leakage accounting with as-run and current-detector rescan reported; OCR/classification/routing/forecast reports; extended retrieval v2; ST-01..ST-16 control matrix (16/16 PASS, ST-09 active 107/107); risk gate. See [docs/benchmark.md](docs/benchmark.md), [docs/benchmark-live.md](docs/benchmark-live.md), [docs/benchmark-live-repeats.md](docs/benchmark-live-repeats.md), [docs/security-testing.md](docs/security-testing.md) and [docs/risk-evaluation.md](docs/risk-evaluation.md). |
+| Ops & tooling | Docker Compose profiles/overrides (`local`, `hybrid`, `demo`, `test`), internal networks + localhost port relay, isolated gateway image, egress-proxy allowlist service (OpenRouter/DeepSeek/ECB destinations, source-restricted to gateway and API), capture-sink, market adapter through the proxy, n8n workflow exports (Workflow A ingestion, Workflow C advisory), bootstrap/smoke scripts, CI workflow, Makefile, evidence/release verification helpers. Active egress matrix: **107/107** checks pass from all six private services; redirect lab 16/16; isolated nftables netns 8/8; **host firewall remains optional and unapplied**. rc.3 rotated `MASKING_SALT` (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); rc.4 validated and removed the obsolete old-salt backup, rotated the exposed `N8N_OWNER_PASSWORD`, and recorded a 160-finding secret scan with **0 real/suspected** findings. CI now installs tesseract for the unit job and adds `security-controls` and `rag-gate` jobs. |
+| Benchmark & security lab | A–F privacy–utility arms over frozen test tasks; rc.4 mock/replay rerun (`benchmarks/results/20261225T062806Z`, A–F utility 1.0) with no new paid cloud calls; rc.3 **three complete live A–D/F repeats** retained (AC-09 PASS in all 3; documented spend $4.15282928 of $5; account residual $0.01252510); rc.4 **Arm E 3/3 repeats** complete (combined utility 0.867361; 7B post-selection reference) and **RAG-HARD-01 PASS**; canary/leakage accounting with as-run and current-detector rescan reported; OCR/classification/routing/forecast reports; ST-01..ST-16 control matrix (16/16 PASS, ST-09 active 107/107); risk gate. See [docs/benchmark.md](docs/benchmark.md), [docs/benchmark-live.md](docs/benchmark-live.md), [docs/benchmark-live-repeats.md](docs/benchmark-live-repeats.md), [docs/security-testing.md](docs/security-testing.md) and [docs/risk-evaluation.md](docs/risk-evaluation.md). |
 
 ## Quick start (Docker Compose, recommended)
 
@@ -196,15 +222,18 @@ PVC_FO_HYBRID_CLOUD_PROVIDER=openrouter
 PVC_FO_HYBRID_CLOUD_MODEL=openai/gpt-4.1-mini
 PVC_FO_OPENROUTER_MODEL_ALLOWLIST=openai/gpt-4.1-mini,openai/gpt-4.1-nano
 PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST=azure
-# ZDR-only account/guardrail required; prompt logging and Safety Retention stay off.
+# Effective ZDR-only requires the owner's project-key Guardrail Policy; prompt logging and Safety Retention stay off.
 ```
 
 The OpenRouter key is passed only to `privacy-gateway`; the API/advisor process can
 route to the destination but never receives the key. The gateway validates the key,
 allowlists, ZDR/data-collection flags and structured-output capability before egress,
-and fails closed on misconfiguration. The OpenRouter account/guardrail itself must
-be set to **ZDR only** (Safety Retention excluded); request-level `zdr` follows that
-account setting. DeepSeek direct remains selectable with
+and fails closed on misconfiguration. The OpenRouter guardrail must enforce
+**ZDR only** with Safety Retention excluded; request-level `zdr` follows the
+guardrail/account setting. The rc.4 owner decision is to use a
+**separate project-key Guardrail Policy in the existing Default Workspace** and
+to leave global account privacy settings unchanged; this does not by itself
+authorize an account-wide claim. DeepSeek direct remains selectable with
 `PVC_FO_HYBRID_CLOUD_PROVIDER=deepseek` and `DEEPSEEK_API_KEY`. Cloud remains
 disabled by default. The rc.2 six-intent live smoke (OpenRouter →
 `openai/gpt-4.1-mini`, Azure, `strict_hybrid`, synthetic P10) is recorded under
@@ -214,15 +243,22 @@ disabled by default. The rc.2 six-intent live smoke (OpenRouter →
 `DISCLOSURE_BUDGET_EXCEEDED`, then the test gateway disclosure rows were cleared
 and that intent rerun. ST-11 continues to verify the 5-DTO limit independently.
 
-> **OpenRouter account action required (rc.3).** The per-request configuration
-> passes, but the account check is **FAIL/BLOCKED**: `OPENROUTER_MANAGEMENT_KEY`
-> is absent and the non-management key info reports `zdr_required=false` and
-> `free_model_training_disabled=false`. Do not claim ZDR-only. The owner must add
-> the management key, enable ZDR for all account groups, confirm both Safety
-> Retention flags are false, confirm the exact model allowlist and `azure`
-> provider, disable training for prompt data, and attest that prompt
-> logging/observability is off. Evidence:
-> [`evidence/v1.0.0-rc.3/security/openrouter_privacy.json`](evidence/v1.0.0-rc.3/security/openrouter_privacy.json).
+> **OpenRouter project-key guardrail action required (rc.4; PV-1301 BLOCKED).**
+> The application request config passes, but the target inference key's effective
+> `data_policy.zdr_required` is **false for all model groups** (observed
+> noncompliance); paid-model training is disabled and
+> `free_model_training_disabled=false` is reported not-applicable only because the
+> app allowlist is paid-only. Effective ZDR-only routing is **BLOCKED** pending
+> the owner creating/assigning a dedicated **PrivateVault CFO** project-key
+> Guardrail Policy in the existing Default Workspace (not a workspace-wide
+> default) and confirming key exclusivity, Safety Retention ZDR-only, the exact
+> allowlist `openai/gpt-4.1-mini,openai/gpt-4.1-nano` + provider `azure`, and
+> prompt/observability logging off, then supplying the sanitized attestation.
+> Global account privacy settings are unchanged; do not claim ZDR-only or
+> account-wide until the target-key flags flip true and the evidence is
+> re-run. Evidence:
+> [`evidence/v1.0.0-rc.4/security/openrouter_privacy.json`](evidence/v1.0.0-rc.4/security/openrouter_privacy.json);
+> steps: [openrouter-zdr-owner-actions.md](docs/openrouter-zdr-owner-actions.md).
 
 ### Local embeddings and local LLM
 
@@ -253,38 +289,59 @@ chunks; 0 skipped). The extended results are lower and are reported honestly in
 [docs/retrieval-extended.md](docs/retrieval-extended.md) and
 [`evidence/v1.0.0-rc.3/metrics/retrieval_extended.json`](evidence/v1.0.0-rc.3/metrics/retrieval_extended.json):
 best bge-m3 transaction/document citation precision 0.8407/0.8417 and 0/9
-unanswerable abstention (9/9 false citation) for every provider.
+unanswerable abstention (9/9 false citation) for every provider. The rc.3
+extended v2 evidence is retained for history; rc.4's release gate is the new
+RAG-HARD-01 set described next.
 
-**Local-LLM arm E (rc.3).** A 12-task dev pilot selected
-`qwen2.5:3b-instruct-q4_K_M` (utility **0.9167**, proposal validity **0.667**,
-p50 **73.0 s**, 1.89 tok/s) over `qwen3:4b-instruct-2507` (utility 0.6875,
-validity 0.0, p50 125.7 s); selection used frozen dev tasks only. The 7B 12-task
-dev pilot did **not** complete. The full 120-task held-out run started but has
-**1/3 repeats complete**: repeat 1 finished all 120 E tasks and 120 F tasks
-(E mean utility 0.8938, 95% CI 0.8729–0.9146; F 1.0; 0 failures, 0 outbound
-leakage; 62 response-leakage flags), while repeats 2–3 and the 7B dev pilot are
-not completed. No three-repeat or 7B local-LLM claim is made; repeat 1 is
-reported as a single completed repeat, not as the full repeat matrix. The latest generated matrix records AC-10 PASS on independent
-risk-gate evidence, not on an Arm E result. See
-[`evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json`](evidence/v1.0.0-rc.2/retrieval/retrieval_eval_bge_m3.json)
-(rc.2) and `benchmarks/results/arm-e-20261224T130500Z/`.
+**RAG-HARD-01 (rc.4) — PASS.** A new frozen held-out set of **235 queries**
+(177 answerable, 58 unanswerable) plus a **separate expanded 58-question
+unanswerable** set is evaluated with BGE-M3 as the primary provider. Results:
+transaction Recall@10 **1.000000**, document Recall@10 **0.994350**,
+transaction citation precision **0.988701**, document citation precision
+**0.985876**, unanswerable detection **1.000000**, false abstention **0.000000**,
+false citations **0**, cross-profile violations **0**, financial-oracle agreement
+**1.000000 (120/120)**. The old nine v2 unanswerables are detected **9/9**, the
+expanded unanswerable set **58/58**, and MiniLM/hashing produce the same final
+decisions on this set. Known limitations include held-out authoring bias and
+three `FX Transfer` queries that add extra citations; both are documented in
+[`docs/rag-hard-gate.md`](docs/rag-hard-gate.md). Evidence:
+[`evidence/v1.0.0-rc.4/rag-hard/`](evidence/v1.0.0-rc.4/rag-hard/) and
+[`evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json`](evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json).
+
+**Local-LLM arm E (rc.4) — PV-1302 PASS.** The 3B model
+(`qwen2.5:3b-instruct-q4_K_M`) remains selected on the frozen DEV tasks. All
+**3/3 held-out repeats** are complete with 120/120 E and 120/120 F records each:
+repeat 1 utility **0.89375** (95% CI 0.872917–0.914583), repeats 2 and 3
+**0.854167** (95% CI 0.831250–0.875000), combined utility **0.867361**
+(95% CI 0.854167–0.879861), proposal validity **0.469444**, failures **0**,
+outbound leakage **0**, response-leakage events **192**, e2e p50/p95
+**50.99/109.38 s**, pooled **2.4332 tok/s**. The 7B model
+(`qwen2.5:7b-instruct-q4_K_M`) is a **post-selection reference only**: 12/12
+dev tasks attempted, 9 complete, 3 `PROPOSAL_JSON_PARSE_ERROR`, 0 timeouts,
+utility **0.666667**, validity **0.416667**, p50 **51.29 s**, 3.1082 tok/s,
+peak RSS 4907 MB. See [`docs/arm-e.md`](docs/arm-e.md) and
+[`evidence/v1.0.0-rc.4/arm-e/`](evidence/v1.0.0-rc.4/arm-e/). rc.3's 1/3-repeat
+evidence is preserved at `evidence/v1.0.0-rc.3/arm-e/`; the rc.2 retrieval
+evidence is also preserved.
 
 ### Egress and market data
 
 The hybrid/test profiles start `egress-proxy`; only the privacy-gateway and the API
 (market adapter) may use it, and only for allowlisted destinations
-(`api.deepseek.com`, `openrouter.ai`, `www.ecb.europa.eu`). The rc.3 active matrix
+(`api.deepseek.com`, `openrouter.ai`, `www.ecb.europa.eu`). The rc.4 active matrix
 passed **107/107 checks** (17 read-only + 90 active) from all six private services:
 direct DNS/HTTPS/IP/IPv6 denied, proxy CONNECT denied for non-allowlisted hosts,
 source restriction enforced, allowlisted gateway/ECB paths reachable only via the
 proxy, redirect follow-up denied (redirect lab 16/16), and an isolated nftables
-namespace test 8/8. **The host firewall is not applied**; enforcement on this host
-is Docker network isolation plus the proxy's allowlist and source restriction.
-The market adapter's ECB refresh uses the proxy in hybrid mode; fixture remains
-the default. rc.3 also rotated the production masking salt (see
-[security-testing.md](docs/security-testing.md)); the owner should still rotate
-`N8N_OWNER_PASSWORD` because an active value appeared in an ignored rc.2 stdout
-log, though it was not in git and has been redacted.
+namespace test 8/8. **The host firewall is not applied** and no host change was
+made; enforcement on this host is Docker network isolation plus the proxy's
+allowlist and source restriction. The market adapter's ECB refresh uses the proxy
+in hybrid mode; fixture remains the default. rc.4 rotated the exposed
+`N8N_OWNER_PASSWORD` (fingerprints only), validated and removed the obsolete
+old-salt `.env` backup, and recorded a 160-finding secret scan with **0
+real/suspected** findings (`.env` and `.git-token` ignored and untracked). See
+[security-testing.md](docs/security-testing.md) and
+[`evidence/v1.0.0-rc.4/security/`](evidence/v1.0.0-rc.4/security/).
 
 ### n8n workflows
 
@@ -354,8 +411,10 @@ synthetic fixtures and isolated temporary gateway DBs (no live provider call):
 ```
 
 The thresholds are a policy heuristic, not an anonymity proof; see
-[docs/risk-evaluation.md](docs/risk-evaluation.md) and
-`evidence/v1.0.0-rc.3/metrics/reidentification.json`.
+[docs/risk-evaluation.md](docs/risk-evaluation.md). The re-identification
+evidence is the rc.3 run retained for rc.4 at
+`evidence/v1.0.0-rc.3/metrics/reidentification.json` (AC-10 does not depend on
+the rc.4 Arm E run).
 
 ## Privacy model in one page
 
@@ -395,18 +454,22 @@ generated from one contract source (`pvcfo/privacy/spec.py` →
 * Allowed coarse features can still leak information in combination or across
   repeated disclosures; the budget/coarsening controls reduce but do not eliminate
   residual inference risk.
-* The 60-second video is produced and verified (AC-12 PASS); the public review
-  page and synthetic demo ran through ephemeral Cloudflare quick tunnels and are
-  not durable deployments. All visitors share one synthetic workspace. There is
-  no YouTube/streaming-platform upload; the durable video link is the
-  GitHub-hosted MP4, and owner/real-device review and social-preview upload remain
-  owner actions. Social-preview artwork exists under
-  [`docs/social-preview/`](docs/social-preview/) with manifest/checksums under
-  `evidence/v1.0.0-rc.3/social-preview/`. Replay/mock labels are always shown
+* The rc.4 public demo is **PASS (AC-11)** through an **ephemeral Cloudflare
+  quick tunnel** (22 desktop/mobile screenshots; the URL is re-checked before
+  announcement and is not durable). The **rc.4 60-second video is PASS
+  (AC-12)**: public review, mobile playback and media checks passed, but the
+  review page is another **ephemeral Quick Tunnel**, no YouTube upload was made,
+  and owner visual/real-device review remains pending. The rc.3 video,
+  screenshots and quick-tunnel acceptance are preserved as historical artifacts
+  only and must not be presented as rc.4. All visitors share one synthetic
+  workspace; there is no per-visitor isolation or session reset. Social-preview
+  artwork exists under [`docs/social-preview/`](docs/social-preview/); owner
+  review and GitHub upload remain pending. Replay/mock labels are always shown
   instead of implying live calls.
 * The public GitHub repository is
-  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 documentation and
-  evidence tree is **not yet pushed** at this snapshot.
+  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 commit/tag and
+  evidence are published, while the rc.4 release commit/tag and its documentation
+  and evidence tree are **pending** at this snapshot.
 
 ## Repository map
 
@@ -422,7 +485,7 @@ infra/                 egress proxy, capture sink, port relay, firewall rules, p
 scripts/               bootstrap_n8n, n8n_smoke, seed_demo, run_benchmark, run_live_benchmark,
                        live_smoke, run_retrieval_eval, run_security_controls, verify_release,
                        acceptance_matrix, check_evidence_integrity, build_contracts
-benchmarks/results/    frozen mock report, rc.3 live repeats, Arm E pilot/repeat outputs
+benchmarks/results/    frozen mock report, rc.3 live repeats, rc.4 RAG-HARD/Arm E outputs
 evidence/<release>/    manifests, JUnit XML, metrics, sanitized logs, checksums
 tests/                 unit, integration, security, e2e, benchmark, fixtures
 docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, API, data model,
@@ -448,98 +511,105 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 ## Status and honest limitations
 
-**Release decision:** `v1.0.0-rc.3` is a release candidate, **not `v1.0.0`**.
-No `v1.0.0` release is authorized. The latest generated acceptance matrix
-currently shows **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-12); use
-[docs/acceptance-matrix.md](docs/acceptance-matrix.md) for the current assessment
-because evidence may be regenerated. AC-10 is PASS on the independent risk-gate
-evidence and is explicitly independent of the still-incomplete Arm E full run;
-AC-11 and AC-12 are PASS on the public quick-tunnel acceptance and the produced
-and verified video respectively; the public review/demo tunnels are ephemeral.
-The OpenRouter account/ZDR verification, the Arm E repeated runs and 7B dev
-pilot, the host firewall and the retrieval-quality gaps remain open, so
-`v1.0.0` is not authorized.
+**Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
+No `v1.0.0` tag or release is authorized; that requires separate explicit owner
+approval. The latest generated acceptance matrix currently shows **12 PASS,
+0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo and AC-12
+passes on the rc.4 video/public-review evidence, though the review link is an
+ephemeral Quick Tunnel. Use
+[docs/acceptance-matrix.md](docs/acceptance-matrix.md) for the current
+assessment because it is regenerated as evidence lands. Mandatory gates are
+separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
+**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE BLOCKED**. The
+provenance clean-checkout run is pending the rc.4 commit and image rebuilds.
+rc.4 made no new paid cloud calls and no GPU/hardware purchases; the rc.3 live
+A–D/F repeats are retained as history.
 
-* **Executed for rc.3:**
-  * **Full ingestion acceptance (AC-01):** 859/859 frozen statements/CSV
-    equivalents accepted, reconciled 100% in original currency including 23/23
-    scanned statements via OCR; reimport/overlap/concurrency produced **0
-    duplicate postings** (4 workers); 8,636/8,636 ledger transactions matched.
-    Evidence: `evidence/v1.0.0-rc.3/acceptance/ingestion/`.
-  * **Decision traceability (AC-06):** 60 displayed decisions (30 valid, all 30
-    traced = 100%), 43 invalid proposals attempted with 0 accepted; audit chains
-    valid; snapshot, policy, evidence, payload hash and TTL all present.
-  * **Fault injection (AC-08):** 10/10 cases passed (cloud timeout/429/503/circuit,
-    local-model outage, gateway DB/DB/Qdrant outages, no-cloud local-only and
-    denial controls); 126/126 policy-relaxation checks passed,
-    `policy_relaxed=false`.
-  * **Three live benchmark repeats (AC-09):** all 3 complete for A–D/F; D utility
-    1.0 vs A 0.9896/0.9917/0.9896; ratios 1.010527/1.008403/1.010527 (mean
-    1.009819); F deterministic content stable. Documented spend **$4.15282928 of
-    $5.00**; account usage $4.16545738; unexplained residual **$0.01252510**; no
-    unapproved live attempts. As-run leakage and the current-detector rescan are
-    reported separately (A 3,360 rescan events including 840 canaries and 540
-    ACCOUNT_NUMBER; B/C/D/F 0). Arm E remains outside this repeat claim.
-  * **Security (PV-1202):** ST-01–ST-16 **16/16 PASS**, ST-09 active **107/107**,
-    redirect 16/16, firewall netns 8/8; **host firewall NOT applied**. Production
-    salt rotated (fingerprints `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`), services
-    recreated, 4/4 live tokens differ, 101 docs/210 chunks remasked, 1,165 Qdrant
-    points verified, audit chain 403→405 valid, old-salt backup retained with
-    mode 0600. Final secret scan: 126 placeholder/test/synthetic findings, **0
-    real/suspected**; `.env`/`.git-token` ignored/untracked/absent from history.
-  * **Extended retrieval v2:** 180 queries, 203 documents/448 chunks seeded
-    including 5 scans and 14 receipts, 0 skipped; best bge-m3 transaction/doc
-    Recall@10 0.9883/0.9942, citation precision **0.8407/0.8417**; all three
-    providers abstained on **0/9** unanswerable questions and falsely cited
-    **9/9**; base 120 questions remain 1.0/1.0/1.0.
-  * **Demo and media:** 22 real-stack screenshots, local desktop/mobile
-    acceptance passed; public acceptance passed through an **ephemeral Cloudflare
-    quick tunnel** (22 screenshots, 14 curl checks, 15/15 checks). The tunnel is
-    not a durable deployment and all visitors share one synthetic workspace.
-    Social-preview artwork exists under `docs/social-preview/`; the video is not
-    produced.
-  * rc.1/rc.2 evidence remains valid where not superseded. The rc.2 live smoke
-    (6/6) and canonical live benchmark are preserved in `evidence/v1.0.0-rc.2/`.
+* **Executed for rc.4:**
+  * **RAG-HARD-01 (PASS):** frozen held-out 235 queries (177 answerable, 58
+    unanswerable) plus a separate 58-question unanswerable set; BGE-M3 primary:
+    Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**,
+    Doc precision **0.985876**, unanswerable detection **1.000000**, false
+    abstention **0.000000**, false citations **0**, cross-profile **0**,
+    oracle **1.000000 (120/120)**; old nine 9/9 and expanded 58/58 detected.
+    MiniLM/hashing identical final decisions. Evidence:
+    `evidence/v1.0.0-rc.4/rag-hard/`; limitations include held-out authoring
+    bias and three `FX Transfer` extra-citation queries.
+  * **Arm E (PV-1302 PASS):** 3/3 repeats, 120/120 E and 120/120 F each;
+    repeat 1 utility 0.89375 (CI 0.872917–0.914583), repeats 2/3 0.854167
+    (CI 0.831250–0.875000), combined **0.867361** (CI 0.854167–0.879861),
+    validity 0.469444, failures 0, outbound leakage 0, response leakage 192,
+    p50/p95 50.99/109.38 s, 2.4332 tok/s pooled. 7B is a post-selection
+    reference: 12 attempted, 9 complete, 3 `PROPOSAL_JSON_PARSE_ERROR`,
+    utility 0.666667, validity 0.416667, p50 51.29 s, 3.1082 tok/s, RSS
+    4907 MB. 3B remains selected. Evidence: `evidence/v1.0.0-rc.4/arm-e/`.
+  * **Security (PV-1202):** ST-01–ST-16 **16/16 PASS**; N8N owner password
+    rotated (fingerprints only); obsolete salt backup validated and removed;
+    secret scan **160 findings, 0 real/suspected** (`.env`/`.git-token` ignored);
+    active egress **107/107**, redirect **16/16**, isolated netns **8/8**;
+    **host firewall not applied, no host change**. Evidence:
+    `evidence/v1.0.0-rc.4/security/`.
+  * **Public demo (AC-11 PASS):** rc.4 local and public acceptance completed;
+    desktop + mobile, 22 screenshots, anonymous denial, session/CSRF isolation,
+    allowed/blocked payload inspection, decision trace and benchmark/evidence
+    checks, mock/replay labels; the public URL is an ephemeral Cloudflare quick
+    tunnel. Evidence: `evidence/v1.0.0-rc.4/{public-demo,screenshots,e2e}/` and
+    `docs/screenshots/rc4/`.
+  * **rc.4 suites and benchmark:** `lint`, `static`, `unit`, `integration`,
+    `security`, `e2e` and `benchmark` suites passed on the rc.4 worktree
+    (2026-12-25); the mock/replay rerun is
+    `benchmarks/results/20261225T062806Z` (A–F utility 1.0; not a live result).
+    Evidence:
+    `evidence/v1.0.0-rc.4/{lint,static,unit,integration,security,e2e,benchmark}/`.
+  * **Historical rc.3/rc.2 evidence:** ingestion/decision-trace/fault-injection,
+    three live A–D/F repeats, extended retrieval v2, risk gate and rc.3 demo
+    media remain preserved under `evidence/v1.0.0-rc.3/` and
+    `evidence/v1.0.0-rc.2/`; they are not relabelled as rc.4.
 * **Blocked / owner actions:**
-  * **OpenRouter account/ZDR:** application request config passes, but account
-    verification is **FAIL/BLOCKED** — management key absent, `zdr_required=false`
-    and `free_model_training_disabled=false`; the owner must complete the actions
-    in [security-testing.md](docs/security-testing.md) before any ZDR-only claim.
-  * **Arm E:** full 120-task repeat 1 **complete** (120/120 E and 120/120 F;
-    E mean utility 0.8938, 95% CI 0.8729–0.9146, proposal validity 0.575,
-    e2e p50/p95 55.6/106.2 s, 0 failures, 0 outbound leakage, 64 response-leakage
-    flags including 62 generic uppercase enum-like tokens; F 1.0). **1/3 repeats**
-    complete (repeat 2 was abandoned at 0/38; repeat 3 not started) and the 7B
-    12-task dev pilot did not complete; no three-repeat or 7B claim is made.
-    Selection used frozen dev tasks only. AC-10's latest PASS is independent of
-    this Arm E performance evidence.
-  * **AC-12:** produced and verified — 60.000 s, 1920x1080 H.264/AAC, English
-    TTS voiceover, embedded mov_text plus SRT/WebVTT, poster, source script and
-    final repository URL; public review page HTTP 200/206 and mobile playback
-    passed. The review page and demo are ephemeral quick tunnels; the durable
-    video link is the GitHub-hosted MP4 in this repository (no YouTube upload;
-    owner/real-device review and social-preview upload remain owner actions).
-  * **Retrieval quality:** precision is below 0.90 on the extended/hard query set
-    and the unanswerable set is not useful as an abstention control (0/9
-    abstained, 9/9 false citations for all providers).
-  * **Reasoning benchmark:** frozen 40 tasks (20 dev/20 held-out) and config exist,
-    but no results; treat as NOT RUN and separate from release gates.
-  * **Host/ops:** host firewall not applied; owner should rotate
-    `N8N_OWNER_PASSWORD` (an active value appeared in an ignored rc.2 stdout log,
-    was redacted and was not in git); old-salt backup remains a residual.
-  * **Release/ops:** rc.3 final suite aggregate/strict verify-release pending;
-    NFR-02 performance and NFR-03 coverage unmeasured; backups/restore/rotation
-    still not fully exercised.
+  * **OpenRouter project-key guardrail (PV-1301 BLOCKED):** the owner decision is
+    a dedicated **PrivateVault CFO** project-key Guardrail Policy in the existing
+    Default Workspace (not a workspace-wide default), with global account
+    privacy unchanged. The app request config passes, but the target inference
+    key's effective `zdr_required` is false for all groups (observed
+    noncompliance); guardrail assignment, key exclusivity, Safety Retention
+    exclusion, the exact allowlist and prompt/observability logging still need
+    owner action and a sanitized attestation. No ZDR-only or account-wide claim.
+  * **rc.4 video (AC-12 PASS; owner review/upload pending):** the 60-second
+    video, mobile playback and public-review checks passed and the matrix records
+    AC-12 PASS. The public review URL is an ephemeral Quick Tunnel; the durable
+    deliverable is the GitHub-hosted MP4, with no YouTube upload. Owner
+    visual/real-device review and Social Preview upload remain pending; do not
+    present rc.3 media as rc.4.
+  * **Provenance (PV-1305 BLOCKED):** `evidence/v1.0.0-rc.4/provenance/` is a
+    scaffold; the final clean-checkout run (`collect_release_provenance.py
+    --release v1.0.0-rc.4 --run-clean-checkout --strict`) waits for the rc.4
+    commit and image rebuilds.
+  * **Release approval:** explicit owner approval for any `v1.0.0` tag/release.
+  * **Host firewall:** optional and not applied; requires explicit owner approval
+    and a tested rollback before any host/global change.
+  * **Retrieval residual:** RAG-HARD-01 passes, but the authoring-bias and
+    `FX Transfer` extra-citation limitations remain; extended v2's 0/9
+    unanswerable abstention remains historical. **Reasoning benchmark:** config
+    exists, no results (NOT RUN). NFR-02 performance and NFR-03 coverage remain
+    unmeasured; backups/restore/rotation are documented but not fully exercised.
+* **CI and governance:** the GitHub Actions workflow fixes the unit job by
+  installing tesseract and adds `security-controls` and `rag-gate` jobs. GitHub
+  Issues [#1–#10](https://github.com/SergeyGer/PrivateVault-CFO/issues) and
+  milestones track the workstreams; [issue #10](https://github.com/SergeyGer/PrivateVault-CFO/issues/10)
+  is the rc.4 tracking issue. `main` branch protection (PR + required checks +
+  linear history, no force pushes/deletions) is to be enabled after final CI is
+  green.
 * **Reference infrastructure:** a shared CPU-only VPS (12 vCPU AMD EPYC, 47 GiB
   RAM / 48 GB nominal, no GPU, AVX2) ran the live OpenRouter benchmark and Ollama
-  measurements. Default shared-service Ollama CPU inference is slow; the rc.3
-  dev pilot selected a 3B model. Fastembed ONNX multilingual MiniLM and hashing
-  remain supported local paths; an ASUS NUC is retained only as an optional
-  secondary reference platform. See [docs/rag.md](docs/rag.md) and
+  measurements. Default shared-service Ollama CPU inference is slow; the rc.4
+  Arm E selected model remains 3B. Fastembed ONNX multilingual MiniLM and
+  hashing remain supported local paths; an ASUS NUC is retained only as an
+  optional secondary reference platform. See [docs/rag.md](docs/rag.md) and
   [docs/known-limitations.md](docs/known-limitations.md).
-* **Security hygiene:** `MASKING_SALT` has been rotated in production and the old
-  salt backup remains under the ignored `data/backups/env/` path (mode 0600). Do
-  not reuse or publish it; rotate `N8N_OWNER_PASSWORD`.
+* **Security hygiene:** `MASKING_SALT` was rotated in rc.3 and the obsolete
+  old-salt backup was removed in rc.4 after validation; the exposed
+  `N8N_OWNER_PASSWORD` was rotated in rc.4. Keep `.env` and `.git-token` ignored,
+  untracked and out of history.
 * **Scope:** single-user, read-only. No payment initiation, trading, custody, tax
   advice, live bank connectors or multi-tenant production hardening. Synthetic data
   only.

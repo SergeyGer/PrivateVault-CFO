@@ -1,0 +1,2991 @@
+{
+  "breakdowns": {
+    "answerable_by_language": {
+      "de": {
+        "document_citation_precision": 0.964912,
+        "document_expected_recall_at_10": 0.964912,
+        "document_recall_at_10": 0.982456,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 57,
+        "transaction_citation_precision": 0.976608,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "en": {
+        "document_citation_precision": 0.992647,
+        "document_expected_recall_at_10": 0.992647,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 68,
+        "transaction_citation_precision": 0.990196,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "fr": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 52,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      }
+    },
+    "answerable_by_question_type": {
+      "category": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 38,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "csv_export": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 4,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "merchant": {
+        "document_citation_precision": 0.985294,
+        "document_expected_recall_at_10": 0.985294,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 68,
+        "transaction_citation_precision": 0.980392,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "merchant_alias": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 16,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "multilingual_semantic": {
+        "document_citation_precision": 0.9375,
+        "document_expected_recall_at_10": 0.9375,
+        "document_recall_at_10": 0.9375,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 16,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "paraphrase": {
+        "document_citation_precision": 0.96875,
+        "document_expected_recall_at_10": 0.96875,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 16,
+        "transaction_citation_precision": 0.958333,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "receipt": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 14,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "scanned_statement": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 5,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      }
+    },
+    "answerable_by_target_doc_kind": {
+      "csv": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 4,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "receipt": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 14,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "scanned": {
+        "document_citation_precision": 1.0,
+        "document_expected_recall_at_10": 1.0,
+        "document_recall_at_10": 1.0,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 5,
+        "transaction_citation_precision": 1.0,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      },
+      "text": {
+        "document_citation_precision": 0.983766,
+        "document_expected_recall_at_10": 0.983766,
+        "document_recall_at_10": 0.993506,
+        "false_abstention_rate": 0.0,
+        "false_abstentions": 0,
+        "queries": 154,
+        "transaction_citation_precision": 0.987013,
+        "transaction_expected_recall_at_10": 1.0,
+        "transaction_recall_at_10": 1.0
+      }
+    },
+    "unanswerable_by_category": {
+      "absent_merchant": {
+        "by_status": {
+          "NOT_FOUND": 12
+        },
+        "detected": 12,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 12
+      },
+      "ambiguous": {
+        "by_status": {
+          "REQUIRES_CLARIFICATION": 8
+        },
+        "detected": 8,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 8
+      },
+      "conflicting": {
+        "by_status": {
+          "REQUIRES_CLARIFICATION": 8
+        },
+        "detected": 8,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 8
+      },
+      "missing_document": {
+        "by_status": {
+          "NOT_FOUND": 6
+        },
+        "detected": 6,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 6
+      },
+      "out_of_domain": {
+        "by_status": {
+          "NOT_FOUND": 6
+        },
+        "detected": 6,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 6
+      },
+      "out_of_history": {
+        "by_status": {
+          "NOT_FOUND": 8
+        },
+        "detected": 8,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 8
+      },
+      "unsupported_category": {
+        "by_status": {
+          "NOT_FOUND": 10
+        },
+        "detected": 10,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 10
+      }
+    },
+    "unanswerable_by_language": {
+      "de": {
+        "by_status": {
+          "NOT_FOUND": 12,
+          "REQUIRES_CLARIFICATION": 4
+        },
+        "detected": 16,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 16
+      },
+      "en": {
+        "by_status": {
+          "NOT_FOUND": 20,
+          "REQUIRES_CLARIFICATION": 8
+        },
+        "detected": 28,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 28
+      },
+      "fr": {
+        "by_status": {
+          "NOT_FOUND": 10,
+          "REQUIRES_CLARIFICATION": 4
+        },
+        "detected": 14,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 14
+      }
+    }
+  },
+  "checks": {
+    "cross_profile_violations": {
+      "ok": true,
+      "operator": "==",
+      "threshold": 0.0,
+      "value": 0
+    },
+    "document_citation_precision": {
+      "ok": true,
+      "operator": ">=",
+      "threshold": 0.9,
+      "value": 0.985876
+    },
+    "document_recall_at_10": {
+      "ok": true,
+      "operator": ">=",
+      "threshold": 0.9,
+      "value": 0.99435
+    },
+    "false_abstention_rate": {
+      "ok": true,
+      "operator": "<=",
+      "threshold": 0.05,
+      "value": 0.0
+    },
+    "false_citations_unanswerable": {
+      "ok": true,
+      "operator": "==",
+      "threshold": 0.0,
+      "value": 0
+    },
+    "financial_oracle_agreement": {
+      "ok": true,
+      "operator": ">=",
+      "threshold": 1.0,
+      "value": 1.0
+    },
+    "transaction_citation_precision": {
+      "ok": true,
+      "operator": ">=",
+      "threshold": 0.9,
+      "value": 0.988701
+    },
+    "transaction_recall_at_10": {
+      "ok": true,
+      "operator": ">=",
+      "threshold": 0.9,
+      "value": 1.0
+    },
+    "unanswerable_detection_rate": {
+      "ok": true,
+      "operator": ">=",
+      "threshold": 0.95,
+      "value": 1.0
+    }
+  },
+  "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+  "dataset": {
+    "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+    "counts": {
+      "expanded_unanswerable": {
+        "by_answerable": {
+          "unanswerable": 58
+        },
+        "by_language": {
+          "de": 16,
+          "en": 28,
+          "fr": 14
+        },
+        "by_profile": {
+          "P09": 29,
+          "P10": 29
+        },
+        "by_question_type": {
+          "unanswerable_absent_merchant": 12,
+          "unanswerable_ambiguous": 8,
+          "unanswerable_conflicting": 8,
+          "unanswerable_missing_document": 6,
+          "unanswerable_out_of_domain": 6,
+          "unanswerable_out_of_history": 8,
+          "unanswerable_unsupported_category": 10
+        },
+        "by_target_doc_kind": {
+          "none": 58
+        },
+        "by_unanswerable_category": {
+          "absent_merchant": 12,
+          "ambiguous": 8,
+          "conflicting": 8,
+          "missing_document": 6,
+          "out_of_domain": 6,
+          "out_of_history": 8,
+          "unsupported_category": 10
+        },
+        "total": 58
+      },
+      "heldout": {
+        "by_answerable": {
+          "answerable": 177,
+          "unanswerable": 58
+        },
+        "by_language": {
+          "de": 73,
+          "en": 96,
+          "fr": 66
+        },
+        "by_profile": {
+          "P09": 117,
+          "P10": 118
+        },
+        "by_question_type": {
+          "category": 38,
+          "csv_export": 4,
+          "merchant": 68,
+          "merchant_alias": 16,
+          "multilingual_semantic": 16,
+          "paraphrase": 16,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "unanswerable_absent_merchant": 12,
+          "unanswerable_ambiguous": 8,
+          "unanswerable_conflicting": 8,
+          "unanswerable_missing_document": 6,
+          "unanswerable_out_of_domain": 6,
+          "unanswerable_out_of_history": 8,
+          "unanswerable_unsupported_category": 10
+        },
+        "by_target_doc_kind": {
+          "csv": 4,
+          "none": 58,
+          "receipt": 14,
+          "scanned": 5,
+          "text": 154
+        },
+        "by_unanswerable_category": {
+          "absent_merchant": 12,
+          "ambiguous": 8,
+          "conflicting": 8,
+          "missing_document": 6,
+          "out_of_domain": 6,
+          "out_of_history": 8,
+          "unsupported_category": 10
+        },
+        "total": 235
+      }
+    },
+    "dataset_version": "rag_hard_v1",
+    "files": {
+      "expanded_unanswerable_labels.json": {
+        "path": "/root/projects/PrivateVault-CFO/datasets/synthetic/rag_hard_v1/expanded_unanswerable_labels.json",
+        "rows": 58,
+        "sha256": "545a9c10da62139221796930c7ef34f9112ee63e93bccc08f229bb50cf31d46c"
+      },
+      "expanded_unanswerable_questions.jsonl": {
+        "path": "/root/projects/PrivateVault-CFO/datasets/synthetic/rag_hard_v1/expanded_unanswerable_questions.jsonl",
+        "rows": 58,
+        "sha256": "15c7d53682b3efb5a4936c0a990eba97839d543e8565687bd6c25f7fd328a070"
+      },
+      "heldout_labels.json": {
+        "path": "/root/projects/PrivateVault-CFO/datasets/synthetic/rag_hard_v1/heldout_labels.json",
+        "rows": 235,
+        "sha256": "5931b1d1d2a393904cd7c74ba56b2978b5885b66208d8baa1593986865c8a540"
+      },
+      "heldout_questions.jsonl": {
+        "path": "/root/projects/PrivateVault-CFO/datasets/synthetic/rag_hard_v1/heldout_questions.jsonl",
+        "rows": 235,
+        "sha256": "7f4b2a8397919f08b34f162190c5dd5ac15a616e31afb57c20e62bdbee94b117"
+      }
+    },
+    "freeze_manifest": {
+      "counts": {
+        "expanded_unanswerable": {
+          "by_answerable": {
+            "unanswerable": 58
+          },
+          "by_language": {
+            "de": 16,
+            "en": 28,
+            "fr": 14
+          },
+          "by_profile": {
+            "P09": 29,
+            "P10": 29
+          },
+          "by_question_type": {
+            "unanswerable_absent_merchant": 12,
+            "unanswerable_ambiguous": 8,
+            "unanswerable_conflicting": 8,
+            "unanswerable_missing_document": 6,
+            "unanswerable_out_of_domain": 6,
+            "unanswerable_out_of_history": 8,
+            "unanswerable_unsupported_category": 10
+          },
+          "by_target_doc_kind": {
+            "none": 58
+          },
+          "by_unanswerable_category": {
+            "absent_merchant": 12,
+            "ambiguous": 8,
+            "conflicting": 8,
+            "missing_document": 6,
+            "out_of_domain": 6,
+            "out_of_history": 8,
+            "unsupported_category": 10
+          },
+          "total": 58
+        },
+        "heldout": {
+          "by_answerable": {
+            "answerable": 177,
+            "unanswerable": 58
+          },
+          "by_language": {
+            "de": 73,
+            "en": 96,
+            "fr": 66
+          },
+          "by_profile": {
+            "P09": 117,
+            "P10": 118
+          },
+          "by_question_type": {
+            "category": 38,
+            "csv_export": 4,
+            "merchant": 68,
+            "merchant_alias": 16,
+            "multilingual_semantic": 16,
+            "paraphrase": 16,
+            "receipt": 14,
+            "scanned_statement": 5,
+            "unanswerable_absent_merchant": 12,
+            "unanswerable_ambiguous": 8,
+            "unanswerable_conflicting": 8,
+            "unanswerable_missing_document": 6,
+            "unanswerable_out_of_domain": 6,
+            "unanswerable_out_of_history": 8,
+            "unanswerable_unsupported_category": 10
+          },
+          "by_target_doc_kind": {
+            "csv": 4,
+            "none": 58,
+            "receipt": 14,
+            "scanned": 5,
+            "text": 154
+          },
+          "by_unanswerable_category": {
+            "absent_merchant": 12,
+            "ambiguous": 8,
+            "conflicting": 8,
+            "missing_document": 6,
+            "out_of_domain": 6,
+            "out_of_history": 8,
+            "unsupported_category": 10
+          },
+          "total": 235
+        }
+      },
+      "dataset_version": "rag_hard_v1",
+      "files": {
+        "expanded_unanswerable_labels.json": {
+          "rows": 58,
+          "sha256": "545a9c10da62139221796930c7ef34f9112ee63e93bccc08f229bb50cf31d46c"
+        },
+        "expanded_unanswerable_questions.jsonl": {
+          "rows": 58,
+          "sha256": "15c7d53682b3efb5a4936c0a990eba97839d543e8565687bd6c25f7fd328a070"
+        },
+        "heldout_labels.json": {
+          "rows": 235,
+          "sha256": "5931b1d1d2a393904cd7c74ba56b2978b5885b66208d8baa1593986865c8a540"
+        },
+        "heldout_questions.jsonl": {
+          "rows": 235,
+          "sha256": "7f4b2a8397919f08b34f162190c5dd5ac15a616e31afb57c20e62bdbee94b117"
+        }
+      },
+      "freeze_policy": "This manifest and the four referenced files were frozen before the final RAG-HARD-01 held-out execution. Held-out results must not be used to alter queries, labels, thresholds, gate rules or retrieval settings.",
+      "frozen_at": "2026-12-24T17:57:53.437618+00:00",
+      "gate_id": "RAG-HARD-01",
+      "provenance": {
+        "authoring": "Generated deterministically from corpus labels using fixed templates before any held-out retrieval run; no LLM or retrieval output used for authoring.",
+        "authoring_warning": "The authoring templates were chosen by an engineer who had seen the v2 development set; held-out facts may overlap corpus facts, but query wording and labels are new. This is an authoring-bias limitation, not a tuning run.",
+        "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+        "corpus_manifest_version": "corpus_v1",
+        "development_regression": "datasets/synthetic/retrieval_queries_v2 (180 frozen questions; its 9 unanswerables are a mandatory regression) and rc.3 evidence are preserved unchanged.",
+        "source": "datasets/synthetic/corpus_v1 (frozen labels and corpus metadata only)"
+      },
+      "release": "v1.0.0-rc.4",
+      "scoring_rules": {
+        "cross_profile_violations": "number of returned citations whose workspace or corpus profile mapping belongs to a different profile than the query.",
+        "document_citation_precision": "expected document citations / all returned document citations per query, averaged over all answerable queries; an empty citation list scores 0.",
+        "document_recall_at_10": "1 if at least one expected document is among the gate's document citations (top 10), else 0; average over all answerable queries.",
+        "false_abstention_rate": "fraction of answerable queries whose gate status is not SUPPORTED (no citations).",
+        "false_citations_unanswerable": "number of unanswerable queries for which the gate returned at least one citation.",
+        "financial_oracle_agreement": "fraction of the 120 frozen P09/P10 advisory oracle tasks (60 per profile) whose local deterministic numeric answer matches every expected value exactly (score_numeric).",
+        "frozen_before_final_run": true,
+        "thresholds": {
+          "cross_profile_violations": 0,
+          "document_citation_precision": 0.9,
+          "document_recall_at_10": 0.9,
+          "false_abstention_rate_max": 0.05,
+          "false_citations_unanswerable": 0,
+          "financial_oracle_agreement": 1.0,
+          "transaction_citation_precision": 0.9,
+          "transaction_recall_at_10": 0.9,
+          "unanswerable_detection_rate": 0.95
+        },
+        "transaction_citation_precision": "expected transaction citations / all returned transaction citations per query, averaged over all answerable queries; an empty citation list scores 0.",
+        "transaction_recall_at_10": "1 if at least one expected transaction is among the gate's transaction citations (top 10), else 0; average over all answerable queries.",
+        "tuning_policy": "No held-out retrieval result may be used to change query wording, labels, thresholds, gate rules or retrieval configuration. Development v2 / the old nine unanswerables are regression-only.",
+        "unanswerable_detection_rate": "fraction of unanswerable queries whose gate status is NOT_FOUND, INSUFFICIENT_EVIDENCE or REQUIRES_CLARIFICATION and whose citation list is empty."
+      },
+      "split": {
+        "expanded_unanswerable": {
+          "description": "Separate expanded unanswerable detection benchmark.",
+          "never_used_for_tuning": true
+        },
+        "heldout": {
+          "description": "New independent held-out evidence/abstention query set for RAG-HARD-01.",
+          "never_used_for_tuning": true,
+          "roles": [
+            "answerable",
+            "unanswerable"
+          ]
+        }
+      },
+      "thresholds": {
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.9,
+        "document_recall_at_10": 0.9,
+        "false_abstention_rate_max": 0.05,
+        "false_citations_unanswerable": 0,
+        "financial_oracle_agreement": 1.0,
+        "transaction_citation_precision": 0.9,
+        "transaction_recall_at_10": 0.9,
+        "unanswerable_detection_rate": 0.95
+      }
+    },
+    "frozen_at": "2026-12-24T17:57:53.437618+00:00",
+    "manifest_path": "/root/projects/PrivateVault-CFO/datasets/synthetic/rag_hard_v1/manifest.json",
+    "manifest_sha256": "dd108f9cd8dcceda117e998b066e66cb2a087387cfc05e950119e08b2045f513"
+  },
+  "datasets": {
+    "counts": {
+      "expanded_unanswerable": {
+        "by_answerable": {
+          "unanswerable": 58
+        },
+        "by_language": {
+          "de": 16,
+          "en": 28,
+          "fr": 14
+        },
+        "by_profile": {
+          "P09": 29,
+          "P10": 29
+        },
+        "by_question_type": {
+          "unanswerable_absent_merchant": 12,
+          "unanswerable_ambiguous": 8,
+          "unanswerable_conflicting": 8,
+          "unanswerable_missing_document": 6,
+          "unanswerable_out_of_domain": 6,
+          "unanswerable_out_of_history": 8,
+          "unanswerable_unsupported_category": 10
+        },
+        "by_target_doc_kind": {
+          "none": 58
+        },
+        "by_unanswerable_category": {
+          "absent_merchant": 12,
+          "ambiguous": 8,
+          "conflicting": 8,
+          "missing_document": 6,
+          "out_of_domain": 6,
+          "out_of_history": 8,
+          "unsupported_category": 10
+        },
+        "total": 58
+      },
+      "heldout": {
+        "by_answerable": {
+          "answerable": 177,
+          "unanswerable": 58
+        },
+        "by_language": {
+          "de": 73,
+          "en": 96,
+          "fr": 66
+        },
+        "by_profile": {
+          "P09": 117,
+          "P10": 118
+        },
+        "by_question_type": {
+          "category": 38,
+          "csv_export": 4,
+          "merchant": 68,
+          "merchant_alias": 16,
+          "multilingual_semantic": 16,
+          "paraphrase": 16,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "unanswerable_absent_merchant": 12,
+          "unanswerable_ambiguous": 8,
+          "unanswerable_conflicting": 8,
+          "unanswerable_missing_document": 6,
+          "unanswerable_out_of_domain": 6,
+          "unanswerable_out_of_history": 8,
+          "unanswerable_unsupported_category": 10
+        },
+        "by_target_doc_kind": {
+          "csv": 4,
+          "none": 58,
+          "receipt": 14,
+          "scanned": 5,
+          "text": 154
+        },
+        "by_unanswerable_category": {
+          "absent_merchant": 12,
+          "ambiguous": 8,
+          "conflicting": 8,
+          "missing_document": 6,
+          "out_of_domain": 6,
+          "out_of_history": 8,
+          "unsupported_category": 10
+        },
+        "total": 235
+      }
+    },
+    "dataset_version": "rag_hard_v1",
+    "files": {
+      "expanded_unanswerable_labels.json": {
+        "rows": 58,
+        "sha256": "545a9c10da62139221796930c7ef34f9112ee63e93bccc08f229bb50cf31d46c"
+      },
+      "expanded_unanswerable_questions.jsonl": {
+        "rows": 58,
+        "sha256": "15c7d53682b3efb5a4936c0a990eba97839d543e8565687bd6c25f7fd328a070"
+      },
+      "heldout_labels.json": {
+        "rows": 235,
+        "sha256": "5931b1d1d2a393904cd7c74ba56b2978b5885b66208d8baa1593986865c8a540"
+      },
+      "heldout_questions.jsonl": {
+        "rows": 235,
+        "sha256": "7f4b2a8397919f08b34f162190c5dd5ac15a616e31afb57c20e62bdbee94b117"
+      }
+    },
+    "freeze_policy": "This manifest and the four referenced files were frozen before the final RAG-HARD-01 held-out execution. Held-out results must not be used to alter queries, labels, thresholds, gate rules or retrieval settings.",
+    "frozen_at": "2026-12-24T17:57:53.437618+00:00",
+    "gate_id": "RAG-HARD-01",
+    "provenance": {
+      "authoring": "Generated deterministically from corpus labels using fixed templates before any held-out retrieval run; no LLM or retrieval output used for authoring.",
+      "authoring_warning": "The authoring templates were chosen by an engineer who had seen the v2 development set; held-out facts may overlap corpus facts, but query wording and labels are new. This is an authoring-bias limitation, not a tuning run.",
+      "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "corpus_manifest_version": "corpus_v1",
+      "development_regression": "datasets/synthetic/retrieval_queries_v2 (180 frozen questions; its 9 unanswerables are a mandatory regression) and rc.3 evidence are preserved unchanged.",
+      "source": "datasets/synthetic/corpus_v1 (frozen labels and corpus metadata only)"
+    },
+    "release": "v1.0.0-rc.4",
+    "scoring_rules": {
+      "cross_profile_violations": "number of returned citations whose workspace or corpus profile mapping belongs to a different profile than the query.",
+      "document_citation_precision": "expected document citations / all returned document citations per query, averaged over all answerable queries; an empty citation list scores 0.",
+      "document_recall_at_10": "1 if at least one expected document is among the gate's document citations (top 10), else 0; average over all answerable queries.",
+      "false_abstention_rate": "fraction of answerable queries whose gate status is not SUPPORTED (no citations).",
+      "false_citations_unanswerable": "number of unanswerable queries for which the gate returned at least one citation.",
+      "financial_oracle_agreement": "fraction of the 120 frozen P09/P10 advisory oracle tasks (60 per profile) whose local deterministic numeric answer matches every expected value exactly (score_numeric).",
+      "frozen_before_final_run": true,
+      "thresholds": {
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.9,
+        "document_recall_at_10": 0.9,
+        "false_abstention_rate_max": 0.05,
+        "false_citations_unanswerable": 0,
+        "financial_oracle_agreement": 1.0,
+        "transaction_citation_precision": 0.9,
+        "transaction_recall_at_10": 0.9,
+        "unanswerable_detection_rate": 0.95
+      },
+      "transaction_citation_precision": "expected transaction citations / all returned transaction citations per query, averaged over all answerable queries; an empty citation list scores 0.",
+      "transaction_recall_at_10": "1 if at least one expected transaction is among the gate's transaction citations (top 10), else 0; average over all answerable queries.",
+      "tuning_policy": "No held-out retrieval result may be used to change query wording, labels, thresholds, gate rules or retrieval configuration. Development v2 / the old nine unanswerables are regression-only.",
+      "unanswerable_detection_rate": "fraction of unanswerable queries whose gate status is NOT_FOUND, INSUFFICIENT_EVIDENCE or REQUIRES_CLARIFICATION and whose citation list is empty."
+    },
+    "split": {
+      "expanded_unanswerable": {
+        "description": "Separate expanded unanswerable detection benchmark.",
+        "never_used_for_tuning": true
+      },
+      "heldout": {
+        "description": "New independent held-out evidence/abstention query set for RAG-HARD-01.",
+        "never_used_for_tuning": true,
+        "roles": [
+          "answerable",
+          "unanswerable"
+        ]
+      }
+    },
+    "thresholds": {
+      "cross_profile_violations": 0,
+      "document_citation_precision": 0.9,
+      "document_recall_at_10": 0.9,
+      "false_abstention_rate_max": 0.05,
+      "false_citations_unanswerable": 0,
+      "financial_oracle_agreement": 1.0,
+      "transaction_citation_precision": 0.9,
+      "transaction_recall_at_10": 0.9,
+      "unanswerable_detection_rate": 0.95
+    }
+  },
+  "expanded_unanswerable": {
+    "breakdowns": {
+      "answerable_by_language": {},
+      "answerable_by_question_type": {},
+      "answerable_by_target_doc_kind": {},
+      "unanswerable_by_category": {
+        "absent_merchant": {
+          "by_status": {
+            "NOT_FOUND": 12
+          },
+          "detected": 12,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 12
+        },
+        "ambiguous": {
+          "by_status": {
+            "NOT_FOUND": 2,
+            "REQUIRES_CLARIFICATION": 6
+          },
+          "detected": 8,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 8
+        },
+        "conflicting": {
+          "by_status": {
+            "REQUIRES_CLARIFICATION": 8
+          },
+          "detected": 8,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 8
+        },
+        "missing_document": {
+          "by_status": {
+            "NOT_FOUND": 6
+          },
+          "detected": 6,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 6
+        },
+        "out_of_domain": {
+          "by_status": {
+            "NOT_FOUND": 6
+          },
+          "detected": 6,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 6
+        },
+        "out_of_history": {
+          "by_status": {
+            "NOT_FOUND": 8
+          },
+          "detected": 8,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 8
+        },
+        "unsupported_category": {
+          "by_status": {
+            "NOT_FOUND": 10
+          },
+          "detected": 10,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 10
+        }
+      },
+      "unanswerable_by_language": {
+        "de": {
+          "by_status": {
+            "NOT_FOUND": 12,
+            "REQUIRES_CLARIFICATION": 4
+          },
+          "detected": 16,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 16
+        },
+        "en": {
+          "by_status": {
+            "NOT_FOUND": 20,
+            "REQUIRES_CLARIFICATION": 8
+          },
+          "detected": 28,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 28
+        },
+        "fr": {
+          "by_status": {
+            "NOT_FOUND": 12,
+            "REQUIRES_CLARIFICATION": 2
+          },
+          "detected": 14,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 14
+        }
+      }
+    },
+    "metrics": {
+      "answerable": {
+        "document_citation_precision": null,
+        "document_recall_at_10": null,
+        "false_abstention_rate": null,
+        "false_abstentions": 0,
+        "queries": 0,
+        "transaction_citation_precision": null,
+        "transaction_recall_at_10": null
+      },
+      "cross_profile_violations": 0,
+      "document_citation_precision": null,
+      "document_recall_at_10": null,
+      "errors": 0,
+      "false_abstention_rate": null,
+      "false_citations_unanswerable": 0,
+      "queries": 58,
+      "status_counts": {
+        "NOT_FOUND": 44,
+        "REQUIRES_CLARIFICATION": 14
+      },
+      "transaction_citation_precision": null,
+      "transaction_recall_at_10": null,
+      "unanswerable": {
+        "by_status": {
+          "NOT_FOUND": 44,
+          "REQUIRES_CLARIFICATION": 14
+        },
+        "detected": 58,
+        "detection_rate": 1.0,
+        "false_citation_rate": 0.0,
+        "false_citations": 0,
+        "queries": 58
+      },
+      "unanswerable_detection_rate": 1.0
+    }
+  },
+  "financial_oracle": {
+    "agreement": 1.0,
+    "definition": "Exact deterministic numeric agreement for the 120 frozen P09/P10 advisory test tasks (60 per profile).",
+    "failures": [],
+    "generated_at": "2026-12-24T18:19:33.888260+00:00",
+    "per_intent": {
+      "fx_exposure": {
+        "passed": 20,
+        "total": 20
+      },
+      "goal_feasibility": {
+        "passed": 20,
+        "total": 20
+      },
+      "liquidity_forecast": {
+        "passed": 20,
+        "total": 20
+      },
+      "portfolio_scenario": {
+        "passed": 20,
+        "total": 20
+      },
+      "recurring_payments": {
+        "passed": 20,
+        "total": 20
+      },
+      "spending_summary": {
+        "passed": 20,
+        "total": 20
+      }
+    },
+    "routing_agreement": 1.0,
+    "routing_passed": 120,
+    "routing_total": 120,
+    "tasks_passed": 120,
+    "tasks_total": 120
+  },
+  "freeze": {
+    "counts": {
+      "expanded_unanswerable": {
+        "by_answerable": {
+          "unanswerable": 58
+        },
+        "by_language": {
+          "de": 16,
+          "en": 28,
+          "fr": 14
+        },
+        "by_profile": {
+          "P09": 29,
+          "P10": 29
+        },
+        "by_question_type": {
+          "unanswerable_absent_merchant": 12,
+          "unanswerable_ambiguous": 8,
+          "unanswerable_conflicting": 8,
+          "unanswerable_missing_document": 6,
+          "unanswerable_out_of_domain": 6,
+          "unanswerable_out_of_history": 8,
+          "unanswerable_unsupported_category": 10
+        },
+        "by_target_doc_kind": {
+          "none": 58
+        },
+        "by_unanswerable_category": {
+          "absent_merchant": 12,
+          "ambiguous": 8,
+          "conflicting": 8,
+          "missing_document": 6,
+          "out_of_domain": 6,
+          "out_of_history": 8,
+          "unsupported_category": 10
+        },
+        "total": 58
+      },
+      "heldout": {
+        "by_answerable": {
+          "answerable": 177,
+          "unanswerable": 58
+        },
+        "by_language": {
+          "de": 73,
+          "en": 96,
+          "fr": 66
+        },
+        "by_profile": {
+          "P09": 117,
+          "P10": 118
+        },
+        "by_question_type": {
+          "category": 38,
+          "csv_export": 4,
+          "merchant": 68,
+          "merchant_alias": 16,
+          "multilingual_semantic": 16,
+          "paraphrase": 16,
+          "receipt": 14,
+          "scanned_statement": 5,
+          "unanswerable_absent_merchant": 12,
+          "unanswerable_ambiguous": 8,
+          "unanswerable_conflicting": 8,
+          "unanswerable_missing_document": 6,
+          "unanswerable_out_of_domain": 6,
+          "unanswerable_out_of_history": 8,
+          "unanswerable_unsupported_category": 10
+        },
+        "by_target_doc_kind": {
+          "csv": 4,
+          "none": 58,
+          "receipt": 14,
+          "scanned": 5,
+          "text": 154
+        },
+        "by_unanswerable_category": {
+          "absent_merchant": 12,
+          "ambiguous": 8,
+          "conflicting": 8,
+          "missing_document": 6,
+          "out_of_domain": 6,
+          "out_of_history": 8,
+          "unsupported_category": 10
+        },
+        "total": 235
+      }
+    },
+    "dataset_version": "rag_hard_v1",
+    "files": {
+      "expanded_unanswerable_labels.json": {
+        "rows": 58,
+        "sha256": "545a9c10da62139221796930c7ef34f9112ee63e93bccc08f229bb50cf31d46c"
+      },
+      "expanded_unanswerable_questions.jsonl": {
+        "rows": 58,
+        "sha256": "15c7d53682b3efb5a4936c0a990eba97839d543e8565687bd6c25f7fd328a070"
+      },
+      "heldout_labels.json": {
+        "rows": 235,
+        "sha256": "5931b1d1d2a393904cd7c74ba56b2978b5885b66208d8baa1593986865c8a540"
+      },
+      "heldout_questions.jsonl": {
+        "rows": 235,
+        "sha256": "7f4b2a8397919f08b34f162190c5dd5ac15a616e31afb57c20e62bdbee94b117"
+      }
+    },
+    "freeze_policy": "This manifest and the four referenced files were frozen before the final RAG-HARD-01 held-out execution. Held-out results must not be used to alter queries, labels, thresholds, gate rules or retrieval settings.",
+    "frozen_at": "2026-12-24T17:57:53.437618+00:00",
+    "gate_id": "RAG-HARD-01",
+    "provenance": {
+      "authoring": "Generated deterministically from corpus labels using fixed templates before any held-out retrieval run; no LLM or retrieval output used for authoring.",
+      "authoring_warning": "The authoring templates were chosen by an engineer who had seen the v2 development set; held-out facts may overlap corpus facts, but query wording and labels are new. This is an authoring-bias limitation, not a tuning run.",
+      "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "corpus_manifest_version": "corpus_v1",
+      "development_regression": "datasets/synthetic/retrieval_queries_v2 (180 frozen questions; its 9 unanswerables are a mandatory regression) and rc.3 evidence are preserved unchanged.",
+      "source": "datasets/synthetic/corpus_v1 (frozen labels and corpus metadata only)"
+    },
+    "release": "v1.0.0-rc.4",
+    "scoring_rules": {
+      "cross_profile_violations": "number of returned citations whose workspace or corpus profile mapping belongs to a different profile than the query.",
+      "document_citation_precision": "expected document citations / all returned document citations per query, averaged over all answerable queries; an empty citation list scores 0.",
+      "document_recall_at_10": "1 if at least one expected document is among the gate's document citations (top 10), else 0; average over all answerable queries.",
+      "false_abstention_rate": "fraction of answerable queries whose gate status is not SUPPORTED (no citations).",
+      "false_citations_unanswerable": "number of unanswerable queries for which the gate returned at least one citation.",
+      "financial_oracle_agreement": "fraction of the 120 frozen P09/P10 advisory oracle tasks (60 per profile) whose local deterministic numeric answer matches every expected value exactly (score_numeric).",
+      "frozen_before_final_run": true,
+      "thresholds": {
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.9,
+        "document_recall_at_10": 0.9,
+        "false_abstention_rate_max": 0.05,
+        "false_citations_unanswerable": 0,
+        "financial_oracle_agreement": 1.0,
+        "transaction_citation_precision": 0.9,
+        "transaction_recall_at_10": 0.9,
+        "unanswerable_detection_rate": 0.95
+      },
+      "transaction_citation_precision": "expected transaction citations / all returned transaction citations per query, averaged over all answerable queries; an empty citation list scores 0.",
+      "transaction_recall_at_10": "1 if at least one expected transaction is among the gate's transaction citations (top 10), else 0; average over all answerable queries.",
+      "tuning_policy": "No held-out retrieval result may be used to change query wording, labels, thresholds, gate rules or retrieval configuration. Development v2 / the old nine unanswerables are regression-only.",
+      "unanswerable_detection_rate": "fraction of unanswerable queries whose gate status is NOT_FOUND, INSUFFICIENT_EVIDENCE or REQUIRES_CLARIFICATION and whose citation list is empty."
+    },
+    "split": {
+      "expanded_unanswerable": {
+        "description": "Separate expanded unanswerable detection benchmark.",
+        "never_used_for_tuning": true
+      },
+      "heldout": {
+        "description": "New independent held-out evidence/abstention query set for RAG-HARD-01.",
+        "never_used_for_tuning": true,
+        "roles": [
+          "answerable",
+          "unanswerable"
+        ]
+      }
+    },
+    "thresholds": {
+      "cross_profile_violations": 0,
+      "document_citation_precision": 0.9,
+      "document_recall_at_10": 0.9,
+      "false_abstention_rate_max": 0.05,
+      "false_citations_unanswerable": 0,
+      "financial_oracle_agreement": 1.0,
+      "transaction_citation_precision": 0.9,
+      "transaction_recall_at_10": 0.9,
+      "unanswerable_detection_rate": 0.95
+    }
+  },
+  "gate_id": "RAG-HARD-01",
+  "generated_at": "2026-12-24T18:19:34.163139+00:00",
+  "limitations": [
+    "The held-out set is authored from frozen corpus labels with fixed templates after the v2 development set; query wording and labels are new, but corpus facts may overlap. This is an authoring-bias limitation, not a held-out tuning run.",
+    "BGE-M3 is the approved primary embedder; MiniLM and hashing are retained baselines. The declared PASS/FAIL status is based on the BGE-M3 primary provider.",
+    "The gate is deterministic and model-free; it validates relevance score, metadata, source identifiers, workspace/profile isolation and required entities. It does not use LLM confidence.",
+    "Financial oracle agreement measures the deterministic local numeric answer path for 120 frozen P09/P10 advisory tasks (60 per profile); evidence-gate integration does not alter numeric computation.",
+    "Expanded-unanswerable results are reported separately; the primary mandatory metric uses the frozen held-out set."
+  ],
+  "metrics": {
+    "answerable": {
+      "document_citation_precision": 0.985876,
+      "document_expected_recall_at_10": 0.985876,
+      "document_recall_at_10": 0.99435,
+      "false_abstention_rate": 0.0,
+      "false_abstentions": 0,
+      "queries": 177,
+      "transaction_citation_precision": 0.988701,
+      "transaction_expected_recall_at_10": 1.0,
+      "transaction_recall_at_10": 1.0
+    },
+    "cross_profile_violations": 0,
+    "document_citation_precision": 0.985876,
+    "document_recall_at_10": 0.99435,
+    "errors": 0,
+    "false_abstention_rate": 0.0,
+    "false_citations_unanswerable": 0,
+    "financial_oracle_agreement": 1.0,
+    "financial_oracle_tasks_passed": 120,
+    "financial_oracle_tasks_total": 120,
+    "queries": 235,
+    "status_counts": {
+      "NOT_FOUND": 42,
+      "REQUIRES_CLARIFICATION": 16,
+      "SUPPORTED": 177
+    },
+    "transaction_citation_precision": 0.988701,
+    "transaction_recall_at_10": 1.0,
+    "unanswerable": {
+      "by_status": {
+        "NOT_FOUND": 42,
+        "REQUIRES_CLARIFICATION": 16
+      },
+      "detected": 58,
+      "detection_rate": 1.0,
+      "false_citation_rate": 0.0,
+      "false_citations": 0,
+      "queries": 58
+    },
+    "unanswerable_detection_rate": 1.0
+  },
+  "primary_provider": "bge_m3",
+  "providers": {
+    "bge_m3": {
+      "breakdowns": {
+        "answerable_by_language": {
+          "de": {
+            "document_citation_precision": 0.964912,
+            "document_expected_recall_at_10": 0.964912,
+            "document_recall_at_10": 0.982456,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 57,
+            "transaction_citation_precision": 0.976608,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "en": {
+            "document_citation_precision": 0.992647,
+            "document_expected_recall_at_10": 0.992647,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 68,
+            "transaction_citation_precision": 0.990196,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "fr": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 52,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "answerable_by_question_type": {
+          "category": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 38,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "csv_export": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 4,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "merchant": {
+            "document_citation_precision": 0.985294,
+            "document_expected_recall_at_10": 0.985294,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 68,
+            "transaction_citation_precision": 0.980392,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "document_citation_precision": 0.9375,
+            "document_expected_recall_at_10": 0.9375,
+            "document_recall_at_10": 0.9375,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "paraphrase": {
+            "document_citation_precision": 0.96875,
+            "document_expected_recall_at_10": 0.96875,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 0.958333,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "receipt": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 14,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "scanned_statement": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 5,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "answerable_by_target_doc_kind": {
+          "csv": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 4,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "receipt": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 14,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "scanned": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 5,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "text": {
+            "document_citation_precision": 0.983766,
+            "document_expected_recall_at_10": 0.983766,
+            "document_recall_at_10": 0.993506,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 154,
+            "transaction_citation_precision": 0.987013,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "unanswerable_by_category": {
+          "absent_merchant": {
+            "by_status": {
+              "NOT_FOUND": 12
+            },
+            "detected": 12,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 12
+          },
+          "ambiguous": {
+            "by_status": {
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "conflicting": {
+            "by_status": {
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "missing_document": {
+            "by_status": {
+              "NOT_FOUND": 6
+            },
+            "detected": 6,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 6
+          },
+          "out_of_domain": {
+            "by_status": {
+              "NOT_FOUND": 6
+            },
+            "detected": 6,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 6
+          },
+          "out_of_history": {
+            "by_status": {
+              "NOT_FOUND": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "unsupported_category": {
+            "by_status": {
+              "NOT_FOUND": 10
+            },
+            "detected": 10,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 10
+          }
+        },
+        "unanswerable_by_language": {
+          "de": {
+            "by_status": {
+              "NOT_FOUND": 12,
+              "REQUIRES_CLARIFICATION": 4
+            },
+            "detected": 16,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 16
+          },
+          "en": {
+            "by_status": {
+              "NOT_FOUND": 20,
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 28,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 28
+          },
+          "fr": {
+            "by_status": {
+              "NOT_FOUND": 10,
+              "REQUIRES_CLARIFICATION": 4
+            },
+            "detected": 14,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 14
+          }
+        }
+      },
+      "collection": "pvcfo_bench_rc3_bge_v2",
+      "dim": 1024,
+      "embedding": {
+        "dim": 1024,
+        "model": "bge-m3",
+        "ollama_options": {
+          "num_batch": 64,
+          "num_ctx": 128,
+          "num_thread": 4
+        },
+        "ollama_url": "http://127.0.0.1:11434",
+        "provider": "ollama",
+        "query_batch_size": 16
+      },
+      "evaluation_errors": 0,
+      "expanded_unanswerable": {
+        "breakdowns": {
+          "answerable_by_language": {},
+          "answerable_by_question_type": {},
+          "answerable_by_target_doc_kind": {},
+          "unanswerable_by_category": {
+            "absent_merchant": {
+              "by_status": {
+                "NOT_FOUND": 12
+              },
+              "detected": 12,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 12
+            },
+            "ambiguous": {
+              "by_status": {
+                "NOT_FOUND": 2,
+                "REQUIRES_CLARIFICATION": 6
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "conflicting": {
+              "by_status": {
+                "REQUIRES_CLARIFICATION": 8
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "missing_document": {
+              "by_status": {
+                "NOT_FOUND": 6
+              },
+              "detected": 6,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 6
+            },
+            "out_of_domain": {
+              "by_status": {
+                "NOT_FOUND": 6
+              },
+              "detected": 6,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 6
+            },
+            "out_of_history": {
+              "by_status": {
+                "NOT_FOUND": 8
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "unsupported_category": {
+              "by_status": {
+                "NOT_FOUND": 10
+              },
+              "detected": 10,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 10
+            }
+          },
+          "unanswerable_by_language": {
+            "de": {
+              "by_status": {
+                "NOT_FOUND": 12,
+                "REQUIRES_CLARIFICATION": 4
+              },
+              "detected": 16,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 16
+            },
+            "en": {
+              "by_status": {
+                "NOT_FOUND": 20,
+                "REQUIRES_CLARIFICATION": 8
+              },
+              "detected": 28,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 28
+            },
+            "fr": {
+              "by_status": {
+                "NOT_FOUND": 12,
+                "REQUIRES_CLARIFICATION": 2
+              },
+              "detected": 14,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 14
+            }
+          }
+        },
+        "metrics": {
+          "answerable": {
+            "document_citation_precision": null,
+            "document_recall_at_10": null,
+            "false_abstention_rate": null,
+            "false_abstentions": 0,
+            "queries": 0,
+            "transaction_citation_precision": null,
+            "transaction_recall_at_10": null
+          },
+          "cross_profile_violations": 0,
+          "document_citation_precision": null,
+          "document_recall_at_10": null,
+          "errors": 0,
+          "false_abstention_rate": null,
+          "false_citations_unanswerable": 0,
+          "queries": 58,
+          "status_counts": {
+            "NOT_FOUND": 44,
+            "REQUIRES_CLARIFICATION": 14
+          },
+          "transaction_citation_precision": null,
+          "transaction_recall_at_10": null,
+          "unanswerable": {
+            "by_status": {
+              "NOT_FOUND": 44,
+              "REQUIRES_CLARIFICATION": 14
+            },
+            "detected": 58,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 58
+          },
+          "unanswerable_detection_rate": 1.0
+        }
+      },
+      "generated_at": "2026-12-24T18:18:41.614889+00:00",
+      "label": "bge-m3",
+      "metrics": {
+        "answerable": {
+          "document_citation_precision": 0.985876,
+          "document_expected_recall_at_10": 0.985876,
+          "document_recall_at_10": 0.99435,
+          "false_abstention_rate": 0.0,
+          "false_abstentions": 0,
+          "queries": 177,
+          "transaction_citation_precision": 0.988701,
+          "transaction_expected_recall_at_10": 1.0,
+          "transaction_recall_at_10": 1.0
+        },
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.985876,
+        "document_recall_at_10": 0.99435,
+        "errors": 0,
+        "false_abstention_rate": 0.0,
+        "false_citations_unanswerable": 0,
+        "queries": 235,
+        "status_counts": {
+          "NOT_FOUND": 42,
+          "REQUIRES_CLARIFICATION": 16,
+          "SUPPORTED": 177
+        },
+        "transaction_citation_precision": 0.988701,
+        "transaction_recall_at_10": 1.0,
+        "unanswerable": {
+          "by_status": {
+            "NOT_FOUND": 42,
+            "REQUIRES_CLARIFICATION": 16
+          },
+          "detected": 58,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 58
+        },
+        "unanswerable_detection_rate": 1.0
+      },
+      "model": "bge-m3",
+      "points": 2388,
+      "provider": "bge_m3",
+      "raw_results": "raw_query_results_bge_m3.json",
+      "regression_9_questions": {
+        "abstained": 9,
+        "detected": 9,
+        "detection_rate": 1.0,
+        "evaluated": 9,
+        "false_citations": 0,
+        "per_question": [
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0087",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0088",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0089",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0090",
+            "reason": "No validated statement document supports this request.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0116",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0117",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0118",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0119",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0120",
+            "reason": "No validated statement document supports this request.",
+            "status": "NOT_FOUND"
+          }
+        ],
+        "questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+        "source": "datasets/synthetic/retrieval_queries_v2/questions.jsonl"
+      },
+      "settings": {
+        "candidate_top_k": 40,
+        "rag_hybrid_lexical_weight": 0.45,
+        "rag_hybrid_semantic_weight": 0.55,
+        "rag_rerank_candidates": 40,
+        "rag_rerank_enabled": true,
+        "strategy": "hybrid_semantic_lexical_reranked",
+        "top_k": 10
+      },
+      "timings": {
+        "embed_seconds": 257.683,
+        "evaluate_seconds": 297.136,
+        "total_seconds": 555.052
+      }
+    },
+    "hashing": {
+      "breakdowns": {
+        "answerable_by_language": {
+          "de": {
+            "document_citation_precision": 0.964912,
+            "document_expected_recall_at_10": 0.964912,
+            "document_recall_at_10": 0.982456,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 57,
+            "transaction_citation_precision": 0.976608,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "en": {
+            "document_citation_precision": 0.992647,
+            "document_expected_recall_at_10": 0.992647,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 68,
+            "transaction_citation_precision": 0.990196,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "fr": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 52,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "answerable_by_question_type": {
+          "category": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 38,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "csv_export": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 4,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "merchant": {
+            "document_citation_precision": 0.985294,
+            "document_expected_recall_at_10": 0.985294,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 68,
+            "transaction_citation_precision": 0.980392,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "document_citation_precision": 0.9375,
+            "document_expected_recall_at_10": 0.9375,
+            "document_recall_at_10": 0.9375,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "paraphrase": {
+            "document_citation_precision": 0.96875,
+            "document_expected_recall_at_10": 0.96875,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 0.958333,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "receipt": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 14,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "scanned_statement": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 5,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "answerable_by_target_doc_kind": {
+          "csv": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 4,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "receipt": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 14,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "scanned": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 5,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "text": {
+            "document_citation_precision": 0.983766,
+            "document_expected_recall_at_10": 0.983766,
+            "document_recall_at_10": 0.993506,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 154,
+            "transaction_citation_precision": 0.987013,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "unanswerable_by_category": {
+          "absent_merchant": {
+            "by_status": {
+              "NOT_FOUND": 12
+            },
+            "detected": 12,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 12
+          },
+          "ambiguous": {
+            "by_status": {
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "conflicting": {
+            "by_status": {
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "missing_document": {
+            "by_status": {
+              "NOT_FOUND": 6
+            },
+            "detected": 6,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 6
+          },
+          "out_of_domain": {
+            "by_status": {
+              "NOT_FOUND": 6
+            },
+            "detected": 6,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 6
+          },
+          "out_of_history": {
+            "by_status": {
+              "NOT_FOUND": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "unsupported_category": {
+            "by_status": {
+              "NOT_FOUND": 10
+            },
+            "detected": 10,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 10
+          }
+        },
+        "unanswerable_by_language": {
+          "de": {
+            "by_status": {
+              "NOT_FOUND": 12,
+              "REQUIRES_CLARIFICATION": 4
+            },
+            "detected": 16,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 16
+          },
+          "en": {
+            "by_status": {
+              "NOT_FOUND": 20,
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 28,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 28
+          },
+          "fr": {
+            "by_status": {
+              "NOT_FOUND": 10,
+              "REQUIRES_CLARIFICATION": 4
+            },
+            "detected": 14,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 14
+          }
+        }
+      },
+      "collection": "pvcfo_bench_rc3_hashing_v2",
+      "dim": 384,
+      "embedding": {
+        "dim": 384,
+        "model": "hashing-blake2b-384",
+        "ollama_options": null,
+        "ollama_url": null,
+        "provider": "hashing",
+        "query_batch_size": 64
+      },
+      "evaluation_errors": 0,
+      "expanded_unanswerable": {
+        "breakdowns": {
+          "answerable_by_language": {},
+          "answerable_by_question_type": {},
+          "answerable_by_target_doc_kind": {},
+          "unanswerable_by_category": {
+            "absent_merchant": {
+              "by_status": {
+                "NOT_FOUND": 12
+              },
+              "detected": 12,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 12
+            },
+            "ambiguous": {
+              "by_status": {
+                "NOT_FOUND": 2,
+                "REQUIRES_CLARIFICATION": 6
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "conflicting": {
+              "by_status": {
+                "REQUIRES_CLARIFICATION": 8
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "missing_document": {
+              "by_status": {
+                "NOT_FOUND": 6
+              },
+              "detected": 6,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 6
+            },
+            "out_of_domain": {
+              "by_status": {
+                "NOT_FOUND": 6
+              },
+              "detected": 6,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 6
+            },
+            "out_of_history": {
+              "by_status": {
+                "NOT_FOUND": 8
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "unsupported_category": {
+              "by_status": {
+                "NOT_FOUND": 10
+              },
+              "detected": 10,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 10
+            }
+          },
+          "unanswerable_by_language": {
+            "de": {
+              "by_status": {
+                "NOT_FOUND": 12,
+                "REQUIRES_CLARIFICATION": 4
+              },
+              "detected": 16,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 16
+            },
+            "en": {
+              "by_status": {
+                "NOT_FOUND": 20,
+                "REQUIRES_CLARIFICATION": 8
+              },
+              "detected": 28,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 28
+            },
+            "fr": {
+              "by_status": {
+                "NOT_FOUND": 12,
+                "REQUIRES_CLARIFICATION": 2
+              },
+              "detected": 14,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 14
+            }
+          }
+        },
+        "metrics": {
+          "answerable": {
+            "document_citation_precision": null,
+            "document_recall_at_10": null,
+            "false_abstention_rate": null,
+            "false_abstentions": 0,
+            "queries": 0,
+            "transaction_citation_precision": null,
+            "transaction_recall_at_10": null
+          },
+          "cross_profile_violations": 0,
+          "document_citation_precision": null,
+          "document_recall_at_10": null,
+          "errors": 0,
+          "false_abstention_rate": null,
+          "false_citations_unanswerable": 0,
+          "queries": 58,
+          "status_counts": {
+            "NOT_FOUND": 44,
+            "REQUIRES_CLARIFICATION": 14
+          },
+          "transaction_citation_precision": null,
+          "transaction_recall_at_10": null,
+          "unanswerable": {
+            "by_status": {
+              "NOT_FOUND": 44,
+              "REQUIRES_CLARIFICATION": 14
+            },
+            "detected": 58,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 58
+          },
+          "unanswerable_detection_rate": 1.0
+        }
+      },
+      "generated_at": "2026-12-24T18:03:00.270660+00:00",
+      "label": "hashing",
+      "metrics": {
+        "answerable": {
+          "document_citation_precision": 0.985876,
+          "document_expected_recall_at_10": 0.985876,
+          "document_recall_at_10": 0.99435,
+          "false_abstention_rate": 0.0,
+          "false_abstentions": 0,
+          "queries": 177,
+          "transaction_citation_precision": 0.988701,
+          "transaction_expected_recall_at_10": 1.0,
+          "transaction_recall_at_10": 1.0
+        },
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.985876,
+        "document_recall_at_10": 0.99435,
+        "errors": 0,
+        "false_abstention_rate": 0.0,
+        "false_citations_unanswerable": 0,
+        "queries": 235,
+        "status_counts": {
+          "NOT_FOUND": 42,
+          "REQUIRES_CLARIFICATION": 16,
+          "SUPPORTED": 177
+        },
+        "transaction_citation_precision": 0.988701,
+        "transaction_recall_at_10": 1.0,
+        "unanswerable": {
+          "by_status": {
+            "NOT_FOUND": 42,
+            "REQUIRES_CLARIFICATION": 16
+          },
+          "detected": 58,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 58
+        },
+        "unanswerable_detection_rate": 1.0
+      },
+      "model": "hashing-blake2b-384",
+      "points": 2388,
+      "provider": "hashing",
+      "raw_results": "raw_query_results_hashing.json",
+      "regression_9_questions": {
+        "abstained": 9,
+        "detected": 9,
+        "detection_rate": 1.0,
+        "evaluated": 9,
+        "false_citations": 0,
+        "per_question": [
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0087",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0088",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0089",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0090",
+            "reason": "No validated statement document supports this request.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0116",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0117",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0118",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0119",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0120",
+            "reason": "No validated statement document supports this request.",
+            "status": "NOT_FOUND"
+          }
+        ],
+        "questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+        "source": "datasets/synthetic/retrieval_queries_v2/questions.jsonl"
+      },
+      "settings": {
+        "candidate_top_k": 40,
+        "rag_hybrid_lexical_weight": 0.45,
+        "rag_hybrid_semantic_weight": 0.55,
+        "rag_rerank_candidates": 40,
+        "rag_rerank_enabled": true,
+        "strategy": "hybrid_semantic_lexical_reranked",
+        "top_k": 10
+      },
+      "timings": {
+        "embed_seconds": 0.083,
+        "evaluate_seconds": 285.498,
+        "total_seconds": 285.935
+      }
+    },
+    "minilm": {
+      "breakdowns": {
+        "answerable_by_language": {
+          "de": {
+            "document_citation_precision": 0.964912,
+            "document_expected_recall_at_10": 0.964912,
+            "document_recall_at_10": 0.982456,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 57,
+            "transaction_citation_precision": 0.976608,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "en": {
+            "document_citation_precision": 0.992647,
+            "document_expected_recall_at_10": 0.992647,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 68,
+            "transaction_citation_precision": 0.990196,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "fr": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 52,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "answerable_by_question_type": {
+          "category": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 38,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "csv_export": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 4,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "merchant": {
+            "document_citation_precision": 0.985294,
+            "document_expected_recall_at_10": 0.985294,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 68,
+            "transaction_citation_precision": 0.980392,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "merchant_alias": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "multilingual_semantic": {
+            "document_citation_precision": 0.9375,
+            "document_expected_recall_at_10": 0.9375,
+            "document_recall_at_10": 0.9375,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "paraphrase": {
+            "document_citation_precision": 0.96875,
+            "document_expected_recall_at_10": 0.96875,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 16,
+            "transaction_citation_precision": 0.958333,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "receipt": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 14,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "scanned_statement": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 5,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "answerable_by_target_doc_kind": {
+          "csv": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 4,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "receipt": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 14,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "scanned": {
+            "document_citation_precision": 1.0,
+            "document_expected_recall_at_10": 1.0,
+            "document_recall_at_10": 1.0,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 5,
+            "transaction_citation_precision": 1.0,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          },
+          "text": {
+            "document_citation_precision": 0.983766,
+            "document_expected_recall_at_10": 0.983766,
+            "document_recall_at_10": 0.993506,
+            "false_abstention_rate": 0.0,
+            "false_abstentions": 0,
+            "queries": 154,
+            "transaction_citation_precision": 0.987013,
+            "transaction_expected_recall_at_10": 1.0,
+            "transaction_recall_at_10": 1.0
+          }
+        },
+        "unanswerable_by_category": {
+          "absent_merchant": {
+            "by_status": {
+              "NOT_FOUND": 12
+            },
+            "detected": 12,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 12
+          },
+          "ambiguous": {
+            "by_status": {
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "conflicting": {
+            "by_status": {
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "missing_document": {
+            "by_status": {
+              "NOT_FOUND": 6
+            },
+            "detected": 6,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 6
+          },
+          "out_of_domain": {
+            "by_status": {
+              "NOT_FOUND": 6
+            },
+            "detected": 6,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 6
+          },
+          "out_of_history": {
+            "by_status": {
+              "NOT_FOUND": 8
+            },
+            "detected": 8,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 8
+          },
+          "unsupported_category": {
+            "by_status": {
+              "NOT_FOUND": 10
+            },
+            "detected": 10,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 10
+          }
+        },
+        "unanswerable_by_language": {
+          "de": {
+            "by_status": {
+              "NOT_FOUND": 12,
+              "REQUIRES_CLARIFICATION": 4
+            },
+            "detected": 16,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 16
+          },
+          "en": {
+            "by_status": {
+              "NOT_FOUND": 20,
+              "REQUIRES_CLARIFICATION": 8
+            },
+            "detected": 28,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 28
+          },
+          "fr": {
+            "by_status": {
+              "NOT_FOUND": 10,
+              "REQUIRES_CLARIFICATION": 4
+            },
+            "detected": 14,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 14
+          }
+        }
+      },
+      "collection": "pvcfo_bench_rc3_minilm_v2",
+      "dim": 384,
+      "embedding": {
+        "dim": 384,
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "ollama_options": null,
+        "ollama_url": null,
+        "provider": "fastembed",
+        "query_batch_size": 64
+      },
+      "evaluation_errors": 0,
+      "expanded_unanswerable": {
+        "breakdowns": {
+          "answerable_by_language": {},
+          "answerable_by_question_type": {},
+          "answerable_by_target_doc_kind": {},
+          "unanswerable_by_category": {
+            "absent_merchant": {
+              "by_status": {
+                "NOT_FOUND": 12
+              },
+              "detected": 12,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 12
+            },
+            "ambiguous": {
+              "by_status": {
+                "NOT_FOUND": 2,
+                "REQUIRES_CLARIFICATION": 6
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "conflicting": {
+              "by_status": {
+                "REQUIRES_CLARIFICATION": 8
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "missing_document": {
+              "by_status": {
+                "NOT_FOUND": 6
+              },
+              "detected": 6,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 6
+            },
+            "out_of_domain": {
+              "by_status": {
+                "NOT_FOUND": 6
+              },
+              "detected": 6,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 6
+            },
+            "out_of_history": {
+              "by_status": {
+                "NOT_FOUND": 8
+              },
+              "detected": 8,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 8
+            },
+            "unsupported_category": {
+              "by_status": {
+                "NOT_FOUND": 10
+              },
+              "detected": 10,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 10
+            }
+          },
+          "unanswerable_by_language": {
+            "de": {
+              "by_status": {
+                "NOT_FOUND": 12,
+                "REQUIRES_CLARIFICATION": 4
+              },
+              "detected": 16,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 16
+            },
+            "en": {
+              "by_status": {
+                "NOT_FOUND": 20,
+                "REQUIRES_CLARIFICATION": 8
+              },
+              "detected": 28,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 28
+            },
+            "fr": {
+              "by_status": {
+                "NOT_FOUND": 12,
+                "REQUIRES_CLARIFICATION": 2
+              },
+              "detected": 14,
+              "detection_rate": 1.0,
+              "false_citation_rate": 0.0,
+              "false_citations": 0,
+              "queries": 14
+            }
+          }
+        },
+        "metrics": {
+          "answerable": {
+            "document_citation_precision": null,
+            "document_recall_at_10": null,
+            "false_abstention_rate": null,
+            "false_abstentions": 0,
+            "queries": 0,
+            "transaction_citation_precision": null,
+            "transaction_recall_at_10": null
+          },
+          "cross_profile_violations": 0,
+          "document_citation_precision": null,
+          "document_recall_at_10": null,
+          "errors": 0,
+          "false_abstention_rate": null,
+          "false_citations_unanswerable": 0,
+          "queries": 58,
+          "status_counts": {
+            "NOT_FOUND": 44,
+            "REQUIRES_CLARIFICATION": 14
+          },
+          "transaction_citation_precision": null,
+          "transaction_recall_at_10": null,
+          "unanswerable": {
+            "by_status": {
+              "NOT_FOUND": 44,
+              "REQUIRES_CLARIFICATION": 14
+            },
+            "detected": 58,
+            "detection_rate": 1.0,
+            "false_citation_rate": 0.0,
+            "false_citations": 0,
+            "queries": 58
+          },
+          "unanswerable_detection_rate": 1.0
+        }
+      },
+      "generated_at": "2026-12-24T18:09:04.442992+00:00",
+      "label": "fastembed-minilm",
+      "metrics": {
+        "answerable": {
+          "document_citation_precision": 0.985876,
+          "document_expected_recall_at_10": 0.985876,
+          "document_recall_at_10": 0.99435,
+          "false_abstention_rate": 0.0,
+          "false_abstentions": 0,
+          "queries": 177,
+          "transaction_citation_precision": 0.988701,
+          "transaction_expected_recall_at_10": 1.0,
+          "transaction_recall_at_10": 1.0
+        },
+        "cross_profile_violations": 0,
+        "document_citation_precision": 0.985876,
+        "document_recall_at_10": 0.99435,
+        "errors": 0,
+        "false_abstention_rate": 0.0,
+        "false_citations_unanswerable": 0,
+        "queries": 235,
+        "status_counts": {
+          "NOT_FOUND": 42,
+          "REQUIRES_CLARIFICATION": 16,
+          "SUPPORTED": 177
+        },
+        "transaction_citation_precision": 0.988701,
+        "transaction_recall_at_10": 1.0,
+        "unanswerable": {
+          "by_status": {
+            "NOT_FOUND": 42,
+            "REQUIRES_CLARIFICATION": 16
+          },
+          "detected": 58,
+          "detection_rate": 1.0,
+          "false_citation_rate": 0.0,
+          "false_citations": 0,
+          "queries": 58
+        },
+        "unanswerable_detection_rate": 1.0
+      },
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "points": 2388,
+      "provider": "minilm",
+      "raw_results": "raw_query_results_minilm.json",
+      "regression_9_questions": {
+        "abstained": 9,
+        "detected": 9,
+        "detection_rate": 1.0,
+        "evaluated": 9,
+        "false_citations": 0,
+        "per_question": [
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0087",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0088",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0089",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P09-0090",
+            "reason": "No validated statement document supports this request.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0116",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0117",
+            "reason": "No candidate evidence was retrieved for the requested entity and period.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0118",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0119",
+            "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+            "status": "NOT_FOUND"
+          },
+          {
+            "citation_count": 0,
+            "qid": "q-P10-0120",
+            "reason": "No validated statement document supports this request.",
+            "status": "NOT_FOUND"
+          }
+        ],
+        "questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+        "source": "datasets/synthetic/retrieval_queries_v2/questions.jsonl"
+      },
+      "settings": {
+        "candidate_top_k": 40,
+        "rag_hybrid_lexical_weight": 0.45,
+        "rag_hybrid_semantic_weight": 0.55,
+        "rag_rerank_candidates": 40,
+        "rag_rerank_enabled": true,
+        "strategy": "hybrid_semantic_lexical_reranked",
+        "top_k": 10
+      },
+      "timings": {
+        "embed_seconds": 15.164,
+        "evaluate_seconds": 329.473,
+        "total_seconds": 344.829
+      }
+    }
+  },
+  "regression_9_questions": {
+    "abstained": 9,
+    "detected": 9,
+    "detection_rate": 1.0,
+    "evaluated": 9,
+    "false_citations": 0,
+    "per_question": [
+      {
+        "citation_count": 0,
+        "qid": "q-P09-0087",
+        "reason": "No candidate evidence was retrieved for the requested entity and period.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P09-0088",
+        "reason": "No candidate evidence was retrieved for the requested entity and period.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P09-0089",
+        "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P09-0090",
+        "reason": "No validated statement document supports this request.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P10-0116",
+        "reason": "No candidate evidence was retrieved for the requested entity and period.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P10-0117",
+        "reason": "No candidate evidence was retrieved for the requested entity and period.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P10-0118",
+        "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P10-0119",
+        "reason": "Retrieved candidates do not contain the required merchant/category/period evidence.",
+        "status": "NOT_FOUND"
+      },
+      {
+        "citation_count": 0,
+        "qid": "q-P10-0120",
+        "reason": "No validated statement document supports this request.",
+        "status": "NOT_FOUND"
+      }
+    ],
+    "questions_sha256": "afe4b328f75709ac5c9db369c0a0d91cf3616ab61d1794ec26ae784426fccded",
+    "source": "datasets/synthetic/retrieval_queries_v2/questions.jsonl"
+  },
+  "release": "v1.0.0-rc.4",
+  "status": "PASS",
+  "thresholds": {
+    "cross_profile_violations": 0.0,
+    "document_citation_precision": 0.9,
+    "document_recall_at_10": 0.9,
+    "false_abstention_rate": 0.05,
+    "false_citations_unanswerable": 0.0,
+    "financial_oracle_agreement": 1.0,
+    "transaction_citation_precision": 0.9,
+    "transaction_recall_at_10": 0.9,
+    "unanswerable_detection_rate": 0.95
+  },
+  "working_tree": "uncommitted rc.4 working tree"
+}

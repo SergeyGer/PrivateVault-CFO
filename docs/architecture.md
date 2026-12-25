@@ -1,7 +1,9 @@
 # Architecture
 
-Implementation snapshot for `v1.0.0-rc.3` (release label; the Python package
-metadata reports `1.0.0rc3`), taken on 2026-12-24.
+Implementation snapshot for `v1.0.0-rc.4` (release label; the Python package
+metadata reports `1.0.0rc4`), taken on 2026-12-25. The rc.4 release commit/tag
+and final provenance are pending; the rc.4 public demo and video have passed
+AC-11 and AC-12.
 The repository is the source of truth; this document describes what the code
 and Compose files implement today, not the full target vision. Requirement
 identifiers (for example `FR-12`, `SEC-01`) refer to
@@ -44,13 +46,14 @@ packaging.
 | n8n orchestration | Self-hosted n8n container, sanitized workflow exports in `workflows/n8n/` | `n8n` | Workflow A (ingestion) and Workflow C (typed advisory); HTTP nodes only; calls the local API. |
 | Ingestion worker | Background asyncio loop inside the API process; standalone loop in `services/ingestion/main.py` for operators | `api` | No separate Compose ingestion service. See section 9. |
 | PostgreSQL / Qdrant | PostgreSQL 16 and Qdrant containers | `postgres`, `qdrant` | Two databases (`pvcfo`, `pvcfo_gateway`) in one PostgreSQL instance; one shared database user. Qdrant is local and workspace-filtered. |
-| Local models (optional) | Ollama 0.40.25 on the reference VPS (`127.0.0.1:11434`) and fastembed ONNX in the API process; settings select the provider | Not a Compose service | Embeddings default to deterministic hashing; `fastembed` with multilingual MiniLM (384-d) and Ollama `bge-m3` are the measured semantic paths. rc.3 extended retrieval seeded scans/receipts and evaluated 180 questions (best bge-m3 citation precision 0.84; unanswerable 0/9 abstention). Ollama chat/embed provider code is retained; the 12-task Arm E dev pilot selected `qwen2.5:3b-instruct-q4_K_M` (utility 0.9167), but the full 120-task arm is incomplete and local LLM default is `none`. |
+| Local models (optional) | Ollama 0.40.25 on the reference VPS (`127.0.0.1:11434`) and fastembed ONNX in the API process; settings select the provider | Not a Compose service | Embeddings default to deterministic hashing; `fastembed` with multilingual MiniLM (384-d) and Ollama `bge-m3` are the measured semantic paths. rc.4 adds the **RAG-HARD-01** citation-support gate (`pvcfo/rag/gate.py`) with a frozen 235-query held-out set plus 58 expanded unanswerables; BGE-M3 passes with Tx R@10 1.000000, Doc R@10 0.994350, precision 0.988701/0.985876, detection 1.000000, false abstention 0.000000, false citations 0, oracle 120/120. The rc.3 extended v2 set (best bge-m3 precision 0.84; 0/9 abstention) is retained as history. rc.4 **Arm E completed 3/3 repeats** (120/120 E+F each, combined utility 0.867361) with a 7B post-selection reference; the selected model remains `qwen2.5:3b-instruct-q4_K_M`, and the local LLM default is `none`. |
 | Financial engine | Python libraries `pvcfo.ledger`, `pvcfo.engine` | `api` | Deterministic Decimal/minor-unit calculations and scenario/forecast validation. |
 | Privacy compiler | Python library `pvcfo.privacy` | `api` | Compiles the typed DTO and signs consent tokens; never in the gateway. |
-| Disclosure-risk gate (rc.3) | `pvcfo/privacy/risk.py` and frozen `pv-risk-v1` thresholds; compiler hook and gateway pre-budget denial | `api`, `privacy-gateway` | Checks known-anchor, narrow-band, differencing and linkability risk before budget/provider call; emits audit records. A calibrated policy heuristic, not an anonymity proof. |
+| RAG evidence/abstention gate (rc.4) | `pvcfo/rag/gate.py`, shared by the held-out harness and runtime; `POST /v1/rag/answer`; gate documentation in [rag-hard-gate.md](rag-hard-gate.md) | `api` | Deterministic validation of relevance, metadata, source identifiers, workspace/profile isolation, required entities and document kind; explicit `SUPPORTED`/`NOT_FOUND`/`REQUIRES_CLARIFICATION`/`INSUFFICIENT_EVIDENCE` statuses; never LLM-confidence or fabricated citations. RAG-HARD-01 passes on the frozen held-out set. |
+| Disclosure-risk gate (rc.3, retained in rc.4) | `pvcfo/privacy/risk.py` and frozen `pv-risk-v1` thresholds; compiler hook and gateway pre-budget denial | `api`, `privacy-gateway` | Checks known-anchor, narrow-band, differencing and linkability risk before budget/provider call; emits audit records. A calibrated policy heuristic, not an anonymity proof. |
 | Financial Privacy Gateway | Separate FastAPI service + separate SQLAlchemy metadata/DB | `privacy-gateway` | No ledger, upload or token-vault database access; only policy, gateway DB and provider logic. |
 | Public market adapter | Python library `pvcfo.market`, API route, and CLI `services/market-data/main.py` | `api` / operator CLI | Default `fixture`; `ecb` only when hybrid is enabled. No private inputs. |
-| External providers | Provider adapters `mock`, `deepseek`, `openrouter` | `privacy-gateway` | Hybrid defaults to OpenRouter; DeepSeek direct is preserved. Live calls require `live_cloud_enabled=true`, a key and a provider explicitly selected. The OpenRouter key is injected only into the gateway. With live disabled the effective provider is mock. Provider/model allowlists, ZDR/data-collection flags, strict structured outputs and audit fields are enforced in the gateway. |
+| External providers | Provider adapters `mock`, `deepseek`, `openrouter` | `privacy-gateway` | Hybrid defaults to OpenRouter; DeepSeek direct is preserved. Live calls require `live_cloud_enabled=true`, a key and a provider explicitly selected. The OpenRouter key is injected only into the gateway. With live disabled the effective provider is mock. Provider/model allowlists, ZDR/data-collection flags, strict structured outputs and audit fields are enforced in the gateway. Effective OpenRouter ZDR-only is **BLOCKED (PV-1301)** pending the owner's separate project-key Guardrail Policy in the existing Default Workspace plus attestation and key exclusivity; global account privacy is unchanged and no account-wide claim is made. |
 | Host firewall | nftables template + operator scripts in `infra/firewall/` | Linux host | **Not applied by tooling** on the shared host; the template was exercised only in an isolated network namespace. A defence-in-depth layer, not the primary egress control. |
 
 Implementation contracts for the list above are pinned in
@@ -130,8 +133,9 @@ Network facts taken from `docker-compose.yml`, `docker-compose.hybrid.yml`,
   hosts in the effective allowlist (`PVC_FO_EGRESS_ALLOWLIST` plus optional
   `PVC_FO_EGRESS_ALLOWLIST_EXTRA`; defaults include `api.deepseek.com`,
   `openrouter.ai` and `www.ecb.europa.eu`), and only from the gateway or API
-  (market adapter) source containers. The rc.3 active matrix verified 107/107
-  checks (redirect 16/16, isolated netns 8/8); host firewall rules are not applied.
+  (market adapter) source containers. The rc.4 active matrix verified 107/107
+  checks (redirect 16/16, isolated netns 8/8); host firewall rules are not applied
+  and no host change was made.
 * `port-relay` joins `pvcfo-net` and the NAT-disabled `pvcfo-edge` so that
   Docker can publish UI/API ports on `127.0.0.1`. It also republishes
   `masking-api` (8001), `privacy-gateway` (8002), `n8n` (5678) and `qdrant`
@@ -180,22 +184,31 @@ provisioning" itself is a deployment procedure, not an application feature.
   (`only`, `allow_fallbacks=false`, `require_parameters=true`, `zdr=true`,
   `data_collection=deny`) with no `models` fallback, native strict JSON-schema
   structured outputs where supported, and local validation against the full
-  proposal contract. **ZDR caveat (rc.3):** request-level `zdr` follows the
-  OpenRouter account/guardrail setting; the rc.3 account check is
-  **FAIL/BLOCKED** (management key absent; observed `zdr_required=false` and
-  `free_model_training_disabled=false`), so no ZDR-only claim is made. The
-  runtime provider allowlist remains the fail-closed backstop.
+  proposal contract. **ZDR caveat (rc.4, PV-1301 BLOCKED):** the app request
+  config passes, but the target inference key's effective `zdr_required` is
+  **false for all model groups** (observed noncompliance); paid-model training
+  is disabled. Request-level `zdr` follows the dedicated project-key guardrail;
+  effective ZDR-only requires the owner's dedicated PrivateVault CFO Guardrail
+  Policy in the existing Default Workspace (not a workspace-wide default; global
+  account privacy unchanged), guardrail assignment, key-exclusivity confirmation,
+  Safety Retention exclusion, the exact allowlist and prompt/observability
+  logging off, with sanitized attestation. No ZDR-only or account-wide claim is
+  made. The runtime provider allowlist remains the fail-closed backstop.
 * **Audit.** Gateway decisions and hash-chained gateway audit events include
   the actual provider/model (for example Azure / `openai/gpt-4.1-mini`),
   `model_config`, usage, cost, latency and request/response digests. Historical
   live smoke/benchmark evidence is under `evidence/v1.0.0-rc.2/`; the rc.3
   repeats and reconciliation are under `evidence/v1.0.0-rc.3/benchmark-repeats/`.
+  rc.4 made no new paid cloud calls; its Arm E and RAG-HARD evidence is under
+  `evidence/v1.0.0-rc.4/{arm-e,rag-hard}/`.
 
 Local retrieval uses a fastembed ONNX multilingual MiniLM embedder (384-d) with
 hashing as the default/offline fallback; rc.3 extended retrieval also evaluated
-`bge-m3` with OCR-seeded scans/receipts. Ollama inference is CPU-bound and slow
-(see [rag.md](rag.md) and [retrieval-extended.md](retrieval-extended.md)). An
-ASUS NUC is an optional secondary reference platform, not part of this evidence.
+`bge-m3` with OCR-seeded scans/receipts, and rc.4 adds the deterministic
+RAG-HARD gate and frozen 235-query evaluation. Ollama inference is CPU-bound and
+slow (see [rag.md](rag.md), [retrieval-extended.md](retrieval-extended.md) and
+[rag-hard-gate.md](rag-hard-gate.md)). An ASUS NUC is an optional secondary
+reference platform, not part of this evidence.
 
 ## 4. Trust boundaries and data planes
 
@@ -456,14 +469,14 @@ with source restriction to the gateway and API.
 | A statement commits only after exact reconciliation. | Opening + rows must equal closing; mismatches produce review, never a balancing entry; overlap/duplicate handling (`pvcfo/ingestion/service.py`). | `test_ingestion_pipeline.py`, `test_ingestion_receipts_csv.py`, `test_ingestion_validation.py`. |
 | The gateway sees only typed features, not private records. | DTO compiler constructs a fresh dict; gateway validates allowlists and rejects free text/identifiers; separate DB and image (`pvcfo/privacy/compiler.py`, `pvcfo/gateway/`). | `test_privacy_compiler.py`, `test_gateway.py`, `test_policy.py`. |
 | The OpenRouter key exists only in the gateway. | Compose injects `OPENROUTER_API_KEY` only into `privacy-gateway`; provider selection in the API/advisor does not require the key; the gateway fails closed if the key/config is missing. | `tests/unit/test_gateway_openrouter.py`, `test_gateway_provider.py`; live smoke captures show redacted authorization. |
-| Cloud provider routing is explicit and fails closed. | Runtime model/provider allowlists; `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`, `require_parameters=true`; no `models` fallback; strict JSON-schema outputs; unknown Safety Retention providers rejected. | `tests/unit/test_gateway_openrouter.py`; rc.3 account evidence (`evidence/v1.0.0-rc.3/security/openrouter_privacy.json`) is **FAIL/BLOCKED**, so the account guardrail is not yet verified ZDR-only. |
+| Cloud provider routing is explicit and fails closed. | Runtime model/provider allowlists; `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`, `require_parameters=true`; no `models` fallback; strict JSON-schema outputs; unknown Safety Retention providers rejected. | `tests/unit/test_gateway_openrouter.py`; rc.4 app request config passes, but the target-key effective `zdr_required` is false for all groups, so PV-1301 effective ZDR-only is **BLOCKED** pending the owner's dedicated project-key guardrail/attestation and key exclusivity; no account-wide claim. |
 | High-risk disclosures are denied before budget/provider call. | Frozen `pv-risk-v1` thresholds; compiler hook marks risk; gateway checks known-anchor, narrow-band, differencing and linkability risk before budget reservation; decisions are audited. | `tests/unit/test_privacy_risk_gate.py`, `tests/integration/test_disclosure_budget_runtime.py`; rc.3 held-out 16/16 denied, 17/17 ordinary allowed, 0 false denials; 10 concurrent budget requests → 5/5, overspend 0. A policy heuristic, not anonymity proof. |
 | Denials fail closed and never retry to a less restrictive policy. | Gateway state machine returns `DENIED` before provider call; no policy fallback; schema/policy/consent errors are non-retryable (`pvcfo/gateway/service.py`). | `test_gateway.py` (schema, PII, consent, budget, TTL, destination cases), `test_gateway_provider.py`. |
 | Cloud proposals cannot act on the ledger. | Validator accepts only typed proposal enums, then recalculates locally; no execution path exists for payments, trading or account changes (`pvcfo/advisor/validator.py`). | `test_advisor_validator.py`. |
 | Every action leaves sanitized, hash-chained audit evidence. | `pvcfo/audit/service.py` chains per-workspace events; gateway policy events are separately hash-chained; checkpoints are helper functions, not automatic external anchors. | `test_audit_chain.py`, `test_gateway_audit.py`; host-admin tamper resistance is out of scope (`SEC-08`). |
 | Raw documents/PII do not appear in logs. | Access logs disabled in API entry point; audit payloads use ids/counts/digests; gateway validation logs only decision metadata. Code review plus masking/gateway tests. | `test_masking_masking.py`, `test_gateway.py` canary checks; ST-06/ST-10 canary scans pass in-process. |
 | Default and demo deployments make no cloud calls. | Default Compose mode is `local_only`; mock provider unless live flags are set; demo guards reject uploads/hybrid/market refresh; egress-proxy absent in local/demo. | Code paths in `pvcfo/config.py`, `pvcfo/api/deps.py`, `pvcfo/api/routes/advice.py`; tests pending for demo/API guard suite. |
-| Indexing is local and masked. | Embedding providers are local; default hashing with optional fastembed ONNX; raw documents are not indexed; masked text only (`docs/rag.md`). | `test_rag_embeddings.py`, `test_rag_outbox.py`; rc.2 text-only retrieval was 1.0/1.0; rc.3 extended v2 (180 questions, OCR-seeded scans/receipts) has best bge-m3 citation precision 0.84 and 0/9 unanswerable abstention. Ollama CPU is slow and the full local-LLM arm is incomplete. |
+| Indexing is local and masked. | Embedding providers are local; default hashing with optional fastembed ONNX; raw documents are not indexed; masked text only (`docs/rag.md`). | `test_rag_embeddings.py`, `test_rag_outbox.py`; rc.2 text-only retrieval was 1.0/1.0; rc.3 extended v2 (180 questions, OCR-seeded scans/receipts) reported precision 0.84 and 0/9 unanswerable abstention; rc.4 RAG-HARD-01 passes on a new frozen 235-query set + 58 expanded unanswerables. Ollama CPU is slow; rc.4 Arm E is complete at 3/3 repeats. |
 
 ## 8. Deployment profiles
 
@@ -489,7 +502,7 @@ deployment model is an explicit scope decision (see ADR-001).
 | Privacy gateway | Separate service and database | Enforces policy independently; the API cannot validate or constrain provider calls by itself. |
 | Qdrant | External service | Index is rebuildable; not involved in balance calculations. |
 | Market refresh | API route/CLI, fixture default; ECB refresh uses the allowlisted egress proxy in hybrid | No separate always-on adapter; ECB public rates only. |
-| Benchmark/security lab | Python library in the API plus `scripts/run_benchmark.py`, `scripts/run_live_benchmark.py` / `scripts/run_security_controls.py`, repeat aggregation/reconciliation and `/v1/benchmarks*`, `/v1/security/controls*` routes | Runs in-process/CLI; the frozen benchmark is mock/replay and the rc.3 live repeats are separate, labelled evidence. The security lab uses temporary SQLite, TestClient and fake clocks; ST-09 runs active egress probes against the stack. |
+| Benchmark/security lab | Python library in the API plus `scripts/run_benchmark.py`, `scripts/run_live_benchmark.py`, `scripts/run_arm_e.py` / `scripts/run_security_controls.py`, repeat aggregation/reconciliation and `/v1/benchmarks*`, `/v1/security/controls*` routes | Runs in-process/CLI; the rc.4 frozen benchmark is mock/replay, rc.3 live repeats are separate labelled history, and rc.4 Arm E/RAG-HARD are separate local evidence. The security lab uses temporary SQLite, TestClient and fake clocks; ST-09 runs active egress probes against the stack. |
 
 ## 10. Data-flow summary (what crosses which boundary)
 
@@ -513,27 +526,35 @@ These are observed in this snapshot and are tracked in
 [known-limitations.md](known-limitations.md) and
 [traceability.md](traceability.md).
 
-1. **Live paths: partial.** rc.3 has three complete live A–D/F repeats
-   (`benchmark-repeats/`) and **AC-09 PASS**; the local-LLM arm E has repeat 1
-   complete (120/120) but only 1/3 repeats and the 7B dev pilot did not complete.
-   The latest generated matrix records AC-10 PASS on
-   the independent risk-gate evidence, not on Arm E. The rc.2 canonical live
+1. **Live paths: partial acceptance, Arm E complete.** rc.3 has three complete
+   live A–D/F repeats (`benchmark-repeats/`) and **AC-09 PASS**; rc.4 made no new
+   paid cloud calls. The rc.4 local-LLM arm E completed 3/3 repeats (120/120 E
+   and 120/120 F each; combined utility 0.867361; 7B post-selection reference),
+   and RAG-HARD-01 passes. The current matrix records AC-10 PASS on the
+   independent retained risk-gate evidence. The rc.2 canonical live
    smoke/benchmark is historical; DeepSeek direct was not called live.
-   Playwright E2E passed 10/10 for rc.1; rc.3 local and public quick-tunnel
-   acceptance passed (AC-11 PASS). Active egress passed; the host firewall is
-   not applied. Performance measurements (NFR-02) remain missing. The OpenRouter
-   account/ZDR check is FAIL/BLOCKED.
+   Playwright E2E passed 10/10 for rc.1; rc.4 local and public quick-tunnel
+   acceptance passed (**AC-11 PASS**) and the rc.4 video passed public/mobile
+   checks (**AC-12 PASS**); both use ephemeral tunnels. Active egress passed; the
+   host firewall is not applied.
+   Performance measurements (NFR-02) remain missing. OpenRouter effective
+   ZDR-only is BLOCKED (PV-1301): the target-key `zdr_required` is false for all
+   groups and the owner's dedicated project-key guardrail/attestation is
+   pending.
 2. **Benchmark evidence has multiple labels.** `benchmarks/results/latest.json`
-   records the frozen rc.1 mock/replay run; rc.2 live and rc.3 repeat evidence
-   are separate. The React Benchmark & Security screen displays stored
-   evidence; rc.3 screenshots under `docs/screenshots/rc3/` are real isolated-
-   demo captures, while older screenshots are dev-mock reference only. The mock
-   utility ceiling is documented in the report.
+   records the rc.4 mock/replay rerun. rc.2 live, rc.3 repeat and rc.4 Arm E
+   evidence are separate. The React Benchmark & Security screen displays stored
+   evidence; rc.3 screenshots under `docs/screenshots/rc3/` are historical
+   isolated-demo captures, while older screenshots are dev-mock reference only.
+   The mock utility ceiling is documented in the report.
 3. **Public demo and media.** Demo mode restrictions and a demo Compose override
-   exist, and local + public quick-tunnel acceptance passed (15/15 checks, 22
-   screenshots each; AC-11 PASS). The tunnel is ephemeral, all visitors share one
-   workspace and there is no per-session reset. The 60-second video (AC-12) is
-   not produced; social-preview artwork exists under `docs/social-preview/`.
+   exist. rc.4 local + public quick-tunnel acceptance passed (22 screenshots,
+   desktop + mobile; AC-11). Any tunnel is ephemeral, all visitors share one
+   workspace and there is no per-session reset. The rc.4 60-second video passed
+   public/mobile checks (AC-12) via an ephemeral review tunnel; rc.3 video is
+   historical;
+   social-preview artwork exists under `docs/social-preview/` and owner upload
+   is pending.
 4. **Network enforcement is layered but not host-complete.** ST-09 active mode
    passed 107/107 checks (17 read-only + 90 active); the host firewall is not
    applied. Source restriction relies on Docker reverse-DNS labels, the gateway
@@ -571,7 +592,7 @@ These are observed in this snapshot and are tracked in
     path rather than a separately access-controlled store (`SEC-09`).
 13. **Same-workspace single user.** Multi-tenant isolation is not a goal.
     Workspace filters exist and the in-process ST-04 control exercises
-    unauthenticated, CSRF and cross-workspace rejection; rc.3 local and public
+    unauthenticated, CSRF and cross-workspace rejection; rc.4 local and public
     quick-tunnel acceptance exercised anonymous denial, CSRF and session-cookie
     isolation, but there is no public multi-user deployment or per-visitor
     workspace isolation.

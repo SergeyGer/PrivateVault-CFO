@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "frozen_at": "2026-12-24T18:54:11Z",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+  "config_sha256": "11f30a8a9e752002bd28be0d3d359606999e0604e3f4d7b942582a02462552bc",
+  "task_ids": [
+    "task-dev-P07-fx_exposure-01",
+    "task-dev-P07-goal_feasibility-01",
+    "task-dev-P07-liquidity_forecast-01",
+    "task-dev-P07-portfolio_scenario-01",
+    "task-dev-P07-recurring_payments-01",
+    "task-dev-P07-spending_summary-01",
+    "task-dev-P08-fx_exposure-01",
+    "task-dev-P08-goal_feasibility-01",
+    "task-dev-P08-liquidity_forecast-01",
+    "task-dev-P08-portfolio_scenario-01",
+    "task-dev-P08-recurring_payments-01",
+    "task-dev-P08-spending_summary-01"
+  ],
+  "task_count": 12,
+  "prompt_digests_sha256": "00fbd81b22bcd30b2966d7d3a0e4753072bee431f768383a7ff578a23ed7df22",
+  "split": "dev",
+  "profiles": [
+    "P07",
+    "P08"
+  ],
+  "local_only": true
+}

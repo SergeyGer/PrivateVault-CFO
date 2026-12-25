@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 CORPUS_ROOT = ROOT / "datasets" / "synthetic" / "corpus_v1"
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 DEFAULT_EVIDENCE_DIR = ROOT / "evidence" / RELEASE / "acceptance" / "fault-injection"
 DEFAULT_METRICS_PATH = ROOT / "evidence" / RELEASE / "metrics" / "fault_injection_acceptance.json"
 INTENT = "liquidity_forecast"

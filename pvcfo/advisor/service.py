@@ -167,7 +167,35 @@ def _scenario_results(
         return []
 
 
-def retrieve_evidence(
+def _evidence_item(item: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "kind": item.get("kind"),
+        "id": item.get("entity_id"),
+        "external_tx_id": item.get("external_tx_id"),
+        "document_id": item.get("document_id"),
+        "document_sha256": item.get("document_sha256"),
+        "label": (item.get("snippet") or "")[:180],
+        "date": item.get("date"),
+        "category": item.get("category"),
+        "snippet": (item.get("snippet") or "")[:280],
+        "score": item.get("score"),
+    }
+
+
+def _document_kind_map(session: Session, workspace_id: str) -> dict[str, str]:
+    from pvcfo.db.models import Document
+
+    rows = session.scalars(select(Document).where(Document.workspace_id == workspace_id))
+    mapping: dict[str, str] = {}
+    for row in rows:
+        meta = getattr(row, "extraction_meta", None) or {}
+        kind = meta.get("doc_kind") or getattr(row, "kind", None)
+        if kind:
+            mapping[str(row.id)] = str(kind)
+    return mapping
+
+
+def _legacy_retrieve_evidence(
     session: Session,
     settings: Settings,
     workspace: Workspace,
@@ -176,7 +204,13 @@ def retrieve_evidence(
     params: dict[str, Any],
     question: str | None,
 ) -> list[dict[str, Any]]:
-    """Local RAG evidence (masked) plus deterministic fallback citations."""
+    """Legacy local RAG evidence plus deterministic fallback citations.
+
+    Used for typed advisory intents whose numeric answer is computed from the
+    ledger snapshot rather than from free-text evidence.  Evidence-intent
+    questions go through the deterministic gate in
+    :func:`_retrieve_evidence_result`.
+    """
     evidence: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
     query = " ".join(
@@ -261,6 +295,95 @@ def retrieve_evidence(
     return evidence
 
 
+def _retrieve_evidence_result(
+    session: Session,
+    settings: Settings,
+    workspace: Workspace,
+    snapshot: Any,
+    intent: str,
+    params: dict[str, Any],
+    question: str | None,
+) -> dict[str, Any]:
+    """Return evidence plus the deterministic gate decision when applicable.
+
+    Evidence/lookup questions (the same deterministic ``local_rag`` route used
+    by ``/v1/rag/answer``) always pass through the acceptance gate.  Typed
+    advisory questions keep the legacy local evidence path because their
+    numeric answer is derived from the reconciled ledger snapshot, not from
+    retrieval; the local answer's numeric oracle agreement is therefore
+    unaffected.
+    """
+
+    text = (question or "").strip() if isinstance(question, str) else ""
+    if text:
+        try:
+            from pvcfo.advisor.routing import EVIDENCE_INTENT, classify_question
+
+            classification = classify_question(text)
+        except Exception:  # noqa: BLE001 - routing failure must not remove local answer
+            classification = {}
+        if classification.get("intent") == EVIDENCE_INTENT:
+            try:
+                from pvcfo.rag.gate import retrieve_gated
+
+                gate = retrieve_gated(
+                    text,
+                    workspace_id=workspace.id,
+                    settings=settings,
+                    top_k=settings.rag_top_k,
+                    candidate_top_k=max(int(settings.rag_top_k) * 4, 40),
+                    document_kinds=_document_kind_map(session, workspace.id),
+                )
+                evidence = [
+                    _evidence_item(item) for item in (gate.get("citations") or [])
+                ]
+                return {
+                    "evidence": evidence[: settings.rag_top_k],
+                    "gate": gate,
+                    "gate_applied": True,
+                }
+            except Exception as exc:  # noqa: BLE001 - explicit abstention, no fallback claims
+                return {
+                    "evidence": [],
+                    "gate": {
+                        "query": text,
+                        "status": "INSUFFICIENT_EVIDENCE",
+                        "abstained": True,
+                        "clarification_required": False,
+                        "reason": "Deterministic evidence gate was unavailable; no citation is claimed.",
+                        "citations": [],
+                        "transaction_citations": [],
+                        "document_citations": [],
+                        "counts": {"citations": 0, "transactions": 0, "documents": 0},
+                        "diagnostics": {
+                            "error": type(exc).__name__,
+                            "deterministic": True,
+                            "llm_used": False,
+                        },
+                    },
+                    "gate_applied": True,
+                }
+    legacy = _legacy_retrieve_evidence(
+        session, settings, workspace, snapshot, intent, params, question
+    )
+    return {"evidence": legacy, "gate": None, "gate_applied": False}
+
+
+def retrieve_evidence(
+    session: Session,
+    settings: Settings,
+    workspace: Workspace,
+    snapshot: Any,
+    intent: str,
+    params: dict[str, Any],
+    question: str | None,
+) -> list[dict[str, Any]]:
+    """Local RAG evidence for compatibility; evidence questions are gated."""
+    return _retrieve_evidence_result(
+        session, settings, workspace, snapshot, intent, params, question
+    )["evidence"]
+
+
 def local_analysis(
     session: Session,
     settings: Settings,
@@ -271,7 +394,10 @@ def local_analysis(
 ) -> dict[str, Any]:
     snapshot = build_financial_snapshot(session, workspace, as_of=settings.as_of, settings=settings)
     category_totals = _category_totals(session, settings, workspace, int(params.get("months", 3))) if intent == "spending_summary" else None
-    evidence = retrieve_evidence(session, settings, workspace, snapshot, intent, params, question)
+    retrieval = _retrieve_evidence_result(
+        session, settings, workspace, snapshot, intent, params, question
+    )
+    evidence = retrieval["evidence"]
     scenarios = _scenario_results(snapshot, params, intent, settings)
     answer = build_local_answer(
         snapshot,
@@ -282,7 +408,31 @@ def local_analysis(
         category_totals=category_totals,
         scenario_results=scenarios,
     )
-    return {"snapshot": snapshot, "answer": answer, "evidence": evidence, "scenarios": scenarios}
+    gate = retrieval.get("gate")
+    if gate is not None:
+        answer["evidence_status"] = gate.get("status")
+        answer["evidence_abstained"] = bool(gate.get("abstained"))
+        answer["evidence_gate"] = {
+            "status": gate.get("status"),
+            "abstained": bool(gate.get("abstained")),
+            "clarification_required": bool(gate.get("clarification_required")),
+            "reason": gate.get("reason"),
+            "counts": gate.get("counts"),
+            "signals": gate.get("signals"),
+            "deterministic": True,
+            "llm_used": False,
+        }
+        if gate.get("status") != "SUPPORTED":
+            answer.setdefault("limitations", []).append(
+                f"Evidence gate status {gate.get('status')}: {gate.get('reason') or 'no supported citation returned.'}"
+            )
+    return {
+        "snapshot": snapshot,
+        "answer": answer,
+        "evidence": evidence,
+        "scenarios": scenarios,
+        "gate": gate,
+    }
 
 
 # ---------------------------------------------------------------------------

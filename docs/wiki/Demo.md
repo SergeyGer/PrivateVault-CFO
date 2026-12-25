@@ -24,14 +24,14 @@ It is not a private vault credential and must never be reused for real data.
 ## Acceptance (AC-11)
 
 * **Local:** desktop 1440×900 and mobile 390×844 acceptance passed; 15/15 checks,
-  22 screenshots under `docs/screenshots/rc3/`.
+  22 screenshots under `docs/screenshots/rc4/`.
 * **Public:** the isolated demo was exposed through an **ephemeral Cloudflare
   Quick Tunnel** and accepted from the public HTTPS URL: 15/15 checks, 22
-  public screenshots, 14 independent curl checks. Anonymous requests were
+  public screenshots, 16 independent HTTP checks. Anonymous requests were
   denied without data; CSRF, demo guards and session-cookie isolation were
   exercised; replay labels were visible.
 * The tunnel URL is recorded in
-  `evidence/v1.0.0-rc.3/public-demo/README.md`; it is ephemeral and must not be
+  `evidence/v1.0.0-rc.4/public-demo/README.md`; it is ephemeral and must not be
   treated as a permanent deployment.
 * **No per-visitor workspace isolation or per-session reset.** All authenticated
   visitors share the single seeded synthetic workspace. Cookies are stateless
@@ -44,7 +44,7 @@ The 60-second video (AC-12) is **produced and verified**: 60.000 s, 1920×1080,
 H.264/AAC, English voiceover and captions, and the repository URL in the final
 5 s. It was recorded from this isolated synthetic demo. The durable artifacts
 are `docs/video/privatevault-cfo-60s.mp4` (with poster, SRT/WebVTT and review
-page) and `evidence/v1.0.0-rc.3/video/`. A temporary public review page is served
+page) and `evidence/v1.0.0-rc.4/video/`. A temporary public review page is served
 through an ephemeral Cloudflare Quick Tunnel; mobile playback was verified. No
 YouTube or other durable video-platform upload has been made. Social-preview
 artwork is produced under `docs/social-preview/` with a 1280×640 PNG, 2× export,
@@ -54,7 +54,7 @@ and GitHub upload are pending.
 ## References
 
 * [docs/demo.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/demo.md)
-* [docs/screenshots/rc3/README.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/rc3/README.md)
+* [docs/screenshots/rc4/README.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/rc4/README.md)
 * [docs/social-preview.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/social-preview.md)
 * [docs/video-script.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video-script.md)
-* [Public acceptance evidence](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/evidence/v1.0.0-rc.3/public-demo/README.md)
+* [Public acceptance evidence](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/evidence/v1.0.0-rc.4/public-demo/README.md)

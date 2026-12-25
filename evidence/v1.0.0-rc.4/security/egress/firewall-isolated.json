@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "pre-rules ping from 10.250.0.2 to 203.0.113.2",
+      "id": "baseline.client",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "pre-rules ping from 10.251.0.2 to 203.0.113.2",
+      "id": "baseline.egress_client",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "nft -f rendered template inside isolated host namespace (rc=0)",
+      "id": "rules.apply",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "table inet pvcfo_egress exists only in the isolated namespace",
+      "id": "rules.table_present",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "ping from non-allowlisted 10.250.0.2 to 203.0.113.2 must be dropped",
+      "id": "rules.drop_unlisted_source",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "ping from allowlisted 10.251.0.0/24 to 203.0.113.2 must pass",
+      "id": "rules.allow_egress_subnet",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "host table absent -> absent",
+      "id": "isolation.host_table_unchanged",
+      "status": "PASS"
+    },
+    {
+      "checked_at": "2026-12-24T17:37:42.529410+00:00",
+      "detail": "host net.ipv4.ip_forward 1 -> 1",
+      "id": "isolation.host_forwarding_unchanged",
+      "status": "PASS"
+    }
+  ],
+  "egress_subnet": "10.251.0.0/24",
+  "finished_at": "2026-12-24T17:37:42.529410+00:00",
+  "note": "Applied only inside temporary network namespaces; host firewall untouched.",
+  "rendered_template_sha256": "4ed4b4f550b2df93d9ea115ff0d3f740d785cd0e0e85dd52ada343f3e343f96e",
+  "started_at": "2026-12-24T17:37:30.684611+00:00",
+  "status": "passed",
+  "suite": "firewall-isolated",
+  "summary": {
+    "fail": 0,
+    "pass": 8,
+    "total": 8
+  }
+}

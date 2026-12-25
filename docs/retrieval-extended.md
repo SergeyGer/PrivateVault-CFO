@@ -8,6 +8,14 @@ retriever/reranker configuration. Raw evidence is under
 `evidence/v1.0.0-rc.3/metrics/retrieval_extended.json`. The rc.2 evidence and
 numbers under `evidence/v1.0.0-rc.2/` are preserved.
 
+> **rc.4 follow-up (PV-1303):** the retrieval-only abstention gap measured here
+> is closed by the deterministic evidence gate `RAG-HARD-01`. See
+> [rag-hard-gate.md](rag-hard-gate.md) for the frozen held-out evaluation,
+> explicit `INSUFFICIENT_EVIDENCE` / `NOT_FOUND` / `REQUIRES_CLARIFICATION`
+> statuses, and the BGE-M3 primary result. The rc.3 results and evidence in this
+> document remain unchanged; the nine failed unanswerables are retained as a
+> mandatory regression.
+
 ## Query set and independence
 
 `datasets/synthetic/retrieval_queries_v2/questions.jsonl` is a self-contained

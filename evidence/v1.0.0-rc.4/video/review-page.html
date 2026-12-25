@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivateVault CFO — 60-second product demo</title>
+  <meta name="description" content="PrivateVault CFO v1.0.0-rc.4 synthetic demo video: local-first finance, explicit privacy gateway, reproducible evidence.">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #07100c; color: #e8f1ea; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.1; margin: 0 0 8px; font-weight: 650; }
+    p { line-height: 1.55; color: #b8c9bd; }
+    .eyebrow { color: #7ee2b1; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; font-weight: 700; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+    .badge { border: 1px solid #28553d; background: #0d2419; color: #c9f5dc; border-radius: 999px; padding: 6px 12px; font-size: .78rem; letter-spacing: .04em; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; border: 1px solid #214332; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 18px 0 0; font-size: .9rem; color: #9fb6a7; }
+    a { color: #8ff0bd; text-underline-offset: 3px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; font-size: .92rem; }
+    .note { margin-top: 26px; border-top: 1px solid #1a3526; padding-top: 18px; font-size: .88rem; color: #9fb6a7; }
+    code { background: #0d2419; border: 1px solid #1a3526; border-radius: 6px; padding: 2px 6px; color: #d8f5e4; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">PrivateVault CFO · v1.0.0-rc.4</div>
+    <h1>Local by default.<br>Hybrid by consent.</h1>
+    <p>A 60-second product demo recorded from the real isolated synthetic demo stack. Statements stay local; a separate privacy gateway permits only typed, coarse features for a mock/replay provider. No live provider traffic, no real data.</p>
+    <div class="badges" aria-label="Demo labels">
+      <span class="badge">SYNTHETIC DATA</span>
+      <span class="badge">DEMO MODE</span>
+      <span class="badge">MOCK/REPLAY</span>
+      <span class="badge">LIVE PROVIDER: BLOCKED</span>
+    </div>
+    <video id="demo-video" controls playsinline preload="metadata" poster="privatevault-cfo-60s-poster.png">
+      <source src="privatevault-cfo-60s.mp4" type="video/mp4">
+      <track kind="captions" src="privatevault-cfo-60s.vtt" srclang="en" label="English">
+      Your browser cannot play the embedded H.264/AAC video. Use the direct MP4 link below.
+    </video>
+    <div class="meta">
+      <span>1920 × 1080 · 30 fps · H.264/AAC</span>
+      <span>60.0 s</span>
+      <span>English voiceover + English captions</span>
+      <span>Recorded 2026-12-25</span>
+    </div>
+    <div class="links">
+      <a href="privatevault-cfo-60s.mp4">Download MP4</a>
+      <a href="privatevault-cfo-60s.srt">SRT captions</a>
+      <a href="privatevault-cfo-60s.vtt">WebVTT captions</a>
+      <a href="privatevault-cfo-60s-poster.png">Poster</a>
+      <a href="../video-script.md">Source script</a>
+      <a href="https://github.com/SergeyGer/PrivateVault-CFO">GitHub repository</a>
+    </div>
+    <p class="note">This is a review page for the synthetic demo. The recording uses the rc.4 candidate worktree and the isolated <code>pvcfo-demo</code> stack (synthetic corpus v1, profile P10, <code>as_of=2026-12-22</code>). The public review tunnel is ephemeral and may be unavailable later. The durable artifact is the media under <code>docs/video/</code> and the evidence under <code>evidence/v1.0.0-rc.4/video/</code>.</p>
+  </main>
+</body>
+</html>

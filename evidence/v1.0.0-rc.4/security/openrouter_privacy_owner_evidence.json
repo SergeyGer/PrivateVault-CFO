@@ -1,0 +1,162 @@
+{
+  "template": true,
+  "schema_version": "2.0",
+  "release": "v1.0.0-rc.4",
+  "attested_by": "REPLACE_WITH_OWNER_ID",
+  "attested_at": "REPLACE_WITH_UTC_ISO8601_TIMESTAMP_WITH_TIMEZONE",
+  "source": "OpenRouter dashboard manual verification (sanitized owner evidence)",
+  "sanitized": true,
+  "claims": {
+    "target_key": {
+      "status": "pending",
+      "evidence": "TODO: sanitized screenshot of the API key page showing the masked label, workspace and non-management status",
+      "observed": {
+        "fingerprint": "sha256:33b83cae96d67710",
+        "masked_label": "sk-or-v1-9eb...e54",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+        "is_management_key": false
+      }
+    },
+    "guardrail": {
+      "status": "pending",
+      "evidence": "TODO: sanitized screenshot of Workspace > Guardrails > Assignments showing the dedicated policy on this API key only",
+      "observed": {
+        "name": "PrivateVault CFO",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+        "assigned_to_target_key": true,
+        "is_workspace_default": false,
+        "assignment_method": "API key assignment"
+      }
+    },
+    "workspace": {
+      "status": "pending",
+      "evidence": "TODO: confirm the policy is in the existing Default Workspace and global account privacy settings were not changed",
+      "observed": {
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+        "guardrail_scope": "api_key",
+        "account_global_privacy_changed": false
+      }
+    },
+    "effective_zdr": {
+      "status": "pending",
+      "evidence": "TODO: rerun the verifier after assignment; GET /api/v1/key must report true for all five ZDR groups",
+      "observed": {
+        "zdr_required": {
+          "anthropic": true,
+          "openai": true,
+          "google": true,
+          "xai": true,
+          "other": true
+        }
+      }
+    },
+    "safety_retention": {
+      "status": "pending",
+      "evidence": "TODO: sanitized screenshot of guardrail Safety Retention set to ZDR only for Google and all other models (and OpenAI where shown)",
+      "observed": {
+        "allow_safety_retention_google": false,
+        "allow_safety_retention_other": false,
+        "allow_safety_retention_openai": false
+      }
+    },
+    "prompt_logging": {
+      "status": "pending",
+      "evidence": "TODO: Default Workspace Observability input/output logging off; 1% data discount off; no Broadcast forwarding",
+      "observed": {
+        "private_input_output_logging": false,
+        "openrouter_use_of_inputs_outputs": false,
+        "broadcast_forwarding_enabled": false
+      }
+    },
+    "prompt_publication": {
+      "status": "pending",
+      "evidence": "TODO: guardrail/policy screenshot showing free-model prompt publication disabled",
+      "observed": {
+        "enable_free_model_publication": false
+      }
+    },
+    "allowlist": {
+      "status": "pending",
+      "evidence": "TODO: guardrail/policy screenshot showing the exact model and provider allowlists",
+      "observed": {
+        "allowed_models": [
+          "openai/gpt-4.1-mini",
+          "openai/gpt-4.1-nano"
+        ],
+        "allowed_providers": [
+          "azure"
+        ]
+      }
+    },
+    "fallback": {
+      "status": "pending",
+      "evidence": "TODO: confirm application request config and guardrail keep no-fallback/ZDR/data_collection=deny",
+      "observed": {
+        "allow_fallbacks": false,
+        "zdr": true,
+        "data_collection": "deny"
+      }
+    },
+    "training": {
+      "status": "pending",
+      "evidence": "TODO: guardrail/policy screenshot showing paid and free model training disabled",
+      "observed": {
+        "enable_paid_model_training": false,
+        "enable_free_model_training": false
+      }
+    },
+    "key_exclusivity": {
+      "status": "pending",
+      "evidence": "TODO: owner attestation that the target key is used only by PrivateVault CFO; account may be shared but other projects use separate keys; review the rc.3 USD 0.0125251 residual",
+      "observed": {
+        "exclusive_to_privatevault_cfo": true,
+        "other_consumers": [],
+        "account_shared_with_other_projects": true,
+        "other_projects_use_separate_keys": true,
+        "usage_residual_reviewed": true
+      }
+    },
+    "inheritance": {
+      "status": "pending",
+      "evidence": "TODO: describe account/workspace/key/guardrail inheritance shown in the dashboard; strictest rule wins",
+      "observed": {
+        "account_zdr_required": {
+          "anthropic": false,
+          "openai": false,
+          "google": false,
+          "xai": false,
+          "other": false
+        },
+        "guardrail_zdr_required": {
+          "anthropic": true,
+          "openai": true,
+          "google": true,
+          "xai": true,
+          "other": true
+        },
+        "effective_zdr_required": {
+          "anthropic": true,
+          "openai": true,
+          "google": true,
+          "xai": true,
+          "other": true
+        },
+        "account_allow_safety_retention_google": true,
+        "account_allow_safety_retention_other": true,
+        "guardrail_allow_safety_retention_google": false,
+        "guardrail_allow_safety_retention_other": false,
+        "effective_allow_safety_retention_google": false,
+        "effective_allow_safety_retention_other": false,
+        "rule": "ZDR is OR across applicable layers; Safety Retention is strictest-wins; allowlists intersect",
+        "reasoning": "The account privacy settings are shared and unchanged. The dedicated PrivateVault CFO model-access guardrail is assigned to this API key only and enforces ZDR for all groups, excludes Safety Retention, disables training and prompt publication, and keeps the approved allowlists. The target-key GET /api/v1/key effective flags must all be true."
+      }
+    }
+  },
+  "attachments": [
+    {
+      "path": "REPLACE_WITH_SANITIZED_SCREENSHOT_NAME.png",
+      "sha256": "sha256:REPLACE_WITH_SHA256_OF_SANITIZED_FILE",
+      "sanitized": true
+    }
+  ]
+}

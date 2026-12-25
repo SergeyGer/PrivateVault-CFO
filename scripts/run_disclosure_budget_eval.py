@@ -45,7 +45,7 @@ from pvcfo.privacy.compiler import compile_outbound  # noqa: E402
 from pvcfo.privacy.consent import issue_consent_token  # noqa: E402
 from pvcfo.privacy.policy import load_policy  # noqa: E402
 
-RISK_DIR = ROOT / "evidence" / "v1.0.0-rc.3" / "risk"
+RISK_DIR = ROOT / "evidence" / "v1.0.0-rc.4" / "risk"
 PURPOSE = "financial_advisory"
 WORKSPACE = "budget-eval"
 DISTINCT_LIMIT = 5

@@ -1,0 +1,67 @@
+{
+  "total_duration_s": 60.0,
+  "voice": "en-US-AndrewNeural",
+  "edge_tts_rate": "-4%",
+  "segments": [
+    {
+      "id": 1,
+      "source": "seg1.mp3",
+      "master_start_s": 0.0,
+      "trim_duration_s": 5.0,
+      "speech_end_s": 5.0
+    },
+    {
+      "id": 2,
+      "source": "seg2.mp3",
+      "master_start_s": 5.3,
+      "trim_duration_s": 9.1,
+      "speech_end_s": 9.1
+    },
+    {
+      "id": 3,
+      "source": "seg3.mp3",
+      "master_start_s": 14.65,
+      "trim_duration_s": 7.35,
+      "speech_end_s": 7.35
+    },
+    {
+      "id": 4,
+      "source": "seg4.mp3",
+      "master_start_s": 22.1,
+      "trim_duration_s": 9.35,
+      "speech_end_s": 9.35
+    },
+    {
+      "id": 5,
+      "source": "seg5.mp3",
+      "master_start_s": 31.7,
+      "trim_duration_s": 6.7,
+      "speech_end_s": 6.7
+    },
+    {
+      "id": 6,
+      "source": "seg6.mp3",
+      "master_start_s": 40.2,
+      "trim_duration_s": 4.75,
+      "speech_end_s": 4.75
+    },
+    {
+      "id": 7,
+      "source": "seg7.mp3",
+      "master_start_s": 48.0,
+      "trim_duration_s": 5.05,
+      "speech_end_s": 5.05
+    },
+    {
+      "id": 8,
+      "source": "seg8.mp3",
+      "master_start_s": 54.55,
+      "trim_duration_s": 5.45,
+      "speech_end_s": 5.45
+    }
+  ],
+  "loudness_target": "loudnorm I=-16 LUFS TP=-1.5",
+  "captions": "/tmp/pvcfo-video/privatevault-cfo-60s.srt",
+  "audio_m4a": "/tmp/pvcfo-video/voiceover-60s.m4a",
+  "audio_wav": "/tmp/pvcfo-video/voiceover-60s-master.wav"
+}

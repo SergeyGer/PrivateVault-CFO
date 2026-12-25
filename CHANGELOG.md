@@ -2,8 +2,119 @@
 
 All notable changes are documented here. This release candidate is not a
 production release. Dates are UTC unless noted. Version labels use the
-specification's release naming; the Python package reports `1.0.0rc3` for
-`v1.0.0-rc.3` (rc.1/rc.2 history remains below).
+specification's release naming; the Python package reports `1.0.0rc4` for
+`v1.0.0-rc.4` (rc.1–rc.3 history remains below).
+
+## [v1.0.0-rc.4] — 2026-12-25 (release candidate, not final; commit/tag pending)
+
+Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`). The rc.4 release
+commit and tag are pending at this snapshot; the rc.4 evidence tree is
+`evidence/v1.0.0-rc.4/`, and the rc.3 commit/tag and evidence remain preserved.
+**`v1.0.0` is not authorized:** the latest generated acceptance matrix
+(2026-12-25T06:48:55Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**
+(AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review
+evidence), and mandatory gates are separate: **RAG-HARD-01 PASS**,
+**PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**, **PV-1301-OPENROUTER-ZDR
+BLOCKED**, **PV-1305-PROVENANCE BLOCKED**. A 12/12 AC matrix would still not
+authorize `v1.0.0`; that tag/release needs explicit owner approval. rc.4 made no
+new paid cloud calls and no GPU/hardware purchases; rc.3 live A–D/F evidence is
+retained as history.
+
+### Added
+
+* **RAG-HARD-01 evidence grounding and abstention gate (PV-1303).** New frozen
+  held-out set of 235 queries (177 answerable, 58 unanswerable) plus a separate
+  expanded 58-question unanswerable set, with BGE-M3 primary. Transaction
+  Recall@10 1.000000, document Recall@10 0.994350, transaction precision
+  0.988701, document precision 0.985876, unanswerable detection 1.000000, false
+  abstention 0.000000, false citations 0, cross-profile violations 0, financial
+  oracle 1.000000 (120/120); old nine unanswerables 9/9 and expanded 58/58
+  detected; MiniLM/hashing identical final decisions. Deterministic citation
+  gate in `pvcfo/rag/gate.py`, shared by harness and runtime; API route
+  `POST /v1/rag/answer`. Evidence: `evidence/v1.0.0-rc.4/rag-hard/` and
+  `metrics/rag_hard_gate.json`; documentation: [docs/rag-hard-gate.md](docs/rag-hard-gate.md).
+  Documented limitations: held-out authoring bias, one German document-recall
+  miss, and three `FX Transfer` extra-citation queries.
+* **Arm E full repeat matrix (PV-1302).** Three complete 120-task held-out
+  repeats with 120/120 E and 120/120 F records each; combined utility 0.867361
+  (95% CI 0.854167–0.879861), validity 0.469444, failures 0, outbound leakage 0,
+  response leakage 192, p50/p95 50.99/109.38 s, 2.4332 tok/s pooled.
+  Repeat 1 utility 0.89375, repeats 2/3 0.854167. The 7B dev pilot is a
+  post-selection reference (12 attempted, 9 complete, 3
+  `PROPOSAL_JSON_PARSE_ERROR`, utility 0.666667, p50 51.29 s, RSS 4907 MB);
+  3B remains selected. Evidence: `evidence/v1.0.0-rc.4/arm-e/`.
+* **Security hardening (PV-1202).** ST-01–ST-16 16/16 PASS; `N8N_OWNER_PASSWORD`
+  rotated (fingerprints only); obsolete old-salt `.env` backup validated and
+  removed; secret scan 160 findings with 0 real/suspected (`.env`/`.git-token`
+  ignored); network enforcement PASS (egress 107/107, redirect 16/16, isolated
+  netns 8/8) with no host firewall change. Evidence:
+  `evidence/v1.0.0-rc.4/security/`.
+* **CI and governance.** GitHub Actions installs tesseract for the unit job and
+  adds `security-controls` and `rag-gate` jobs; GitHub Issues #1–#10 and
+  milestones track the workstreams, with issue #10 as the rc.4 tracking issue;
+  `main` branch protection is to be enabled after final CI green.
+* **rc.4 benchmark rerun.** Mock/replay suite at
+  `benchmarks/results/20261225T062806Z` (A–F utility 1.0) with no new paid
+  cloud call; evidence under `evidence/v1.0.0-rc.4/benchmark/`.
+* **rc.4 public demo (AC-11 PASS).** New isolated-demo screenshots
+  (`docs/screenshots/rc4/`, 22 PNGs) and local/public desktop+mobile acceptance;
+  public acceptance used an ephemeral Cloudflare quick tunnel with 22
+  screenshots, anonymous denial, session/CSRF isolation, demo guards,
+  allowed/blocked payload inspection, decision trace and benchmark/evidence
+  checks, all labelled mock/replay. Evidence:
+  `evidence/v1.0.0-rc.4/{screenshots,public-demo,e2e}/`. The URL is ephemeral
+  and not a durable deployment; rc.3 media is historical.
+* **rc.4 60-second video (AC-12 PASS).** 60.000 s, 1920×1080, H.264/AAC
+  48 kHz stereo, 30 fps, embedded English `mov_text` plus SRT/WebVTT, poster and
+  source script; public-review HTTP 200/206 and mobile 390×844 playback verified.
+  The review page was an ephemeral Cloudflare quick tunnel
+  (`https://taken-root-teenage-schools.trycloudflare.com/`); no YouTube upload
+  was made and the durable deliverable is the GitHub-hosted MP4. Evidence:
+  `evidence/v1.0.0-rc.4/video/`. Owner visual/real-device review and Social
+  Preview upload remain pending.
+
+### Changed
+
+* Version metadata/release labels: `pyproject.toml` and `pvcfo/__init__.py`
+  report `1.0.0rc4`; rc.4 evidence labels use `v1.0.0-rc.4`. The rc.4 local/demo
+  images still need a final rebuild from the rc.4 commit (see provenance).
+* Documentation updated for rc.4 while preserving rc.3/rc.2/rc.1 history:
+  [README.md](README.md), [docs/testing.md](docs/testing.md),
+  [docs/traceability.md](docs/traceability.md),
+  [docs/known-limitations.md](docs/known-limitations.md),
+  [docs/architecture.md](docs/architecture.md),
+  [docs/operations.md](docs/operations.md),
+  [docs/deployment.md](docs/deployment.md),
+  [docs/benchmark.md](docs/benchmark.md),
+  [docs/risk-evaluation.md](docs/risk-evaluation.md),
+  [docs/runbook.md](docs/runbook.md), the wiki pages, ADR status notes, and new
+  ADR-010 (RAG-HARD-01 gate) and ADR-011 (OpenRouter project-key guardrail
+  scope).
+* **OpenRouter scope clarified.** The owner decision is a dedicated
+  **PrivateVault CFO** project-key Guardrail Policy in the existing Default
+  Workspace (not a workspace-wide default), with global account privacy
+  unchanged. The app request config passes, but the target inference key's
+  effective `data_policy.zdr_required` is false for all groups (observed
+  noncompliance); paid-model training is disabled. Effective ZDR-only remains
+  BLOCKED (PV-1301) pending guardrail assignment, key exclusivity, sanitized
+  attestation, Safety Retention and logging confirmation; no ZDR-only or
+  account-wide claim is made.
+* **Evidence/status separation.** rc.4 evidence is stored separately from
+  preserved rc.3; the latest acceptance matrix is regenerated as final
+  evidence lands. Host firewall remains optional and unapplied; no host change
+  was performed.
+
+### Pending
+
+* Owner visual/real-device review of the rc.4 video, and Social Preview upload;
+  the rc.4 AC-11 demo and AC-12 video passed but both public links are ephemeral
+  Quick Tunnels and are not durable video/demo platforms.
+* PV-1305 provenance final clean-checkout run after the rc.4 commit and image
+  rebuilds.
+* PV-1301 OpenRouter dedicated project-key guardrail/attestation and key
+  exclusivity (target-key ZDR currently false).
+* Explicit owner approval for any `v1.0.0` tag/release, and owner approval for
+  any optional host firewall change.
 
 ## [v1.0.0-rc.3] — 2026-12-24 (release candidate, not final)
 

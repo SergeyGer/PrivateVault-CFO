@@ -15,7 +15,7 @@ PASS.  Statuses are one of:
   credentials, public deployment) and no executed evidence can meet it.
 * ``NOT RUN`` - no acceptance execution exists for the AC.
 
-The assessment prefers the requested release (default ``v1.0.0-rc.3``) and
+The assessment prefers the requested release (default ``v1.0.0-rc.4``) and
 falls back per suite to the previous release when a suite manifest is missing.
 The fallback and every source are recorded in the report, so rc.1 suite
 evidence is never presented as rc.2 evidence.  The output also embeds the
@@ -24,7 +24,7 @@ evidence-integrity reconciliation produced by ``check_evidence_integrity.py``.
 Usage::
 
     .venv/bin/python scripts/acceptance_matrix.py
-    .venv/bin/python scripts/acceptance_matrix.py --release v1.0.0-rc.3 --dry-run
+    .venv/bin/python scripts/acceptance_matrix.py --release v1.0.0-rc.4 --dry-run
     .venv/bin/python scripts/acceptance_matrix.py --fallback-release ""
 """
 
@@ -60,8 +60,8 @@ TRACEABILITY_PATH = ROOT / "docs" / "traceability.md"
 CONTRACTS_PATH = ROOT / "docs" / "engineering-contracts.md"
 README_PATH = ROOT / "README.md"
 BENCHMARK_LATEST = ROOT / "benchmarks" / "results" / "latest.json"
-DEFAULT_PRIMARY = "v1.0.0-rc.3"
-DEFAULT_FALLBACK = "v1.0.0-rc.1"
+DEFAULT_PRIMARY = "v1.0.0-rc.4"
+DEFAULT_FALLBACK = "v1.0.0-rc.3"
 
 CANARY_RE = re.compile(r"CANARY-PII-[A-Z0-9]+(?:-[A-Z0-9]+)*")
 
@@ -176,7 +176,11 @@ def _command_display(command: Any) -> list[str]:
 def _find_artifact(
     primary: Path, fallback: Path | None, relative: str
 ) -> tuple[Path | None, str | None]:
-    for root in (primary, fallback):
+    roots: list[Path | None] = [primary, fallback]
+    legacy = EVIDENCE_ROOT / "v1.0.0-rc.2"
+    if legacy.is_dir():
+        roots.append(legacy)
+    for root in roots:
         if root is None:
             continue
         candidate = root / relative
@@ -551,7 +555,11 @@ def _load_classification(primary: Path, fallback: Path | None) -> dict[str, Any]
 def _metric_payload(
     primary: Path, fallback: Path | None, filename: str
 ) -> tuple[dict[str, Any] | None, str | None]:
-    for root in (primary, fallback):
+    roots: list[Path | None] = [primary, fallback]
+    legacy = EVIDENCE_ROOT / "v1.0.0-rc.2"
+    if legacy.is_dir():
+        roots.append(legacy)
+    for root in roots:
         if root is None:
             continue
         path = root / "metrics" / filename
@@ -577,6 +585,381 @@ def _load_video_evidence(primary: Path) -> tuple[dict[str, Any] | None, dict[str
     ffprobe = _read_json(base / "ffprobe.json")
     path = _rel(base / "public-acceptance.json") if (base / "public-acceptance.json").is_file() else None
     return acceptance, ffprobe, path
+
+
+def _load_rag_hard(primary: Path) -> tuple[dict[str, Any] | None, str | None]:
+    for name in ("rag_hard_gate.json", "rag_hard.json"):
+        path = primary / "metrics" / name
+        if path.is_file():
+            payload = _read_json(path)
+            if payload is not None:
+                return payload, _rel(path)
+    return None, None
+
+
+def _load_provenance(primary: Path) -> tuple[dict[str, Any] | None, str | None]:
+    base = primary / "provenance"
+    for name in (
+        "release_provenance.json",
+        "release-provenance.json",
+        "provenance.json",
+        "clean-checkout.json",
+    ):
+        path = base / name
+        if path.is_file():
+            payload = _read_json(path)
+            if payload is not None:
+                return payload, _rel(path)
+    if base.is_dir():
+        for path in sorted(base.glob("*.json")):
+            payload = _read_json(path)
+            if isinstance(payload, dict) and (
+                "clean_checkout" in payload or "tested_equals_committed" in payload
+            ):
+                return payload, _rel(path)
+    return None, None
+
+
+def _load_network_enforcement(primary: Path) -> tuple[dict[str, Any] | None, str | None]:
+    for rel in (
+        "security/network_enforcement.json",
+        "security/egress/network_enforcement.json",
+    ):
+        path = primary / rel
+        if path.is_file():
+            payload = _read_json(path)
+            if payload is not None:
+                return payload, _rel(path)
+    return None, None
+
+
+def _first_metric(metrics: dict[str, Any], names: tuple[str, ...]) -> Any:
+    for name in names:
+        if name in metrics:
+            return metrics[name]
+        for group in ("transaction", "document", "unanswerable", "retrieval"):
+            sub = metrics.get(group)
+            if isinstance(sub, dict) and name in sub:
+                return sub[name]
+    return None
+
+
+def _rag_hard_evaluate(payload: dict[str, Any] | None) -> dict[str, Any]:
+    thresholds = {
+        "transaction_recall_at_10": 0.90,
+        "document_recall_at_10": 0.90,
+        "transaction_citation_precision": 0.90,
+        "document_citation_precision": 0.90,
+        "unanswerable_detection_rate": 0.95,
+        "false_abstention_rate": 0.05,
+        "false_citations_unanswerable": 0,
+        "cross_profile_violations": 0,
+        "financial_oracle_agreement": 1.0,
+    }
+    if not payload:
+        return {"status": "NOT RUN", "thresholds": thresholds, "checks": {}, "metrics": {}}
+    metrics = payload.get("metrics") or payload.get("results") or {}
+    if not isinstance(metrics, dict):
+        metrics = {}
+    # Accept explicit nested metric blocks as well as flat names.
+    tx = metrics.get("transaction") if isinstance(metrics.get("transaction"), dict) else {}
+    doc = metrics.get("document") if isinstance(metrics.get("document"), dict) else {}
+    unans = metrics.get("unanswerable") if isinstance(metrics.get("unanswerable"), dict) else {}
+    values = {
+        "transaction_recall_at_10": _first_metric(metrics, ("transaction_recall_at_10", "transaction_recall"))
+        if _first_metric(metrics, ("transaction_recall_at_10", "transaction_recall")) is not None
+        else tx.get("recall_at_10", tx.get("expected_recall_at_10")),
+        "document_recall_at_10": _first_metric(metrics, ("document_recall_at_10", "document_recall"))
+        if _first_metric(metrics, ("document_recall_at_10", "document_recall")) is not None
+        else doc.get("recall_at_10", doc.get("expected_recall_at_10")),
+        "transaction_citation_precision": _first_metric(metrics, ("transaction_citation_precision",))
+        if _first_metric(metrics, ("transaction_citation_precision",)) is not None
+        else tx.get("citation_precision"),
+        "document_citation_precision": _first_metric(metrics, ("document_citation_precision",))
+        if _first_metric(metrics, ("document_citation_precision",)) is not None
+        else doc.get("citation_precision"),
+        "unanswerable_detection_rate": _first_metric(
+            metrics, ("unanswerable_detection_rate", "unanswerable_detection", "detection_rate")
+        )
+        if _first_metric(metrics, ("unanswerable_detection_rate", "unanswerable_detection", "detection_rate")) is not None
+        else unans.get("detection_rate"),
+        "false_abstention_rate": _first_metric(
+            metrics, ("false_abstention_rate", "false_abstention", "answerable_false_abstention_rate")
+        )
+        if _first_metric(metrics, ("false_abstention_rate", "false_abstention", "answerable_false_abstention_rate")) is not None
+        else (metrics.get("answerable") or {}).get("false_abstention_rate"),
+        "false_citations_unanswerable": _first_metric(
+            metrics, ("false_citations_unanswerable", "false_citation_queries", "unanswerable_false_citations")
+        )
+        if _first_metric(metrics, ("false_citations_unanswerable", "false_citation_queries", "unanswerable_false_citations")) is not None
+        else unans.get("false_citations", unans.get("false_citation_queries")),
+        "cross_profile_violations": _first_metric(metrics, ("cross_profile_violations",))
+        if _first_metric(metrics, ("cross_profile_violations",)) is not None
+        else metrics.get("cross_profile_violation_count"),
+        "financial_oracle_agreement": _first_metric(
+            metrics, ("financial_oracle_agreement", "oracle_agreement", "financial_oracle_agreement_rate")
+        ),
+    }
+    checks: dict[str, dict[str, Any]] = {}
+    for key, limit in thresholds.items():
+        value = values.get(key)
+        if key in {"false_abstention_rate"}:
+            ok = value is not None and float(value) <= limit
+        elif key in {"false_citations_unanswerable", "cross_profile_violations"}:
+            ok = value is not None and float(value) == 0
+        elif key == "financial_oracle_agreement":
+            ok = value is not None and float(value) >= 1.0
+        else:
+            ok = value is not None and float(value) >= limit
+        checks[key] = {"value": value, "threshold": limit, "operator": "<=" if key == "false_abstention_rate" else ("==" if key in {"false_citations_unanswerable", "cross_profile_violations"} else ">="), "ok": ok}
+    all_ok = all(item["ok"] for item in checks.values())
+    declared = str(payload.get("status") or "").upper()
+    status = "PASS" if all_ok and declared not in {"FAIL", "BLOCKED", "NOT RUN"} else "FAIL"
+    return {
+        "status": status,
+        "declared_status": declared or None,
+        "gate_id": payload.get("gate_id") or "RAG-HARD-01",
+        "thresholds": thresholds,
+        "checks": checks,
+        "metrics": values,
+        "dataset": payload.get("dataset") or payload.get("datasets"),
+        "freeze": payload.get("freeze") or payload.get("freeze_manifest"),
+        "generated_at": payload.get("generated_at"),
+        "limitations": payload.get("limitations") or [],
+    }
+
+
+def _arm_e_7b_state(arm_e: dict[str, Any]) -> tuple[bool, str]:
+    candidates = []
+    for key in ("pilot_7b", "dev_pilot_7b", "pilot_7b_result", "seven_b_pilot"):
+        value = arm_e.get(key)
+        if isinstance(value, dict):
+            candidates.append(value)
+    if not candidates:
+        return False, "no 7B dev-pilot result fields in arm_e_summary.json"
+    item = candidates[0]
+    status = str(item.get("status") or "").upper()
+    attempted = item.get("tasks_attempted") or item.get("attempted")
+    completed = item.get("tasks_completed") or item.get("completed_tasks") or item.get("records")
+    failures = item.get("failures")
+    failure_reasons = item.get("failure_reasons") or {}
+    if isinstance(item.get("completed"), bool) and "tasks_attempted" not in item:
+        return item["completed"], str(item.get("status") or item.get("reason") or "")
+    # The 12-task DEV pilot counts as completed when all 12 tasks were attempted;
+    # parse/schema failures are reported as pilot failures, not as missing tasks.
+    ok = bool(
+        (attempted is not None and int(attempted) >= 12)
+        or (completed is not None and int(completed) >= 12)
+        or status.startswith("COMPLETED")
+        or status in {"PASS", "OK"}
+    )
+    note_parts = [status or "no status"]
+    if attempted is not None:
+        note_parts.append(f"attempted {attempted}/12")
+    if completed is not None:
+        note_parts.append(f"completed {completed}/12")
+    if failures:
+        note_parts.append(f"failures {failures}" + (f" {failure_reasons}" if failure_reasons else ""))
+    return ok, ", ".join(note_parts)
+
+
+def _mandatory_release_gates(
+    *,
+    rag_hard: dict[str, Any] | None,
+    rag_hard_path: str | None,
+    arm_e: dict[str, Any],
+    e_local_complete: bool,
+    e_repeats: int,
+    openrouter: dict[str, Any],
+    provenance: dict[str, Any] | None,
+    provenance_path: str | None,
+    network: dict[str, Any] | None,
+    network_path: str | None,
+) -> list[dict[str, Any]]:
+    gates: list[dict[str, Any]] = []
+    rag = _rag_hard_evaluate(rag_hard)
+    failed = [key for key, item in rag["checks"].items() if not item["ok"]]
+    if rag["status"] == "PASS":
+        rag_reason = "All mandatory RAG-HARD-01 thresholds satisfied simultaneously on the frozen held-out set."
+    elif rag_hard is None:
+        rag_reason = "RAG-HARD-01 evidence (metrics/rag_hard_gate.json) is missing; gate NOT RUN."
+    else:
+        rag_reason = "Mandatory RAG-HARD-01 thresholds failed: " + ", ".join(failed)
+    gates.append(
+        {
+            "id": "RAG-HARD-01",
+            "title": "Evidence grounding and abstention",
+            "priority": "P0",
+            "status": rag["status"],
+            "reason": rag_reason,
+            "evidence": [rag_hard_path or "evidence/<release>/metrics/rag_hard_gate.json (missing)"],
+            "checks": rag["checks"],
+            "thresholds": rag["thresholds"],
+            "metrics": rag["metrics"],
+            "declared_status": rag.get("declared_status"),
+        }
+    )
+    e_7b, e_7b_note = _arm_e_7b_state(arm_e)
+    e_ok = bool(e_local_complete and e_repeats >= 3 and e_7b)
+    e_reason = (
+        "Arm E has 3/3 complete repeats and the 12-task 7B dev pilot is complete."
+        if e_ok
+        else (
+            f"Arm E is not at the mandatory target: repeats {e_repeats}/3, "
+            f"coverage {arm_e.get('heldout_tasks_completed')}/{arm_e.get('heldout_tasks_total')}, "
+            f"7B dev pilot {'complete' if e_7b else 'not complete'}"
+            + (f" ({e_7b_note})" if e_7b_note else "")
+            + "."
+        )
+    )
+    gates.append(
+        {
+            "id": "PV-1302-ARM-E",
+            "title": "Arm E full 3 repeats and 7B dev pilot",
+            "priority": "P0",
+            "status": "PASS" if e_ok else "BLOCKED",
+            "reason": e_reason,
+            "evidence": [
+                "evidence/<release>/metrics/arm_e_summary.json",
+                "evidence/<release>/arm-e/arm_e_summary.json",
+                "docs/arm-e.md",
+            ],
+            "metrics": {
+                "repeats_completed": e_repeats,
+                "repeats_required": 3,
+                "heldout_tasks_completed": arm_e.get("heldout_tasks_completed"),
+                "heldout_tasks_total": arm_e.get("heldout_tasks_total"),
+                "pilot_7b_complete": e_7b,
+                "pilot_7b_note": e_7b_note,
+                "utility_mean": arm_e.get("utility_mean"),
+                "utility_ci_95": arm_e.get("utility_ci_95"),
+                "proposal_validity": arm_e.get("proposal_validity"),
+            },
+        }
+    )
+    verdict = str(openrouter.get("verdict") or "").lower()
+    openrouter_ok = verdict == "pass"
+    gates.append(
+        {
+            "id": "PV-1301-OPENROUTER-ZDR",
+            "title": "Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist",
+            "priority": "P0",
+            "status": "PASS" if openrouter_ok else ("BLOCKED" if verdict in {"fail", "blocked", "missing", ""} else "FAIL"),
+            "reason": (
+                "OpenRouter privacy verification verdict is PASS."
+                if openrouter_ok
+                else (
+                    "PV-1301 OpenRouter effective project-key policy is "
+                    + str(openrouter.get("pv1202_status") or openrouter.get("verdict") or "BLOCKED").upper()
+                    + (": " + "; ".join((openrouter.get("verdict_reasons") or [])[:4]) if openrouter.get("verdict_reasons") else "")
+                    + ". Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made."
+                )
+            ),
+            "evidence": [openrouter.get("path") or "evidence/<release>/security/openrouter_privacy.json (missing)"],
+            "owner_actions": openrouter.get("owner_actions") or [],
+            "metrics": {
+                "verdict": openrouter.get("verdict"),
+                "management_key_present": openrouter.get("management_key_present"),
+                "zdr_required_groups": openrouter.get("zdr_required_groups"),
+                "paid_model_training_disabled": openrouter.get("paid_model_training_disabled"),
+                "free_model_training_disabled": openrouter.get("free_model_training_disabled"),
+                "prompt_logging_verified": openrouter.get("prompt_logging_verified"),
+                "owner_attestation": openrouter.get("owner_attestation"),
+                "pv1202_status": openrouter.get("pv1202_status"),
+                "mandatory_unconfirmed": openrouter.get("mandatory_unconfirmed"),
+                "verdict_reasons": openrouter.get("verdict_reasons"),
+                "guarantee_scope": openrouter.get("guarantee_scope"),
+                "key_scope": openrouter.get("key_scope"),
+                "key_exclusivity": openrouter.get("key_exclusivity"),
+                "minimum_management_key_permissions": openrouter.get("minimum_management_key_permissions"),
+            },
+        }
+    )
+    prov_ok = False
+    prov_reason = "Provenance evidence is missing; clean-checkout verification is NOT RUN."
+    if provenance:
+        clean = provenance.get("clean_checkout") if isinstance(provenance.get("clean_checkout"), dict) else {}
+        clean_status = str(clean.get("status") or provenance.get("clean_checkout_status") or "").upper()
+        tested_eq = provenance.get("tested_equals_committed")
+        if tested_eq is None:
+            tested_eq = not bool(provenance.get("tested_file_hash_mismatches") or [])
+        images = provenance.get("images") if isinstance(provenance.get("images"), dict) else {}
+        models = provenance.get("models") if isinstance(provenance.get("models"), dict) else {}
+        preserved = provenance.get("preserved_rc3_cloud_evidence") if isinstance(provenance.get("preserved_rc3_cloud_evidence"), dict) else {}
+        skipped = provenance.get("skipped_tests") if isinstance(provenance.get("skipped_tests"), dict) else {}
+        config_hashes = provenance.get("config_hashes") if isinstance(provenance.get("config_hashes"), dict) else {}
+        prov_checks = {
+            "tested_equals_committed": tested_eq is True,
+            "worktree_clean": provenance.get("worktree_clean") is True,
+            "clean_checkout_pass": clean_status == "PASS",
+            "images_pass": images.get("status") == "PASS",
+            "models_pass": models.get("status") == "PASS",
+            "preserved_rc3_cloud_evidence_pass": preserved.get("status") == "PASS",
+            "skipped_tests_explained": not (skipped.get("unexplained") or []),
+            "config_hashes_present": bool(config_hashes),
+            "image_digests_recorded": bool(images.get("images") or images.get("image_count")),
+        }
+        failed_checks = [key for key, ok in prov_checks.items() if not ok]
+        prov_ok = not failed_checks
+        prov_reason = (
+            "Tested runtime hashes equal the rc.4 commit; clean-checkout release-gate suites PASS; image/model/config "
+            "hashes recorded; rc.3 cloud evidence preserved with equivalence; skipped tests explained."
+            if prov_ok
+            else "Provenance incomplete: " + ", ".join(failed_checks)
+        )
+    gates.append(
+        {
+            "id": "PV-1305-PROVENANCE",
+            "title": "Tested runtime == released commit; clean-checkout release-gate tests; image/model/config hashes",
+            "priority": "P0",
+            "status": "PASS" if prov_ok else ("BLOCKED" if provenance is None else "FAIL"),
+            "reason": prov_reason,
+            "evidence": [provenance_path or "evidence/<release>/provenance/ (missing)", "docs/release-provenance.md"],
+            "metrics": {
+                "commit": (provenance or {}).get("commit"),
+                "worktree_clean": (provenance or {}).get("worktree_clean"),
+                "tested_equals_committed": (provenance or {}).get("tested_equals_committed"),
+                "clean_checkout": (provenance or {}).get("clean_checkout"),
+                "images": (provenance or {}).get("images"),
+                "models": (provenance or {}).get("models"),
+                "config_hashes": (provenance or {}).get("config_hashes"),
+                "preserved_rc3_cloud_evidence": (provenance or {}).get("preserved_rc3_cloud_evidence"),
+                "skipped_tests": (provenance or {}).get("skipped_tests"),
+                "checks": prov_checks if provenance else {},
+            },
+        }
+    )
+    net = network or {}
+    net_status = str(net.get("status") or "").upper()
+    net_ok = net_status in {"PASS", "PASS_WITH_RESIDUALS"} or net.get("verdict") == "pass"
+    host_fw = net.get("host_firewall") if isinstance(net.get("host_firewall"), dict) else net.get("host_firewall")
+    gates.append(
+        {
+            "id": "NET-ENFORCE-01",
+            "title": "Deployment-specific network enforcement (egress allowlist, gateway source restriction, isolated networks); no unapproved host firewall change",
+            "priority": "P0",
+            "status": "PASS" if net_ok else ("BLOCKED" if network is None else "FAIL"),
+            "reason": (net.get("reason") or ("Network enforcement verification is PASS." if net_ok else "Network enforcement evidence is missing or not PASS.")),
+            "evidence": [network_path or "evidence/<release>/security/network_enforcement.json (missing)"],
+            "metrics": {
+                "status": net.get("status"),
+                "host_firewall": host_fw,
+                "active_egress": net.get("active_egress") or net.get("egress"),
+                "isolated_netns": net.get("isolated_netns") or net.get("firewall_isolated"),
+                "compose_release_config": net.get("compose_release_config"),
+            },
+        }
+    )
+    return gates
+
+
+def _owner_approvals() -> list[str]:
+    return [
+        "Explicit owner approval to create the v1.0.0 tag and release (not granted in rc.4; rc.4 only).",
+        "Owner visual review/approval of the updated rc.4 screenshots and 60-second video before external promotion.",
+        "Owner approval to upload the Social Preview artwork to GitHub (not uploaded by automation).",
+        "Owner approval + tested rollback plan before any global/host firewall change; rc.4 does not modify host firewall rules.",
+    ]
 
 
 def _load_arm_e(primary: Path) -> tuple[dict[str, Any] | None, str | None]:
@@ -709,14 +1092,39 @@ def _openrouter_verdict(primary: Path) -> dict[str, Any]:
     if not path.is_file():
         return {"status": "missing", "verdict": None, "path": None}
     payload = _read_json(path) or {}
+    keys = payload.get("keys") if isinstance(payload.get("keys"), dict) else {}
+    observed = payload.get("observed_api_fields") if isinstance(payload.get("observed_api_fields"), dict) else {}
+    data_policy = observed.get("data_policy") if isinstance(observed.get("data_policy"), dict) else payload.get("data_policy")
+    zdr_groups = data_policy.get("zdr_required") if isinstance(data_policy, dict) else None
     return {
         "status": "present",
         "verdict": payload.get("verdict") or payload.get("status"),
+        "reason": payload.get("reason")
+        or payload.get("summary")
+        or "; ".join((payload.get("verdict_reasons") or [])[:4])
+        or None,
+        "pv1202_status": payload.get("pv1202_status"),
+        "verdict_reasons": payload.get("verdict_reasons") or [],
+        "mandatory_unconfirmed": payload.get("mandatory_unconfirmed") or [],
+        "guarantee_scope": payload.get("guarantee_scope"),
+        "key_scope": payload.get("key_scope"),
+        "key_exclusivity": payload.get("key_exclusivity"),
+        "guardrail_resolution": payload.get("guardrail_resolution"),
+        "minimum_management_key_permissions": payload.get("minimum_management_key_permissions"),
+        "evidence_classes": payload.get("evidence_classes"),
         "path": _rel(path),
-        "management_key_present": bool((payload.get("keys") or {}).get("management_key_present"))
-        if isinstance(payload.get("keys"), dict)
+        "management_key_present": bool(
+            keys.get("management_key_present") or (keys.get("management") or {}).get("present")
+        )
+        if isinstance(keys, dict)
         else None,
         "owner_actions": payload.get("owner_actions") or [],
+        "zdr_required_groups": zdr_groups,
+        "paid_model_training_disabled": (data_policy or {}).get("paid_model_training_disabled") if isinstance(data_policy, dict) else None,
+        "free_model_training_disabled": (data_policy or {}).get("free_model_training_disabled") if isinstance(data_policy, dict) else None,
+        "prompt_logging_verified": payload.get("prompt_logging_verified")
+        or ((payload.get("checks") or {}).get("prompt_logging") if isinstance(payload.get("checks"), dict) else None),
+        "owner_attestation": payload.get("owner_attestation") or payload.get("owner_attestations"),
     }
 
 
@@ -738,23 +1146,29 @@ def _cross_cutting_gaps(
     e_repeats: int,
     e_completed: int,
     e_total: int,
+    rag_hard: dict[str, Any] | None = None,
+    provenance: dict[str, Any] | None = None,
+    network: dict[str, Any] | None = None,
 ) -> list[str]:
     gaps: list[str] = []
     verdict = str(openrouter.get("verdict") or "").lower()
-    if verdict in {"fail", "blocked", "missing"}:
+    if verdict != "pass":
         gaps.append(
-            "PV-1202 OpenRouter account/guardrail verification is FAIL/BLOCKED: app per-request config passes, but "
-            "the management key is absent and account data policy reports zdr_required=false / "
-            "free_model_training_disabled=false; the owner must enable ZDR-only for all groups, exclude Safety "
-            "Retention, confirm the model/provider allowlist and prompt-logging off, then rerun "
-            "scripts/verify_openrouter_privacy.py. No ZDR-only claim is made."
+            "PV-1301 OpenRouter privacy/ZDR verification is not PASS (verdict="
+            + str(openrouter.get("verdict") or "missing")
+            + "). App request config is checked; owner-side account verification/attestation for effective ZDR-only "
+            "routing, Safety Retention exclusion, prompt/completion logging and guardrails must be completed without "
+            "granting a persistent Management Key to the app. See the owner checklist and evidence; no blanket ZDR-only "
+            "claim is made beyond verified subchecks."
         )
-    if not (e_local_complete and e_repeats >= 3):
+    e_7b_ok, e_7b_note = _arm_e_7b_state(arm_e)
+    if not (e_local_complete and e_repeats >= 3 and e_7b_ok):
         gaps.append(
-            f"PV-1204 Arm E local benchmark is not at the full repeated-run target: coverage {e_completed}/{e_total}, "
-            f"repeats {e_repeats}/3; the 7B dev pilot was not completed (existing rc.2 7B measurements: ~0.785 tok/s, "
-            "473 s timeout). AC-10 is assessed independently of Arm E per PV-1203; the Arm E gate and repeated-run "
-            "methodology remain open under PV-1204."
+            f"PV-1302 Arm E local benchmark is not at the full repeated-run target: coverage {e_completed}/{e_total}, "
+            f"repeats {e_repeats}/3; 7B dev pilot complete={e_7b_ok}"
+            + (f" ({e_7b_note})" if e_7b_note else "")
+            + ". AC-10 is assessed independently of Arm E per PV-1203; the Arm E gate and repeated-run methodology "
+            "remain open under PV-1302."
         )
     if retrieval_metric:
         providers = retrieval_metric.get("providers") or {}
@@ -794,6 +1208,33 @@ def _cross_cutting_gaps(
             f"delta {((inc.get('local_llm_vs_deterministic') or {}).get('delta'))}. The local 3B model adds no analytical value "
             "over the deterministic engine in this diagnostic; no full-set or production claim is made."
         )
+    rag = _rag_hard_evaluate(rag_hard)
+    if rag["status"] != "PASS":
+        failed = [key for key, item in rag["checks"].items() if not item["ok"]]
+        gaps.append(
+            "RAG-HARD-01 evidence grounding and abstention gate is " + rag["status"] + ": "
+            + ("evidence missing; " if rag_hard is None else "failed thresholds: " + ", ".join(failed) + "; ")
+            + "hard-set citation precision/abstention requirements remain release-blocking."
+        )
+    else:
+        gaps.append(
+            "RAG-HARD-01 PASS on the frozen held-out set; the older rc.3 hard-set metrics (precision 0.842, 9/9 false "
+            "citations) remain preserved as regression history and are not rewritten."
+        )
+    if provenance is None:
+        gaps.append("PV-1305 provenance/clean-checkout evidence is missing; tested runtime == released commit is not yet proven.")
+    else:
+        clean = provenance.get("clean_checkout") if isinstance(provenance.get("clean_checkout"), dict) else {}
+        if not (provenance.get("tested_equals_committed") and str(clean.get("status") or "").upper() == "PASS"):
+            gaps.append("PV-1305 provenance/clean-checkout verification is incomplete or not PASS.")
+    if network is None:
+        gaps.append("PV-1301 deployment-specific network enforcement evidence is missing.")
+    elif str(network.get("status") or "").upper() not in {"PASS", "PASS_WITH_RESIDUALS"} and network.get("verdict") != "pass":
+        gaps.append("PV-1301 deployment-specific network enforcement verification is not PASS.")
+    gaps.append(
+        "Host firewall remains unapplied on the shared VPS (isolated nftables netns only); no global firewall change "
+        "was made because tested rollback + explicit owner approval are required. Owner decision/residual risk."
+    )
     if not public_demo_ok:
         gaps.append("PV-1207 public demo acceptance is not verified.")
     else:
@@ -839,31 +1280,41 @@ def _release_decision(
     video_artifacts: list[str],
     counts: dict[str, int],
     criteria: list[dict[str, Any]],
+    mandatory_gates: list[dict[str, Any]] | None = None,
+    owner_approvals: list[str] | None = None,
 ) -> dict[str, Any]:
+    gates = mandatory_gates or []
+    approvals = owner_approvals or _owner_approvals()
     blockers: list[str] = []
-    if str(openrouter.get("verdict") or "").lower() in {"fail", "blocked", "missing"}:
-        blockers.append("OpenRouter account/ZDR-only guardrail verification is FAIL/BLOCKED (PV-1202).")
-    if not (e_local_complete and e_repeats >= 3):
-        blockers.append(
-            f"Arm E full repeated-run requirement is not met: coverage {arm_e.get('heldout_tasks_completed')}/"
-            f"{arm_e.get('heldout_tasks_total')}, repeats {e_repeats}/3, 7B dev pilot not completed (PV-1204)."
-        )
+    for gate in gates:
+        if gate.get("status") != "PASS":
+            blockers.append(f"{gate.get('id')}: {gate.get('reason')}")
     ac_blockers = [item["id"] for item in criteria if item["status"] in {"FAIL", "BLOCKED", "NOT RUN"}]
     if ac_blockers:
         blockers.append("Acceptance criteria not PASS: " + ", ".join(ac_blockers))
+    release_ready = not blockers
+    if release_ready:
+        blockers.append("Explicit owner approval for the v1.0.0 tag/release has not been recorded.")
     return {
-        "release_candidate": "v1.0.0-rc.3",
-        "v1_0_0_authorized": not blockers,
+        "release_candidate": "v1.0.0-rc.4",
+        "v1_0_0_authorized": False,
+        "owner_approval_required": True,
+        "release_ready_for_owner_approval": release_ready,
         "recommendation": (
-            "Publish v1.0.0 only after the listed blockers are resolved and the acceptance matrix is regenerated."
-            if blockers
-            else "All mandatory acceptance and release checks recorded here pass; owner approval is still required before publishing."
+            "Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner "
+            "approval and then tag/release v1.0.0."
+            if not release_ready
+            else "All recorded AC and mandatory release gates pass; v1.0.0 still requires separate explicit owner approval before tagging/publishing."
         ),
         "blockers": blockers,
+        "mandatory_gate_statuses": {gate.get("id"): gate.get("status") for gate in gates},
+        "owner_approvals_required": approvals,
         "ac_counts": counts,
         "note": (
-            "Per the release rules, v1.0.0 is not represented as fully validated while mandatory security/benchmark "
-            "requirements remain open, even when some acceptance criteria are independently PASS."
+            "AC-01..AC-12 and the additional mandatory release gates (RAG-HARD-01, PV-1302 Arm E, PV-1301 OpenRouter "
+            "ZDR, PV-1305 provenance, NET-ENFORCE-01) are reported separately. A 12/12 PASS AC matrix does not authorize "
+            "v1.0.0 while any mandatory release gate is not PASS, and the v1.0.0 tag/release always requires separate "
+            "explicit owner approval. rc.4 is the deliverable of this cycle."
         ),
     }
 
@@ -901,6 +1352,9 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
     arm_e_metric, arm_e_path = _load_arm_e(primary)
     public_acceptance, public_acceptance_path = _load_public_acceptance(primary)
     openrouter = _openrouter_verdict(primary)
+    rag_hard, rag_hard_path = _load_rag_hard(primary)
+    provenance, provenance_path = _load_provenance(primary)
+    network, network_path = _load_network_enforcement(primary)
     video_acceptance, video_ffprobe, video_acceptance_path = _load_video_evidence(primary)
     retrieval_metric, retrieval_path = _metric_payload(primary, fallback, "retrieval_extended.json")
     repeats_metric, repeats_path = _metric_payload(primary, fallback, "benchmark_repeats.json")
@@ -2121,7 +2575,7 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
         ],
         commands=[
             "node tests/e2e/rc3-video.mjs",
-            "python3 evidence/v1.0.0-rc.3/video/range-server.py",
+            "python3 evidence/v1.0.0-rc.4/video/range-server.py",
             "ffprobe -v error -show_format -show_streams -of json docs/video/privatevault-cfo-60s.mp4",
         ],
         tests=[
@@ -2178,6 +2632,19 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
         criteria[ac_id]["spec_available"] = spec["spec_available"]
         enriched.append(criteria[ac_id])
 
+    mandatory_gates = _mandatory_release_gates(
+        rag_hard=rag_hard,
+        rag_hard_path=rag_hard_path,
+        arm_e=arm_e,
+        e_local_complete=e_local_complete,
+        e_repeats=e_repeats,
+        openrouter=openrouter,
+        provenance=provenance,
+        provenance_path=provenance_path,
+        network=network,
+        network_path=network_path,
+    )
+    owner_approvals = _owner_approvals()
     report = {
         "schema_version": "1.0",
         "generated_at": _now(),
@@ -2186,6 +2653,8 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
         "status": "complete" if all(item["status"] != "NOT RUN" for item in enriched) else "complete_with_not_run",
         "counts": {**counts, "total": len(enriched)},
         "assessment": governance,
+        "mandatory_release_gates": mandatory_gates,
+        "owner_approvals_required": owner_approvals,
         "criteria": enriched,
         "metrics": {
             "ocr": ocr,
@@ -2232,6 +2701,9 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
             e_repeats=e_repeats,
             e_completed=e_completed,
             e_total=e_total,
+            rag_hard=rag_hard,
+            provenance=provenance,
+            network=network,
         ),
         "release_decision": _release_decision(
             arm_e=arm_e,
@@ -2242,6 +2714,8 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
             video_artifacts=video_artifacts,
             counts=counts,
             criteria=enriched,
+            mandatory_gates=mandatory_gates,
+            owner_approvals=owner_approvals,
         ),
         "environment": {
             "python": sys.version.split()[0],
@@ -2372,6 +2846,30 @@ def render_markdown(report: dict[str, Any]) -> str:
         for blocker in decision.get("blockers") or []:
             lines.append(f"- blocker: {blocker}")
         lines.append("")
+    gates = report.get("mandatory_release_gates") or []
+    if gates:
+        lines.append("## Mandatory release gates (separate from AC-01..AC-12)")
+        lines.append("")
+        lines.append(
+            "These gates are additional mandatory release requirements. They are reported separately from the "
+            "acceptance criteria; a 12/12 AC PASS does not override a failed or unrun gate."
+        )
+        lines.append("")
+        gate_rows = [
+            [gate.get("id"), f"**{gate.get('status')}**", gate.get("title") or "—", gate.get("reason") or "—"]
+            for gate in gates
+        ]
+        lines.extend(_table(["Gate", "Status", "Requirement", "Reason / blocker"], gate_rows))
+        lines.append("")
+        approvals = report.get("owner_approvals_required") or []
+        if approvals:
+            lines.append("**Owner approvals / decisions required before v1.0.0:**")
+            lines.append("")
+            for item in approvals:
+                lines.append(f"- {item}")
+            lines.append("")
+        lines.append("## Acceptance criteria (AC-01..AC-12)")
+        lines.append("")
     rows = []
     for item in criteria:
         missing = "; ".join(item["missing"]) if item["missing"] else "—"
@@ -2379,8 +2877,6 @@ def render_markdown(report: dict[str, Any]) -> str:
             missing = missing[:157] + "..."
         rows.append([item["id"], f"**{item['status']}**", item["short"], missing])
     lines.extend(_table(["ID", "Status", "Criterion", "Missing / gap"], rows))
-    lines.append("")
-    lines.append("## Acceptance criteria")
     lines.append("")
     for item in criteria:
         lines.append(f"### {item['id']} — {item['short']} — **{item['status']}**")

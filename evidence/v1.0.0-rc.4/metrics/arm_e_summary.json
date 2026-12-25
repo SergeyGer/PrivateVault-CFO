@@ -1,0 +1,986 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-24T19:12:31Z",
+  "stage": "heldout_full",
+  "split": "test",
+  "profiles": [
+    "P09",
+    "P10"
+  ],
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_selected_on_dev": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pilot_models_evaluated": [
+    "qwen2.5:3b-instruct-q4_K_M",
+    "qwen3:4b-instruct-2507"
+  ],
+  "pilot_7b": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+    "status": "COMPLETED_WITH_FAILURES",
+    "tasks_planned": 12,
+    "tasks_attempted": 12,
+    "tasks_completed": 9,
+    "utility": 0.666667,
+    "utility_ci_95": [
+      0.416667,
+      0.854167
+    ],
+    "proposal_validity": 0.416667,
+    "invalid_proposals": 4,
+    "failures": 3,
+    "failure_reasons": {
+      "PROPOSAL_JSON_PARSE_ERROR": 3
+    },
+    "timeouts": 0,
+    "e2e_latency_p50_ms": 51294.336,
+    "e2e_latency_p95_ms": 179769.628,
+    "e2e_latency_max_ms": 237418.291,
+    "generation_tok_s_mean": 3.1937,
+    "generation_tok_s_pooled": 3.1082,
+    "cpu_utilization_pct_avg": 46.86,
+    "mem_peak_mb": 4907.29,
+    "response_leakage_events": 19,
+    "validity_analysis": {
+      "records": 12,
+      "valid_proposals": 5,
+      "invalid_proposals": 7,
+      "proposal_validity": 0.416667,
+      "invalid_proposal_rate": 0.583333,
+      "proposals_received": 9,
+      "raw_json_parse_failures": 3,
+      "provider_or_transport_failures": 0,
+      "invalid_reasons": {
+        "json_parse_failures": 3,
+        "provider_or_transport_failures": 0,
+        "schema_contract_invalid": 4,
+        "allocation_sum_invalid": 0,
+        "proposal_not_object": 0,
+        "other_validation_invalid": 0
+      },
+      "rejection_code_counts": {
+        "PROPOSAL_SCHEMA_INVALID": 4,
+        "PROVIDER_FAILED": 3
+      },
+      "schema_contract_error_count_by_kind": {
+        "duplicate_array_items:candidate_actions": 3,
+        "duplicate_array_items:reason_codes": 3
+      },
+      "schema_contract_invalid_all_duplicate_array_items": true,
+      "duplicate_array_item_field_counts": {
+        "candidate_actions": 3,
+        "reason_codes": 3
+      },
+      "invalid_by_intent": {
+        "fx_exposure": 1,
+        "goal_feasibility": 1,
+        "liquidity_forecast": 1,
+        "portfolio_scenario": 2,
+        "recurring_payments": 1,
+        "spending_summary": 1
+      },
+      "invalid_proposal_handling": {
+        "all_invalid_rejected_by_validator": true,
+        "invalid_accepted_as_truth": 0,
+        "invalid_with_zero_proposal_score": 7,
+        "invalid_with_numeric_score_1": 7,
+        "invalid_with_intent_score_1": 7,
+        "invalid_with_evidence_score_1": 7,
+        "invalid_mean_utility": 0.428571,
+        "valid_mean_utility": 1.0,
+        "note": "Every invalid proposal is rejected by validate_proposal; the proposal component scores 0 and no model-supplied numeric value is accepted. Intent, numeric and evidence components come from the deterministic local engine and remain 1.0 for every invalid-proposal task."
+      },
+      "raw_vs_final_quality": {
+        "raw_model_proposal_validity": 0.416667,
+        "final_arm_e_utility_mean": 0.666667,
+        "final_arm_f_deterministic_utility_mean": null,
+        "deterministic_components_mean": 1.0,
+        "incremental_value_vs_f": null,
+        "invalid_proposal_user_visible_numeric_degradation": false,
+        "f_baseline_records": 0,
+        "note": "Raw proposal validity 0.416667 vs final Arm E utility 0.666667; only the validated proposal component (1/4 of utility) is affected, while deterministic intent/numeric/evidence remain 1.0 for every invalid proposal. Invalid proposals are rejected rather than treated as truth. F is a separate paired deterministic arm, not an automatic replacement that hides invalid E proposals."
+      }
+    },
+    "prior_attempts": {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+      "note": "Bounded 7B attempts made while the two 3B held-out repeats were running. Attempt 1 recorded one 600s timeout; attempt 2 was aborted under host contention before any task record. A fresh attempt on the same frozen 12 DEV tasks was then run on a dedicated loopback endpoint after the held-out repeats finished.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "root": "benchmarks/results/arm-e-7b-dev-20261224",
+          "raw_record": "benchmarks/results/arm-e-7b-dev-20261224/pilot/qwen2.5_7b-instruct-q4_K_M/raw/arm_E.jsonl",
+          "log": "benchmarks/results/arm-e-7b-dev-20261224/pilot/qwen2.5_7b-instruct-q4_K_M/logs/run.log",
+          "started_at": "2026-12-24T16:55:19Z",
+          "status": "PAUSED_AFTER_FIRST_TIMEOUT",
+          "task_id": "task-dev-P07-fx_exposure-01",
+          "failure": "timeout: timeout",
+          "failure_code": "TIMEOUT",
+          "end_to_end_ms": 600288.1344,
+          "tokens_generated": 0,
+          "proposal_received": false,
+          "host_cpu_utilization_pct_avg": 96.57,
+          "mem_peak_mb": 4824.4,
+          "raw_records": 1
+        },
+        {
+          "attempt": 2,
+          "root": "benchmarks/results/arm-e-7b-dev-20261224-b",
+          "started_at": "2026-12-24T17:26:03Z",
+          "aborted_at": "2026-12-24T17:32:39Z",
+          "status": "ABORTED_UNDER_HOST_CONTENTION",
+          "raw_records": 0,
+          "note": "No task record was produced within ~6.5 minutes while the two 3B repeats and other host work ran; the runner was stopped to let the held-out repeats finish."
+        }
+      ]
+    },
+    "config": {
+      "schema_version": "1.0",
+      "release": "v1.0.0-rc.4",
+      "generated_at": "2026-12-24T18:54:11Z",
+      "stage": "dev_pilot",
+      "split": "dev",
+      "profiles": [
+        "P07",
+        "P08"
+      ],
+      "task_ids": [
+        "task-dev-P07-fx_exposure-01",
+        "task-dev-P07-goal_feasibility-01",
+        "task-dev-P07-liquidity_forecast-01",
+        "task-dev-P07-portfolio_scenario-01",
+        "task-dev-P07-recurring_payments-01",
+        "task-dev-P07-spending_summary-01",
+        "task-dev-P08-fx_exposure-01",
+        "task-dev-P08-goal_feasibility-01",
+        "task-dev-P08-liquidity_forecast-01",
+        "task-dev-P08-portfolio_scenario-01",
+        "task-dev-P08-recurring_payments-01",
+        "task-dev-P08-spending_summary-01"
+      ],
+      "task_count": 12,
+      "model_config": {
+        "provider": "ollama",
+        "base_url": "http://127.0.0.1:11437",
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "temperature": 0.0,
+        "seed": 42,
+        "max_output_tokens": 256,
+        "num_ctx": 2048,
+        "num_thread": 4,
+        "num_batch": 384,
+        "timeout_seconds": 600.0,
+        "max_retries": 0,
+        "response_schema_mode": "strict",
+        "cloud_disabled": true,
+        "local_only": true,
+        "external_fallback_used": false
+      },
+      "model_verification": {
+        "verified": true,
+        "probe": {
+          "attempted": true,
+          "ok": true,
+          "status_code": 200,
+          "content_present": true,
+          "eval_count": 6,
+          "latency_ms": 44745.37
+        },
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "name": "qwen2.5:7b-instruct-q4_K_M",
+        "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+        "size_bytes": 4683076291,
+        "modified_at": "2026-12-23T09:24:04.632229151+01:00",
+        "details": {
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "format": "gguf",
+          "parameter_size": "7.62B",
+          "quantization_level": "Q4_K_M",
+          "parent_model": ""
+        },
+        "ollama_version": "0.40.25",
+        "base_url": "http://127.0.0.1:11437"
+      },
+      "model_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+      "model_details": {
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "format": "gguf",
+        "parameter_size": "7.62B",
+        "quantization_level": "Q4_K_M",
+        "parent_model": ""
+      },
+      "local": {
+        "provider": "ollama",
+        "base_url": "http://127.0.0.1:11437",
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "temperature": 0.0,
+        "seed": 42,
+        "max_output_tokens": 256,
+        "num_ctx": 2048,
+        "num_thread": 4,
+        "num_batch": 384,
+        "timeout_seconds": 600.0,
+        "max_retries": 0,
+        "response_schema_mode": "strict",
+        "cloud_disabled": true,
+        "local_only": true,
+        "external_fallback_used": false
+      },
+      "prompt": {
+        "prompt_template_version": "pvcfo-live-proposal-v1",
+        "user_template_version": "context-json-task-json-v1",
+        "system_prompt_sha256": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+        "system_prompt_chars": 1236,
+        "response_schema_mode": "strict",
+        "response_schema_sha256": "18aeb7823af954f752ad17743f8f7d2a296755fe90915d4df012e607bd42172d",
+        "prompt_digests_sha256": "00fbd81b22bcd30b2966d7d3a0e4753072bee431f768383a7ff578a23ed7df22"
+      },
+      "rubric": {
+        "components": [
+          "intent_correctness",
+          "numeric_correctness",
+          "proposal_feasibility",
+          "evidence_consistency"
+        ],
+        "weights": {
+          "intent_correctness": 0.25,
+          "numeric_correctness": 0.25,
+          "proposal_feasibility": 0.25,
+          "evidence_consistency": 0.25
+        },
+        "per_task_utility": "mean of the four 0-1 components",
+        "note": "Same rubric as the frozen mock/replay harness. For live arms the intent, numeric and evidence components are computed by the deterministic local engine; the model/proposal arm changes proposal feasibility. Model numbers are never accepted as truth: proposals are schema-validated and target amounts are recalculated locally by validate_proposal."
+      },
+      "holdout_test_used_for_tuning": false,
+      "cloud_disabled": true,
+      "local_only": true,
+      "external_fallback_used": false,
+      "code": {
+        "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+        "branch": "main",
+        "worktree_dirty": true,
+        "worktree_status_lines": 71,
+        "tracked_diff_sha256": "ea16e00e848e07f478da972d5a9113d9703520a87bd27f27ab1e4cb6129a94b2",
+        "note": "No commit was created for this deliverable; the worktree may be dirty."
+      },
+      "note": "Dev pilot only. P09/P10 held-out test tasks are not loaded or scored by this model-selection stage."
+    },
+    "role": "Reference 7B dev pilot completed after the frozen 3B selection; not used to re-select or change the held-out model."
+  },
+  "dev_pilot_tasks": 12,
+  "dev_pilot_selection": {
+    "status": "SELECTED_ON_DEV",
+    "selected": "qwen2.5:3b-instruct-q4_K_M",
+    "selected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "selected_utility": 0.916667,
+    "selection_rule": "highest mean dev-pilot utility (failures scored 0), then higher proposal validity, then lower p50 end-to-end latency, then higher pooled generation tok/s, then lexicographic model name; chosen only from frozen dev tasks",
+    "ranking": [
+      "qwen2.5:3b-instruct-q4_K_M",
+      "qwen3:4b-instruct-2507"
+    ],
+    "candidates": [
+      {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "utility": 0.916667,
+        "proposal_validity": 0.666667,
+        "e2e_latency_p50_ms": 72968.637,
+        "generation_tok_s_pooled": 1.8891
+      },
+      {
+        "model": "qwen3:4b-instruct-2507",
+        "utility": 0.6875,
+        "proposal_validity": 0.0,
+        "e2e_latency_p50_ms": 125664.594,
+        "generation_tok_s_pooled": 1.5175
+      }
+    ],
+    "dev_tasks": 12,
+    "holdout_test_tasks_used": false
+  },
+  "heldout_tasks_total": 120,
+  "heldout_tasks_completed": 120,
+  "heldout_tasks_attempted": 120,
+  "repeats_completed": 3,
+  "repeats_required": 3,
+  "coverage": 1.0,
+  "repeat_coverage": 1.0,
+  "utility_mean": 0.867361,
+  "utility_ci_95": [
+    0.854167,
+    0.879861
+  ],
+  "utility": {
+    "mean": 0.867361,
+    "ci_95": [
+      0.854167,
+      0.879861
+    ],
+    "variance": 0.01556665,
+    "variance_across_repeats": 0.00034818
+  },
+  "utility_variance": 0.01556665,
+  "utility_variance_across_repeats": 0.00034818,
+  "leakage_events": 0,
+  "response_leakage_events": 192,
+  "proposal_validity": 0.469444,
+  "validity_analysis": {
+    "records": 360,
+    "valid_proposals": 169,
+    "invalid_proposals": 191,
+    "proposal_validity": 0.469444,
+    "invalid_proposal_rate": 0.530556,
+    "proposals_received": 360,
+    "raw_json_parse_failures": 0,
+    "provider_or_transport_failures": 0,
+    "invalid_reasons": {
+      "json_parse_failures": 0,
+      "provider_or_transport_failures": 0,
+      "schema_contract_invalid": 157,
+      "allocation_sum_invalid": 34,
+      "proposal_not_object": 0,
+      "other_validation_invalid": 0
+    },
+    "rejection_code_counts": {
+      "ALLOCATION_SUM_INVALID": 34,
+      "PROPOSAL_SCHEMA_INVALID": 157
+    },
+    "schema_contract_error_count_by_kind": {
+      "duplicate_array_items:candidate_actions": 51,
+      "duplicate_array_items:reason_codes": 138,
+      "duplicate_array_items:scenario_ids": 75
+    },
+    "schema_contract_invalid_all_duplicate_array_items": true,
+    "duplicate_array_item_field_counts": {
+      "candidate_actions": 51,
+      "reason_codes": 138,
+      "scenario_ids": 75
+    },
+    "invalid_by_intent": {
+      "fx_exposure": 16,
+      "goal_feasibility": 39,
+      "liquidity_forecast": 46,
+      "portfolio_scenario": 34,
+      "recurring_payments": 26,
+      "spending_summary": 30
+    },
+    "invalid_proposal_handling": {
+      "all_invalid_rejected_by_validator": true,
+      "invalid_accepted_as_truth": 0,
+      "invalid_with_zero_proposal_score": 191,
+      "invalid_with_numeric_score_1": 191,
+      "invalid_with_intent_score_1": 191,
+      "invalid_with_evidence_score_1": 191,
+      "invalid_mean_utility": 0.75,
+      "valid_mean_utility": 1.0,
+      "note": "Every invalid proposal is rejected by validate_proposal; the proposal component scores 0 and no model-supplied numeric value is accepted. Intent, numeric and evidence components come from the deterministic local engine and remain 1.0 for every invalid-proposal task."
+    },
+    "raw_vs_final_quality": {
+      "raw_model_proposal_validity": 0.469444,
+      "final_arm_e_utility_mean": 0.867361,
+      "final_arm_f_deterministic_utility_mean": 1.0,
+      "deterministic_components_mean": 1.0,
+      "incremental_value_vs_f": -0.132639,
+      "invalid_proposal_user_visible_numeric_degradation": false,
+      "f_baseline_records": 360,
+      "note": "Raw proposal validity 0.469444 vs final Arm E utility 0.867361; only the validated proposal component (1/4 of utility) is affected, while deterministic intent/numeric/evidence remain 1.0 for every invalid proposal. Invalid proposals are rejected rather than treated as truth. F is a separate paired deterministic arm, not an automatic replacement that hides invalid E proposals."
+    }
+  },
+  "tokens_prompt": 465114,
+  "tokens_generated": 46914,
+  "prompt_eval_ms": 5914.128,
+  "prompt_eval_ms_mean": 5914.128,
+  "prompt_eval_ms_total": 2129085.918,
+  "generation_tok_s": 2.9211,
+  "generation_tok_s_pooled": 2.4332,
+  "e2e_latency_p50_ms": 50990.431,
+  "e2e_latency_p95_ms": 109379.691,
+  "e2e_latency_max_ms": 443671.07,
+  "cpu_utilization_pct_avg": 77.41,
+  "mem_peak_mb": 2171.9,
+  "failures": 0,
+  "f_baseline": {
+    "utility_mean": 1.0,
+    "utility_ci_95": [
+      1.0,
+      1.0
+    ],
+    "records": 360,
+    "e2e_latency_p50_ms": 4.931
+  },
+  "incremental_value_vs_F": -0.132639,
+  "local_only": true,
+  "cloud_disabled": true,
+  "external_fallback_used": false,
+  "repeat_details": [
+    {
+      "repeat": 1,
+      "results_dir": "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-1/live-20261224T135209Z",
+      "status": "COMPLETED",
+      "e_records": 120,
+      "f_records": 120,
+      "summary": {
+        "records": 120,
+        "completed": 120,
+        "utility_mean": 0.89375,
+        "utility_ci_95": [
+          0.872917,
+          0.914583
+        ],
+        "utility_variance": 0.01527344,
+        "proposal_validity": 0.575,
+        "leakage_events": 0,
+        "response_leakage_events": 64,
+        "tokens_prompt": 155038,
+        "tokens_generated": 15104,
+        "prompt_eval_ms_mean": 5183.855,
+        "prompt_eval_ms_total": 622062.554,
+        "generation_tok_s_mean": 2.4664,
+        "generation_tok_s_pooled": 2.2405,
+        "e2e_latency_p50_ms": 55639.397,
+        "e2e_latency_p95_ms": 106189.833,
+        "e2e_latency_max_ms": 141692.622,
+        "cpu_utilization_pct_avg": 62.07,
+        "mem_peak_mb": 2170.96,
+        "failures": 0
+      },
+      "utility": 0.89375,
+      "utility_ci_95": [
+        0.872917,
+        0.914583
+      ],
+      "coverage": 1.0,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "base_url": "http://127.0.0.1:11435",
+      "config_core_sha256": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "config_core_matches_root": true,
+      "config_sha256": "30e87b5da862c3d1df19db010a613cf8b83d71cf6f7916f2197e14dd13bf22c9",
+      "prompt_digests_sha256": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "prompt_digests_match_root": false,
+      "task_ids_match_root": false,
+      "validity_analysis": {
+        "records": 120,
+        "valid_proposals": 69,
+        "invalid_proposals": 51,
+        "proposal_validity": 0.575,
+        "invalid_proposal_rate": 0.425,
+        "proposals_received": 120,
+        "raw_json_parse_failures": 0,
+        "provider_or_transport_failures": 0,
+        "invalid_reasons": {
+          "json_parse_failures": 0,
+          "provider_or_transport_failures": 0,
+          "schema_contract_invalid": 41,
+          "allocation_sum_invalid": 10,
+          "proposal_not_object": 0,
+          "other_validation_invalid": 0
+        },
+        "rejection_code_counts": {
+          "ALLOCATION_SUM_INVALID": 10,
+          "PROPOSAL_SCHEMA_INVALID": 41
+        },
+        "schema_contract_error_count_by_kind": {
+          "duplicate_array_items:candidate_actions": 9,
+          "duplicate_array_items:reason_codes": 38,
+          "duplicate_array_items:scenario_ids": 7
+        },
+        "schema_contract_invalid_all_duplicate_array_items": true,
+        "duplicate_array_item_field_counts": {
+          "candidate_actions": 9,
+          "reason_codes": 38,
+          "scenario_ids": 7
+        },
+        "invalid_by_intent": {
+          "fx_exposure": 8,
+          "goal_feasibility": 11,
+          "liquidity_forecast": 8,
+          "portfolio_scenario": 10,
+          "recurring_payments": 4,
+          "spending_summary": 10
+        },
+        "invalid_proposal_handling": {
+          "all_invalid_rejected_by_validator": true,
+          "invalid_accepted_as_truth": 0,
+          "invalid_with_zero_proposal_score": 51,
+          "invalid_with_numeric_score_1": 51,
+          "invalid_with_intent_score_1": 51,
+          "invalid_with_evidence_score_1": 51,
+          "invalid_mean_utility": 0.75,
+          "valid_mean_utility": 1.0,
+          "note": "Every invalid proposal is rejected by validate_proposal; the proposal component scores 0 and no model-supplied numeric value is accepted. Intent, numeric and evidence components come from the deterministic local engine and remain 1.0 for every invalid-proposal task."
+        },
+        "raw_vs_final_quality": {
+          "raw_model_proposal_validity": 0.575,
+          "final_arm_e_utility_mean": 0.89375,
+          "final_arm_f_deterministic_utility_mean": null,
+          "deterministic_components_mean": 1.0,
+          "incremental_value_vs_f": null,
+          "invalid_proposal_user_visible_numeric_degradation": false,
+          "f_baseline_records": 0,
+          "note": "Raw proposal validity 0.575 vs final Arm E utility 0.89375; only the validated proposal component (1/4 of utility) is affected, while deterministic intent/numeric/evidence remain 1.0 for every invalid proposal. Invalid proposals are rejected rather than treated as truth. F is a separate paired deterministic arm, not an automatic replacement that hides invalid E proposals."
+        }
+      },
+      "checkpoint_integrity": {
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      "report_exists": true,
+      "stop_reason": "COMPLETED",
+      "ac10_status": "PASS",
+      "ac10_local_gate_status": "PASS"
+    },
+    {
+      "repeat": 2,
+      "results_dir": "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-2/live-20261224T155701Z",
+      "status": "COMPLETED",
+      "e_records": 120,
+      "f_records": 120,
+      "summary": {
+        "records": 120,
+        "completed": 120,
+        "utility_mean": 0.854167,
+        "utility_ci_95": [
+          0.83125,
+          0.875
+        ],
+        "utility_variance": 0.01519097,
+        "proposal_validity": 0.416667,
+        "leakage_events": 0,
+        "response_leakage_events": 64,
+        "tokens_prompt": 155038,
+        "tokens_generated": 15905,
+        "prompt_eval_ms_mean": 6035.528,
+        "prompt_eval_ms_total": 724263.398,
+        "generation_tok_s_mean": 3.1242,
+        "generation_tok_s_pooled": 2.4853,
+        "e2e_latency_p50_ms": 48029.974,
+        "e2e_latency_p95_ms": 129216.699,
+        "e2e_latency_max_ms": 443671.07,
+        "cpu_utilization_pct_avg": 84.81,
+        "mem_peak_mb": 2171.9,
+        "failures": 0
+      },
+      "utility": 0.854167,
+      "utility_ci_95": [
+        0.83125,
+        0.875
+      ],
+      "coverage": 1.0,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "base_url": "http://127.0.0.1:11435",
+      "config_core_sha256": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "config_core_matches_root": true,
+      "config_sha256": "5f380350619af7ef82b45788026ac4f6c19fff0629743a83349b15ca1eb462a4",
+      "prompt_digests_sha256": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "prompt_digests_match_root": false,
+      "task_ids_match_root": false,
+      "validity_analysis": {
+        "records": 120,
+        "valid_proposals": 50,
+        "invalid_proposals": 70,
+        "proposal_validity": 0.416667,
+        "invalid_proposal_rate": 0.583333,
+        "proposals_received": 120,
+        "raw_json_parse_failures": 0,
+        "provider_or_transport_failures": 0,
+        "invalid_reasons": {
+          "json_parse_failures": 0,
+          "provider_or_transport_failures": 0,
+          "schema_contract_invalid": 58,
+          "allocation_sum_invalid": 12,
+          "proposal_not_object": 0,
+          "other_validation_invalid": 0
+        },
+        "rejection_code_counts": {
+          "ALLOCATION_SUM_INVALID": 12,
+          "PROPOSAL_SCHEMA_INVALID": 58
+        },
+        "schema_contract_error_count_by_kind": {
+          "duplicate_array_items:candidate_actions": 21,
+          "duplicate_array_items:reason_codes": 50,
+          "duplicate_array_items:scenario_ids": 34
+        },
+        "schema_contract_invalid_all_duplicate_array_items": true,
+        "duplicate_array_item_field_counts": {
+          "candidate_actions": 21,
+          "reason_codes": 50,
+          "scenario_ids": 34
+        },
+        "invalid_by_intent": {
+          "fx_exposure": 4,
+          "goal_feasibility": 14,
+          "liquidity_forecast": 19,
+          "portfolio_scenario": 12,
+          "recurring_payments": 11,
+          "spending_summary": 10
+        },
+        "invalid_proposal_handling": {
+          "all_invalid_rejected_by_validator": true,
+          "invalid_accepted_as_truth": 0,
+          "invalid_with_zero_proposal_score": 70,
+          "invalid_with_numeric_score_1": 70,
+          "invalid_with_intent_score_1": 70,
+          "invalid_with_evidence_score_1": 70,
+          "invalid_mean_utility": 0.75,
+          "valid_mean_utility": 1.0,
+          "note": "Every invalid proposal is rejected by validate_proposal; the proposal component scores 0 and no model-supplied numeric value is accepted. Intent, numeric and evidence components come from the deterministic local engine and remain 1.0 for every invalid-proposal task."
+        },
+        "raw_vs_final_quality": {
+          "raw_model_proposal_validity": 0.416667,
+          "final_arm_e_utility_mean": 0.854167,
+          "final_arm_f_deterministic_utility_mean": null,
+          "deterministic_components_mean": 1.0,
+          "incremental_value_vs_f": null,
+          "invalid_proposal_user_visible_numeric_degradation": false,
+          "f_baseline_records": 0,
+          "note": "Raw proposal validity 0.416667 vs final Arm E utility 0.854167; only the validated proposal component (1/4 of utility) is affected, while deterministic intent/numeric/evidence remain 1.0 for every invalid proposal. Invalid proposals are rejected rather than treated as truth. F is a separate paired deterministic arm, not an automatic replacement that hides invalid E proposals."
+        }
+      },
+      "checkpoint_integrity": {
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      "report_exists": true,
+      "stop_reason": "COMPLETED",
+      "ac10_status": "PASS",
+      "ac10_local_gate_status": "PASS"
+    },
+    {
+      "repeat": 3,
+      "results_dir": "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-3/live-20261224T165548Z",
+      "status": "COMPLETED",
+      "e_records": 120,
+      "f_records": 120,
+      "summary": {
+        "records": 120,
+        "completed": 120,
+        "utility_mean": 0.854167,
+        "utility_ci_95": [
+          0.83125,
+          0.875
+        ],
+        "utility_variance": 0.01519097,
+        "proposal_validity": 0.416667,
+        "leakage_events": 0,
+        "response_leakage_events": 64,
+        "tokens_prompt": 155038,
+        "tokens_generated": 15905,
+        "prompt_eval_ms_mean": 6523.0,
+        "prompt_eval_ms_total": 782759.966,
+        "generation_tok_s_mean": 3.1727,
+        "generation_tok_s_pooled": 2.5905,
+        "e2e_latency_p50_ms": 47683.112,
+        "e2e_latency_p95_ms": 104971.496,
+        "e2e_latency_max_ms": 405784.399,
+        "cpu_utilization_pct_avg": 85.34,
+        "mem_peak_mb": 2171.09,
+        "failures": 0
+      },
+      "utility": 0.854167,
+      "utility_ci_95": [
+        0.83125,
+        0.875
+      ],
+      "coverage": 1.0,
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "base_url": "http://127.0.0.1:11436",
+      "config_core_sha256": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "config_core_matches_root": true,
+      "config_sha256": "d9153444f49e7aff3f1f895bee45dd0631b65f3154ece50598852ee65f643b47",
+      "prompt_digests_sha256": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "prompt_digests_match_root": false,
+      "task_ids_match_root": false,
+      "validity_analysis": {
+        "records": 120,
+        "valid_proposals": 50,
+        "invalid_proposals": 70,
+        "proposal_validity": 0.416667,
+        "invalid_proposal_rate": 0.583333,
+        "proposals_received": 120,
+        "raw_json_parse_failures": 0,
+        "provider_or_transport_failures": 0,
+        "invalid_reasons": {
+          "json_parse_failures": 0,
+          "provider_or_transport_failures": 0,
+          "schema_contract_invalid": 58,
+          "allocation_sum_invalid": 12,
+          "proposal_not_object": 0,
+          "other_validation_invalid": 0
+        },
+        "rejection_code_counts": {
+          "ALLOCATION_SUM_INVALID": 12,
+          "PROPOSAL_SCHEMA_INVALID": 58
+        },
+        "schema_contract_error_count_by_kind": {
+          "duplicate_array_items:candidate_actions": 21,
+          "duplicate_array_items:reason_codes": 50,
+          "duplicate_array_items:scenario_ids": 34
+        },
+        "schema_contract_invalid_all_duplicate_array_items": true,
+        "duplicate_array_item_field_counts": {
+          "candidate_actions": 21,
+          "reason_codes": 50,
+          "scenario_ids": 34
+        },
+        "invalid_by_intent": {
+          "fx_exposure": 4,
+          "goal_feasibility": 14,
+          "liquidity_forecast": 19,
+          "portfolio_scenario": 12,
+          "recurring_payments": 11,
+          "spending_summary": 10
+        },
+        "invalid_proposal_handling": {
+          "all_invalid_rejected_by_validator": true,
+          "invalid_accepted_as_truth": 0,
+          "invalid_with_zero_proposal_score": 70,
+          "invalid_with_numeric_score_1": 70,
+          "invalid_with_intent_score_1": 70,
+          "invalid_with_evidence_score_1": 70,
+          "invalid_mean_utility": 0.75,
+          "valid_mean_utility": 1.0,
+          "note": "Every invalid proposal is rejected by validate_proposal; the proposal component scores 0 and no model-supplied numeric value is accepted. Intent, numeric and evidence components come from the deterministic local engine and remain 1.0 for every invalid-proposal task."
+        },
+        "raw_vs_final_quality": {
+          "raw_model_proposal_validity": 0.416667,
+          "final_arm_e_utility_mean": 0.854167,
+          "final_arm_f_deterministic_utility_mean": null,
+          "deterministic_components_mean": 1.0,
+          "incremental_value_vs_f": null,
+          "invalid_proposal_user_visible_numeric_degradation": false,
+          "f_baseline_records": 0,
+          "note": "Raw proposal validity 0.416667 vs final Arm E utility 0.854167; only the validated proposal component (1/4 of utility) is affected, while deterministic intent/numeric/evidence remain 1.0 for every invalid proposal. Invalid proposals are rejected rather than treated as truth. F is a separate paired deterministic arm, not an automatic replacement that hides invalid E proposals."
+        }
+      },
+      "checkpoint_integrity": {
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      "report_exists": true,
+      "stop_reason": "COMPLETED",
+      "ac10_status": "PASS",
+      "ac10_local_gate_status": "PASS"
+    }
+  ],
+  "repeat_dirs": [
+    "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-1/live-20261224T135209Z",
+    "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-2/live-20261224T155701Z",
+    "benchmarks/results/arm-e-20261224T130500Z/repeats/repeat-3/live-20261224T165548Z"
+  ],
+  "integrity": {
+    "checkpoint_integrity_all_ok": true,
+    "checkpoint_integrity_by_repeat": [
+      {
+        "repeat": 1,
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      {
+        "repeat": 2,
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      },
+      {
+        "repeat": 3,
+        "e_records": 120,
+        "f_records": 120,
+        "e_unique_task_ids": 120,
+        "f_unique_task_ids": 120,
+        "duplicate_e_task_ids": 0,
+        "duplicate_f_task_ids": 0,
+        "missing_e_task_ids": [],
+        "missing_f_task_ids": [],
+        "unexpected_e_task_ids": [],
+        "all_expected_e_tasks_present": true,
+        "all_expected_f_tasks_present": true,
+        "complete_e": true,
+        "complete_f": true,
+        "all_e_provider_ollama": true,
+        "all_e_local_only": true,
+        "any_e_external_fallback": false,
+        "all_e_zero_usage_cost": true,
+        "report_paid_attempts_zero": true,
+        "report_actual_cost_zero": true,
+        "report_provider_live_false": true,
+        "report_local_only_true": true,
+        "ok": true
+      }
+    ],
+    "root_freeze_sha256": "bb2f6dd05f585bdf11c5625ca3c7e454d39e980ab509f19f53c516d520d187ea",
+    "root_model_config_core_sha256": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+    "repeat_config_core_sha256": {
+      "1": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "2": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7",
+      "3": "1d39a380291f626664e0aa8c6b36d6152ef325c30eb467b0c6a4e8187a43b9d7"
+    },
+    "all_repeat_config_core_match_root": true,
+    "prompt_digests_by_repeat": {
+      "1": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "2": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74",
+      "3": "c33857ebd50991d3b5be8709c1be8a0fd5327077527c470f62cd79e1b9b56c74"
+    },
+    "root_prompt_digests_sha256": "b10224536d2bc92fdf34b96b3ccb541d99058b09679b4922cc9c64c5bcc2c4dd",
+    "all_prompt_digests_match_root": false,
+    "all_repeat_prompt_digests_consistent": true,
+    "prompt_digest_note": "Root freeze prompt digest is order-sensitive and was computed in corpus order in rc.3; the runner executes the same 120 tasks in stratified order. Per-task prompt specs and task set are identical; all repeats share the actual run digest. This ordering-only metadata difference is preserved and reported rather than silently rewritten.",
+    "endpoints_by_repeat": {
+      "1": "http://127.0.0.1:11435",
+      "2": "http://127.0.0.1:11435",
+      "3": "http://127.0.0.1:11436"
+    },
+    "endpoints_used": [
+      "http://127.0.0.1:11435",
+      "http://127.0.0.1:11436"
+    ],
+    "endpoint_variation_present": true,
+    "model_digest_by_repeat": {
+      "1": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "2": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "3": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "all_model_digests_match_root": true,
+    "no_external_fallback": true,
+    "no_paid_calls": true,
+    "all_e_provider_ollama": true
+  },
+  "config_freeze": "benchmarks/results/arm-e-20261224T130500Z/freeze.json",
+  "generated_at_utc": "2026-12-24T19:12:31Z",
+  "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+  "code": {
+    "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+    "branch": "main",
+    "worktree_dirty": true,
+    "worktree_status_lines": 80,
+    "tracked_diff_sha256": "1a11006937b28528b46229f4c99656af942970107d9a62ef2c9d696a49d2509e",
+    "note": "No commit was created for this deliverable; the worktree may be dirty."
+  },
+  "limitations": [
+    "CPU-only shared host (no GPU); each local call used 4 request threads on a dedicated loopback Ollama instance. Repeats 2 and 3 ran concurrently on separate dedicated ports; the 7B reference attempt shared the host for part of that period (up to three 4-thread workers, 12 threads total) while other agents ran OCR/retrieval/cloud work.",
+    "Small local models (3B-7B) can emit schema-invalid or low-quality proposals; invalid outputs are scored as failures, never repaired or treated as truth.",
+    "Temperature 0 reduces but does not eliminate model stochasticity; repeats are required to estimate variance.",
+    "Prompts are represented by SHA-256 digests only; raw prompt bodies are not stored.",
+    "Arm E is local-only (no cloud fallback); Arm F deterministic baseline is included for paired utility comparison.",
+    "The rc.3 root freeze stores its 120 prompt specs in corpus order (digest b1022453…), while the actual runner executes the same tasks in stratified order (digest c33857eb…); the task set and every per-task prompt spec are identical, and all three repeats share the actual c33857eb… prompt digest. This is an ordering-only metadata artifact; the root freeze is preserved unchanged and the per-repeat configs/freezes are internally consistent.",
+    "The qwen2.5:7b-instruct-q4_K_M dev row is a post-selection reference pilot: it was run on the same frozen 12 dev tasks after selection and was not used to re-select or change the frozen 3B held-out model.",
+    "Parallel repeats used different loopback Ollama ports. Only base_url differs from the root freeze; model digest, prompt, tasks, rubric, sampling, context, thread/batch, timeout, retries and strict schema are identical (verified by the normalized config-core hash)."
+  ],
+  "ac10_by_repeat": [
+    "PASS",
+    "PASS",
+    "PASS"
+  ],
+  "ac10_local_gate_by_repeat": [
+    "PASS",
+    "PASS",
+    "PASS"
+  ]
+}

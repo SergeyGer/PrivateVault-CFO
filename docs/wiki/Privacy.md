@@ -42,8 +42,10 @@ differential-privacy proof.** The held-out suite is synthetic and small (N=16).
   application-encrypted.
 * Audit chains are tamper-evident, not immutable against a host administrator.
 * Masking salt was rotated in rc.3 (fingerprints
-  `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); old-salt backup remains ignored and
-  mode 0600.
+  `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); in rc.4 the obsolete old-salt
+  backup was validated (101/101 docs, 210/210 chunk hashes, 4/4 identifier
+  hashes, audit valid, isolated restore test) and securely removed. The active
+  salt remains `50205bab5ed7b0dd`; historical audit events remain valid.
 
 ## OpenRouter account caveat
 
@@ -62,4 +64,4 @@ attest prompt logging is off. Do not claim ZDR-only until then.
 * [docs/privacy.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/privacy.md)
 * [docs/privacy-gateway.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/privacy-gateway.md)
 * [docs/risk-evaluation.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/risk-evaluation.md)
-* [OpenRouter privacy evidence](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/evidence/v1.0.0-rc.3/security/openrouter_privacy.json)
+* [OpenRouter privacy evidence](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/evidence/v1.0.0-rc.4/security/openrouter_privacy.json)

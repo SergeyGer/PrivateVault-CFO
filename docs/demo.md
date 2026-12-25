@@ -1,17 +1,18 @@
 # Synthetic demo
 
-Status (`v1.0.0-rc.3`, 2026-12-24): the isolated synthetic demo is **built,
+Status (`v1.0.0-rc.4`, 2026-12-25): the isolated synthetic demo is **built,
 seeded and accepted locally**, and it was **publicly exercised through an
 ephemeral Cloudflare Quick Tunnel**. AC-11 checks passed on desktop and mobile
 in both runs; the evidence is under
-[`evidence/v1.0.0-rc.3/`](../evidence/v1.0.0-rc.3/).
+[`evidence/v1.0.0-rc.4/`](../evidence/v1.0.0-rc.4/).
 
-* Local acceptance: 15/15 checks true, 22 real-application screenshots
-  (`docs/screenshots/rc3/`), no browser console or page errors.
+* Local acceptance: 15/15 checks true (2026-12-25T06:59:13Z-07:00:23Z UTC),
+  22 real-application screenshots (`docs/screenshots/rc4/`), no browser console
+  or page errors.
 * Public acceptance: 15/15 checks true at
-  `https://soonest-locale-path-robertson.trycloudflare.com`
-  (2026-12-24 13:55:50Z-13:57:24Z UTC), 22 public-URL screenshots and 14
-  independent curl checks. The quick tunnel was still running at report time
+  `https://contests-namespace-indoor-timely.trycloudflare.com`
+  (2026-12-25T07:08:22Z-07:10:37Z UTC), 22 public-URL screenshots and 16
+  independent HTTP checks. The quick tunnel was still running at report time
   and is **ephemeral**; there is no uptime guarantee and no VPS/firewall
   change.
 * The demo is still synthetic-only, mock/replay-only and demo-mode guarded. It
@@ -24,9 +25,9 @@ in both runs; the evidence is under
 Media status: the 22 real-stack screenshots and AC-11 public acceptance are
 recorded; the 60-second video is **produced and verified** (captions, poster,
 temporary public review page and mobile playback check) with evidence under
-[`evidence/v1.0.0-rc.3/video/`](../evidence/v1.0.0-rc.3/video/README.md), and the
+[`evidence/v1.0.0-rc.4/video/`](../evidence/v1.0.0-rc.4/video/README.md), and the
 Social Preview artwork is produced with owner upload pending. See
-[`screenshots/rc3/README.md`](screenshots/rc3/README.md),
+[`screenshots/rc4/README.md`](screenshots/rc4/README.md),
 [social-preview.md](social-preview.md) and [video-script.md](video-script.md).
 
 ## 1. What the demo is
@@ -46,7 +47,7 @@ A one-command synthetic deployment for reviewing the user journey:
   DTO; two blocked decisions were denied before any provider call. New hybrid
   runs remain blocked by demo mode.
 * **Benchmark & Security Lab:** read-only stored benchmark/security evidence
-  (mock/replay; ST-01-ST-16 controls at capture time from the rc.2 evidence
+  (mock/replay; ST-01-ST-16 controls at capture time from the rc.4 evidence
   directory). The demo cannot start a new run.
 * **Audit Trail:** local hash-chained events; the seeded allowed replay run has
   a correlation trace through the gateway decision.
@@ -154,7 +155,7 @@ corpus is released under CC0-1.0; the generator is Apache-2.0.
    compare metrics. Values are calculated locally; the golden preset is a good
    smoke test.
 6. **Privacy Inspector** — seeded read-only evidence is available:
-   * Allowed: `8406b4d603a8481681bc15acd2c4e509` (`RESPONSE_VALIDATED`,
+   * Allowed: `3e0ebc56f5f04adbacb127ca842c6999` (`RESPONSE_VALIDATED`,
      mock/replay, spending summary). The capture panel is labelled
      `DEMO · MASKED ONLY` and shows the fixed outbound request with the typed
      DTO bands (`dominant_category`, `horizon_months`, `intent`,
@@ -170,7 +171,7 @@ corpus is released under CC0-1.0; the generator is Apache-2.0.
 7. **Benchmark & Security** — shows stored evidence mounted read-only. At
    capture time the benchmark report was labelled `mock/replay` with
    `live: BLOCKED`, and the security controls showed stored ST-01-ST-16
-   evidence from release **`v1.0.0-rc.2`**. The demo cannot run either. Public-
+   evidence from release **`v1.0.0-rc.4`**. The demo cannot run either. Public-
    visible benchmark data must be synthetic replay/mock evidence, not live
    claims.
 8. **Audit Trail** — search by run/import/document correlation id and inspect
@@ -201,11 +202,11 @@ The demo's provider label remains `mock/replay`. Displayed evidence does not
 imply live cloud calls. The API `/v1/demo/status` reports the restrictions and
 `demo_mode`.
 
-## 6. AC-11 acceptance status (`v1.0.0-rc.3`)
+## 6. AC-11 acceptance status (`v1.0.0-rc.4`)
 
 ### Local isolated demo
 
-`node tests/e2e/rc3-demo.mjs` (with `RC3_BASE_URL=http://127.0.0.1:28000`)
+`node tests/e2e/rc4-demo.mjs` (with `RC4_BASE_URL=http://127.0.0.1:28000`)
 logged in through the UI, inspected a synthetic checking statement and its
 reconciliation, ran the golden Scenario Lab preset, viewed allowed/blocked
 privacy payloads, opened the audit trace, checked benchmark/security evidence,
@@ -222,14 +223,17 @@ All 15 checks passed, with zero browser console/page errors:
 
 Evidence:
 
-* [`evidence/v1.0.0-rc.3/screenshots/local-acceptance.json`](../evidence/v1.0.0-rc.3/screenshots/local-acceptance.json)
-* [`evidence/v1.0.0-rc.3/screenshots/manifest.json`](../evidence/v1.0.0-rc.3/screenshots/manifest.json)
-* [`docs/screenshots/rc3/README.md`](screenshots/rc3/README.md)
+* [`evidence/v1.0.0-rc.4/screenshots/local-acceptance.json`](../evidence/v1.0.0-rc.4/screenshots/local-acceptance.json)
+* [`evidence/v1.0.0-rc.4/screenshots/manifest.json`](../evidence/v1.0.0-rc.4/screenshots/manifest.json)
+* [`evidence/v1.0.0-rc.4/screenshots/version-and-build-verification.json`](../evidence/v1.0.0-rc.4/screenshots/version-and-build-verification.json)
+  — local/demo image labels, health `1.0.0rc4`, frontend meta `1.0.0-rc.4`,
+  topbar release label, and demo login session (`live_cloud_enabled=false`)
+* [`docs/screenshots/rc4/README.md`](screenshots/rc4/README.md)
 
 ### Public quick-tunnel demo
 
-The same harness was run with `RC3_MODE=public` against
-`https://soonest-locale-path-robertson.trycloudflare.com` after starting:
+The same harness was run with `RC4_MODE=public` against
+`https://contests-namespace-indoor-timely.trycloudflare.com` after starting:
 
 ```bash
 cloudflared tunnel --url http://127.0.0.1:28000 --no-autoupdate \
@@ -237,8 +241,8 @@ cloudflared tunnel --url http://127.0.0.1:28000 --no-autoupdate \
 ```
 
 The public run passed the same 15 checks for desktop and mobile, captured 22
-public-URL screenshots, and passed 14 independent curl checks
-(`evidence/v1.0.0-rc.3/public-demo/http-checks.json`). The public URL returned
+public-URL screenshots, and passed 16 independent HTTP checks
+(`evidence/v1.0.0-rc.4/public-demo/http-checks.json`). The public URL returned
 200 for the UI and health endpoints; anonymous `/v1/overview` and
 `/v1/privacy/decisions` returned 401 `AUTH_REQUIRED` with no ledger/decision
 data; demo-guarded benchmark/upload/market/hybrid writes returned 403
@@ -247,10 +251,10 @@ cookieless client remained denied.
 
 Evidence:
 
-* [`evidence/v1.0.0-rc.3/public-demo/acceptance.json`](../evidence/v1.0.0-rc.3/public-demo/acceptance.json)
-* [`evidence/v1.0.0-rc.3/public-demo/README.md`](../evidence/v1.0.0-rc.3/public-demo/README.md)
-* [`evidence/v1.0.0-rc.3/public-demo/http-checks.json`](../evidence/v1.0.0-rc.3/public-demo/http-checks.json)
-* [`evidence/v1.0.0-rc.3/public-demo/screenshots/`](../evidence/v1.0.0-rc.3/public-demo/screenshots/)
+* [`evidence/v1.0.0-rc.4/public-demo/acceptance.json`](../evidence/v1.0.0-rc.4/public-demo/acceptance.json)
+* [`evidence/v1.0.0-rc.4/public-demo/README.md`](../evidence/v1.0.0-rc.4/public-demo/README.md)
+* [`evidence/v1.0.0-rc.4/public-demo/http-checks.json`](../evidence/v1.0.0-rc.4/public-demo/http-checks.json)
+* [`evidence/v1.0.0-rc.4/public-demo/screenshots/`](../evidence/v1.0.0-rc.4/public-demo/screenshots/)
 
 **Public URL status:** the URL is an ephemeral Cloudflare Quick Tunnel. It has
 no uptime guarantee and was kept running at report time. It should be stopped
@@ -284,7 +288,7 @@ Privacy Inspector and Benchmark pages. The separate live synthetic-provider
 evidence remains in [`benchmark-live.md`](benchmark-live.md) and
 `evidence/v1.0.0-rc.2/benchmark-live/`; it is not displayed as a live run by the
 demo. The repository URL `https://github.com/SergeyGer/PrivateVault-CFO` is
-public (verified 2026-12-24); pushing the rc.3 branch/content is a Lead action.
+public (verified 2026-12-25); pushing the rc.4 branch/content is a Lead action.
 
 ## 7. Demo safety
 

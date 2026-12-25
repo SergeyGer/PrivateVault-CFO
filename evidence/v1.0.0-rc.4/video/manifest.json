@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-25T07:16:23.123219+00:00",
+  "release_target": "v1.0.0-rc.4",
+  "artifact_set": "AC-12 60-second product video evidence",
+  "status": "produced and verified",
+  "api_version": "1.0.0rc4",
+  "frontend_version": "1.0.0-rc.4",
+  "video": {
+    "path": "docs/video/privatevault-cfo-60s.mp4",
+    "duration_s": 60.0,
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "embedded_subtitle": "mov_text (English)",
+    "sidecar_captions": [
+      "privatevault-cfo-60s.srt",
+      "privatevault-cfo-60s.vtt"
+    ],
+    "poster": "privatevault-cfo-60s-poster.png",
+    "faststart": true,
+    "sha256": "c7e9f68bc1fe8fa2d5a79d88db2016cd2af5a9fc3589b7bf00b2d6b7195bb232"
+  },
+  "verification": {
+    "ffprobe": "ffprobe.json",
+    "public_acceptance": "public-acceptance.json",
+    "recording_timeline": "recording-timeline.json",
+    "final_edit_timeline": "final-timeline.json",
+    "audio_timeline": "audio-timeline.json",
+    "mobile_playback": "public-video-mobile.json",
+    "public_http_checks": "public-http-checks.txt",
+    "public_mobile_screenshot": "public-mobile.png"
+  },
+  "public_review": {
+    "url": "https://taken-root-teenage-schools.trycloudflare.com/",
+    "ephemeral": true,
+    "tunnel_pid": 2695395,
+    "static_server_pid": 2695070,
+    "local_upstream": "http://127.0.0.1:28100",
+    "note": "Quick Tunnel to localhost byte-range review server; not a durable video platform or YouTube upload."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 8943,
+      "sha256": "afead0e28cdb0924e793bcb6b9d246e34dde5a4302b49d1b3f1436567b7c79d2"
+    },
+    {
+      "path": "audio-timeline.json",
+      "size_bytes": 1479,
+      "sha256": "d9e0eeddbacbf84065cbbdb0a66b9fa424b0a168db6afe0682884260a89087a0"
+    },
+    {
+      "path": "audit-still-1920x1080.png",
+      "size_bytes": 512487,
+      "sha256": "3f5408c4e2f9145c7d9b2233daced8d7df92f970df8c052d0921386bedadc4df"
+    },
+    {
+      "path": "benchmark-report-1920x1080.png",
+      "size_bytes": 546203,
+      "sha256": "892304585d594f9c63847444172d59bd6f2ab586eac71bc0901f56521079fd78"
+    },
+    {
+      "path": "blocked-still-1920x1080.png",
+      "size_bytes": 603064,
+      "sha256": "06e91f826c7a63f43137386051828199b5cebe56e06f8beab1b8ec3f79fbed20"
+    },
+    {
+      "path": "documents-still-1920x1080.png",
+      "size_bytes": 796041,
+      "sha256": "cd305ea60b76d2b1499958a926c7ea94f25534ef6b114a245dbdce0067a6d00d"
+    },
+    {
+      "path": "end-card-1920x1080.png",
+      "size_bytes": 1074101,
+      "sha256": "0b0744d43a8817bc96ad01769cefdc5859662dd68eec660d33d945d9f39012a4"
+    },
+    {
+      "path": "ffprobe.json",
+      "size_bytes": 4742,
+      "sha256": "0c51c908907e4e85fada9abb07b3e5557e3c5883ef67ee76f67afe44248fe4ad"
+    },
+    {
+      "path": "final-timeline.json",
+      "size_bytes": 6106,
+      "sha256": "34203aa836d9bb8c8dcd465667340485df7c1a6d6f43c46a143f1a29285accb9"
+    },
+    {
+      "path": "opener-1920x1080.png",
+      "size_bytes": 1091913,
+      "sha256": "329bf99d27f9e7ce649c7d92b71fc23b4b5aa4cbd136a32c5ef1ac4505fcab77"
+    },
+    {
+      "path": "privacy-allowed-still-1920x1080.png",
+      "size_bytes": 591141,
+      "sha256": "4b6f71c37ab5582478b35784c71c5b581c34aa73a25c7a2fb7c75cbfa5b9c972"
+    },
+    {
+      "path": "privatevault-cfo-60s-poster.png",
+      "size_bytes": 773905,
+      "sha256": "921a2828eeb10586e2ea764918f6c1001d9c71039db771923b5ec716994b90f5"
+    },
+    {
+      "path": "privatevault-cfo-60s.mp4",
+      "size_bytes": 6792161,
+      "sha256": "c7e9f68bc1fe8fa2d5a79d88db2016cd2af5a9fc3589b7bf00b2d6b7195bb232"
+    },
+    {
+      "path": "privatevault-cfo-60s.srt",
+      "size_bytes": 1417,
+      "sha256": "cb362567456b3a4dc1c84c1205495d9d19b1a3f69277537a1a148498aefc4805"
+    },
+    {
+      "path": "privatevault-cfo-60s.vtt",
+      "size_bytes": 1281,
+      "sha256": "191a78c65318057ed64d7481dc449f8316904398a0585b3b1388def26ddcc6f2"
+    },
+    {
+      "path": "public-acceptance.json",
+      "size_bytes": 4768,
+      "sha256": "d2ce5df81324e45c14e648ac7bde96fa4a444e07f846af6d3321b7e55df25cc1"
+    },
+    {
+      "path": "public-http-checks.txt",
+      "size_bytes": 827,
+      "sha256": "405fbce33e19dbe25ec49f3747e7369bb1a02e820737fd2ef06a6a24b29d450e"
+    },
+    {
+      "path": "public-mobile.png",
+      "size_bytes": 361168,
+      "sha256": "0ab5ca2b433959f265d748d64efe020e649cdb2ffbc112ada9845c8cc02ec035"
+    },
+    {
+      "path": "public-video-mobile.json",
+      "size_bytes": 723,
+      "sha256": "19aa13c467a2869ad9ad586aef0cd355d4c280c4c5ca9c043487bb50ea89b764"
+    },
+    {
+      "path": "range-server.py",
+      "size_bytes": 3655,
+      "sha256": "312eb1a47efb4498983173a6d028d5e9288b8d19de9aabddeff67e321631e815"
+    },
+    {
+      "path": "recording-timeline.json",
+      "size_bytes": 2276,
+      "sha256": "b64c31b6059d3e97db3057325cf8559a8d7dc5c0826eb120229f917528068a80"
+    },
+    {
+      "path": "review-page.html",
+      "size_bytes": 3928,
+      "sha256": "e9ab1bf2f1f725524f1be7522e7d0e198d04b29ae5f51479a925d0b6e629621e"
+    },
+    {
+      "path": "security-controls-1920x1080.png",
+      "size_bytes": 647397,
+      "sha256": "33ea4fc6880b5314b666cfd59bc6b8716f8a39e9e7aebbd9e8e32053f17874b8"
+    },
+    {
+      "path": "stills-capture.json",
+      "size_bytes": 367,
+      "sha256": "2960c1d5e549fbb4a22dac4be570dcccecb9c3944a881cfada6abda51fd0b759"
+    }
+  ]
+}

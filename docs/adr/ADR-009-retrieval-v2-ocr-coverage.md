@@ -1,6 +1,8 @@
 # ADR-009: Extended retrieval query set v2 and OCR-seeded document coverage
 
-- **Status:** Accepted for `v1.0.0-rc.3` (date 2026-12-24).
+- **Status:** Accepted for `v1.0.0-rc.3` (date 2026-12-24); rc.4 retains the v2
+  evidence as history. RAG-HARD-01 (ADR-010) is the rc.4 retrieval release gate
+  and passes on a new frozen held-out set.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-08`, `SEC-03`, `AC-09`, `NFR-03`
 

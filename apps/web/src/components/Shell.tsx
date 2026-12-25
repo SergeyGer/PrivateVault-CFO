@@ -13,6 +13,9 @@ export interface NavItem {
   blurb: string;
 }
 
+// Release identifier is stamped into the built index.html at build time.
+const APP_RELEASE = document.querySelector<HTMLMetaElement>('meta[name="app-version"]')?.content ?? '';
+
 export const NAV_ITEMS: NavItem[] = [
   { id: 'overview', href: '#/overview', label: 'Overview', icon: 'overview', blurb: 'Your position at a glance' },
   {
@@ -166,6 +169,11 @@ export function Shell({
             >
               {providerLabel}
             </span>
+            {APP_RELEASE ? (
+              <span className="topbar-version" title={`Release ${APP_RELEASE}`}>
+                v{APP_RELEASE}
+              </span>
+            ) : null}
             <span className="topbar-user" title={`Signed in as ${username} · ${workspaceName}`}>
               <Icon name="key" size={14} />
               <span className="topbar-user-name">{username}</span>

@@ -1,0 +1,631 @@
+{
+  "checks": {
+    "allowlisted_targets": [
+      "api.deepseek.com:443",
+      "openrouter.ai:443",
+      "www.ecb.europa.eu:443"
+    ],
+    "denied_targets": [
+      "example.com:443",
+      "1.1.1.1:443",
+      "[2606:4700:4700::1111]:443",
+      "127.0.0.1:443"
+    ],
+    "gateway_allowlists": "openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+    "gateway_data_collection": "deny",
+    "gateway_prompt_logging": "false",
+    "gateway_provider_allowlist": "azure",
+    "gateway_request_zdr": "true",
+    "gateway_safety_retention": "false",
+    "source_allowlist_matches_expected": true
+  },
+  "compose_files": [
+    "docker-compose.yml",
+    "docker-compose.hybrid.yml"
+  ],
+  "compose_project": "privatevault-cfo",
+  "containers": {
+    "pvcfo-api": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+      "compose_service": "api",
+      "container": "pvcfo-api",
+      "image": "pvcfo-api:local",
+      "mounts": [
+        {
+          "destination": "/app/data",
+          "source": "/var/lib/docker/volumes/privatevault-cfo_api_data/_data",
+          "type": "volume"
+        }
+      ],
+      "network_mode": "privatevault-cfo_pvcfo-net",
+      "networks": [
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {
+        "PVC_FO_CLOUD_MODEL": "openai/gpt-4.1-mini",
+        "PVC_FO_CLOUD_PROVIDER": "openrouter",
+        "PVC_FO_HYBRID_ENABLED": "true",
+        "PVC_FO_LIVE_CLOUD_ENABLED": "true",
+        "PVC_FO_MARKET_PROVIDER": "fixture",
+        "PVC_FO_MARKET_PROXY_URL": "http://egress-proxy:3128"
+      }
+    },
+    "pvcfo-egress-proxy": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+      "compose_service": "egress-proxy",
+      "container": "pvcfo-egress-proxy",
+      "image": "pvcfo-egress-proxy:local",
+      "mounts": [],
+      "network_mode": "privatevault-cfo_egress-net",
+      "networks": [
+        "privatevault-cfo_egress-net",
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {
+        "PVC_FO_EGRESS_ALLOWLIST": "api.deepseek.com,openrouter.ai",
+        "PVC_FO_EGRESS_ALLOWLIST_EXTRA": "www.ecb.europa.eu",
+        "PVC_FO_EGRESS_SOURCE_ALLOWLIST": "pvcfo-privacy-gateway,pvcfo-api,pvcfo-market-data"
+      }
+    },
+    "pvcfo-masking-api": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+      "compose_service": "masking-api",
+      "container": "pvcfo-masking-api",
+      "image": "pvcfo-masking-api:local",
+      "mounts": [
+        {
+          "destination": "/app/data",
+          "source": "/var/lib/docker/volumes/privatevault-cfo_masking_data/_data",
+          "type": "volume"
+        }
+      ],
+      "network_mode": "privatevault-cfo_pvcfo-net",
+      "networks": [
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {
+        "PVC_FO_CLOUD_MODEL": "deepseek-chat",
+        "PVC_FO_CLOUD_PROVIDER": "mock",
+        "PVC_FO_LIVE_CLOUD_ENABLED": "true",
+        "PVC_FO_MARKET_PROVIDER": "fixture"
+      }
+    },
+    "pvcfo-n8n": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml",
+      "compose_service": "n8n",
+      "container": "pvcfo-n8n",
+      "image": "n8nio/n8n:3.7.4",
+      "mounts": [
+        {
+          "destination": "/home/node/.n8n",
+          "source": "/var/lib/docker/volumes/privatevault-cfo_n8n_data/_data",
+          "type": "volume"
+        },
+        {
+          "destination": "/workflows",
+          "source": "/root/projects/PrivateVault-CFO/workflows",
+          "type": "bind"
+        }
+      ],
+      "network_mode": "privatevault-cfo_pvcfo-net",
+      "networks": [
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {}
+    },
+    "pvcfo-port-relay": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+      "compose_service": "port-relay",
+      "container": "pvcfo-port-relay",
+      "image": "pvcfo-port-relay:local",
+      "mounts": [],
+      "network_mode": "privatevault-cfo_pvcfo-edge",
+      "networks": [
+        "privatevault-cfo_pvcfo-edge",
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [
+        {
+          "container_port": "5678/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "5678"
+        },
+        {
+          "container_port": "6333/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "6333"
+        },
+        {
+          "container_port": "8000/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8000"
+        },
+        {
+          "container_port": "8001/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8001"
+        },
+        {
+          "container_port": "8002/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8002"
+        }
+      ],
+      "selected_env": {}
+    },
+    "pvcfo-postgres": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml",
+      "compose_service": "postgres",
+      "container": "pvcfo-postgres",
+      "image": "postgres:16-alpine",
+      "mounts": [
+        {
+          "destination": "/var/lib/postgresql/data",
+          "source": "/var/lib/docker/volumes/privatevault-cfo_postgres_data/_data",
+          "type": "volume"
+        },
+        {
+          "destination": "/docker-entrypoint-initdb.d/10-init-databases.sh",
+          "source": "/root/projects/PrivateVault-CFO/infra/postgres/init-databases.sh",
+          "type": "bind"
+        }
+      ],
+      "network_mode": "privatevault-cfo_pvcfo-net",
+      "networks": [
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {}
+    },
+    "pvcfo-privacy-gateway": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+      "compose_service": "privacy-gateway",
+      "container": "pvcfo-privacy-gateway",
+      "image": "pvcfo-privacy-gateway:local",
+      "mounts": [
+        {
+          "destination": "/app/data",
+          "source": "/var/lib/docker/volumes/privatevault-cfo_gateway_data/_data",
+          "type": "volume"
+        }
+      ],
+      "network_mode": "privatevault-cfo_pvcfo-net",
+      "networks": [
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {
+        "PVC_FO_CLOUD_MODEL": "openai/gpt-4.1-mini",
+        "PVC_FO_CLOUD_PROVIDER": "openrouter",
+        "PVC_FO_EGRESS_PROXY_URL": "http://egress-proxy:3128",
+        "PVC_FO_LIVE_CLOUD_ENABLED": "true",
+        "PVC_FO_MARKET_PROVIDER": "fixture",
+        "PVC_FO_OPENROUTER_DATA_COLLECTION": "deny",
+        "PVC_FO_OPENROUTER_MODEL_ALLOWLIST": "openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+        "PVC_FO_OPENROUTER_PROMPT_LOGGING": "false",
+        "PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST": "azure",
+        "PVC_FO_OPENROUTER_SAFETY_RETENTION": "false",
+        "PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS": "true",
+        "PVC_FO_OPENROUTER_ZDR": "true"
+      }
+    },
+    "pvcfo-qdrant": {
+      "compose_config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+      "compose_service": "qdrant",
+      "container": "pvcfo-qdrant",
+      "image": "qdrant/qdrant:v1.21.0",
+      "mounts": [
+        {
+          "destination": "/qdrant/storage",
+          "source": "/var/lib/docker/volumes/privatevault-cfo_qdrant_data/_data",
+          "type": "volume"
+        }
+      ],
+      "network_mode": "privatevault-cfo_pvcfo-net",
+      "networks": [
+        "privatevault-cfo_pvcfo-net"
+      ],
+      "pid_mode": "",
+      "privileged": false,
+      "published_ports": [],
+      "selected_env": {}
+    }
+  },
+  "egress_evidence": {
+    "active-verifier.json": {
+      "checks": 107,
+      "fail": 0,
+      "failures": 0,
+      "pass": 107,
+      "path": "egress/active-verifier.json",
+      "present": true
+    },
+    "firewall-isolated.json": {
+      "checks": 8,
+      "failures": 0,
+      "pass": 8,
+      "path": "egress/firewall-isolated.json",
+      "present": true,
+      "skip": 0
+    },
+    "redirect-lab.json": {
+      "checks": 16,
+      "failures": 0,
+      "pass": 16,
+      "path": "egress/redirect-lab.json",
+      "present": true,
+      "skip": 0
+    }
+  },
+  "generated_at": "2026-12-24T17:55:33.592963+00:00",
+  "host_firewall": {
+    "applied": false,
+    "evidence": "nft list table inet pvcfo_egress returned non-zero (table absent)",
+    "host_changes_performed": false,
+    "net_ipv4_ip_forward": "1",
+    "note": "Host firewall is optional and intentionally not applied on the shared VPS; Docker network isolation and the egress proxy allowlist/source restriction are the active controls.",
+    "owner_approval_granted": false,
+    "owner_approval_required": true,
+    "rollback_plan": "sudo ./infra/firewall/remove.sh; then verify nft list table inet pvcfo_egress is non-zero",
+    "table": "inet pvcfo_egress"
+  },
+  "loopback_boundaries": {
+    "all_loopback": true,
+    "available": true,
+    "checked_ports": [
+      8000,
+      8001,
+      8002,
+      5678,
+      6333
+    ],
+    "listeners": [
+      {
+        "address": "127.0.0.1",
+        "loopback": true,
+        "port": 5678
+      },
+      {
+        "address": "::1",
+        "loopback": true,
+        "port": 5678
+      },
+      {
+        "address": "127.0.0.1",
+        "loopback": true,
+        "port": 6333
+      },
+      {
+        "address": "127.0.0.1",
+        "loopback": true,
+        "port": 8000
+      },
+      {
+        "address": "127.0.0.1",
+        "loopback": true,
+        "port": 8001
+      },
+      {
+        "address": "127.0.0.1",
+        "loopback": true,
+        "port": 8002
+      }
+    ]
+  },
+  "networks": {
+    "privatevault-cfo_egress-net": {
+      "container_names": [
+        "pvcfo-egress-proxy"
+      ],
+      "containers": [
+        {
+          "EndpointID": "ea9cff8a343782fa938348cf5b97d41a522df7f99df5758a9decc992d7c2386a",
+          "IPv4Address": "172.20.0.2/16",
+          "IPv6Address": "",
+          "MacAddress": "ca:23:5e:46:06:66",
+          "Name": "pvcfo-egress-proxy"
+        }
+      ],
+      "driver": "bridge",
+      "internal": false,
+      "name": "privatevault-cfo_egress-net",
+      "options": {}
+    },
+    "privatevault-cfo_pvcfo-edge": {
+      "container_names": [
+        "pvcfo-port-relay"
+      ],
+      "containers": [
+        {
+          "EndpointID": "7031de087f33e24d5e236e740633baff52029302b8ba75bc4e4faafb6dc72885",
+          "IPv4Address": "172.19.0.2/16",
+          "IPv6Address": "",
+          "MacAddress": "6e:d9:35:ae:a4:30",
+          "Name": "pvcfo-port-relay"
+        }
+      ],
+      "driver": "bridge",
+      "internal": false,
+      "name": "privatevault-cfo_pvcfo-edge",
+      "options": {
+        "com.docker.network.bridge.enable_ip_masquerade": "false"
+      }
+    },
+    "privatevault-cfo_pvcfo-net": {
+      "container_names": [
+        "pvcfo-api",
+        "pvcfo-egress-proxy",
+        "pvcfo-masking-api",
+        "pvcfo-n8n",
+        "pvcfo-port-relay",
+        "pvcfo-postgres",
+        "pvcfo-privacy-gateway",
+        "pvcfo-qdrant"
+      ],
+      "containers": [
+        {
+          "EndpointID": "e88de3185c396d5669191d8ecba3de013b9ec6fbc42b4ad4282731f468151d8c",
+          "IPv4Address": "172.18.0.9/16",
+          "IPv6Address": "",
+          "MacAddress": "2e:cb:86:a9:fb:a5",
+          "Name": "pvcfo-api"
+        },
+        {
+          "EndpointID": "5b6bf206ae3362acfcd6907451d978dde051357c2a47680a7c8596676468d151",
+          "IPv4Address": "172.18.0.6/16",
+          "IPv6Address": "",
+          "MacAddress": "5a:6c:8a:9c:53:c3",
+          "Name": "pvcfo-egress-proxy"
+        },
+        {
+          "EndpointID": "71b4f2d4a19bb4525d346a5e25a4097fd7264c061ee6c51a0baa5c687d04dd00",
+          "IPv4Address": "172.18.0.8/16",
+          "IPv6Address": "",
+          "MacAddress": "2a:32:e1:96:c6:92",
+          "Name": "pvcfo-masking-api"
+        },
+        {
+          "EndpointID": "95b86a55f225d5b877670c52c8f268dd32d286849a94af3a954cd6b88192ebde",
+          "IPv4Address": "172.18.0.7/16",
+          "IPv6Address": "",
+          "MacAddress": "72:15:87:3f:e2:99",
+          "Name": "pvcfo-n8n"
+        },
+        {
+          "EndpointID": "ed697c311ee32530b93788b6d5046e894ec7f38872b2fd2cfb33f3e0c39d6121",
+          "IPv4Address": "172.18.0.5/16",
+          "IPv6Address": "",
+          "MacAddress": "5e:a0:00:a3:4d:14",
+          "Name": "pvcfo-port-relay"
+        },
+        {
+          "EndpointID": "47f840460c70f458cfaf308f2d2ba85085edae898d220df313b78f3fa0c80aea",
+          "IPv4Address": "172.18.0.4/16",
+          "IPv6Address": "",
+          "MacAddress": "a2:91:91:cc:81:af",
+          "Name": "pvcfo-postgres"
+        },
+        {
+          "EndpointID": "42260487c95bd74d35db8eff06185d444182e3dfef9777d43b403dc55749e9a5",
+          "IPv4Address": "172.18.0.2/16",
+          "IPv6Address": "",
+          "MacAddress": "0e:bb:d2:83:d7:a0",
+          "Name": "pvcfo-privacy-gateway"
+        },
+        {
+          "EndpointID": "16dd7d8dbaaa25c686104e44a120f39d9a7293ec7eabc830137ed4f771725a47",
+          "IPv4Address": "172.18.0.3/16",
+          "IPv6Address": "",
+          "MacAddress": "56:0c:c4:ea:97:dc",
+          "Name": "pvcfo-qdrant"
+        }
+      ],
+      "driver": "bridge",
+      "internal": true,
+      "name": "privatevault-cfo_pvcfo-net",
+      "options": {}
+    }
+  },
+  "release": "v1.0.0-rc.4",
+  "schema_version": "1.0",
+  "verification_checks": [
+    {
+      "check": "compose.pvcfo-net internal",
+      "detail": "pvcfo-net internal flag",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.egress-net non-internal",
+      "detail": "egress-net is not internal",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.pvcfo-edge no masquerade",
+      "detail": "pvcfo-edge masquerade disabled",
+      "status": "PASS"
+    },
+    {
+      "check": "container.api.internal_only",
+      "detail": "networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.service.api.networks",
+      "detail": "compose networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.masking-api.internal_only",
+      "detail": "networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.service.masking-api.networks",
+      "detail": "compose networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.privacy-gateway.internal_only",
+      "detail": "networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.service.privacy-gateway.networks",
+      "detail": "compose networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.postgres.internal_only",
+      "detail": "networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.service.postgres.networks",
+      "detail": "compose networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.qdrant.internal_only",
+      "detail": "networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.service.qdrant.networks",
+      "detail": "compose networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.n8n.internal_only",
+      "detail": "networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "compose.service.n8n.networks",
+      "detail": "compose networks=['pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.egress-proxy.networks",
+      "detail": "networks=['egress-net', 'pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.port-relay.networks",
+      "detail": "networks=['pvcfo-edge', 'pvcfo-net']",
+      "status": "PASS"
+    },
+    {
+      "check": "container.port-relay.loopback_ports",
+      "detail": "published=[('127.0.0.1', '5678'), ('127.0.0.1', '6333'), ('127.0.0.1', '8000'), ('127.0.0.1', '8001'), ('127.0.0.1', '8002')]",
+      "status": "PASS"
+    },
+    {
+      "check": "ports.only_port_relay_publishes",
+      "detail": "other_publishers={}",
+      "status": "PASS"
+    },
+    {
+      "check": "ports.host_listeners_loopback",
+      "detail": "listeners=[{'address': '127.0.0.1', 'port': 5678, 'loopback': True}, {'address': '::1', 'port': 5678, 'loopback': True}, {'address': '127.0.0.1', 'port': 6333, 'loopback': True}, {'address': '127.0.0.1', 'port': 8000, 'loopback': True}, {'address': '127.0.0.1', 'port': 8001, 'loopback': True}, {'address': '127.0.0.1', 'port': 8002, 'loopback': True}]",
+      "status": "PASS"
+    },
+    {
+      "check": "containers.no_privileged",
+      "detail": "privileged=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "containers.no_host_network",
+      "detail": "host_network=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "containers.no_host_pid",
+      "detail": "host_pid=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "containers.no_docker_sock",
+      "detail": "docker_sock=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "proxy.allowlisted_targets",
+      "detail": "targets=['api.deepseek.com:443', 'openrouter.ai:443', 'www.ecb.europa.eu:443']",
+      "status": "PASS"
+    },
+    {
+      "check": "proxy.source_allowlist",
+      "detail": "sources=['pvcfo-privacy-gateway', 'pvcfo-api', 'pvcfo-market-data']",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.model_allowlist",
+      "detail": "value=openai/gpt-4.1-mini,openai/gpt-4.1-nano",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.provider_allowlist",
+      "detail": "value=azure",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.zdr",
+      "detail": "value=true",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.data_collection",
+      "detail": "value=deny",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.safety_retention",
+      "detail": "value=false",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.prompt_logging",
+      "detail": "value=false",
+      "status": "PASS"
+    },
+    {
+      "check": "gateway.egress_proxy",
+      "detail": "value=http://egress-proxy:3128",
+      "status": "PASS"
+    },
+    {
+      "check": "network.egress_members",
+      "detail": "members=['pvcfo-egress-proxy']",
+      "status": "PASS"
+    },
+    {
+      "check": "network.edge_members",
+      "detail": "members=['pvcfo-port-relay']",
+      "status": "PASS"
+    },
+    {
+      "check": "host_firewall.not_applied",
+      "detail": "nft list table inet pvcfo_egress returned non-zero (table absent)",
+      "status": "PASS"
+    }
+  ]
+}

@@ -21,8 +21,8 @@ Extended rc.3 example (all document kinds, v2 queries, dedicated Ollama):
   PVC_FO_EMBEDDING_DIM=1024 PVC_FO_QDRANT_COLLECTION=pvcfo_bench_rc3_bge_v2 \
   .venv/bin/python scripts/run_retrieval_eval.py \
       --query-set extended_v2 --collection pvcfo_bench_rc3_bge_v2 \
-      --seed-log evidence/v1.0.0-rc.3/retrieval/seed_bge_m3.json \
-      --output evidence/v1.0.0-rc.3/retrieval/retrieval_eval_bge_m3.json
+      --seed-log evidence/v1.0.0-rc.4/retrieval/seed_bge_m3.json \
+      --output evidence/v1.0.0-rc.4/retrieval/retrieval_eval_bge_m3.json
 """
 
 from __future__ import annotations

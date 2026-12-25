@@ -22,7 +22,7 @@ Typical live operation::
     docker compose cp scripts/rotate_masking_salt.py pvcfo-api:/tmp/rotate_masking_salt.py
     docker compose exec -T api python /tmp/rotate_masking_salt.py reindex
 
-Persist the JSON printed by each step as evidence/v1.0.0-rc.3/security/salt_rotation.json.
+Persist the JSON printed by each step as evidence/v1.0.0-rc.4/security/salt_rotation.json.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ for _candidate in (ROOT, Path("/app")):
 
 DEFAULT_ENV = ROOT / ".env"
 DEFAULT_BACKUP_DIR = ROOT / "data" / "backups" / "env"
-RELEASE = "v1.0.0-rc.3"
+RELEASE = "v1.0.0-rc.4"
 TOKEN_RE = re.compile(r"\[([A-Z_]+)_([A-Z2-7]{10})\]")
 _SALT_LINE_RE = re.compile(r"^(?P<prefix>\s*(?:export\s+)?)(?P<name>MASKING_SALT)\s*=\s*(?P<value>.*)$")
 _SAMPLE_TEXTS = (

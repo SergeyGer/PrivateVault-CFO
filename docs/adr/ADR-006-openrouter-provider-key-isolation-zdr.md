@@ -3,7 +3,15 @@
 - **Status:** Accepted for `v1.0.0-rc.2` (remediation baseline; date 2026-12-23).
   rc.3 update: three live repeats pass AC-09, but OpenRouter account/ZDR
   verification is **FAIL/BLOCKED** (management key absent; observed flags not
-  ZDR-only). The full local-LLM arm remains incomplete.
+  ZDR-only). **rc.4 update:** the app request config passes, but the target
+  inference key's effective `zdr_required` is **false for all groups** (observed
+  noncompliance); paid-model training is disabled. Effective ZDR-only is
+  **BLOCKED (PV-1301)** pending the owner's dedicated project-key Guardrail
+  Policy in the existing Default Workspace (not a workspace-wide default; global
+  account privacy unchanged), key-exclusivity confirmation and sanitized
+  attestation. No ZDR-only or account-wide claim is made. rc.4 completed the
+  Arm E matrix at 3/3 repeats; see ADR-007. The project-key scope is recorded
+  in ADR-011.
 - **Decision owner:** Project maintainer
 - **Related requirements:** `FR-12`, `FR-13`, `FR-19`, `FR-21`, `SEC-01`,
   `SEC-04`, `SEC-05`, `SEC-08`, `SEC-09`, `NFR-01`, `T05`, `T12`, `T13`,
@@ -48,6 +56,9 @@ application cannot verify or change that account setting.
    **ZDR only** with Safety Retention excluded; `zdr=true` in the request
    follows that setting, and the runtime provider allowlist is the fail-closed
    backstop. Prompt logging defaults false; Safety Retention must remain false.
+   **rc.4 scope note:** the owner chose a dedicated PrivateVault CFO project-key
+   Guardrail Policy in the existing Default Workspace; global account privacy
+   settings are unchanged. See ADR-011.
 6. **Privacy-preserving audit.** Gateway decisions and hash-chained audit events
    record the actual provider/model (for example Azure / `openai/gpt-4.1-mini`),
    model configuration, usage, cost, latency and request/response digests.
@@ -76,11 +87,14 @@ Negative / accepted:
   independently verify.
 * The live benchmark's arms A–C bypass the production gateway by design; their
   leakage figures are benchmark-only and are not a production-privacy claim.
-* Arm E (real local LLM) is blocked and AC-10 is therefore open. DeepSeek direct
-  was not called live in rc.2.
+* Arm E (real local LLM) was blocked at rc.2; AC-10 was then open. rc.4 completed
+  Arm E at 3/3 repeats (see ADR-007). DeepSeek direct was not called live.
 * Provider pricing/terms and a pre-release key rotation remain operator tasks.
 * The host firewall is not applied; active egress passes but AC-05 is still
   partial.
+* rc.4: the target inference key's effective `zdr_required` is false for all
+  groups; effective ZDR-only remains BLOCKED (PV-1301) pending the dedicated
+  project-key guardrail and owner attestation.
 
 ## Alternatives considered
 

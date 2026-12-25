@@ -11,7 +11,7 @@ The evaluator is intentionally local and deterministic.  It never reads
 ``.env`` or secret files, never calls a provider network endpoint and never
 prints secrets.  ``known_anchor.json``, ``differencing.json``,
 ``linkability.json``, ``heldout_evaluation.json`` and the compact
-``metrics/reidentification.json`` are written under evidence/v1.0.0-rc.3/.
+``metrics/reidentification.json`` are written under evidence/v1.0.0-rc.4/.
 """
 
 from __future__ import annotations
@@ -55,8 +55,8 @@ from pvcfo.privacy.risk_fixtures import (  # noqa: E402
     snapshot_from_dict,
 )
 
-RISK_DIR = ROOT / "evidence" / "v1.0.0-rc.3" / "risk"
-METRICS_DIR = ROOT / "evidence" / "v1.0.0-rc.3" / "metrics"
+RISK_DIR = ROOT / "evidence" / "v1.0.0-rc.4" / "risk"
+METRICS_DIR = ROOT / "evidence" / "v1.0.0-rc.4" / "metrics"
 FIXTURE_DIR = ROOT / "datasets" / "synthetic" / "risk_v1"
 PROD_THRESHOLDS = ROOT / "pvcfo" / "privacy" / "risk_thresholds.json"
 DEV_SPLIT = FIXTURE_DIR / "dev.json"

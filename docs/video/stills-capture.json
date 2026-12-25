@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-25T07:12:08.188Z",
+  "base_url": "http://127.0.0.1:28000",
+  "ready": {
+    "version": "1.0.0rc4",
+    "demo_mode": true,
+    "provider": "mock",
+    "mode": "local_only"
+  },
+  "viewport": "1920x1080",
+  "outputs": [
+    "privatevault-cfo-60s-poster.png",
+    "benchmark-report-1920x1080.png",
+    "security-controls-1920x1080.png"
+  ]
+}

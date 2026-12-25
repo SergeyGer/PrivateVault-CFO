@@ -1,0 +1,9 @@
+URL https://taken-root-teenage-schools.trycloudflare.com/
+checked_at 2026-12-25T07:13:55.302Z
+page: {"path":"/","status":200,"content_type":"text/html"}
+index: {"path":"/index.html","status":200,"content_type":"text/html"}
+mp4_head: {"path":"/privatevault-cfo-60s.mp4","status":200,"content_type":"video/mp4","content_length":6792161,"accept_ranges":"bytes"}
+mp4_range: {"path":"/privatevault-cfo-60s.mp4","status":206,"range":"bytes=1000-1999","content_type":"video/mp4","content_length":1000,"content_range":"bytes 1000-1999/6792161","accept_ranges":"bytes"}
+poster: {"path":"/privatevault-cfo-60s-poster.png","status":200,"content_type":"image/png"}
+srt: {"path":"/privatevault-cfo-60s.srt","status":200,"content_type":"application/x-subrip"}
+vtt: {"path":"/privatevault-cfo-60s.vtt","status":200,"content_type":"text/vtt"}
