@@ -18,7 +18,13 @@ not pass.
 metadata reports `1.0.0rc4`). Public repository:
 <https://github.com/SergeyGer/PrivateVault-CFO>. The rc.4 release is published:
 tag `v1.0.0-rc.4` (final packaging commit on `main`; tested runtime and
-provenance commit `816a6e6`); rc.4 evidence is under
+provenance commit `816a6e6`) — **tag unchanged**. Release-finalization commits
+`d9d4922` (PR #15) and `b6a1df9` (PR #16) add security-review fixes/tests,
+network-exposure review, public-evidence minimization, Release Notes draft,
+caption fixes and topics; **fresh provenance PASS on `b6a1df9`** (clean-checkout
+9/9, 0 skipped, 0 blockers); the final evidence commit adds provenance/report/
+evidence only. **GO recommendation to the owner; `v1.0.0` not authorized** — no
+`v1.0.0` tag/release. rc.4 evidence is under
 [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/), and the rc.3 commit/tag and
 evidence remain preserved. **Post-release maintenance on `main`** (after the
 tag): the secret-scan classifier now recognises SHA-256 integrity digests as a
@@ -35,7 +41,7 @@ firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
 through ephemeral Quick Tunnels.
 
 The **latest generated acceptance matrix** at the time of writing
-(`2026-12-25T12:04:18Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
+(`2026-12-25T12:35:30Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
 AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
 video/public-review evidence (the review link is an ephemeral Quick Tunnel).
 It is regenerated as final evidence lands, so use
@@ -57,9 +63,12 @@ confirms the account and key are used exclusively for PrivateVault CFO; the
 usage residual USD 0.01252510 is reviewed and accepted as documented unresolved
 ([residual review](docs/openrouter-usage-residual.md)). Global account privacy
 settings are unchanged and **no account-wide ZDR claim is made**. All five
-mandatory gates PASS and `release_ready_for_owner_approval=true`; the only
-remaining release blockers are the owner approvals (v1.0.0, visual review,
-Social Preview upload, optional host firewall). See the
+mandatory gates PASS and `release_ready_for_owner_approval=true`; fresh
+finalization provenance/clean-checkout PASS on `b6a1df9`; the only remaining
+release blockers are the owner approvals (explicit v1.0.0 approval, visual/
+real-device review, Social Preview upload, optional v2 evidence sanitization,
+optional host firewall/durable URLs). **GO recommendation; no `v1.0.0` tag.**
+See the
 [Release Readiness Report](docs/release-readiness-report.md),
 [visual acceptance](docs/visual-acceptance.md), the
 [Release Notes draft](docs/release-notes-v1.0.0.md), the
@@ -537,7 +546,7 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 **Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
 No `v1.0.0` tag or release is authorized; that requires separate explicit owner
-approval. The final generated acceptance matrix (2026-12-25T12:04:18Z) shows
+approval. The final generated acceptance matrix (2026-12-25T12:35:30Z) shows
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo
 and AC-12 passes on the rc.4 video/public-review evidence, though the review
 link is an ephemeral Quick Tunnel. Mandatory gates are separate:

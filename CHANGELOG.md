@@ -12,7 +12,7 @@ Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
 commit adding only provenance/acceptance evidence and documentation on top (no
 runtime changes). The rc.4 evidence tree is `evidence/v1.0.0-rc.4/`, and the
 rc.3 commit/tag and evidence remain preserved. **`v1.0.0` is not authorized:**
-the final generated acceptance matrix (2026-12-25T12:04:18Z) records
+the final generated acceptance matrix (2026-12-25T12:35:30Z) records
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-11 passes on the rc.4 public demo
 and AC-12 on the rc.4 video/public-review evidence), and mandatory gates are
 separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
@@ -159,9 +159,22 @@ runtime commit are unchanged.
 * Visual final set: captions 9 and 14 extended for reading time; MP4 re-muxed
   (60.000 s, embedded `mov_text`), public review re-accepted 2026-12-25T12:02Z;
   direct links and 1280×640 Social Preview in `docs/visual-acceptance.md`.
-* Fresh finalization provenance/clean-checkout and final GO/NO-GO report are
-  recorded in `docs/release-readiness-report.md` and the final provenance
-  directory; `v1.0.0` still requires the owner's explicit approval.
+* Fresh finalization provenance **PASS** on `b6a1df9` (PR #16): tested ==
+  committed, worktree clean, clean-checkout 9/9 suites (0 skipped), 1,362 tested
+  files matched/0 modified, images PASS (11 images, 14 containers), models
+  PASS, rc.3 A–D/F PASS (1,133 checks; detectors ReDoS hardening is an
+  explicitly reviewed change with recorded reason), 0 blockers; rc.4 tag
+  provenance archived under `provenance-tag-v1.0.0-rc.4/`. Final evidence commit
+  adds provenance/report/evidence only.
+* CodeQL final state: no open alert in the four reviewed rc.4 categories; 12
+  pre-existing alerts remain (bootstrap-n8n/synthetic storage, rc.3 historical
+  range-server, egress-probe TLS); alerts 2/22/23 dismissed as reviewed false
+  positives. Network exposure reviewed read-only (UFW active, only SSH 22
+  public; app/DB/demo/LLM/UI loopback-only; demo no key/mock/synthetic).
+* **GO/NO-GO:** GO recommendation for owner approval (conditional on visual/
+  real-device acceptance); NO-GO for creating the `v1.0.0` tag/GitHub Release
+  before explicit owner approval. `v1.0.0` remains unauthorized; rc.4 tag
+  `aa55b3a` unchanged.
 
 ### Pending (owner decision)
 

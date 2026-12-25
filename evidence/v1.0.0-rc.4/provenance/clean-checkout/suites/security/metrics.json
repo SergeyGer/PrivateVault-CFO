@@ -10,20 +10,20 @@
     ]
   ],
   "description": "pytest tests/security",
-  "duration_seconds": 50.348,
+  "duration_seconds": 43.764,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:36:23+00:00",
+  "finished_at": "2026-12-25T12:31:59+00:00",
   "notes": [],
   "required": true,
   "skip_reason": null,
   "skipped_tests": [],
-  "started_at": "2026-12-25T07:35:33+00:00",
+  "started_at": "2026-12-25T12:31:15+00:00",
   "status": "passed",
   "suite": "security",
   "tests": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
-    "tests": 30
+    "tests": 39
   }
 }

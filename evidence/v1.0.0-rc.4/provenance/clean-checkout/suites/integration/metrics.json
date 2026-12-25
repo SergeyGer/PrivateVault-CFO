@@ -10,9 +10,9 @@
     ]
   ],
   "description": "pytest tests/integration",
-  "duration_seconds": 42.793,
+  "duration_seconds": 41.674,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:35:33+00:00",
+  "finished_at": "2026-12-25T12:31:15+00:00",
   "notes": [],
   "required": true,
   "skip_reason": null,
@@ -33,7 +33,7 @@
       "name": "test_live_n8n_workflows_active_when_requested"
     }
   ],
-  "started_at": "2026-12-25T07:34:50+00:00",
+  "started_at": "2026-12-25T12:30:33+00:00",
   "status": "passed",
   "suite": "integration",
   "tests": {

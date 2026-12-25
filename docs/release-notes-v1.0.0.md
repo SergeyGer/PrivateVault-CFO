@@ -15,10 +15,14 @@
 ## Release candidate
 
 * Release: `v1.0.0` (planned; not yet tagged).
-* Final release-candidate commit and provenance: recorded in the final
-  `evidence/v1.0.0-rc.4/provenance/release_provenance.json` after the
-  finalization commit; the rc.4 release tag remains `v1.0.0-rc.4` → `aa55b3a`
-  (tested runtime `816a6e6`).
+* Final release-candidate commit: **`b6a1df9`** (`PR #16`, preceded by
+  finalization commit `d9d4922` / PR #15). Fresh provenance **PASS** on
+  `b6a1df9`: tested == committed, worktree clean, clean-checkout 9/9 (0
+  skipped), images/models/rc.3 PASS, 0 blockers, in
+  `evidence/v1.0.0-rc.4/provenance/`. The final evidence commit after it adds
+  only provenance/report/evidence/docs. The rc.4 release tag remains
+  `v1.0.0-rc.4` → `aa55b3a` (tested runtime `816a6e6`); it is not moved or
+  reused.
 * Package/API `1.0.0` (rc.4 metadata `1.0.0rc4`); web/UI `1.0.0` (rc.4 metadata
   `1.0.0-rc.4`). Version strings are updated only when the owner approves the
   `v1.0.0` tag.
@@ -65,12 +69,17 @@
   active, only SSH 22 allowed); final CodeQL review of the four requested alert
   categories (video range-server allowlist, mock-API log redaction, detector
   ReDoS, dev-static output redaction) with regression tests — see
-  `docs/security-final-review.md`.
-* **Provenance (PV-1305).** rc.4: tested runtime == commit `816a6e6`, clean
-  worktree, clean-checkout 9/9 suites, images 11/11 + 14 containers, models
-  PASS, rc.3 cloud evidence preserved, 4 skipped tests explained, 0 blockers.
-  A fresh provenance/clean-checkout on the final `v1.0.0` commit is required
-  before tagging.
+  `docs/security-final-review.md`. CodeQL final state: **no open alert in the
+  four reviewed rc.4 categories**; 12 pre-existing alerts remain (bootstrap-n8n/
+  synthetic storage, rc.3 historical range-server, egress-probe TLS); alerts
+  2/22/23 dismissed as reviewed false positives.
+* **Provenance (PV-1305).** rc.4 tag: tested runtime == commit `816a6e6`,
+  clean worktree, clean-checkout 9/9 suites, images 11/11 + 14 containers,
+  models PASS, rc.3 cloud evidence preserved, 4 skipped tests explained, 0
+  blockers. Fresh finalization provenance on `b6a1df9`: **PASS**, clean-checkout
+  9/9, 0 skipped, 1,362 tested files matched, rc.3 A–D/F PASS (1,133 checks;
+  the ReDoS hardening is an explicitly reviewed change), 0 blockers; the rc.4
+  tag provenance is archived under `provenance-tag-v1.0.0-rc.4/`.
 * **Demo/video (PV-1306).** Isolated synthetic demo, local 15/15 and public
   15/15 checks, 22 desktop/mobile screenshots, 60.000 s 1920×1080 H.264/AAC
   video with English SRT/VTT + embedded `mov_text`, 5 s problem opener, 5 s
@@ -91,9 +100,12 @@
   PV-1301-OPENROUTER-ZDR, PV-1305-PROVENANCE, NET-ENFORCE-01.
 * `release_ready_for_owner_approval=true`; `v1.0.0` still requires explicit
   owner approval. The only release-decision blocker is that approval.
-* Public-repository readiness: clean `main`, CI green, protected branch, no
-  `v1.0.0` tag/release, no secrets; full clean-checkout provenance for the
-  final candidate recorded in the final report; see
+* **GO/NO-GO recommendation: GO** for the owner to approve the release
+  (conditional on visual/real-device acceptance); **NO-GO for creating the tag
+  or GitHub Release before explicit approval**.
+* Public-repository readiness: clean `main`, CI 7/7 green on `b6a1df9` and the
+  evidence commit, protected branch, no `v1.0.0` tag/release, no secrets; fresh
+  clean-checkout provenance PASS on `b6a1df9`; see
   `docs/release-readiness-report.md`.
 
 ## Known limitations (must be carried into the release)
@@ -120,14 +132,18 @@
    parse failures (no 7B utility claim), partial reasoning coverage (21/40) and
    negative incremental value, NFR-02 performance and NFR-03 coverage not
    measured, historical rc.2/rc.3 gaps preserved.
-6. Pre-existing CodeQL alerts outside the reviewed four categories remain
-   (bootstrap-n8n/synthetic clear-text storage/logging, egress-proxy probe TLS,
-   rc.3 historical range-server); rc.3 historical range-server must not be run.
+6. Pre-existing CodeQL alerts outside the reviewed four categories remain (12
+   open: bootstrap-n8n synthetic clear-text storage/logging, egress-proxy probe
+   TLS, rc.3 historical range-server); rc.3 historical range-server must not be
+   run. No open alert remains in the four reviewed rc.4 categories (alerts 2, 22,
+   23 dismissed as reviewed false positives).
 7. No paid LLM calls, GPU rental, purchases or infrastructure expansion were
    authorized or used for finalization; additional budget $0.
-8. Before `v1.0.0`: fresh provenance on the final commit, owner approval,
-   visual/Social Preview acceptance; do not reuse or move the `v1.0.0-rc.4` tag.
-   Version metadata changes to `1.0.0` only with the approved release.
+8. Before `v1.0.0`: owner approval and visual/Social Preview acceptance; fresh
+   provenance is already PASS on `b6a1df9`; do not reuse or move the
+   `v1.0.0-rc.4` tag. Version metadata changes to `1.0.0` only with the
+   approved release. Public evidence v2 sanitization is optional (owner
+   re-sign).
 
 ## Upgrade / installation notes (from rc.4)
 

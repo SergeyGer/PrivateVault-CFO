@@ -1,8 +1,8 @@
 # Release provenance — v1.0.0-rc.4
 
-- Commit: `816a6e61dddc05814c1c0db5a558875589673592`
+- Commit: `b6a1df9d4ebe71970d697df71968716677eb0c9d`
 - Branch: `main`
-- Generated: 2026-12-25T07:39:01+00:00
+- Generated: 2026-12-25T12:34:14+00:00
 - Mode: **final**
 - Status: **PASS**
 - Tested runtime == commit: **True**
@@ -11,7 +11,7 @@
 ## Clean checkout
 
 - Status: **PASS**
-- Commit: `816a6e61dddc05814c1c0db5a558875589673592`
+- Commit: `b6a1df9d4ebe71970d697df71968716677eb0c9d`
 - Package version: 1.0.0rc4 (expected 1.0.0rc4)
 - Isolation verified: True
 - Required suites: lint, static, web_build, unit, integration, security, acceptance, benchmark_tests, rag
@@ -31,7 +31,7 @@
 - Live-cloud checksum verification: True
 - A-D/F equivalence checked: 1133
 - A-D/F review required: []
-- A-D/F reviewed changes: ['pvcfo/advisor/service.py', 'pvcfo/api/routes/rag.py', 'pvcfo/benchmark/rag_hard.py', 'pvcfo/rag/gate.py', 'pvcfo/rag/retrieval.py']
+- A-D/F reviewed changes: ['pvcfo/advisor/service.py', 'pvcfo/api/routes/rag.py', 'pvcfo/benchmark/rag_hard.py', 'pvcfo/masking/detectors.py', 'pvcfo/rag/gate.py', 'pvcfo/rag/retrieval.py']
 
 ## Skipped tests
 

@@ -7,16 +7,16 @@
     ]
   ],
   "description": "npm --prefix apps/web run build (needed by security ST-07)",
-  "duration_seconds": 47.34,
+  "duration_seconds": 15.009,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:30:41+00:00",
+  "finished_at": "2026-12-25T12:27:42+00:00",
   "notes": [
     "Web dependencies reused from the main worktree node_modules; web source comes from the clean checkout"
   ],
   "required": true,
   "skip_reason": null,
   "skipped_tests": [],
-  "started_at": "2026-12-25T07:29:53+00:00",
+  "started_at": "2026-12-25T12:27:27+00:00",
   "status": "passed",
   "suite": "web_build",
   "tests": {

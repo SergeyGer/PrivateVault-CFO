@@ -66,9 +66,18 @@ account/key use. Final read-only verification is **`ready_for_closure` /
 USD 0.01252510 is reviewed and accepted as documented unresolved. Global account
 privacy settings are unchanged; **no account-wide ZDR claim** is made.
 
+Public-evidence audit: no full key public; binding identifiers (masked label,
+workspace UUID, fingerprint) remain only in signed/verifier evidence; unsigned
+drafts removed from the current tree; v2 hash-commitment proposal in
+`docs/openrouter-public-evidence-sanitization.md` (owner re-sign required).
+Release finalization security review: `docs/security-final-review.md` — four
+requested CodeQL categories reviewed/fixed; no open alert remains in those rc.4
+categories; 12 pre-existing alerts remain; read-only network review: UFW active
+(only SSH 22 public), app/DB/demo/LLM/UI loopback-only, Docker published ports
+loopback, internal networks; demo has no OpenRouter key/mock/demo mode.
 Evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`,
 `openrouter_models.json`, `openrouter_usage_residual.json`,
-`openrouter_privacy_owner_evidence.json (signed)`; release gate:
+`openrouter_privacy_owner_evidence.json` (signed), `final_review.json`; release gate:
 [`docs/release-readiness-report.md`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-readiness-report.md).
 
 ## References

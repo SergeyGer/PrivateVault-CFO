@@ -9,7 +9,7 @@ unexecuted checks.
 ## rc.4 changes
 
 * **Acceptance matrix current:** the latest generated matrix
-  (2026-12-25T12:04:18Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
+  (2026-12-25T12:35:30Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
   RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public
   review evidence (the review link is an ephemeral Quick Tunnel). A 12/12 AC
   matrix would still not authorize `v1.0.0`; use

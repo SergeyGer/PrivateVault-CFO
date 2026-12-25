@@ -10,14 +10,14 @@
     ]
   ],
   "description": "pytest tests/benchmark (deterministic harness tests)",
-  "duration_seconds": 18.372,
+  "duration_seconds": 15.56,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:38:32+00:00",
+  "finished_at": "2026-12-25T12:33:51+00:00",
   "notes": [],
   "required": true,
   "skip_reason": null,
   "skipped_tests": [],
-  "started_at": "2026-12-25T07:38:14+00:00",
+  "started_at": "2026-12-25T12:33:35+00:00",
   "status": "passed",
   "suite": "benchmark_tests",
   "tests": {

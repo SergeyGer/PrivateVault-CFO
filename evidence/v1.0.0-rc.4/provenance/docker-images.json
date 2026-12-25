@@ -196,7 +196,7 @@
       "compose_working_dir": "/root/projects/PrivateVault-CFO",
       "container_id": "75a08229d094a6b18e651d492df363336e3a88bfd1d3256acef179b607f8d37f",
       "created": "2026-12-25T06:34:34.862668928Z",
-      "health": "starting",
+      "health": "unhealthy",
       "image": "n8nio/n8n:3.7.4",
       "image_created": "2026-12-18T09:58:32.340341661Z",
       "image_id": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
@@ -228,8 +228,8 @@
         "n8nio/n8n:latest"
       ],
       "running": true,
-      "started_at": "2026-12-25T07:38:41.464350588Z",
-      "status": "running"
+      "started_at": "2026-12-25T12:33:52.3383047Z",
+      "status": "restarting"
     },
     {
       "compose_config_files": [
