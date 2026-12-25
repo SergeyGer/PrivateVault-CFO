@@ -15,6 +15,23 @@ Related contracts: [engineering-contracts.md](engineering-contracts.md),
 [privacy-gateway.md](privacy-gateway.md) and
 [synthetic-corpus.md](synthetic-corpus.md).
 
+## Architecture visualization
+
+![PrivateVault CFO end-to-end architecture and trust boundaries](architecture/end-to-end-architecture.png)
+
+*Source (editable SVG): [`architecture/end-to-end-architecture.svg`](architecture/end-to-end-architecture.svg). Full-resolution PNG: [`architecture/end-to-end-architecture.png`](architecture/end-to-end-architecture.png).*
+
+Real n8n editor screenshots (local loopback instance; no external n8n access):
+
+| PVC_Workflow_A_Ingestion | PVC_Workflow_C_Advice |
+| --- | --- |
+| ![n8n PVC_Workflow_A_Ingestion](architecture/n8n-workflow-a-ingestion.png) | ![n8n PVC_Workflow_C_Advice](architecture/n8n-workflow-c-advice.png) |
+
+Capture/provenance notes and trust-boundary key: [`architecture/README.md`](architecture/README.md).
+The diagram distinguishes **API/gateway-verified** request configuration from
+**owner-attested** guardrail properties; no account-wide ZDR or absolute
+confidentiality claim is made.
+
 ## 1. Design principles
 
 1. **AI proposes; code verifies; policy enforces.** Financial numbers are

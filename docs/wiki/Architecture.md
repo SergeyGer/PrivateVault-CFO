@@ -1,5 +1,19 @@
 # Architecture
 
+## Architecture visualization (v1.0.0)
+
+![End-to-end architecture and trust boundaries](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/end-to-end-architecture.png)
+
+*Editable SVG: [end-to-end-architecture.svg](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/end-to-end-architecture.svg).*
+
+Real n8n editor screenshots (local loopback instance; no external n8n access):
+
+| PVC_Workflow_A_Ingestion | PVC_Workflow_C_Advice |
+| --- | --- |
+| ![n8n PVC_Workflow_A_Ingestion](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/n8n-workflow-a-ingestion.png) | ![n8n PVC_Workflow_C_Advice](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/n8n-workflow-c-advice.png) |
+
+Capture notes and trust-boundary key: [docs/architecture/README.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/architecture/README.md).
+
 PrivateVault CFO keeps financial records local and separates the system that
 computes from the system that may disclose.
 

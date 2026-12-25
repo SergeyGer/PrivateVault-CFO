@@ -102,6 +102,28 @@ def load_env_file(path: Path = ENV_PATH) -> dict[str, str]:
     return values
 
 
+def _write_private_text(path: Path, text: str) -> None:
+    """Create/truncate a secret-bearing file with owner-only permissions.
+
+    The file is created with mode 0600 before any content is written, so a
+    permissive umask or a crash cannot leave a world-readable temp file behind
+    (the bootstrap script persists local credentials by design).
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    fd = os.open(path, flags, 0o600)
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+    except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        raise
+
+
 def update_env_file(path: Path, key: str, value: str) -> None:
     """Replace or append KEY=value in .env, preserving file mode."""
     lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
@@ -119,7 +141,7 @@ def update_env_file(path: Path, key: str, value: str) -> None:
             out.append("")
         out.append(f"{key}={value}")
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
+    _write_private_text(tmp, "\n".join(out) + "\n")
     try:
         mode = path.stat().st_mode & 0o777
     except FileNotFoundError:
@@ -253,11 +275,9 @@ def _create_api_key(base_url: str, cookie: str, key_file: Path, env_path: Path) 
             f"could not create an n8n API key (HTTP {response.status})"
             + (f": {message}" if message else "")
         )
-    key_file.parent.mkdir(parents=True, exist_ok=True)
-    key_file.write_text(str(raw_key), encoding="utf-8")
-    os.chmod(key_file, 0o600)
+    _write_private_text(key_file, str(raw_key))
     update_env_file(env_path, "N8N_API_KEY", str(raw_key))
-    print(f"created n8n API key '{API_KEY_LABEL}' and stored it in {key_file} and .env")
+    print("n8n API key stored in the local key file and .env (owner-only permissions)")
     return str(raw_key)
 
 

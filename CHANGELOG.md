@@ -1,11 +1,27 @@
 # Changelog
 
-All notable changes are documented here. This release candidate is not a
-production release. Dates are UTC unless noted. Version labels use the
-specification's release naming; the Python package reports `1.0.0rc4` for
-`v1.0.0-rc.4` (rc.1–rc.3 history remains below).
+All notable changes are documented here. Dates are UTC unless noted. The
+project is a synthetic-data-first privacy/control demonstrator, not a certified
+production-ready financial product; historical release candidates remain below.
+The stable release reports `1.0.0` across Python package, API, frontend and UI.
 
-## [v1.0.0-rc.4] — 2026-12-25 (release candidate, not final; tag `v1.0.0-rc.4`)
+## [v1.0.0] — 2026-12-25 (stable release)
+
+Stable `v1.0.0`: Python package/API/web/UI `1.0.0`; fresh provenance PASS
+(clean-checkout 9/9; 0 blockers), 12/12 AC, 5/5 mandatory gates, 7/7 required
+CI checks, owner GO granted 2026-12-25. **PV-1301 remains PASS**; no account-wide
+ZDR claim, no Management Key, guardrails unchanged; residual USD 0.01252510
+accepted as documented unresolved; public-evidence v2 sanitization deferred to
+roadmap; host firewall unchanged; budget $0. Final security triage of the 12
+remaining CodeQL alerts classifies/fixes actionable items and tracks the
+synthetic/historical/ops-only remainder in the roadmap (no artificial zero
+target). Architecture visualization added: end-to-end trust-boundary diagram
+(SVG/PNG) and real local n8n workflow editor screenshots. Release Notes:
+`docs/release-notes-v1.0.0.md`; provenance: `evidence/v1.0.0/provenance/`;
+acceptance: `docs/acceptance-matrix.md`; rc.3/rc.4 tags and evidence preserved
+unchanged.
+
+## [v1.0.0-rc.4] — 2026-12-25 (release candidate; tag `v1.0.0-rc.4`)
 
 Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
 `v1.0.0-rc.4`; tested runtime and provenance commit `816a6e6`, with the tag

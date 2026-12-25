@@ -14,69 +14,53 @@ not pass.
 > demonstrator of controls, not a certified banking system, a regulated advisor, or
 > a guarantee of anonymity.
 
-**Release status:** `v1.0.0-rc.4` (release candidate; **not** `v1.0.0`; package
-metadata reports `1.0.0rc4`). Public repository:
-<https://github.com/SergeyGer/PrivateVault-CFO>. The rc.4 release is published:
-tag `v1.0.0-rc.4` (final packaging commit on `main`; tested runtime and
-provenance commit `816a6e6`) — **tag unchanged**. Release-finalization commits
-`d9d4922` (PR #15) and `b6a1df9` (PR #16) add security-review fixes/tests,
-network-exposure review, public-evidence minimization, Release Notes draft,
-caption fixes and topics; **fresh provenance PASS on `b6a1df9`** (clean-checkout
-9/9, 0 skipped, 0 blockers); the final evidence commit adds provenance/report/
-evidence only. **GO recommendation to the owner; `v1.0.0` not authorized** — no
-`v1.0.0` tag/release. rc.4 evidence is under
-[`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/), and the rc.3 commit/tag and
-evidence remain preserved. **Post-release maintenance on `main`** (after the
-tag): the secret-scan classifier now recognises SHA-256 integrity digests as a
-field-bound `integrity_hash` class, and the provenance-inclusive final scan
-classifies **190 findings, 0 real/suspected** (61 placeholder, 86 synthetic
-corpus value, 34 test fixture, 5 documentation example, 4 integrity hash); the
-release tag and tested runtime are unchanged by this tooling/evidence update. The wiki is published at
-<https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.4 adds the RAG-HARD-01
-evidence-grounding/abstention gate, the completed Arm E repeat matrix (3/3
-repeats plus a 7B post-selection reference pilot), and security hardening
-(N8N owner-password rotation, obsolete salt-backup removal, 190-finding secret
-scan with 0 real/suspected findings, network-enforcement PASS with no host
-firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
-through ephemeral Quick Tunnels.
+**Release status:** **`v1.0.0` — stable release; owner GO granted 2026-12-25.**
+Runtime/package/API/web/UI metadata are `1.0.0`; fresh provenance/clean-checkout
+and final acceptance are recorded for the release. Public repository:
+<https://github.com/SergeyGer/PrivateVault-CFO>. Release scope: RAG-HARD-01
+evidence gate, Arm E repeat matrix + 7B pilot, **PV-1301 OpenRouter project-key
+ZDR PASS** (key-scoped; 6 API/gateway-verified + 12 owner-attested controls;
+no account-wide ZDR claim; residual USD 0.01252510 accepted as documented
+unresolved), final security review + triage of all remaining CodeQL alerts,
+architecture visualization (end-to-end trust-boundary diagram + real n8n
+workflow screenshots), synthetic public demo and 60-second video, and fresh
+provenance. The historical rc.3/rc.4 tags and evidence remain unchanged:
+`v1.0.0-rc.4` → `aa55b3a` (tested runtime `816a6e6`), `v1.0.0-rc.3` →
+`f85f943`.
 
-The **latest generated acceptance matrix** at the time of writing
-(`2026-12-25T12:35:30Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
-AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
-video/public-review evidence (the review link is an ephemeral Quick Tunnel).
-It is regenerated as final evidence lands, so use
-[docs/acceptance-matrix.md](docs/acceptance-matrix.md) rather than this sentence
-for current counts. Mandatory release gates are reported separately:
-**RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR PASS**, and **PV-1305-PROVENANCE PASS** (clean-checkout 9/9 suites; tested runtime == commit `816a6e6`; 0 blockers). A 12/12
-acceptance matrix would not authorize `v1.0.0`; that tag/release requires
-separate explicit owner approval. The OpenRouter application request config
-passes, and the target inference key's effective `data_policy.zdr_required` is
-**true for all five model groups** (API-verified 2026-12-25T08:49Z); paid and
-free training are disabled, and the two approved models are available through
-Azure with canonical mapping verified. The dedicated `PrivateVault-CFO-Privacy`
-guardrail is owner-attested in the signed evidence (`attested_by=SergeyGer`,
-`attested_at=2026-12-25T09:30:17.963Z`); final read-only verification returned
-`ready_for_closure` / `owner_attested_ready` with all 18 mandatory checks pass
-or owner-attested, 0 conflicts. **PV-1301-OPENROUTER-ZDR is PASS.** The owner
-confirms the account and key are used exclusively for PrivateVault CFO; the
-usage residual USD 0.01252510 is reviewed and accepted as documented unresolved
-([residual review](docs/openrouter-usage-residual.md)). Global account privacy
-settings are unchanged and **no account-wide ZDR claim is made**. All five
-mandatory gates PASS and `release_ready_for_owner_approval=true`; fresh
-finalization provenance/clean-checkout PASS on `b6a1df9`; the only remaining
-release blockers are the owner approvals (explicit v1.0.0 approval, visual/
-real-device review, Social Preview upload, optional v2 evidence sanitization,
-optional host firewall/durable URLs). **GO recommendation; no `v1.0.0` tag.**
-See the
-[Release Readiness Report](docs/release-readiness-report.md),
-[visual acceptance](docs/visual-acceptance.md), the
-[Release Notes draft](docs/release-notes-v1.0.0.md), the
-[security final review](docs/security-final-review.md) and the
-[OpenRouter public-evidence audit](docs/openrouter-public-evidence-sanitization.md). The host firewall is not applied.
-The default hybrid provider remains deterministic **mock/replay**; cloud is
-disabled by default. See [Known limitations](docs/known-limitations.md),
-[testing](docs/testing.md) and [release provenance](docs/release-provenance.md).
+The latest generated acceptance matrix records **12 PASS, 0 FAIL, 0 BLOCKED,
+0 NOT RUN** (AC-01..AC-12); mandatory gates are separately **5/5 PASS**
+(RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR, PV-1305-PROVENANCE,
+NET-ENFORCE-01). The stable release provenance, clean-checkout result and CI
+status are in the [Release Readiness Report](docs/release-readiness-report.md)
+and `evidence/v1.0.0/`; see
+[docs/acceptance-matrix.md](docs/acceptance-matrix.md) for current counts.
+Owner decisions: **PV-1301 remains PASS**; no Management Key; OpenRouter
+guardrails unchanged; residual accepted as documented unresolved; public-
+evidence v2 hash-commitment sanitization deferred to the roadmap (no re-sign
+now); Social Preview approved; host firewall unchanged; **budget $0**.
+The OpenRouter request configuration is API/gateway-verified and the target
+key's effective `data_policy.zdr_required` is **true for all five groups**
+(2026-12-25); paid/free training is disabled; the two approved models resolve
+to Azure. The dedicated `PrivateVault-CFO-Privacy` guardrail is owner-attested
+in signed evidence (`attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`);
+final verification is `ready_for_closure` / `owner_attested_ready`, 18/18
+checks, 0 conflicts. **No account-wide ZDR, independent-audit or absolute-
+confidentiality claim is made.** Global account privacy is unchanged. The host
+firewall nftables template is not applied (pre-existing UFW allows SSH only);
+the default hybrid provider remains deterministic **mock/replay** and live
+cloud is disabled by default.
+
+See the [Release Readiness Report](docs/release-readiness-report.md),
+[Release Notes](docs/release-notes-v1.0.0.md), [architecture](docs/architecture.md)
+and [architecture visuals](docs/architecture/README.md), [visual
+acceptance](docs/visual-acceptance.md), [security final
+review](docs/security-final-review.md), [final security
+triage](docs/security-triage-v1.0.0.md), the [OpenRouter public-evidence
+audit](docs/openrouter-public-evidence-sanitization.md), [known
+limitations](docs/known-limitations.md), [testing](docs/testing.md) and [release
+provenance](docs/release-provenance.md). The wiki is published at
+<https://github.com/SergeyGer/PrivateVault-CFO/wiki>.
 
 ## Screenshots (real isolated synthetic demo, rc.4)
 
@@ -149,6 +133,22 @@ live-provider traffic or production certification is claimed.
   rc.4 if needed, owner visual review and the GitHub upload remain owner
   actions; no upload was performed.
 * **Known limitations:** [`docs/known-limitations.md`](docs/known-limitations.md).
+
+## Architecture visualization
+
+![PrivateVault CFO end-to-end architecture and trust boundaries](docs/architecture/end-to-end-architecture.png)
+
+[End-to-end architecture and trust-boundary diagram](docs/architecture/end-to-end-architecture.png)
+([editable SVG](docs/architecture/end-to-end-architecture.svg)): local loopback
+data plane, typed-DTO-only external reasoning, egress allowlist, provider
+cloud, local orchestration/local LLM, and the isolated synthetic demo.
+
+Real n8n editor screenshots from the local loopback instance
+([capture notes](docs/architecture/README.md)):
+
+| PVC_Workflow_A_Ingestion | PVC_Workflow_C_Advice |
+| --- | --- |
+| ![n8n PVC_Workflow_A_Ingestion](docs/architecture/n8n-workflow-a-ingestion.png) | ![n8n PVC_Workflow_C_Advice](docs/architecture/n8n-workflow-c-advice.png) |
 
 ## Architecture at a glance
 

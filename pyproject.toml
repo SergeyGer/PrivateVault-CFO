@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "privatevault-cfo"
-version = "1.0.0rc4"
+version = "1.0.0"
 description = "PrivateVault CFO - local-first, privacy-preserving personal CFO reference platform"
 readme = "README.md"
 requires-python = ">=3.12"
