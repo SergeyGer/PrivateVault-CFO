@@ -9,7 +9,7 @@ unexecuted checks.
 ## rc.4 changes
 
 * **Acceptance matrix current:** the latest generated matrix
-  (2026-12-25T07:54:54Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
+  (2026-12-25T08:53:01Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
   RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public
   review evidence (the review link is an ephemeral Quick Tunnel). A 12/12 AC
   matrix would still not authorize `v1.0.0`; use
@@ -42,13 +42,14 @@ unexecuted checks.
   open:** ST-01–ST-16 16/16 PASS, active egress 107/107, redirect 16/16, isolated
   netns 8/8; N8N owner password rotated; obsolete salt backup removed; secret
   scan 188 findings, 0 real/suspected. The host firewall is **not applied** and
-  no host change was made. The app OpenRouter request config passes, but the
-  target inference key's effective `data_policy.zdr_required` is **false for all
-  model groups** (observed noncompliance); paid-model training is disabled.
-  PV-1301 is **BLOCKED** pending the owner's dedicated project-key Guardrail
-  Policy in the existing Default Workspace, key-exclusivity confirmation,
-  sanitized attestation and prompt-logging confirmation; global account
-  privacy is unchanged and no ZDR-only or account-wide claim is made.
+  no host change was made. The app OpenRouter request config passes, and the
+  target inference key's effective `data_policy.zdr_required` is **true for all
+  five model groups** (API-verified 2026-12-25T08:49Z); paid- and free-model
+  training are disabled. The dedicated `PrivateVault-CFO-Privacy` guardrail is
+  owner-reported, but the sanitized owner attestation is **unsigned** (8
+  confirmations open; `docs/pv-1301-owner-confirmation.md`), so PV-1301 remains
+  **BLOCKED** pending owner confirmation/signature; global account privacy is
+  unchanged and no account-wide ZDR claim is made.
 * **rc.4 public demo and video pass (AC-11, AC-12):** local and public
   acceptance completed with 22 desktop/mobile screenshots and 22 public
   screenshots against an ephemeral Cloudflare quick tunnel
@@ -170,19 +171,21 @@ unexecuted checks.
 * **OpenRouter project-key caveat — BLOCKED (PV-1301, rc.4).** The gateway
   sends `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`,
   `require_parameters=true` and restricts providers to the allowlist (`azure`).
-  The application request config passes, but the target inference key's
-  effective `data_policy.zdr_required` is **false for all five model groups**
-  (observed noncompliance); paid-model training is disabled and
-  `free_model_training_disabled=false` is not-applicable only because the app
-  allowlist is paid-only. Effective ZDR-only requires the owner's **dedicated
-  PrivateVault CFO project-key Guardrail Policy** in the existing Default
-  Workspace (not a workspace-wide default), key-exclusivity confirmation, Safety
-  Retention exclusion, the exact model/provider allowlist and prompt/
-  observability logging off, plus sanitized owner evidence. The owner must not
-  change global account privacy settings. Until the target-key flags flip true
-  and the verifier is rerun, no ZDR-only or account-wide claim can be made. The
+  The application request config passes, and the target inference key's
+  effective `data_policy.zdr_required` is **true for all five model groups**
+  (API-verified 2026-12-25T08:49Z); paid- and free-model training are disabled.
+  The allowed models are available through Azure with canonical mapping
+  verified. The owner reports the dedicated `PrivateVault-CFO-Privacy` policy in
+  the existing Default Workspace, Safety Retention exceptions off (Google,
+  OpenAI, All other), logging/Broadcast off and exclusive key use; the sanitized
+  attestation is **unsigned** with 8 confirmations open
+  (`docs/pv-1301-owner-confirmation.md`). The rc.3 usage residual
+  USD 0.01252510 remains unattributed (`docs/openrouter-usage-residual.md`).
+  Global account privacy settings are unchanged; no ZDR-only or account-wide
+  claim is made beyond the verified project-key effective fields. The
   OpenRouter key is injected only into `privacy-gateway`. Evidence:
-  `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`.
+  `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`,
+  `openrouter_models.json`, `openrouter_usage_residual.json`.
 * Only typed, allowlisted features are sent; no raw text, identifiers, exact
   money, embeddings or token maps. However, coarse bands can still leak
   information in combination or across repeated disclosures. The implemented

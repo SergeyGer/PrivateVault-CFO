@@ -149,10 +149,10 @@
       "status": "blocked"
     },
     "free_model_training_disabled": {
-      "observed": false,
-      "reason": "target-key free-model training is not disabled, but the approved model allowlist contains paid models only; no free model is routed",
+      "observed": true,
+      "reason": "free-model training is disabled for the target key",
       "source": "GET /api/v1/key (target inference key effective policy)",
-      "status": "not_applicable"
+      "status": "pass"
     },
     "guardrail_scope": {
       "api_inventory_complete": false,
@@ -257,10 +257,10 @@
       "components": {
         "prompt_logging_disabled": "blocked",
         "safety_retention_disabled": "blocked",
-        "zdr_required_all_groups": "fail"
+        "zdr_required_all_groups": "pass"
       },
       "reason": "ZDR required + Safety Retention excluded + prompt logging off",
-      "status": "fail"
+      "status": "blocked"
     },
     "safety_retention_disabled": {
       "owner_evidence_allowed": true,
@@ -269,9 +269,9 @@
     },
     "target_key_identity": {
       "expected": {
-        "fingerprint": "sha256:33b83cae96d67710",
-        "masked_label": "sk-or-v1-9eb...e54",
-        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+        "fingerprint": null,
+        "masked_label": null,
+        "workspace_id": null
       },
       "issues": [],
       "observed": {
@@ -300,44 +300,40 @@
         {
           "group": "anthropic",
           "path": "data.data_policy.zdr_required.anthropic",
-          "value": false
+          "value": true
         },
         {
           "group": "openai",
           "path": "data.data_policy.zdr_required.openai",
-          "value": false
+          "value": true
         },
         {
           "group": "google",
           "path": "data.data_policy.zdr_required.google",
-          "value": false
+          "value": true
         },
         {
           "group": "xai",
           "path": "data.data_policy.zdr_required.xai",
-          "value": false
+          "value": true
         },
         {
           "group": "other",
           "path": "data.data_policy.zdr_required.other",
-          "value": false
+          "value": true
         }
       ],
-      "reason": "target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other",
+      "reason": "target key effective data_policy.zdr_required is true for all five groups",
       "source": "GET /api/v1/key (target inference key effective policy)",
-      "status": "fail"
+      "status": "pass"
     }
   },
   "evidence_classes": {
     "not_applicable": [
-      "free_model_training_disabled",
       "management_guardrail_inventory",
       "management_key"
     ],
-    "observed_noncompliance": [
-      "prompt_response_retention_excluded",
-      "zdr_required_all_groups"
-    ],
+    "observed_noncompliance": [],
     "owner_attested": [],
     "unverified": [
       "allowlist_matches_app_config",
@@ -348,27 +344,30 @@
       "key_exclusivity",
       "prompt_logging_disabled",
       "prompt_publication_disabled",
+      "prompt_response_retention_excluded",
       "safety_retention_disabled",
       "training_disabled",
       "workspace_scope"
     ],
     "verified": [
       "app_request_config",
+      "free_model_training_disabled",
       "management_credits",
       "no_fallbacks",
       "non_management_key_info",
       "paid_model_training_disabled",
-      "target_key_identity"
+      "target_key_identity",
+      "zdr_required_all_groups"
     ]
   },
-  "generated_at": "2026-12-25T06:48:04.329226+00:00",
+  "generated_at": "2026-12-25T08:49:32.157500+00:00",
   "guarantee_scope": {
     "account_privacy_settings_changed": null,
     "account_wide_zdr_claimed": false,
     "scope": "target_inference_api_key_only",
     "statement": "Any ZDR-only guarantee is limited to the PrivateVault CFO inference API key and its dedicated guardrail policy. No account-wide ZDR claim is made. Global account privacy settings are not in scope and are not changed by this verification."
   },
-  "guardrail_name": "PrivateVault CFO",
+  "guardrail_name": "PrivateVault-CFO-Privacy",
   "guardrail_resolution": {
     "ignored": [],
     "inventory_complete": false,
@@ -403,11 +402,11 @@
       "Its observed usage is key-scoped; rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
       "Target-key usage has not increased since the rc.3 checkpoint (current USD 4.16545738 equals rc.3 recorded USD 4.16545738).",
       "Local container environment inspection found the target key hash only in: pvcfo-privacy-gateway.",
-      "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_openrouter_privacy.py."
+      "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_clean_checkout.py, scripts/verify_openrouter_privacy.py."
     ],
     "runtime_evidence": {
       "api_key_present": true,
-      "collected_at": "2026-12-25T06:48:00.524815+00:00",
+      "collected_at": "2026-12-25T08:49:30.823611+00:00",
       "container_key_exposure": {
         "available": true,
         "containers_scanned": 14,
@@ -466,6 +465,7 @@
             "scripts/run_acceptance_trace.py",
             "scripts/run_arm_e.py",
             "scripts/run_fault_injection_acceptance.py",
+            "scripts/verify_clean_checkout.py",
             "scripts/verify_openrouter_privacy.py"
           ],
           "services_or_workflows": [],
@@ -494,6 +494,7 @@
           "scripts/run_acceptance_trace.py",
           "scripts/run_arm_e.py",
           "scripts/run_fault_injection_acceptance.py",
+          "scripts/verify_clean_checkout.py",
           "scripts/verify_openrouter_privacy.py"
         ],
         "method": "git grep -l -E 'OPENROUTER_API_KEY|openrouter_api_key' (tracked runtime/config files; no .env or secret values)"
@@ -584,7 +585,6 @@
     "guardrails_assigned",
     "guardrail_scope",
     "workspace_scope",
-    "zdr_required_all_groups",
     "guardrail_zdr_required",
     "safety_retention_disabled",
     "training_disabled",
@@ -670,14 +670,14 @@
       ],
       "creator_user_id_fingerprint": "sha256:0c0ad25e883532f1",
       "data_policy": {
-        "free_model_training_disabled": false,
+        "free_model_training_disabled": true,
         "paid_model_training_disabled": true,
         "zdr_required": {
-          "anthropic": false,
-          "google": false,
-          "openai": false,
-          "other": false,
-          "xai": false
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
         }
       },
       "effective_budget": {
@@ -700,7 +700,7 @@
       "limit_remaining": 25.83454262,
       "limit_reset": "weekly",
       "masked_label": "sk-or-v1-9eb...e54",
-      "observed_at": "2026-12-25T06:48:04.329226+00:00",
+      "observed_at": "2026-12-25T08:49:32.157500+00:00",
       "organization_id_fingerprint": null,
       "usage": 4.16545738,
       "usage_daily": 0,
@@ -709,12 +709,8 @@
       "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
     }
   },
-  "observed_noncompliance": [
-    "zdr_required_all_groups",
-    "prompt_response_retention_excluded"
-  ],
+  "observed_noncompliance": [],
   "owner_actions": [
-    "Do NOT change account-wide Settings > Privacy (global settings are shared and out of scope). In the Default Workspace Guardrails page, create/edit the separate 'PrivateVault CFO' model & provider access policy and set ZDR required for Anthropic, OpenAI, Google, SpaceXSI/xAI and Other; the target key effective data_policy.zdr_required is currently false for: anthropic, openai, google, xai, other.",
     "Assign the dedicated 'PrivateVault CFO' Guardrail Policy directly to the target inference key (masked label sk-or-v1-9eb...e54); do not make it a workspace-wide default and do not modify unrelated guardrails.",
     "On that policy set Safety Retention to ZDR only for Google/other (and OpenAI where shown), disable paid and free model training, disable free-model prompt publication, keep models openai/gpt-4.1-mini, openai/gpt-4.1-nano and provider azure. Keep per-request allow_fallbacks=false.",
     "In Default Workspace Observability, turn Input & output logging off; in Default Workspace Settings > Budgets & data, turn the 1% data discount off; confirm no Broadcast forwarding. These are workspace settings, not global account privacy changes.",
@@ -741,15 +737,15 @@
     },
     "effective": {
       "authoritative_source": "GET /api/v1/key (target inference API key effective policy)",
-      "free_model_training_disabled": false,
+      "free_model_training_disabled": true,
       "note": "This is the effective key observation. If it shows ZDR false, that is observed noncompliance and cannot be overridden by owner evidence.",
       "paid_model_training_disabled": true,
       "zdr_required": {
-        "anthropic": false,
-        "google": false,
-        "openai": false,
-        "other": false,
-        "xai": false
+        "anthropic": true,
+        "google": true,
+        "openai": true,
+        "other": true,
+        "xai": true
       }
     },
     "guardrail": {
@@ -770,20 +766,20 @@
       "key_scope": "inference_api_key",
       "masked_label": "sk-or-v1-9eb...e54",
       "observed_effective_data_policy": {
-        "free_model_training_disabled": false,
+        "free_model_training_disabled": true,
         "paid_model_training_disabled": true,
         "zdr_required": {
-          "anthropic": false,
-          "google": false,
-          "openai": false,
-          "other": false,
-          "xai": false
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
         }
       },
       "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
     },
     "workspace": {
-      "guardrail_name": "PrivateVault CFO",
+      "guardrail_name": "PrivateVault-CFO-Privacy",
       "ignored_workspace_default_policies": [],
       "note": "Other-project/other-workspace guardrails are recorded but never aggregated into the target-key policy.",
       "target_workspace_default_policy_selected": [],
@@ -822,14 +818,14 @@
     ],
     "creator_user_id_fingerprint": "sha256:0c0ad25e883532f1",
     "data_policy": {
-      "free_model_training_disabled": false,
+      "free_model_training_disabled": true,
       "paid_model_training_disabled": true,
       "zdr_required": {
-        "anthropic": false,
-        "google": false,
-        "openai": false,
-        "other": false,
-        "xai": false
+        "anthropic": true,
+        "google": true,
+        "openai": true,
+        "other": true,
+        "xai": true
       }
     },
     "effective_budget": {
@@ -852,7 +848,7 @@
     "limit_remaining": 25.83454262,
     "limit_reset": "weekly",
     "masked_label": "sk-or-v1-9eb...e54",
-    "observed_at": "2026-12-25T06:48:04.329226+00:00",
+    "observed_at": "2026-12-25T08:49:32.157500+00:00",
     "organization_id_fingerprint": null,
     "usage": 4.16545738,
     "usage_daily": 0,
@@ -870,16 +866,16 @@
     "prompt_publication_disabled",
     "prompt_logging_disabled",
     "allowlist_matches_app_config",
+    "prompt_response_retention_excluded",
     "effective_policy_inheritance",
     "key_exclusivity"
   ],
   "verdict": "blocked",
-  "verdict_class": "observed_noncompliance",
+  "verdict_class": "unverified",
   "verdict_reasons": [
     "guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API",
     "guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed",
     "workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation",
-    "zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other",
     "guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR",
     "safety_retention_disabled: no relevant guardrail was selected",
     "training_disabled: no relevant guardrail was selected to disable training",

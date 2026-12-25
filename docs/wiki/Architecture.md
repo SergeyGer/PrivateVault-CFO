@@ -74,7 +74,7 @@ routing (`only=["azure"]`, `allow_fallbacks=false`, `require_parameters=true`,
 owner decision is a **dedicated PrivateVault CFO project-key Guardrail Policy in
 the existing Default Workspace** (not a workspace-wide default; global account
 privacy unchanged). App request config passes, but the target inference key's effective
-`zdr_required` is **false for all groups** (observed noncompliance); paid-model
+`zdr_required` is **true for all five groups** (API-verified 2026-12-25T08:49Z); paid-model
 training is disabled. Effective ZDR-only is **BLOCKED (PV-1301)** pending the
 dedicated project-key guardrail assignment, key-exclusivity confirmation,
 Safety Retention exclusion, exact allowlist and prompt/observability logging

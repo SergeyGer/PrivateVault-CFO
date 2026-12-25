@@ -28,8 +28,8 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
 * **Provenance (PV-1305 PASS):** final clean-checkout run PASS on `816a6e6` (9/9 suites), 0 blockers; the tag commit adds only evidence/docs;
   image rebuilds; the rc.4 provenance directory is a scaffold.
 * **OpenRouter project-key guardrail (PV-1301):** app request config passes, but
-  the target inference key's effective `zdr_required` is false for all groups
-  (observed noncompliance); paid-model training is disabled. Effective ZDR-only
+  the target inference key's effective `zdr_required` is true for all five groups
+  (API-verified 2026-12-25T08:49Z); paid- and free-model training are disabled. Effective ZDR-only
   is BLOCKED pending the owner's dedicated PrivateVault CFO project-key
   Guardrail Policy in the existing Default Workspace (not a workspace-wide
   default; global account privacy unchanged), key-exclusivity confirmation,

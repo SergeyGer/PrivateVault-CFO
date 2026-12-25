@@ -54,7 +54,7 @@ packaging.
 | Disclosure-risk gate (rc.3, retained in rc.4) | `pvcfo/privacy/risk.py` and frozen `pv-risk-v1` thresholds; compiler hook and gateway pre-budget denial | `api`, `privacy-gateway` | Checks known-anchor, narrow-band, differencing and linkability risk before budget/provider call; emits audit records. A calibrated policy heuristic, not an anonymity proof. |
 | Financial Privacy Gateway | Separate FastAPI service + separate SQLAlchemy metadata/DB | `privacy-gateway` | No ledger, upload or token-vault database access; only policy, gateway DB and provider logic. |
 | Public market adapter | Python library `pvcfo.market`, API route, and CLI `services/market-data/main.py` | `api` / operator CLI | Default `fixture`; `ecb` only when hybrid is enabled. No private inputs. |
-| External providers | Provider adapters `mock`, `deepseek`, `openrouter` | `privacy-gateway` | Hybrid defaults to OpenRouter; DeepSeek direct is preserved. Live calls require `live_cloud_enabled=true`, a key and a provider explicitly selected. The OpenRouter key is injected only into the gateway. With live disabled the effective provider is mock. Provider/model allowlists, ZDR/data-collection flags, strict structured outputs and audit fields are enforced in the gateway. Effective OpenRouter ZDR-only is **BLOCKED (PV-1301)** pending the owner's separate project-key Guardrail Policy in the existing Default Workspace plus attestation and key exclusivity; global account privacy is unchanged and no account-wide claim is made. |
+| External providers | Provider adapters `mock`, `deepseek`, `openrouter` | `privacy-gateway` | Hybrid defaults to OpenRouter; DeepSeek direct is preserved. Live calls require `live_cloud_enabled=true`, a key and a provider explicitly selected. The OpenRouter key is injected only into the gateway. With live disabled the effective provider is mock. Provider/model allowlists, ZDR/data-collection flags, strict structured outputs and audit fields are enforced in the gateway. The owner reports the dedicated project-key guardrail `PrivateVault-CFO-Privacy`; API checks pass (effective ZDR true all five groups, 2026-12-25T08:49Z; paid/free training disabled; allowed models available via Azure). PV-1301 remains **BLOCKED** only pending the unsigned owner attestation and 8 confirmations (and the documented usage residual); global account privacy is unchanged and no account-wide claim is made. |
 | Host firewall | nftables template + operator scripts in `infra/firewall/` | Linux host | **Not applied by tooling** on the shared host; the template was exercised only in an isolated network namespace. A defence-in-depth layer, not the primary egress control. |
 
 Implementation contracts for the list above are pinned in
@@ -187,7 +187,7 @@ provisioning" itself is a deployment procedure, not an application feature.
   structured outputs where supported, and local validation against the full
   proposal contract. **ZDR caveat (rc.4, PV-1301 BLOCKED):** the app request
   config passes, but the target inference key's effective `zdr_required` is
-  **false for all model groups** (observed noncompliance); paid-model training
+  **true for all five model groups** (API-verified 2026-12-25T08:49Z); paid-model training
   is disabled. Request-level `zdr` follows the dedicated project-key guardrail;
   effective ZDR-only requires the owner's dedicated PrivateVault CFO Guardrail
   Policy in the existing Default Workspace (not a workspace-wide default; global
@@ -470,7 +470,7 @@ with source restriction to the gateway and API.
 | A statement commits only after exact reconciliation. | Opening + rows must equal closing; mismatches produce review, never a balancing entry; overlap/duplicate handling (`pvcfo/ingestion/service.py`). | `test_ingestion_pipeline.py`, `test_ingestion_receipts_csv.py`, `test_ingestion_validation.py`. |
 | The gateway sees only typed features, not private records. | DTO compiler constructs a fresh dict; gateway validates allowlists and rejects free text/identifiers; separate DB and image (`pvcfo/privacy/compiler.py`, `pvcfo/gateway/`). | `test_privacy_compiler.py`, `test_gateway.py`, `test_policy.py`. |
 | The OpenRouter key exists only in the gateway. | Compose injects `OPENROUTER_API_KEY` only into `privacy-gateway`; provider selection in the API/advisor does not require the key; the gateway fails closed if the key/config is missing. | `tests/unit/test_gateway_openrouter.py`, `test_gateway_provider.py`; live smoke captures show redacted authorization. |
-| Cloud provider routing is explicit and fails closed. | Runtime model/provider allowlists; `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`, `require_parameters=true`; no `models` fallback; strict JSON-schema outputs; unknown Safety Retention providers rejected. | `tests/unit/test_gateway_openrouter.py`; rc.4 app request config passes, but the target-key effective `zdr_required` is false for all groups, so PV-1301 effective ZDR-only is **BLOCKED** pending the owner's dedicated project-key guardrail/attestation and key exclusivity; no account-wide claim. |
+| Cloud provider routing is explicit and fails closed. | Runtime model/provider allowlists; `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`, `require_parameters=true`; no `models` fallback; strict JSON-schema outputs; unknown Safety Retention providers rejected. | `tests/unit/test_gateway_openrouter.py`; rc.4 app request config passes and the target-key effective `zdr_required` is true for all five groups (2026-12-25T08:49Z); models are available via Azure. PV-1301 remains **BLOCKED** only pending the unsigned owner attestation and 8 owner confirmations; no account-wide claim. |
 | High-risk disclosures are denied before budget/provider call. | Frozen `pv-risk-v1` thresholds; compiler hook marks risk; gateway checks known-anchor, narrow-band, differencing and linkability risk before budget reservation; decisions are audited. | `tests/unit/test_privacy_risk_gate.py`, `tests/integration/test_disclosure_budget_runtime.py`; rc.3 held-out 16/16 denied, 17/17 ordinary allowed, 0 false denials; 10 concurrent budget requests → 5/5, overspend 0. A policy heuristic, not anonymity proof. |
 | Denials fail closed and never retry to a less restrictive policy. | Gateway state machine returns `DENIED` before provider call; no policy fallback; schema/policy/consent errors are non-retryable (`pvcfo/gateway/service.py`). | `test_gateway.py` (schema, PII, consent, budget, TTL, destination cases), `test_gateway_provider.py`. |
 | Cloud proposals cannot act on the ledger. | Validator accepts only typed proposal enums, then recalculates locally; no execution path exists for payments, trading or account changes (`pvcfo/advisor/validator.py`). | `test_advisor_validator.py`. |
@@ -539,9 +539,11 @@ These are observed in this snapshot and are tracked in
    checks (**AC-12 PASS**); both use ephemeral tunnels. Active egress passed; the
    host firewall is not applied.
    Performance measurements (NFR-02) remain missing. OpenRouter effective
-   ZDR-only is BLOCKED (PV-1301): the target-key `zdr_required` is false for all
-   groups and the owner's dedicated project-key guardrail/attestation is
-   pending.
+   ZDR-only is BLOCKED (PV-1301): the target-key effective `zdr_required` is
+   true for all five groups (API-verified 2026-12-25T08:49Z), models are
+   available through Azure, and the remaining blocker is the unsigned owner
+   attestation plus 8 owner confirmations and the documented usage residual;
+   no account-wide ZDR claim is made.
 2. **Benchmark evidence has multiple labels.** `benchmarks/results/latest.json`
    records the rc.4 mock/replay rerun. rc.2 live, rc.3 repeat and rc.4 Arm E
    evidence are separate. The React Benchmark & Security screen displays stored

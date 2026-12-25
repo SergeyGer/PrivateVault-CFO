@@ -145,7 +145,7 @@ document. They are snapshots and may be superseded by a later run.
 
 | Artifact | Result summary |
 | --- | --- |
-| `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` and `docs/acceptance-matrix.md` | rc.4 generated matrix (2026-12-25T07:54:54Z): **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review evidence. Mandatory gates are separate: RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED, PV-1305-PROVENANCE PASS. Final matrix regenerated after provenance PASS (2026-12-25T07:54:54Z; 12/12). |
+| `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` and `docs/acceptance-matrix.md` | rc.4 generated matrix (2026-12-25T08:53:01Z): **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review evidence. Mandatory gates are separate: RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED, PV-1305-PROVENANCE PASS. Final matrix regenerated after provenance PASS (2026-12-25T08:53:01Z; 12/12). |
 | `evidence/v1.0.0-rc.4/rag-hard/` and `metrics/rag_hard_gate.json` | **RAG-HARD-01 PASS** on frozen 235 held-out (177 answerable/58 unanswerable) plus separate 58 unanswerable; BGE-M3 primary: Tx R@10 1.000000, Doc R@10 0.994350, Tx precision 0.988701, Doc precision 0.985876, detection 1.000000, false abstention 0.000000, false citations 0, cross-profile 0, oracle 120/120; old nine 9/9, expanded 58/58; MiniLM/hashing identical decisions. |
 | `evidence/v1.0.0-rc.4/arm-e/` and `metrics/arm_e_summary.json` | **Arm E 3/3 repeats**, 120/120 E + 120/120 F each; repeat 1 0.89375, repeats 2/3 0.854167, combined 0.867361 (CI 0.854167–0.879861), validity 0.469444, failures 0, outbound leakage 0, response leakage 192, p50/p95 50.99/109.38 s, 2.4332 tok/s pooled. 7B post-selection reference: 12 attempted, 9 complete, 3 parse errors, utility 0.666667. |
 | `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 **16/16 PASS**, active egress **107/107**, redirect 16/16, firewall netns 8/8; N8N owner-password rotation, obsolete salt-backup removal, secret scan 188 findings/0 real; OpenRouter project-key guardrail **BLOCKED**; host firewall not applied. |
@@ -207,7 +207,7 @@ claim.
 | Path | Current environment |
 | --- | --- |
 | Provider | `MockProvider` deterministic, default and test provider; modes include valid, invalid_allocation, invalid_schema, invalid_ids, invalid_response, timeout, unavailable, rate_limit, bad_json. |
-| Live OpenRouter | **RAN** in rc.2 (six-intent smoke 6/6; benchmark A–D/F) and rc.3 (three complete A–D/F repeats; AC-09 PASS). rc.4 made **no new paid cloud calls**. Live status is separately labelled; OpenRouter effective ZDR-only is BLOCKED (PV-1301) pending the owner's project-key guardrail attestation and key-exclusivity confirmation. |
+| Live OpenRouter | **RAN** in rc.2 (six-intent smoke 6/6; benchmark A–D/F) and rc.3 (three complete A–D/F repeats; AC-09 PASS). rc.4 made **no new paid cloud calls**. Live status is separately labelled; OpenRouter API checks now pass (effective ZDR true all five groups, models available via Azure), while PV-1301 remains BLOCKED pending the unsigned owner attestation/8 confirmations and the documented usage residual. |
 | Live DeepSeek | Direct DeepSeek was **NOT RUN** in rc.2; OpenRouter was the live route. |
 | Local LLM (Ollama) | Optional, default `none`; Ollama 0.40.25 is deployed on the VPS. rc.4 selected `qwen2.5:3b-instruct-q4_K_M` on frozen dev tasks and completed **3/3** held-out repeats (120/120 E, 120/120 F each; combined utility 0.867361, CI 0.854167–0.879861, validity 0.469444, failures 0, outbound leakage 0, response leakage 192, p50/p95 50.99/109.38 s). The 7B row is a post-selection reference (12 attempted, 9 complete, 3 parse errors, utility 0.666667). Classification unit tests use deterministic rules and fakes. |
 | Local embeddings | Default hashing; rc.2 text-only evaluation reached recall@10 1.0 / precision 1.0. rc.3 extended v2 (180 queries, 203 docs/448 chunks) reported lower hard-query precision (best bge-m3 0.8407/0.8417) and 0/9 unanswerable abstention; rc.4 **RAG-HARD-01 PASS** on a new frozen 235-query set + separate 58 unanswerable (BGE-M3 primary; Tx R@10 1.000000, Doc R@10 0.994350, precision 0.988701/0.985876, detection 1.000000, false abstention 0.000000, false citations 0, oracle 120/120). |
@@ -253,7 +253,7 @@ deletions, enforced for administrators).
   the final clean-checkout run waits for the rc.4 commit and image rebuilds.
 * **OpenRouter project-key guardrail (PV-1301):** BLOCKED. The app request
   config passes, but the target inference key's effective `zdr_required` is
-  false for all groups (observed noncompliance); paid-model training is
+  true for all five groups (API-verified 2026-12-25T08:49Z); paid-model training is
   disabled. Pending the owner's dedicated project-key Guardrail Policy in the
   existing Default Workspace (global account privacy unchanged), key
   exclusivity, Safety Retention exclusion, exact allowlist and
