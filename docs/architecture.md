@@ -59,6 +59,15 @@ confidentiality claim is made.
    (`FR-07`).
 6. **No "zero leakage" claim.** Controls are bounded and testable; residual
    exposure remains (spec, "Residual exposure").
+7. **Pre-egress denial vs post-egress fallback.** A signed consent token is
+   required for every hybrid request, whether or not n8n is used; gateway
+   validation is independent of n8n. Denial before egress (consent, policy,
+   schema, destination, risk or budget) makes no provider call, sends no DTO and
+   reserves no disclosure. Once approved, the gateway reserves disclosure budget
+   before the provider call, so the approved DTO may already have been sent; a
+   post-egress provider failure (`DEGRADED_LOCAL`) or invalid proposal
+   (`REJECTED_RESPONSE`) falls back or rejects locally, with disclosure already
+   reserved/audited. Local fallback does not undo disclosure.
 
 ## 2. Target architecture versus implemented architecture
 

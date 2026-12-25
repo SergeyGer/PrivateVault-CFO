@@ -19,18 +19,17 @@ passwords, PII or private addresses are visible. Source/caveats:
 
 **Workflow A — overview (3840×2160):**
 
-![PVC_Workflow_A_Ingestion overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview.png)
+![PVC_Workflow_A_Ingestion overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview-compact.png)
 
-**Workflow A — detail (2560×1440):** bounded submit/poll loop and error branches:
-<https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/workflow-a-ingestion-detail.png>.
+**Workflow A — detail:** compact crop <https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/workflow-a-ingestion-detail-compact.png> · full-size 2560×1440 <https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/workflow-a-ingestion-detail.png>.
+
+*Compact overviews are presentation crops of the real captures; full 3840×2160 originals and all compact versions are listed in [`docs/screenshots/n8n/README.md`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/README.md).*
 
 **Workflow C — overview (3840×2160):**
 
-![PVC_Workflow_C_Advice overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview.png)
+![PVC_Workflow_C_Advice overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview-compact.png)
 
-**Workflow C — detail (2560×1440):** consent gate, `Respond Consent Required`
-and preview/run error branches:
-<https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/workflow-c-advice-detail.png>.
+**Workflow C — detail:** compact crop <https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/workflow-c-advice-detail-compact.png> · full-size 2560×1440 <https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/workflow-c-advice-detail.png>.
 
 ## Architecture role
 
@@ -47,9 +46,15 @@ caller ──POST webhook──▶ n8n workflow A/C ──HTTP + service bearer�
   receives cloud credentials.
 * Workflow C's `Hybrid Consent Present?` gate refuses hybrid preview/run when
   the caller does not supply a consent token (`403 CONSENT_REQUIRED`, no hybrid
-  processing). The **Financial Privacy Gateway** independently enforces
-  consent/policy/schema/disclosure-budget/risk before any provider egress; see
-  [Financial Privacy Gateway](Financial-Privacy-Gateway).
+  processing). The token is required for **every** hybrid request, whether it
+  comes through n8n or directly to the local API; the gate is an orchestration
+  control, not a condition for gateway validation. The **Financial Privacy
+  Gateway** independently enforces consent/policy/schema/disclosure-budget/risk
+  before any provider egress; see [Financial Privacy Gateway](Financial-Privacy-Gateway).
+* A gateway denial before egress means no provider call and no disclosure
+  reserved. Once approved, budget is reserved before the call; a post-egress
+  provider failure or invalid proposal can only fall back or reject locally,
+  with the DTO possibly already sent and disclosure already counted.
 * The local RAG, deterministic engine, OCR/masking, PostgreSQL ledger, Qdrant
   and optional Ollama are described in [System Architecture](System-Architecture).
 

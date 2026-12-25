@@ -23,7 +23,13 @@ shown.
   local API. Consent is also enforced independently by the gateway.
 * **Gateway scene:** replay evidence is mock/replay, not a live provider call;
   captions and labels say so. No raw statements, identifiers or exact balances
-  are claimed to cross to the provider.
+  are claimed to cross to the provider. This scene illustrates a **pre-egress
+  denial** (blocked before any provider call); it does not depict or claim the
+  post-egress fallback path. Post-egress provider failure or invalid proposal
+  can occur after the approved DTO was sent and disclosure budget reserved;
+  local fallback/rejection does not undo disclosure. Consent is required for
+  every hybrid request, and gateway validation is independent of n8n; see
+  `docs/architecture/hybrid-ai-data-flow.png`.
 * **Predictive scene:** deterministic local engine; no LLM arithmetic.
 * **Security scene:** results are the accepted baseline; the security lab and
   benchmarks are reproducible local evidence, not an independent audit.

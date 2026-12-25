@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T15:45:00Z",
+  "scope": "Post-v1.0.0 docs/media refinement: n8n compact crops, mobile-first LinkedIn graphic readability, YouTube thumbnail",
+  "n8n_compact": {
+    "method": "Presentation crops composed from the real 4K captures: overview = real top-bar strip + tight workflow-graph crop (empty canvas removed, 90px side padding); detail = tight crop of the 2560x1440 detail. No node/label/UI content edited or generated; full-size originals preserved unchanged.",
+    "files": {
+      "workflow-a-ingestion-overview-compact.png": {
+        "size": [
+          1920,
+          541
+        ],
+        "source": "workflow-a-ingestion-overview.png",
+        "source_size": [
+          3840,
+          2160
+        ],
+        "sha256": "3d3f1a76ca0d42879ef504c3c88baf7838d4d75032efe748fd2c6f4661fa6daf"
+      },
+      "workflow-c-advice-overview-compact.png": {
+        "size": [
+          1920,
+          573
+        ],
+        "source": "workflow-c-advice-overview.png",
+        "source_size": [
+          3840,
+          2160
+        ],
+        "sha256": "de31814c9a8df92994d58942c464bda34760d1cb4a9976735a80fa6d1f912098"
+      },
+      "workflow-a-ingestion-detail-compact.png": {
+        "size": [
+          1920,
+          375
+        ],
+        "source": "workflow-a-ingestion-detail.png",
+        "source_size": [
+          2560,
+          1440
+        ],
+        "sha256": "428160569c99ef353e0400c84db24b13af30e060307c0b04affb7280259efba7"
+      },
+      "workflow-c-advice-detail-compact.png": {
+        "size": [
+          1920,
+          630
+        ],
+        "source": "workflow-c-advice-detail.png",
+        "source_size": [
+          2560,
+          1440
+        ],
+        "sha256": "90ae3e8904d24cfa2ef57ee6d74169a7ea6376f3ab5b1cdf0c681e06207d5f44"
+      }
+    }
+  },
+  "linkedin_architecture": {
+    "primary": {
+      "path": "docs/promotion/linkedin/linkedin-architecture.png",
+      "size": [
+        1080,
+        1350
+      ],
+      "aspect": "4:5",
+      "sha256": "afbbee3a44f3cc5e1a129e49d3b4595a384bca9c7c49ed39cf545d28b794fceb"
+    },
+    "wide_alternative": {
+      "path": "docs/promotion/linkedin/linkedin-architecture-wide.png",
+      "size": [
+        1600,
+        900
+      ],
+      "aspect": "16:9",
+      "sha256": "11c2828fbc9e5215c864df152a9e4e251dcd778f4d8bb2c21f73893bfc055ccd"
+    },
+    "mobile_test": {
+      "method": "Downscale primary and wide renders to 390px and 360px display width (PIL LANCZOS); visual review of legibility at phone feed width.",
+      "primary_390px": "legible for layer labels, titles, body lines, pre/post-egress band; footer fine print is supplementary and repeated in post/alt text",
+      "primary_360px": "legible for layer labels, titles, body lines, pre/post-egress band; fine print supplementary",
+      "wide_390px_before": "not reliably legible: four-column body text and footnotes too small",
+      "renders": [
+        "linkedin-architecture-mobile-390px.png",
+        "linkedin-architecture-mobile-360px.png",
+        "linkedin-architecture-wide-390px-before.png"
+      ],
+      "conclusion": "PASS for mobile-first primary; wide graphic retained for desktop/carousel only"
+    }
+  },
+  "youtube_thumbnail": {
+    "path": "docs/video/privatevault-cfo-youtube-thumbnail.png",
+    "size": [
+      1280,
+      720
+    ],
+    "preview": "youtube-thumbnail-320px-preview.png",
+    "review": "Title \"PrivateVault CFO\", tagline \"Privacy-first financial AI\", app screenshot (synthetic demo), local-first / consent-gated / auditable chips, and pre/post-egress accuracy strip; legible at 320px preview. Not uploaded.",
+    "sha256": "b5e19c23b51e29ff325d6a03ef112bdc641527b64da9b978b68ebcecd3b2476f"
+  },
+  "constraints": {
+    "external_publication": false,
+    "budget_usd": 0,
+    "runtime_or_tag_or_historical_evidence_changed": false,
+    "new_paid_llm_calls": 0
+  },
+  "status": "PASS"
+}

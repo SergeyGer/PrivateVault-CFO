@@ -5,9 +5,9 @@ materials:
 
 | Asset | Description |
 | --- | --- |
-| [`system-architecture.svg`](system-architecture.svg) / [`system-architecture.png`](system-architecture.png) | **Full system architecture** (3000×1600): React UI pages, n8n workflows A/C, local API, OCR/ingestion/reconciliation, ledger/PostgreSQL, deterministic forecasting/scenario engine, local RAG/Qdrant, Ollama, Privacy Compiler/typed contracts/risk, local validator/audit, Financial Privacy Gateway (consent, disclosure budget, policy/schema, gateway DB, egress proxy, response validation), OpenRouter/Azure key-scoped ZDR; trust boundaries and data-crossing rules. |
-| [`hybrid-ai-data-flow.svg`](hybrid-ai-data-flow.svg) / [`hybrid-ai-data-flow.png`](hybrid-ai-data-flow.png) | **Hybrid AI data flow** (2600×1800): numbered steps 1–10 from user question to audit, with the typed-DTO trust boundary, refusal/local-only branch, untrusted-response validation and actual implementation notes. |
-| [`../screenshots/n8n/`](../screenshots/n8n/) | Four real n8n editor captures (Workflow A/C overview + detail) with source/caveats. |
+| [`system-architecture.svg`](system-architecture.svg) / [`system-architecture.png`](system-architecture.png) | **Full system architecture** (3000×1600): React UI pages, n8n workflows A/C, local API, OCR/ingestion/reconciliation, ledger/PostgreSQL, deterministic forecasting/scenario engine, local RAG/Qdrant, Ollama, Privacy Compiler/typed contracts/risk, local validator/audit, Financial Privacy Gateway (consent, disclosure budget, policy/schema, gateway DB, egress proxy, response validation), OpenRouter/Azure key-scoped ZDR; trust boundaries and data-crossing rules, including pre-egress denial vs post-egress fallback and consent-token/gateway-independence wording. |
+| [`hybrid-ai-data-flow.svg`](hybrid-ai-data-flow.svg) / [`hybrid-ai-data-flow.png`](hybrid-ai-data-flow.png) | **Hybrid AI data flow** (2600×1800): numbered steps 1–10 from user question to audit, with the typed-DTO trust boundary, **separate pre-egress refusal (no provider call/no DTO/no budget reserved) and post-egress failure/invalid-proposal branch (approved DTO may already be sent; budget reserved; local fallback/rejection)**, untrusted-response validation and implementation notes (consent token for every hybrid request; gateway independent of n8n). |
+| [`../screenshots/n8n/`](../screenshots/n8n/) | Four real n8n editor captures (Workflow A/C overview + detail), compact presentation crops, and source/caveats. |
 
 Earlier end-to-end overview (kept for continuity):
 
@@ -18,7 +18,9 @@ Earlier end-to-end overview (kept for continuity):
 
 ## Capture / provenance notes
 
-* **n8n screenshots (2026-12-25, 1600×1000):** captured from the real local n8n
+* **n8n screenshots (2026-12-25):** the 4K/detail captures and compact presentation
+  crops are described in [`../screenshots/n8n/README.md`](../screenshots/n8n/README.md);
+  the earlier 1600×1000 views were captured from the real local n8n
   instance (`127.0.0.1:5678`, n8n `3.7.4`, loopback only) using the owner login
   and the actual published workflows `PVC_Workflow_A_Ingestion` and
   `PVC_Workflow_C_Advice`. No n8n editor port was exposed externally; no

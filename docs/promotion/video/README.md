@@ -10,6 +10,7 @@ is **unchanged**; v2 is a separate file.
 | English narration script | [`narration-script.md`](narration-script.md) |
 | Subtitles | [`../../video/privatevault-cfo-60s-v2.srt`](../../video/privatevault-cfo-60s-v2.srt) · [`../../video/privatevault-cfo-60s-v2.vtt`](../../video/privatevault-cfo-60s-v2.vtt) (embedded `mov_text` also present) |
 | Poster | [`../../video/privatevault-cfo-60s-v2-poster.png`](../../video/privatevault-cfo-60s-v2-poster.png) |
+| YouTube thumbnail (1280×720, optional owner upload) | [`../../video/privatevault-cfo-youtube-thumbnail.png`](../../video/privatevault-cfo-youtube-thumbnail.png) · [SVG](../../video/privatevault-cfo-youtube-thumbnail.svg) |
 | Storyboard | [`storyboard.md`](storyboard.md) |
 | Verification report | [`verification.md`](verification.md) |
 | Review page | [`../../video/index-v2.html`](../../video/index-v2.html) |
@@ -36,6 +37,8 @@ release baseline).
   (rc.4 UI, synthetic demo, mock/replay labels) unchanged; the stable demo was
   separately rebuilt at 1.0.0.
 * The old v1.0.0 video and all historical release evidence/tags are untouched.
+* **No new video render is required for this refinement:** v2 remains the
+  reviewed file; the YouTube thumbnail is a separate 1280×720 deliverable.
 
 ## Build inputs and reproducibility
 

@@ -59,11 +59,13 @@ Frozen held-out **235 queries** (177 answerable, 58 unanswerable) plus a separat
 expanded **58-question** unanswerable set. BGE-M3 primary results: transaction
 Recall@10 1.000000, document Recall@10 0.994350, transaction precision 0.988701,
 document precision 0.985876, unanswerable detection 1.000000, false abstention
-0.000000, false citations 0, cross-profile 0, financial oracle 1.000000
-(120/120). Old nine unanswerables 9/9; expanded 58/58; MiniLM/hashing produce
-identical final decisions. Limits: held-out authoring bias, one German
-document-recall miss and three `FX Transfer` extra-citation queries. The gate is
-a citation-support gate, not a prose-answer generator.
+0.000000, false citations on unanswerables 0, cross-profile 0, financial oracle
+1.000000 (120/120). Old nine unanswerables 9/9; expanded 58/58; MiniLM/hashing
+produce identical final decisions. The `false citations = 0` figure applies to
+unanswerable queries; limits: held-out authoring bias, one German
+document-recall miss and three answerable `FX Transfer` queries with extra
+citations (per-query precision 0.333). The gate is a citation-support gate, not
+a prose-answer generator.
 
 ## Extended retrieval v2 (PV-1205, historical)
 

@@ -28,6 +28,16 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   rc.3 media is historical. Owner visual baseline acceptance is recorded; the
   Social Preview is approved with manual upload remaining optional (GitHub REST
   has no upload endpoint).
+* **Post-egress fallback is not a no-disclosure guarantee:** pre-egress denial
+  makes no provider call and reserves no disclosure, but once approved the
+  budget is reserved before the provider call and the approved DTO may already
+  have been sent. A provider failure or invalid proposal then falls back or
+  rejects locally with disclosure already counted; consent tokens are required
+  for every hybrid request and gateway validation is independent of n8n.
+* **RAG false citations scope:** `false citations = 0` refers to unanswerable
+  queries in the corresponding synthetic sets; three answerable `FX Transfer`
+  queries carry extra citations (per-query precision 0.333) and one document miss
+  remains. This is not a claim of zero extra citations across all queries.
 * **Provenance (PV-1305 PASS):** fresh v1.0.0 provenance PASS on `a7d2327`
   (clean-checkout 9/9, 0 skipped, 0 blockers; 1,363 files matched; 12 images /
   14 containers; models PASS; rc.3 A–D/F PASS with 14 reviewed changes); tag

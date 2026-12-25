@@ -16,12 +16,12 @@
 </defs>
 <rect width="2600" height="1800" fill="#f8fafc"/>
 <text x="60" y="58" font-size="38" font-weight="800" class="t">Hybrid AI Data Flow — Consent-Gated Financial Reasoning</text>
-<text x="60" y="92" font-size="18" class="muted">PrivateVault CFO v1.0.0 · AI proposes. Code verifies. Privacy policies enforce. · synthetic-data reference implementation</text>
+<text x="60" y="92" font-size="18" class="muted">PrivateVault CFO v1.0.0 · AI proposes. Code verifies. Privacy policies enforce. · synthetic-data reference implementation · pre-egress denial ≠ post-egress fallback</text>
 <rect x="60" y="114" width="2480" height="1.5" fill="#cbd5e1"/>
 <line x1="900" y1="150" x2="940" y2="150" stroke="#0f766e" stroke-width="3" marker-end="url(#arrTeal)"/><text x="952" y="155" font-size="14" fill="#334155">local flow</text>
 <line x1="1070" y1="150" x2="1110" y2="150" stroke="#b45309" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrAmber)"/><text x="1122" y="155" font-size="14" fill="#334155">typed DTO crossing (allowlisted fields)</text>
 <line x1="1490" y1="150" x2="1530" y2="150" stroke="#b42318" stroke-width="3" marker-end="url(#arrRed)"/><text x="1542" y="155" font-size="14" fill="#334155">provider egress / untrusted response</text>
-<line x1="1920" y1="150" x2="1960" y2="150" stroke="#b42318" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrRed)"/><text x="1972" y="155" font-size="14" fill="#334155">refusal / local-only fallback</text>
+<line x1="1920" y1="150" x2="1960" y2="150" stroke="#b42318" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrRed)"/><text x="1972" y="155" font-size="14" fill="#334155">pre-egress refusal / post-egress fallback</text>
 
 <rect x="40" y="180" width="1120" height="950" class="zoneLocal"/>
 <rect x="56" y="166" width="700" height="28" rx="9" fill="#0f766e"/>
@@ -60,15 +60,19 @@
 <text x="142" y="598" font-size="18" font-weight="700" class="t">Privacy Compiler builds a typed, coarse-grained DTO</text>
 <text x="104" y="626" font-size="14.5" class="muted">Allowlisted fields only: calculations, bands, risk context, purpose, destination</text>
 <text x="104" y="648" font-size="14.5" class="muted">Consent preview and signed consent claims are prepared; no raw statements, identifiers or exact balances</text>
-<rect x="80" y="740" width="1040" height="290" rx="12" fill="#fff1f2" stroke="#b42318" stroke-width="1.6"/>
-<rect x="80" y="740" width="7" height="290" rx="3.5" fill="#b42318"/>
-<text x="112" y="778" font-size="19" font-weight="700" fill="#7f1d1d">Refusal &amp; local-only fallback — no provider call</text>
-<text x="112" y="812" font-size="14.5" fill="#7f1d1d">Triggered when consent is missing/invalid, a required feature is unavailable,</text>
-<text x="112" y="840" font-size="14.5" fill="#7f1d1d">a policy/schema/risk check fails, the disclosure budget is exhausted, or the provider errors.</text>
-<text x="112" y="868" font-size="14.5" fill="#7f1d1d"></text>
-<text x="112" y="896" font-size="14.5" fill="#7f1d1d">→ No DTO leaves the private environment; no disclosure is reserved.</text>
-<text x="112" y="924" font-size="14.5" fill="#7f1d1d">→ API returns a local-only answer with reason codes; audit records the refusal.</text>
-<text x="112" y="952" font-size="14.5" fill="#7f1d1d">→ Local-only is the default advisory mode; hybrid requires explicit consent.</text>
+<rect x="80" y="730" width="1040" height="160" rx="12" fill="#fff1f2" stroke="#b42318" stroke-width="1.6"/>
+<rect x="80" y="730" width="7" height="160" rx="3.5" fill="#b42318"/>
+<text x="112" y="768" font-size="18" font-weight="700" fill="#7f1d1d">Pre-egress refusal — no provider call</text>
+<text x="112" y="802" font-size="14.2" fill="#7f1d1d">Consent missing/invalid · policy/schema/risk failure · destination denied · disclosure budget exhausted</text>
+<text x="112" y="829" font-size="14.2" fill="#7f1d1d">→ No DTO leaves the private environment; no disclosure is reserved.</text>
+<text x="112" y="856" font-size="14.2" fill="#7f1d1d">→ API returns a local-only answer with reason codes; audit records the refusal.</text>
+<rect x="80" y="906" width="1040" height="202" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<rect x="80" y="906" width="7" height="202" rx="3.5" fill="#b45309"/>
+<text x="112" y="944" font-size="18" font-weight="700" fill="#7c2d12">Post-egress failure or invalid proposal — local fallback / rejection</text>
+<text x="112" y="978" font-size="14.2" fill="#7c2d12">Provider timeout/unavailable/error → DEGRADED_LOCAL; malformed or schema/semantic-invalid → REJECTED_RESPONSE.</text>
+<text x="112" y="1005" font-size="14.2" fill="#7c2d12">The approved DTO may already have been sent to the provider, and the disclosure budget was already reserved.</text>
+<text x="112" y="1032" font-size="14.2" fill="#7c2d12">→ API rejects or recalculates locally; reason codes and audit are recorded; disclosure is not undone.</text>
+<text x="112" y="1059" font-size="14.2" fill="#7c2d12">→ Local fallback is not a claim that no disclosure occurred.</text>
 <rect x="1312" y="250" width="586" height="170" rx="12" class="card"/>
 <rect x="1312" y="250" width="7" height="170" rx="3.5" fill="#b45309"/>
 <circle cx="1346" cy="284" r="17" fill="#b45309"/>
@@ -84,10 +88,11 @@
 <text x="1346" y="510" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">6</text>
 <text x="1374" y="510" font-size="17.5" font-weight="700" class="t">Egress Proxy — hostname allowlist</text>
 <text x="1336" y="538" font-size="14.2" class="muted">Only the gateway has the provider egress path · HTTPS CONNECT to allowlisted host</text>
-<rect x="1312" y="610" width="586" height="96" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
-<text x="1336" y="643" font-size="16" font-weight="700" fill="#7c2d12">Response schema validation (gateway)</text>
-<text x="1336" y="669" font-size="14.2" fill="#7c2d12">Strict schema + retries/circuit rules · malformed response → reject/degrade</text>
-<text x="1336" y="691" font-size="14.2" fill="#7c2d12">Exact body + redacted headers captured (TTL) · digest in audit</text>
+<rect x="1312" y="610" width="586" height="122" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="1336" y="643" font-size="16" font-weight="700" fill="#7c2d12">Response validation (gateway)</text>
+<text x="1336" y="669" font-size="14.2" fill="#7c2d12">Strict schema + retries/circuit rules · provider error → DEGRADED_LOCAL</text>
+<text x="1336" y="691" font-size="14.2" fill="#7c2d12">Malformed / schema / semantic-invalid proposal → REJECTED_RESPONSE</text>
+<text x="1336" y="713" font-size="14.2" fill="#7c2d12">Exact body + redacted headers captured (TTL) · digest in audit</text>
 <rect x="2032" y="340" width="496" height="170" rx="12" class="card"/>
 <rect x="2032" y="340" width="7" height="170" rx="3.5" fill="#b42318"/>
 <circle cx="2066" cy="374" r="17" fill="#b42318"/>
@@ -121,18 +126,14 @@
 <text x="1744" y="1321" font-size="14.5" class="muted">fallback, budget use, reason codes; no raw provider body in the API audit.</text>
 <rect x="80" y="1410" width="2400" height="270" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <text x="110" y="1445" font-size="17" font-weight="700" class="t">Implementation notes — current v1.0.0 behavior</text>
-<tspan></tspan>
-<text x="110" y="1482" font-size="14" fill="#0f172a"><tspan font-weight="700">n8n is orchestration only.</tspan><tspan fill="#475569"> Workflow C calls the local API; the Financial Privacy Gateway is a separate service and is not an n8n node.</tspan></text>
-<tspan></tspan>
-<text x="110" y="1512" font-size="14" fill="#0f172a"><tspan font-weight="700">Consent is checked twice, independently.</tspan><tspan fill="#475569"> Workflow C refuses hybrid preview/run when consent is absent; the gateway enforces signed consent claims before any provider request.</tspan></text>
-<tspan></tspan>
-<text x="110" y="1542" font-size="14" fill="#0f172a"><tspan font-weight="700">The API never holds the provider key.</tspan><tspan fill="#475569"> OpenRouter key material is injected only into the privacy-gateway process; egress is restricted by the proxy allowlist.</tspan></text>
-<tspan></tspan>
-<text x="110" y="1572" font-size="14" fill="#0f172a"><tspan font-weight="700">Provider output is untrusted input.</tspan><tspan fill="#475569"> Structured JSON is schema-checked in the gateway and deterministically validated/recalculated in the API; invalid output is rejected or degraded.</tspan></text>
-<tspan></tspan>
-<text x="110" y="1602" font-size="14" fill="#0f172a"><tspan font-weight="700">What crosses the boundary.</tspan><tspan fill="#475569"> Only allowlisted, coarse, typed features plus destination/policy metadata; raw statements, identifiers, merchant text and exact balances never cross.</tspan></text>
-<tspan></tspan>
-<text x="110" y="1632" font-size="14" fill="#0f172a"><tspan font-weight="700">What is claimed.</tspan><tspan fill="#475569"> ZDR request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested; no account-wide ZDR or absolute-confidentiality claim.</tspan></text>
+<text x="110" y="1478" font-size="13.4" fill="#0f172a"><tspan font-weight="700">n8n is orchestration only.</tspan><tspan fill="#475569"> Workflow C calls the local API; the Financial Privacy Gateway is a separate service and is not an n8n node.</tspan></text>
+<text x="110" y="1503" font-size="13.4" fill="#0f172a"><tspan font-weight="700">Consent is required for hybrid requests.</tspan><tspan fill="#475569"> A signed consent token is required for every hybrid request, whether it arrives through n8n or directly; Workflow C refuses hybrid preview/run before the API call, and the gateway validates consent independently of n8n.</tspan></text>
+<text x="110" y="1528" font-size="13.4" fill="#0f172a"><tspan font-weight="700">The API never holds the provider key.</tspan><tspan fill="#475569"> OpenRouter key material is injected only into the privacy-gateway process; egress is restricted by the proxy allowlist.</tspan></text>
+<text x="110" y="1553" font-size="13.4" fill="#0f172a"><tspan font-weight="700">Provider output is untrusted input.</tspan><tspan fill="#475569"> Structured JSON is schema-checked in the gateway and deterministically validated/recalculated in the API; invalid output is rejected or degraded.</tspan></text>
+<text x="110" y="1578" font-size="13.4" fill="#0f172a"><tspan font-weight="700">Pre-egress denial.</tspan><tspan fill="#475569"> Policy/consent/schema/risk/budget failures before approval make no provider call, send no DTO and reserve no disclosure.</tspan></text>
+<text x="110" y="1603" font-size="13.4" fill="#0f172a"><tspan font-weight="700">Post-egress fallback/rejection.</tspan><tspan fill="#475569"> Provider timeout/unavailable/error or an invalid proposal can occur after approval: the DTO may already have been sent and the disclosure budget was already reserved; local fallback/rejection does not undo disclosure.</tspan></text>
+<text x="110" y="1628" font-size="13.4" fill="#0f172a"><tspan font-weight="700">What crosses the boundary.</tspan><tspan fill="#475569"> Only allowlisted, coarse, typed features plus destination/policy metadata; raw statements, identifiers, merchant text and exact balances never cross.</tspan></text>
+<text x="110" y="1653" font-size="13.4" fill="#0f172a"><tspan font-weight="700">What is claimed.</tspan><tspan fill="#475569"> ZDR request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested; no account-wide ZDR or absolute-confidentiality claim.</tspan></text>
 <line x1="600" y1="302" x2="600" y2="328" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)"/>
 <line x1="600" y1="416" x2="600" y2="442" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)"/>
 <line x1="600" y1="530" x2="600" y2="556" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)"/>
@@ -147,14 +148,18 @@
 <path d="M2032 470 L1972 470 L1972 658 L1900 658" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
 <text x="1978" y="600" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start">untrusted proposal</text>
 <path d="M1312 658 L1300 658 L1300 1145 L1080 1145 L1080 1210 L820 1210 L820 1228" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)" stroke-dasharray="6 5"/>
-<text x="1090" y="1136" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">schema-checked state</text>
-<path d="M1120 690 L1160 690 L1160 860 L1122 860" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)"/>
-<text x="860" y="728" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start">no consent / feature unavailable</text>
-<path d="M1312 380 L1160 380 L1160 760 L1122 760" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
+<text x="1090" y="1110" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">schema-checked state</text>
+<path d="M1312 690 L1262 690 L1262 1000 L1122 1000" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
+<text x="1324" y="766" font-size="11.5" font-weight="700" fill="#b42318" text-anchor="start">POST-EGRESS</text>
+<text x="1324" y="784" font-size="11.5" font-weight="500" fill="#b42318" text-anchor="start">provider error /</text>
+<text x="1324" y="801" font-size="11.5" font-weight="500" fill="#b42318" text-anchor="start">invalid proposal</text>
+<path d="M1120 690 L1160 690 L1160 820 L1122 820" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)"/>
+<text x="860" y="718" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start">no consent / policy / budget</text>
+<path d="M1312 380 L1160 380 L1160 770 L1122 770" fill="none" stroke="#b42318" stroke-width="2.0" marker-end="url(#arrRed)" stroke-dasharray="6 5"/>
 <text x="1132" y="342" font-size="12.5" font-weight="700" fill="#b42318" text-anchor="start">DENIED</text>
 <text x="1132" y="360" font-size="11.5" font-weight="500" fill="#b42318" text-anchor="start">budget / policy</text>
-<path d="M800 1030 L800 1120 L1150 1120 L1150 1228" fill="none" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arrViolet)" stroke-dasharray="6 5"/>
-<text x="812" y="1105" font-size="12.5" font-weight="500" fill="#6d28d9" text-anchor="start">local-only answer + reason codes</text>
+<path d="M800 1108 L800 1132 L1150 1132 L1150 1228" fill="none" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arrViolet)" stroke-dasharray="6 5"/>
+<text x="812" y="1124" font-size="12.5" font-weight="500" fill="#6d28d9" text-anchor="start">local fallback / local-only answer + reason codes</text>
 <line x1="840" y1="1305" x2="898" y2="1305" stroke="#334155" stroke-width="2.6" marker-end="url(#arr)"/>
 <text x="852" y="1152" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">accept / reject / recalc</text>
 <line x1="1660" y1="1305" x2="1718" y2="1305" stroke="#334155" stroke-width="2.6" marker-end="url(#arr)"/>

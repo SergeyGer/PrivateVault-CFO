@@ -4,8 +4,10 @@ The **Financial Privacy Gateway (FPG)** is a separate, isolated FastAPI service
 that is the only process allowed to send approved typed DTOs to an external model
 provider. It has its own database and **no access to the ledger database, token
 vault or raw documents**. It validates consent, policy, DTO shape, disclosure
-budget and risk independently of the API/compiler, then captures the exact
-outbound request for local inspection.
+budget and risk independently of the API/compiler and independently of n8n, then
+captures the exact outbound request for local inspection. A signed consent token
+is required for **every** hybrid request — whether n8n or a direct caller invokes
+the API.
 
 Architecture and exact sequence:
 [System Architecture](System-Architecture) ·
@@ -47,9 +49,28 @@ Architecture and exact sequence:
    policy/digest bound).
 2. Strict JSON parsing; DTO size/field allowlists; no raw PII/free text.
 3. Policy/schema/destination allowlist; risk context; request freshness.
-4. Atomic disclosure-budget reservation; window/request limits.
-5. Only if all pass: egress through the hostname allowlist to the selected
-   provider. Denial → no provider call, reason codes, audit event.
+4. Disclosure-budget check window/request limits, then atomic reservation
+   (after the preceding checks); a budget denial here is pre-egress.
+5. Only if all checks pass: egress through the hostname allowlist to the
+   selected provider. The approved DTO may then already be sent.
+
+## Pre-egress denial vs post-egress fallback
+
+* **Pre-egress denial (`DENIED`):** a consent, policy, schema, destination, risk
+  or budget failure before approval returns reason codes with **no provider
+  call, no DTO sent and no disclosure reserved**; the API returns a local-only
+  answer and audit records the denial.
+* **Post-egress fallback/rejection (`DEGRADED_LOCAL` / `REJECTED_RESPONSE`):**
+  after approval the budget is reserved before the call, so the approved DTO may
+  already have been sent. Provider timeout/unavailable/429/5xx/error (including
+  circuit-open after reservation) falls back locally; a malformed, schema-invalid
+  or semantically invalid proposal is rejected/recalculated locally. In both
+  cases disclosure may already have occurred and remains reserved/audited — local
+  fallback does not undo it. A circuit-open short-circuit may occur after
+  reservation with no provider attempt, but it is still a post-approval outcome,
+  not a pre-egress denial.
+* n8n's `Hybrid Consent Present?` gate is an additional orchestration control;
+  the gateway's consent/policy validation does not depend on n8n being used.
 
 ## Claims and claim scope (v1.0.0)
 

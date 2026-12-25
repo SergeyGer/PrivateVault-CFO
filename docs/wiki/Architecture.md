@@ -1,5 +1,14 @@
 # Architecture
 
+> **Accuracy note (docs/media refinement):** a consent token is required for
+> every hybrid request (n8n or direct) and gateway validation is independent of
+> n8n. A pre-egress denial makes no provider call and reserves no disclosure;
+> once approved, budget is reserved before the provider call and the approved DTO
+> may already have been sent. Post-egress provider failure or invalid proposal
+> falls back or rejects locally, with disclosure already counted and not undone.
+> See [Hybrid AI Data Flow](Hybrid-AI-Data-Flow) and
+> [Financial Privacy Gateway](Financial-Privacy-Gateway).
+
 > **Promotion visuals (v1.0.0):** [System Architecture](System-Architecture) ·
 > [Hybrid AI Data Flow](Hybrid-AI-Data-Flow) ·
 > [n8n Workflows](n8n-Workflows) ·

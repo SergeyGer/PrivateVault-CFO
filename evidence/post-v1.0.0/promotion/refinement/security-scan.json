@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T16:02:00Z",
+  "scope": "Final post-v1.0.0 docs/media refinement: updated architecture/hybrid diagrams, README/Wiki/DEV/LinkedIn/article/notes, compact n8n crops, YouTube thumbnail, mobile-first LinkedIn graphic + wide, technical docs",
+  "text_files_scanned": 54,
+  "binary_files_scanned": 27,
+  "gitleaks": {
+    "runs": {
+      "docs/promotion": "0 leaks",
+      "docs/screenshots/n8n": "0 leaks",
+      "docs/video": "0 leaks",
+      "docs/wiki": "0 leaks",
+      "docs/architecture": "0 leaks"
+    },
+    "reports": [
+      "gitleaks-docs-architecture.json",
+      "gitleaks-docs-promotion.json",
+      "gitleaks-docs-screenshots-n8n.json",
+      "gitleaks-docs-video.json",
+      "gitleaks-docs-wiki.json"
+    ]
+  },
+  "custom_pattern_findings": [],
+  "binary_string_findings": [],
+  "status": "PASS",
+  "notes": [
+    "0 secrets/keys/tokens/workspace UUID/VPS IP/Quick Tunnel URLs/private-key blocks in refined public materials; binary strings checked.",
+    "Originals preserved: n8n 4K/detail captures, baseline video, v2 video/SRT/VTT/poster; compact crops and thumbnail/LinkedIn mobile graphic are new files.",
+    "No external publication; no paid calls/GPU/procurement; no runtime/tag/release/infrastructure change; no historical evidence change."
+  ]
+}

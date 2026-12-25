@@ -13,7 +13,8 @@ and [docs/security-final-review.md](https://github.com/SergeyGer/PrivateVault-CF
 | --- | --- |
 | Raw financial data sent to a cloud LLM | Local-first default; Privacy Compiler emits typed coarse features only; gateway + egress proxy enforce destination; raw statements/identifiers/merchant text/exact balances never cross; provider response locally validated. |
 | Missing/over-broad consent | Workflow C consent gate (403 `CONSENT_REQUIRED` without token; no API call) + gateway independent consent-claim verification; local-only default; fail-safe downgrade. |
-| Excessive disclosure / inference | Allowlisted DTO fields, risk bands/context, atomic disclosure budget, policy/schema checks, gateway fail-closed; risk evaluation is a policy heuristic, **not** an anonymity/DP proof. |
+| Excessive disclosure / inference | Allowlisted DTO fields, risk bands/context, atomic disclosure budget reserved before provider call, policy/schema checks, gateway fail-closed before egress; pre-egress denial reserves nothing. Risk evaluation is a policy heuristic, **not** an anonymity/DP proof. |
+| Disclosure already made cannot be undone by fallback | Post-egress provider failure or invalid proposal falls back/rejects locally after the approved DTO may already have been sent and budget reserved; audit records the budget use; local fallback is not a no-disclosure claim. |
 | Prompt injection / malicious provider response | Provider output is untrusted structured JSON; schema validation, fixed template, deterministic ID/range/allocation validation and recalculation; no HTML rendered; invalid output rejected/degraded. |
 | Credential exposure | Provider key only in the gateway process; n8n has no cloud credentials; `.env`/`.git-token` ignored; secret scan 190 findings / 0 real or suspected; public-evidence minimization; no Management Key. |
 | Unauthorized local access | Loopback bindings via port-relay; single-workspace auth + CSRF + role checks; n8n editor not exposed; demo mode guards; anonymous API 401. |
@@ -61,6 +62,9 @@ and [docs/security-final-review.md](https://github.com/SergeyGer/PrivateVault-CF
    tunnel links are ephemeral; no durable public deployment.
 7. **No paid/GPU/independent security audit** was performed; budget $0; no new
    live inference for v1.0.0.
+8. **Post-egress fallback is not a privacy reset:** a provider failure or invalid
+   proposal can follow an approved DTO that was already sent and a disclosure
+   budget already reserved; fallback/rejection does not undo disclosure.
 
 See [Known Limitations](Limitations), [Security](Security),
 [Financial Privacy Gateway](Financial-Privacy-Gateway),

@@ -6,11 +6,10 @@ local API. **Local-only is the default.** n8n calls only the local API; the
 Financial Privacy Gateway is a **separate service** and is not an n8n node.
 
 **Export:** [`workflows/n8n/pvcfo_workflow_c_advice.json`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/workflows/n8n/pvcfo_workflow_c_advice.json)
-· **Screenshots:** [overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview.png)
-· [detail](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-detail.png)
+· **Screenshots:** [compact overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview-compact.png) · [full overview 3840×2160](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview.png) · [compact detail](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-detail-compact.png) · [full detail](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-detail.png)
 · [capture notes](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/README.md).
 
-![PVC_Workflow_C_Advice overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview.png)
+![PVC_Workflow_C_Advice overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview-compact.png)
 
 ## Trigger and input contract
 
@@ -48,11 +47,19 @@ only; local API still enforces its service token). Fields:
 * **Hybrid requires explicit consent.** A caller must first obtain a consent
   token from an authorised preview with explicit consent; the workflow only
   forwards it. Without a token, the n8n consent gate returns `CONSENT_REQUIRED`
-  before calling the hybrid API.
+  before calling the hybrid API. The token requirement applies to **every**
+  hybrid request, whether it comes through this workflow or directly to the
+  local API.
 * **Defence in depth:** even with a token, the gateway independently validates
   signed consent claims, policy, DTO schema, disclosure budget and risk, and
-  fails closed before egress. The workflow's `local_only_required` downgrade is
-  an additional fail-safe, not the only privacy control.
+  fails closed before egress. This validation runs independently of n8n and is
+  not conditional on Workflow C being used. The workflow's
+  `local_only_required` downgrade is an additional fail-safe, not the only
+  privacy control.
+* **Pre-egress vs post-egress:** a gateway denial before approval makes no
+  provider call and reserves no disclosure. Once approved, the gateway reserves
+  budget before the call; a provider failure or invalid proposal is post-egress
+  and may follow an already-sent approved DTO and an already-reserved disclosure.
 * n8n never sees the OpenRouter key and has no provider egress; the gateway is a
   separate service. The local-only path is **not** a degraded state; it is the
   documented default.
@@ -67,8 +74,8 @@ only; local API still enforces its service token). Fields:
 | Invalid input | `Input Valid?` false | **400** `INVALID_REQUEST` |
 | Preview error | API 4xx/5xx / transport | API status or 502, `ERROR` body; no run |
 | Local-only required / downgrade | preview indicates; run downgraded | `local_only` run; caller token dropped |
-| Gateway denial / budget / policy | gateway `DENIED` | no provider call; error/reason codes; no disclosure |
-| Provider/schema/validator failure | gateway `DEGRADED_LOCAL` / `REJECTED_RESPONSE`; API local validator | local fallback or rejected proposal; reason codes; final answer remains local/deterministic |
+| Gateway denial / budget / policy (pre-egress) | gateway `DENIED` | no provider call, no DTO sent, no disclosure reserved; reason codes + audit |
+| Provider failure / invalid proposal (post-egress) | gateway `DEGRADED_LOCAL` / `REJECTED_RESPONSE`; API local validator | approved DTO may already have been sent and budget already reserved; local fallback/rejection; reason codes; disclosure not undone |
 | Run error | API 4xx/5xx / transport | API status or 502; `run_id` when known |
 
 ## Retry and timeout policy

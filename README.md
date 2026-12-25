@@ -66,7 +66,7 @@ and the host firewall are unchanged; no paid calls or GPU were used for v1.0.0.
   [`privatevault-cfo-60s-v2.mp4`](docs/video/privatevault-cfo-60s-v2.mp4) ·
   [SRT](docs/video/privatevault-cfo-60s-v2.srt) ·
   [VTT](docs/video/privatevault-cfo-60s-v2.vtt) ·
-  [poster](docs/video/privatevault-cfo-60s-v2-poster.png) · [storyboard and
+  [poster](docs/video/privatevault-cfo-60s-v2-poster.png) · [YouTube thumbnail](docs/video/privatevault-cfo-youtube-thumbnail.png) · [storyboard and
   verification](docs/promotion/video/README.md). **Synthetic data only;
   mock/replay labels; no live provider traffic depicted.** The v1.0.0 accepted
   visual baseline remains [`privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4).
@@ -111,8 +111,9 @@ non-evidence. No live-provider traffic is depicted.
   (60.000 s, 1920×1080, H.264/AAC, 30 fps; embedded English `mov_text` +
   SRT/VTT; captions 9/14 style readability checked; 5 s opener / 5 s GitHub end
   card; real n8n consent-gated workflow scene at 17–23 s). Poster:
-  [`privatevault-cfo-60s-v2-poster.png`](docs/video/privatevault-cfo-60s-v2-poster.png).
-  The v1.0.0 baseline remains [`privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4)
+  [`privatevault-cfo-60s-v2-poster.png`](docs/video/privatevault-cfo-60s-v2-poster.png);
+  a separate 1280×720 [YouTube thumbnail](docs/video/privatevault-cfo-youtube-thumbnail.png)
+  is prepared for owner upload (not published). The v1.0.0 baseline remains [`privatevault-cfo-60s.mp4`](docs/video/privatevault-cfo-60s.mp4)
   (accepted rc.4 visual baseline). Ephemeral review-page tunnel URLs are not
   permanent links.
 * **Screenshots:** 22 real-application images (1440×900 desktop, 390×844 mobile)
@@ -156,13 +157,21 @@ locally before an answer is accepted, rejected or degraded to local-only.
 
 **Consent-gated hybrid AI data flow.** The Privacy Compiler builds a typed,
 coarse-grained DTO from local calculations and risk bands; a consent preview
-registers short-lived signed claims. The gateway may reserve disclosure and
-allow egress only when consent, policy, schema, budget and risk checks pass. A
-provider proposal returns through schema validation, then the API deterministic
-validator checks IDs/ranges/allocation constraints and recalculates; invalid
-output is rejected or replaced by local-only reasoning. Refusals, denials and
-fallbacks produce reason codes and audit records; the provider key exists only
-in the gateway process. Editable sources:
+registers short-lived signed claims. A signed consent token is required for
+every hybrid request, whether it arrives via n8n or directly; the gateway
+validates consent and policy independently of n8n. **Pre-egress denials**
+(consent, policy, schema, risk, destination or disclosure-budget checks before
+approval) return reason codes with no provider call, no DTO sent and no
+disclosure budget reserved. Once approved, the gateway reserves budget
+atomically before calling the provider, so the approved DTO may already have
+been sent; a **post-egress** provider failure or invalid proposal becomes local
+fallback (`DEGRADED_LOCAL`) or rejection/recalculation (`REJECTED_RESPONSE`),
+with disclosure already reserved and audited — local fallback does not undo
+disclosure. Provider output remains untrusted: schema checks in the gateway and
+deterministic ID/range/allocation validation and recalculation in the API
+decide what is accepted. Denials, fallbacks and rejections produce reason codes
+and audit records; the provider key exists only in the gateway process. Editable
+sources:
 [`system-architecture.svg`](docs/architecture/system-architecture.svg) and
 [`hybrid-ai-data-flow.svg`](docs/architecture/hybrid-ai-data-flow.svg); detailed
 trust-boundary notes in [docs/architecture.md](docs/architecture.md) and
@@ -177,10 +186,12 @@ polling loop (`Poll Wait` → `Poll Import` → `Poll OK?` → `Update Poll Stat
 invalid input, submit and polling errors. The loop only calls the local API.
 JSON export: [`workflows/n8n/pvcfo_workflow_a_ingestion.json`](workflows/n8n/pvcfo_workflow_a_ingestion.json).
 
-![n8n PVC_Workflow_A_Ingestion overview](docs/screenshots/n8n/workflow-a-ingestion-overview.png)
+![n8n PVC_Workflow_A_Ingestion overview — compact presentation crop](docs/screenshots/n8n/workflow-a-ingestion-overview-compact.png)
 
-*Detail — bounded polling and error branches:*
-[`workflow-a-ingestion-detail.png`](docs/screenshots/n8n/workflow-a-ingestion-detail.png).
+*Compact presentation crop; full-size originals:*
+[overview 3840×2160](docs/screenshots/n8n/workflow-a-ingestion-overview.png) ·
+[detail 2560×1440](docs/screenshots/n8n/workflow-a-ingestion-detail.png) ·
+[compact detail](docs/screenshots/n8n/workflow-a-ingestion-detail-compact.png).
 
 **PVC_Workflow_C_Advice — overview.** The advisory webhook normalizes and
 validates input, then evaluates `Hybrid Consent Present?`. Without consent, the
@@ -192,10 +203,12 @@ Privacy Gateway — not an n8n node — enforces consent and policy before any c
 provider call. JSON export:
 [`workflows/n8n/pvcfo_workflow_c_advice.json`](workflows/n8n/pvcfo_workflow_c_advice.json).
 
-![n8n PVC_Workflow_C_Advice overview](docs/screenshots/n8n/workflow-c-advice-overview.png)
+![n8n PVC_Workflow_C_Advice overview — compact presentation crop](docs/screenshots/n8n/workflow-c-advice-overview-compact.png)
 
-*Detail — consent gate, rejection path and error branches:*
-[`workflow-c-advice-detail.png`](docs/screenshots/n8n/workflow-c-advice-detail.png).
+*Compact presentation crop; full-size originals:*
+[overview 3840×2160](docs/screenshots/n8n/workflow-c-advice-overview.png) ·
+[detail 2560×1440](docs/screenshots/n8n/workflow-c-advice-detail.png) ·
+[compact detail](docs/screenshots/n8n/workflow-c-advice-detail-compact.png).
 
 Capture source/version/permissions: [docs/screenshots/n8n/README.md](docs/screenshots/n8n/README.md).
 Workflow-by-workflow documentation: [docs/n8n-workflows.md](docs/n8n-workflows.md)
@@ -213,7 +226,7 @@ historical detail remain in [docs/](docs/), the Wiki, CHANGELOG and
 
 | Evidence area | Confirmed result (v1.0.0 baseline) | Kind |
 | --- | --- | --- |
-| RAG-HARD-01 retrieval & citation gate | Frozen 235 queries (177 answerable, 58 unanswerable) + 58 expanded unanswerables: Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**, Doc precision **0.985876**, unanswerable detection **1.000000**, false abstention **0**, false citations **0**, cross-profile **0**, oracle **1.000000**. Limits: authoring bias, 3 extra-citation FX queries, 1 document miss. | Deterministic local RAG; no cloud calls |
+| RAG-HARD-01 retrieval & citation gate | Frozen 235 queries (177 answerable, 58 unanswerable) + 58 expanded unanswerables: Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**, Doc precision **0.985876**, unanswerable detection **1.000000**, false abstention **0**, **false citations 0 on the unanswerable sets**, cross-profile **0**, oracle **1.000000**. Limits: authoring bias, 3 answerable `FX Transfer` queries with extra citations (per-query precision 0.333), 1 document miss. | Deterministic local RAG; no cloud calls |
 | Arm E local LLM (CPU-only) | 3/3 repeats; 120/120 E + 120/120 F each; combined utility **0.867361** (95% CI 0.854167–0.879861); validity **0.469444**; **191/360** invalid proposals rejected, **0 accepted**; p50/p95 latency **50.99/109.38 s**, **2.4332 tok/s**. 7B post-selection pilot: 12 attempted, 9 complete, 3 parse errors, 0 timeouts; selected model 3B. | Local CPU inference; mock/replay benchmark |
 | Security controls | ST-01–ST-16 **16/16**; active egress **107/107**; redirect **16/16**; isolated netns **8/8**; secret scan **190 findings / 0 real or suspected**; final CodeQL **8 open**, all synthetic/test or rc.3 historical, none on runtime code. | Local security evidence |
 | Synthetic-data leakage evaluation | Mock/replay arm A: **840** canary events and **2,520** PII events; arms B–F: **0**; Arm E outbound leakage **0**, response leakage **192** (rejected by local validation). No raw data sent to cloud; mock/replay baseline, not a live-provider claim. | Mock/replay |
@@ -256,7 +269,10 @@ flowchart LR
 * **Privacy Gateway:** separate service and database, no ledger or token-vault
   access. It independently validates schema, policy digest, typed fields, consent,
   destination, request freshness and disclosure budget, then captures the exact
-  outbound body. See [docs/privacy-gateway.md](docs/privacy-gateway.md).
+  outbound body. Its checks run for every hybrid request whether or not n8n is
+  used; pre-egress denial reserves nothing, while a post-egress failure/invalid
+  proposal can occur after the budget was reserved and the DTO sent. See
+  [docs/privacy-gateway.md](docs/privacy-gateway.md).
 * **Deterministic engine:** forecasts, scenarios, recurring/anomaly detection,
   portfolio valuation and proposal validation are computed locally. Cloud output is
   untrusted typed JSON and never changes a local number or triggers an action.
@@ -411,11 +427,13 @@ unanswerable** set is evaluated with BGE-M3 as the primary provider. Results:
 transaction Recall@10 **1.000000**, document Recall@10 **0.994350**,
 transaction citation precision **0.988701**, document citation precision
 **0.985876**, unanswerable detection **1.000000**, false abstention **0.000000**,
-false citations **0**, cross-profile violations **0**, financial-oracle agreement
+false citations on unanswerables **0**, cross-profile violations **0**, financial-oracle agreement
 **1.000000 (120/120)**. The old nine v2 unanswerables are detected **9/9**, the
 expanded unanswerable set **58/58**, and MiniLM/hashing produce the same final
-decisions on this set. Known limitations include held-out authoring bias and
-three `FX Transfer` queries that add extra citations; both are documented in
+decisions on this set. The `false citations = 0` result applies to unanswerable
+queries; three answerable `FX Transfer` queries add extra citations and one
+document miss remains. Known limitations include held-out authoring bias; these
+are documented in
 [`docs/rag-hard-gate.md`](docs/rag-hard-gate.md). Evidence:
 [`evidence/v1.0.0-rc.4/rag-hard/`](evidence/v1.0.0-rc.4/rag-hard/) and
 [`evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json`](evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json).
@@ -545,8 +563,10 @@ the rc.4 Arm E run).
    atomically, sends a fixed system template + DTO JSON to the allowlisted provider
    only, captures the exact serialized outbound body for 24h, and validates the typed
    response against a versioned schema. Policy/schema/consent/destination failures
-   never reach the provider; provider outages degrade locally without broadening
-   disclosure.
+   never reach the provider. Once approved, the budget is reserved before the call
+   and the DTO may already be sent; provider outages or invalid proposals degrade
+   or reject locally without broadening disclosure, but any disclosure already made
+   is not undone.
 5. The **local validator** accepts only known scenario/action IDs, re-checks
    allocations against reserve and concentration constraints, and recalculates target
    amounts from local records. No model output can execute a payment, trade or account
@@ -644,7 +664,7 @@ rc.3 live A–D/F repeats are retained as history.
     unanswerable) plus a separate 58-question unanswerable set; BGE-M3 primary:
     Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**,
     Doc precision **0.985876**, unanswerable detection **1.000000**, false
-    abstention **0.000000**, false citations **0**, cross-profile **0**,
+    abstention **0.000000**, false citations on unanswerables **0**, cross-profile **0**,
     oracle **1.000000 (120/120)**; old nine 9/9 and expanded 58/58 detected.
     MiniLM/hashing identical final decisions. Evidence:
     `evidence/v1.0.0-rc.4/rag-hard/`; limitations include held-out authoring

@@ -27,6 +27,16 @@ screenshots `desktop-playback.png` / `mobile-playback.png`, `ffprobe.json`.
 
 ## Content checks
 
+* **No video re-render for the accuracy refinement:** the v2 file, SRT/VTT,
+  poster, embedded caption track and hashes are unchanged; the resulting
+  YouTube thumbnail is a separate static image (`docs/video/privatevault-cfo-youtube-thumbnail.png`).
+* **Gateway scene (accuracy):** the clip shows a **pre-egress denial** (forbidden
+  field blocked before any provider call). It does not claim that fallback paths
+  avoid disclosure. Post-egress provider failure/invalid proposal can happen
+  after the approved DTO was sent and budget reserved; local fallback/rejection
+  does not undo disclosure. A consent token is required for every hybrid request
+  and gateway validation is independent of n8n; these points are stated in the
+  DEV article, architecture diagrams and Wiki.
 * **n8n scene:** 17.0–23.2 s; real local n8n `PVC_Workflow_C_Advice` overview →
   consent-branch detail; title “Consent-Gated Workflow Orchestration” and
   subtitle “Local API · Explicit Consent · Auditable Decisions”. Gateway is not

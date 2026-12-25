@@ -138,6 +138,16 @@ it further). Use `--import-file`, `--kind`, `--account-id` and
 
 ## Workflow C — typed advice
 
+The consent-token requirement applies to **every** hybrid request, whether it
+comes through this workflow or directly to the local API; the workflow's
+`Hybrid Consent Present?` gate is an orchestration-level refusal, not a
+condition for gateway validation. The gateway checks consent/policy
+independently of n8n. A pre-egress denial makes no provider call and reserves no
+disclosure; once approved, the gateway reserves budget before the provider call
+and a post-egress provider failure or invalid proposal can fall back or reject
+locally with the approved DTO possibly already sent and disclosure already
+counted. See [docs/privacy-gateway.md](privacy-gateway.md#states-and-reason-codes).
+
 Webhook request (`POST http://127.0.0.1:5678/webhook/pvcfo/advice`):
 
 ```json

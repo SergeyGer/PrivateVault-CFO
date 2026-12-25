@@ -10,7 +10,9 @@ permanent links; do not reuse dead URLs.
 
 - **Video:** [privatevault-cfo-60s-v2.mp4](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/privatevault-cfo-60s-v2.mp4)
   — 60.000 s, 1920×1080, H.264/AAC, 30 fps, SRT/VTT + embedded English captions,
-  poster; 17–23.2 s real n8n consent-gated workflow scene.
+  poster; 17–23.2 s real n8n consent-gated workflow scene. A separate optional
+  [YouTube thumbnail](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/privatevault-cfo-youtube-thumbnail.png)
+  (1280×720) is prepared for owner upload; no upload was made.
 - **Subtitles/poster:** [SRT](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/privatevault-cfo-60s-v2.srt)
   · [VTT](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/privatevault-cfo-60s-v2.vtt)
   · [poster](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/privatevault-cfo-60s-v2-poster.png).
@@ -56,7 +58,17 @@ make seed-demo              # seed the synthetic demo workspace
   [Hybrid AI Data Flow](Hybrid-AI-Data-Flow) ·
   [n8n Workflows](n8n-Workflows).
 * **Screenshots:** 22 desktop/mobile rc.4 screenshots and four high-resolution
-  n8n captures: [docs/screenshots/n8n/README.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/README.md).
+  n8n captures, plus compact presentation crops (full-size originals preserved):
+  [docs/screenshots/n8n/README.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/README.md).
+* **Accuracy refinements (docs/media update):** the video's gateway scene shows a
+  pre-egress denial; it does not claim all fallbacks avoid disclosure. The
+  diagrams/Wiki distinguish pre-egress denial (no provider call, no DTO, no
+  budget reserved) from post-egress provider failure/invalid proposal (approved
+  DTO may already be sent; budget reserved; local fallback/rejection does not
+  undo disclosure). Consent is required for every hybrid request; gateway
+  validation is independent of n8n. RAG false citations 0 applies to unanswerable
+  sets, with answerable extra citations and one document miss preserved. No
+  runtime/tag/release change; external publication remains owner's action.
 * **Social Preview:** 1280×640 artwork approved; GitHub REST has no social-preview
   upload endpoint; manual upload via Settings → Social preview is optional.
 * **Known limitations:** [Limitations](Limitations).
