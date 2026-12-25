@@ -1,0 +1,8 @@
+{
+  "baseline_mp4_sha256": "1765e78d412650bfbc55ef7729af8033a7a57ef0a14fa036c204b441ad1171f2",
+  "updated_mp4_sha256": "a314f59aac95ec95ad057fb254c73e59348a5e5c1756aa3b77c904a8416fb659",
+  "baseline_unchanged": true,
+  "srt_sha256": "e027a698ccc7c62e5d536a2fcd161da6548c82d5b513385414766c2ec4dc1db6",
+  "vtt_sha256": "46711172b87e1ebaad84f6eb41e533a9dcc4efc486177ff96eda9c8266e5ed2c",
+  "poster_sha256": "9b751b2a7ba3555af3fd5fcfed02ddf81d4d289be012ec22751d338ac015fed8"
+}

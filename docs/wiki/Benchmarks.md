@@ -1,5 +1,8 @@
 # Benchmarks
 
+> Compact confirmed-results view and labels: [Evaluation & Benchmarks](Evaluation-and-Benchmarks).
+> Historical live/mock/local detail remains on this page and in `evidence/`.
+
 PrivateVault CFO keeps evidence families separate: the frozen mock/replay
 benchmark, live provider runs, and supplementary local evaluations (Arm E,
 RAG-HARD, retrieval, risk, reasoning).

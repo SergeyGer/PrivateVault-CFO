@@ -1,5 +1,9 @@
 # Demo
 
+> Updated 60-second video with real n8n scene (v2), local run and deployment notes:
+> [Demo & Deployment](Demo-and-Deployment) ·
+> [video with n8n](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/privatevault-cfo-60s-v2.mp4).
+
 The demo is a synthetic-only, mock/replay-only, demo-mode-guarded deployment.
 It uses a separate Compose project (`pvcfo-demo`), volumes, container prefix and
 localhost ports (UI/API on `127.0.0.1:28000`). No live cloud is enabled.

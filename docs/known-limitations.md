@@ -34,6 +34,15 @@ unexecuted checks.
 * **OpenRouter:** v2 public-evidence hash-commitment sanitization deferred
   (owner re-sign not requested); binding identifiers remain in signed/verifier
   evidence; residual USD 0.01252510 accepted as documented unresolved.
+* **Promotion/media update (post-v1.0.0, separate docs/media PR):** the updated
+  60-second video v2 adds a real n8n scene and new narration/captions, but its
+  non-n8n UI footage remains the owner-accepted rc.4 visual baseline (not a full
+  1.0.0 re-recording); no live provider traffic is shown. Architecture diagrams
+  and n8n screenshots are documentation, not new evidence runs; n8n screenshots
+  include the generic "Personal" workspace label and avatar initials. The DEV
+  article and LinkedIn posts are drafts and were **not published**; the updated
+  video is for owner review. The v1.0.0 tag/release and historical evidence are
+  unchanged.
 * **Budget:** $0 additional; no paid calls, GPU, purchases, Management Key or
   OpenRouter guardrail changes.
 
@@ -85,21 +94,25 @@ unexecuted checks.
   is made.
 * **rc.4 public demo and video pass (AC-11, AC-12):** local and public
   acceptance completed with 22 desktop/mobile screenshots and 22 public
-  screenshots against an ephemeral Cloudflare quick tunnel
-  (`https://contests-namespace-indoor-timely.trycloudflare.com`); the
-  tunnel is not durable and all visitors share one synthetic workspace (no
-  per-visitor isolation). The 60-second English video (60.000 s, 1920×1080
+  screenshots against an ephemeral Cloudflare quick tunnel (URL not retained as
+  a permanent link); the tunnel is not durable and all visitors share one
+  synthetic workspace (no per-visitor isolation). The 60-second English video (60.000 s, 1920×1080
   H.264/AAC 30 fps, embedded `mov_text` + SRT/VTT) passed media checks, public
-  HTTP 200/206 and mobile 390×844 playback; its review page is another ephemeral
-  Quick Tunnel (`https://taken-root-teenage-schools.trycloudflare.com/`), no
-  YouTube upload was made and the durable deliverable is the GitHub-hosted MP4.
-  The rc.3 media is historical and must not be presented as rc.4; owner
-  visual/real-device review and Social Preview upload remain pending.
+  HTTP 200/206 and mobile 390×844 playback; its review page used another
+  ephemeral Quick Tunnel (URL not retained as a permanent link), no YouTube
+  upload was made and the durable deliverable is the GitHub-hosted MP4.
+  The rc.3 media is historical and must not be presented as rc.4. The owner
+  accepted the rc.4 visual baseline (demo, video, screenshots); the updated v2
+  video with a real n8n scene is for owner review; the Social Preview is
+  approved and manual upload remains optional (GitHub REST has no endpoint).
 * **Provenance is PASS (PV-1305):** `evidence/v1.0.0-rc.4/provenance/` is final
   (tested runtime == commit `816a6e6`, worktree clean, clean-checkout 9/9
-  suites, images/models/rc.3-preservation PASS, 0 blockers). The rc.4
-  local/demo images are rebuilt and verified at `1.0.0rc4`; provenance records
-  11/11 images and 0 container version mismatches.
+  suites, images/models/rc.3-preservation PASS, 0 blockers); the rc.4
+  local/demo images were rebuilt and verified at `1.0.0rc4`. Fresh v1.0.0
+  provenance is under `evidence/v1.0.0/provenance/` (runtime tested `a7d2327`;
+  clean-checkout 9/9; 12 images / 14 containers; 0 blockers). The historical
+  rc.4 provenance remains archived under
+  `evidence/v1.0.0-rc.4/provenance-tag-v1.0.0-rc.4/`.
 * **Retrieval history retained:** extended v2's 0/9 unanswerable abstention and
   0.84 citation precision remain documented for rc.3 only; RAG-HARD-01 is the
   rc.4 release gate. Reasoning benchmark has config but no results (NOT RUN).
@@ -337,15 +350,17 @@ unexecuted checks.
   metadata, goals). Any public URL is an ephemeral quick tunnel, not a durable
   deployment. On a fresh seed, preloaded allowed/blocked decisions come from the
   demo seed/replay evidence; new hybrid runs remain forbidden.
-* **rc.4 video (AC-12) passes; owner review pending.** The 60-second video,
-  mobile playback and public review checks passed; the review link is an
-  ephemeral Cloudflare Quick Tunnel (`https://taken-root-teenage-schools.trycloudflare.com/`),
-  no YouTube upload was made, and the durable deliverable is the GitHub-hosted
-  MP4. The rc.3 video remains historical under `evidence/v1.0.0-rc.3/video/`.
-  Social-preview artwork exists under `docs/social-preview/`; owner approval and
-  GitHub upload remain pending. The public GitHub repository is
-  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 commit/tag and
-  evidence are public, while the rc.4 release tag `v1.0.0-rc.4` is published.
+* **rc.4 video (AC-12) passes; accepted visual baseline.** The 60-second video,
+  mobile playback and public review checks passed; the review link used an
+  ephemeral Cloudflare Quick Tunnel (URL not retained as a permanent link), no
+  YouTube upload was made, and the durable deliverable is the GitHub-hosted MP4.
+  The rc.3 video remains historical under `evidence/v1.0.0-rc.3/video/`.
+  The updated v2 video adds a real n8n scene and is for owner review; the
+  Social Preview is approved and manual upload remains optional (GitHub REST has
+  no upload endpoint).
+  The public GitHub repository is
+  <https://github.com/SergeyGer/PrivateVault-CFO>; the v1.0.0 release, and the
+  historical rc.3/rc.4 tags/evidence, are public.
 * Benchmark and security lab are implemented. rc.4 reruns the mock/replay suite
   (A–F utility 1.0; no new paid cloud calls) and completes Arm E (3/3 repeats);
   rc.3 retains three live A–D/F repeats (AC-09 PASS). RAG-HARD-01 passes. The

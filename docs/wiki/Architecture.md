@@ -1,5 +1,12 @@
 # Architecture
 
+> **Promotion visuals (v1.0.0):** [System Architecture](System-Architecture) ·
+> [Hybrid AI Data Flow](Hybrid-AI-Data-Flow) ·
+> [n8n Workflows](n8n-Workflows) ·
+> [Evaluation & Benchmarks](Evaluation-and-Benchmarks) ·
+> [Security & Threat Model](Security-and-Threat-Model) ·
+> [Demo & Deployment](Demo-and-Deployment).
+
 ## Architecture visualization (v1.0.0)
 
 ![End-to-end architecture and trust boundaries](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/end-to-end-architecture.png)

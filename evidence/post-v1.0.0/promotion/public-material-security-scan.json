@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T14:50:00Z",
+  "scope": "Post-v1.0.0 public promotion materials (README, architecture diagrams, n8n screenshots, updated video, promotion drafts, Wiki, visual-acceptance, CHANGELOG)",
+  "text_files_scanned": 43,
+  "binary_files_scanned": 14,
+  "gitleaks": {
+    "tool": "gitleaks 8.24.2",
+    "runs": {
+      "docs/promotion": "0 leaks",
+      "docs/screenshots/n8n": "0 leaks",
+      "docs/architecture": "0 leaks",
+      "docs/wiki": "0 leaks",
+      "docs/video": "0 leaks"
+    },
+    "reports": [
+      "gitleaks-promotion.json",
+      "gitleaks-n8n.json",
+      "gitleaks-architecture.json",
+      "gitleaks-wiki.json",
+      "gitleaks-video.json"
+    ]
+  },
+  "custom_pattern_findings": [],
+  "binary_string_findings": [],
+  "video_metadata": {
+    "streams": [
+      {
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc60.31.102 libx264"
+        }
+      },
+      {
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      },
+      {
+        "tags": {
+          "language": "eng",
+          "handler_name": "SubtitleHandler"
+        }
+      }
+    ],
+    "format": {
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "title": "PrivateVault CFO \u2014 60-second product demo v2 (with n8n)",
+        "encoder": "Lavf60.16.100",
+        "comment": "Updated 60-second demo: owner-accepted v1.0.0 visual baseline + real n8n consent-gated workflow scene; synthetic data only; no live OpenRouter call depicted. See docs/promotion/video/."
+      }
+    }
+  },
+  "notes": [
+    "No full API keys, tokens, private key blocks, owner workspace UUID, VPS public IP, masked OpenRouter fragment or quick-tunnel URLs found in the new promotion materials.",
+    "n8n screenshots contain only workflow names/node names, generic n8n chrome, the generic \"Personal\" workspace breadcrumb and avatar initials; no account identifier, key, token, password, PII or private address.",
+    "Video uses the owner-accepted baseline UI footage plus real local n8n screenshots; synthetic data and mock/replay labels; no live provider traffic; embedded metadata contains only title/comment/language.",
+    "docs/visual-acceptance.md retains the previously published ephemeral quick-tunnel URLs explicitly labelled ephemeral (historical v1.0.0 visual evidence); no new ephemeral URL was added to README, promotion, architecture, n8n or video materials. The new README states quick-tunnel links are ephemeral and not permanent.",
+    "No secrets were printed, committed, or included in images/video; public materials use only public GitHub/raw links, local loopback notation and synthetic data.",
+    "Current README/CHANGELOG/wiki/visual-acceptance/promotion docs no longer contain ephemeral Quick Tunnel URLs; only historical release evidence under evidence/ retains them as evidence.",
+    "Final re-scan after README/wiki/CHANGELOG/limitations updates: no quick-tunnel URLs remain in current public docs; historical release evidence under evidence/ is unchanged."
+  ],
+  "status": "PASS"
+}

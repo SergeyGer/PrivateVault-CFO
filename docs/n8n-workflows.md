@@ -1,5 +1,11 @@
 # n8n workflows
 
+Real local editor captures (overview + detail for both workflows) are in
+[`docs/screenshots/n8n/`](screenshots/n8n/README.md); Wiki:
+[n8n Workflows](https://github.com/SergeyGer/PrivateVault-CFO/wiki/n8n-Workflows),
+[Ingestion Workflow](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Ingestion-Workflow),
+[Advisory Workflow](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Advisory-Workflow).
+
 Two sanitized workflow exports live in `workflows/n8n/` and are built for
 n8n 3.7.x:
 

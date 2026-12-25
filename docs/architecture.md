@@ -17,6 +17,14 @@ Related contracts: [engineering-contracts.md](engineering-contracts.md),
 
 ## Architecture visualization
 
+**Promotion diagrams (post-v1.0.0 docs/media update):**
+[System Architecture & Trust Boundaries](architecture/system-architecture.png)
+([SVG](architecture/system-architecture.svg)) and
+[Hybrid AI Data Flow](architecture/hybrid-ai-data-flow.png)
+([SVG](architecture/hybrid-ai-data-flow.svg)); four real n8n captures under
+[`screenshots/n8n/`](screenshots/n8n/README.md). The end-to-end overview below
+is retained for continuity.
+
 ![PrivateVault CFO end-to-end architecture and trust boundaries](architecture/end-to-end-architecture.png)
 
 *Source (editable SVG): [`architecture/end-to-end-architecture.svg`](architecture/end-to-end-architecture.svg). Full-resolution PNG: [`architecture/end-to-end-architecture.png`](architecture/end-to-end-architecture.png).*

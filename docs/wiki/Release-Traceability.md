@@ -19,6 +19,15 @@
   Benchmark/evidence tooling remains pinned to the rc.4 namespace for historical
   reproducibility.
 
+## Post-v1.0.0 documentation & media update
+
+A separate documentation/media PR (2026-12-25) adds the system/hybrid
+architecture diagrams, real n8n screenshots, updated 60-second video v2 with an
+n8n scene, expanded Wiki pages and promotion drafts (not published). It makes
+**no runtime change** and leaves the `v1.0.0` tag/release and rc.3/rc.4 evidence
+unchanged; budget $0. See [Demo & Deployment](Demo-and-Deployment),
+[System Architecture](System-Architecture), [n8n Workflows](n8n-Workflows).
+
 ## AC mapping at a glance
 
 | AC | Status | Evidence focus |

@@ -1,0 +1,52 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "info": {
+      "ready_state": 4,
+      "duration": 60,
+      "current_time": 2.47937,
+      "paused": false,
+      "error": null,
+      "video_width": 1920,
+      "video_height": 1080,
+      "tracks": [
+        {
+          "kind": "captions",
+          "label": "English",
+          "language": "en",
+          "mode": "showing",
+          "cues": 17
+        }
+      ]
+    },
+    "page_errors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "info": {
+      "ready_state": 4,
+      "duration": 60,
+      "current_time": 2.424282,
+      "paused": false,
+      "error": null,
+      "video_width": 1920,
+      "video_height": 1080,
+      "tracks": [
+        {
+          "kind": "captions",
+          "label": "English",
+          "language": "en",
+          "mode": "showing",
+          "cues": 17
+        }
+      ]
+    },
+    "page_errors": []
+  }
+}

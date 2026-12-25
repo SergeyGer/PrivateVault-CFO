@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-25T14:15:00Z",
+  "total_duration_s": 60.0,
+  "video": {
+    "source": "owner-accepted v1.0.0 visual baseline (docs/video/privatevault-cfo-60s.mp4, rc.4 recording) with new 6.2 s n8n scene",
+    "n8n_scene": "17.0-23.2 s; real n8n PVC_Workflow_C_Advice screenshots; title overlay",
+    "retained_existing_visual": [
+      "0.0-17.0",
+      "23.2-60.0"
+    ]
+  },
+  "voice": {
+    "engine": "Edge TTS en-US-AndrewNeural; new segments 2/3/6; existing segments 1/4/5/7/8 reused; no paid LLM/API calls",
+    "rate": "new seg2 -4%, seg3 +5%, seg6 -5%"
+  },
+  "segments": [
+    {
+      "id": 1,
+      "source": "/tmp/video-audio/seg1.mp3",
+      "kind": "existing",
+      "start_s": 0.0,
+      "duration_s": 5.0
+    },
+    {
+      "id": 2,
+      "source": "/tmp/promo-video/seg2.mp3",
+      "kind": "new",
+      "start_s": 5.3,
+      "duration_s": 8.75
+    },
+    {
+      "id": 3,
+      "source": "/tmp/promo-video/seg3.mp3",
+      "kind": "new",
+      "start_s": 17.15,
+      "duration_s": 6.1
+    },
+    {
+      "id": 4,
+      "source": "/tmp/video-audio/seg4.mp3",
+      "kind": "existing",
+      "start_s": 23.45,
+      "duration_s": 9.35
+    },
+    {
+      "id": 5,
+      "source": "/tmp/video-audio/seg5.mp3",
+      "kind": "existing",
+      "start_s": 32.95,
+      "duration_s": 6.7
+    },
+    {
+      "id": 6,
+      "source": "/tmp/promo-video/seg6.mp3",
+      "kind": "new",
+      "start_s": 40.25,
+      "duration_s": 7.85
+    },
+    {
+      "id": 7,
+      "source": "/tmp/video-audio/seg7.mp3",
+      "kind": "existing",
+      "start_s": 48.25,
+      "duration_s": 5.05
+    },
+    {
+      "id": 8,
+      "source": "/tmp/video-audio/seg8.mp3",
+      "kind": "existing",
+      "start_s": 54.6,
+      "duration_s": 5.4
+    }
+  ],
+  "captions": {
+    "srt": "privatevault-cfo-60s-v2.srt",
+    "vtt": "privatevault-cfo-60s-v2.vtt",
+    "embedded": "mov_text",
+    "burned_in": false,
+    "cues": [
+      {
+        "start_ms": 100,
+        "end_ms": 2400,
+        "text": "Financial AI is powerful."
+      },
+      {
+        "start_ms": 2400,
+        "end_ms": 5000,
+        "text": "But your raw banking data should never be its input."
+      },
+      {
+        "start_ms": 5400,
+        "end_ms": 7834,
+        "text": "PrivateVault CFO runs on your machine."
+      },
+      {
+        "start_ms": 7834,
+        "end_ms": 14060,
+        "text": "It reads synthetic bank statements with OCR, reconciles the balance, and builds a double-entry ledger."
+      },
+      {
+        "start_ms": 17250,
+        "end_ms": 19600,
+        "text": "n8n orchestrates local workflows,"
+      },
+      {
+        "start_ms": 19600,
+        "end_ms": 23250,
+        "text": "while privacy policies govern every cloud AI request."
+      },
+      {
+        "start_ms": 23550,
+        "end_ms": 25900,
+        "text": "Before any cloud reasoning,"
+      },
+      {
+        "start_ms": 25900,
+        "end_ms": 32900,
+        "text": "a dedicated privacy gateway permits only typed features: never raw statements, IDs, or exact balances."
+      },
+      {
+        "start_ms": 33050,
+        "end_ms": 37170,
+        "text": "The replay evidence shows a forbidden field blocked before any provider call,"
+      },
+      {
+        "start_ms": 37480,
+        "end_ms": 39570,
+        "text": "with a reason code and an audit trail."
+      },
+      {
+        "start_ms": 40350,
+        "end_ms": 43000,
+        "text": "The deterministic engine stress-tests the plan,"
+      },
+      {
+        "start_ms": 43000,
+        "end_ms": 48050,
+        "text": "recalculates every number, and shows auditable forecasts and scenarios."
+      },
+      {
+        "start_ms": 48350,
+        "end_ms": 52100,
+        "text": "Reproducible benchmarks and negative controls"
+      },
+      {
+        "start_ms": 52100,
+        "end_ms": 54550,
+        "text": "show what was measured, and what was not."
+      },
+      {
+        "start_ms": 54700,
+        "end_ms": 55900,
+        "text": "Local by default."
+      },
+      {
+        "start_ms": 55900,
+        "end_ms": 57100,
+        "text": "Hybrid by consent."
+      },
+      {
+        "start_ms": 57100,
+        "end_ms": 59950,
+        "text": "Explore PrivateVault CFO on GitHub."
+      }
+    ]
+  },
+  "note": "n8n is the orchestration layer; Financial Privacy Gateway is a separate service and is not depicted as an n8n node."
+}
