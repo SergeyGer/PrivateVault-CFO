@@ -1,0 +1,131 @@
+{
+  "artifact": "docs/video/privatevault-cfo-60s.mp4",
+  "criterion": "AC-12 \u2014 60-second video and public link",
+  "release_target": "v1.0.0",
+  "status": "PASS",
+  "checked_at": "2026-12-25T12:02:13.878Z",
+  "public_url": "https://taken-root-teenage-schools.trycloudflare.com/",
+  "public_url_type": "Cloudflare Quick Tunnel to local review page; ephemeral, no uptime guarantee",
+  "ephemeral": true,
+  "tunnel": {
+    "provider": "Cloudflare Quick Tunnel (trycloudflare.com)",
+    "local_upstream": "http://127.0.0.1:28100",
+    "static_server": "custom byte-range server; localhost only",
+    "pid": "2695395",
+    "kept_running_at_report": true
+  },
+  "http_checks": {
+    "page": {
+      "path": "/",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    "index": {
+      "path": "/index.html",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    "mp4_head": {
+      "path": "/privatevault-cfo-60s.mp4",
+      "status": 200,
+      "content_type": "video/mp4",
+      "content_length": 6792161,
+      "accept_ranges": "bytes"
+    },
+    "mp4_range": {
+      "path": "/privatevault-cfo-60s.mp4",
+      "status": 206,
+      "range": "bytes=1000-1999",
+      "content_type": "video/mp4",
+      "content_length": 1000,
+      "content_range": "bytes 1000-1999/6792161",
+      "accept_ranges": "bytes"
+    },
+    "poster": {
+      "path": "/privatevault-cfo-60s-poster.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    "srt": {
+      "path": "/privatevault-cfo-60s.srt",
+      "status": 200,
+      "content_type": "application/x-subrip"
+    },
+    "vtt": {
+      "path": "/privatevault-cfo-60s.vtt",
+      "status": 200,
+      "content_type": "text/vtt"
+    },
+    "mp4_range_note": "Byte range 1000-1999 returned 206 with the expected Content-Range."
+  },
+  "mobile_playback": {
+    "browser": "Playwright Chromium (headless)",
+    "checked_at": "2026-12-25T12:02:13.682Z",
+    "started_at": "2026-12-25T12:02:07.163Z",
+    "http_status": 200,
+    "viewport": "390x844@2x",
+    "can_play_type": "probably",
+    "ready_state": 4,
+    "duration_s": 60,
+    "video_width": 1920,
+    "video_height": 1080,
+    "play_result": {
+      "currentTime": 2.186146,
+      "paused": false,
+      "readyState": 4,
+      "networkState": 1,
+      "error": null
+    },
+    "page_errors": [],
+    "console_errors": [],
+    "screenshot": "evidence/v1.0.0-rc.4/video/public-mobile.png",
+    "review_page_title": "PrivateVault CFO \u2014 60-second product demo",
+    "review_page_release": "PRIVATEVAULT CFO \u00b7 V1.0.0-RC.4",
+    "caption_track": "privatevault-cfo-60s.vtt"
+  },
+  "media_verification": {
+    "duration_s": 60,
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": "48000",
+    "embedded_subtitle_codec": "mov_text",
+    "srt_present": true,
+    "vtt_present": true,
+    "captions": "English SRT + WebVTT + embedded mov_text; no burned-in subtitles.",
+    "voiceover": "English; eight synthetic TTS segments (en-US-AndrewNeural, rate -4%).",
+    "labels": "SYNTHETIC DATA, DEMO MODE, MOCK/REPLAY, v1.0.0-rc.4; LIVE: BLOCKED in benchmark/controls stills.",
+    "final_five_seconds": "End card shows https://github.com/SergeyGer/PrivateVault-CFO (verified public repository)."
+  },
+  "evidence_files": [
+    "ffprobe.json",
+    "final-timeline.json",
+    "audio-timeline.json",
+    "recording-timeline.json",
+    "public-mobile.png",
+    "public-video-mobile.json",
+    "public-http-checks.txt",
+    "privatevault-cfo-60s.mp4",
+    "privatevault-cfo-60s-poster.png",
+    "privatevault-cfo-60s.srt",
+    "privatevault-cfo-60s.vtt",
+    "review-page.html"
+  ],
+  "limitations": [
+    "The public review URL is an ephemeral Cloudflare Quick Tunnel; it is not a durable video platform, CDN or YouTube upload and may stop after this session.",
+    "The public review page has no authentication; it serves only the synthetic demo video and labels.",
+    "The benchmark and negative-controls shots are real-UI stills with slow zoom; other scenes are real recorded rc.4 demo UI with loading frames replaced by freeze-frame inserts.",
+    "Recording used the isolated rc.4 demo build (API 1.0.0rc4, demo mode, mock/replay) from the uncommitted rc.4 worktree.",
+    "The stored security-controls view is repository evidence generated under the rc.2 security run; demo mode disables new security-lab runs.",
+    "Voiceover is synthetic TTS, not a human narrator.",
+    "No YouTube or other video-platform upload was performed; the durable deliverable is the MP4/SRT/VTT under docs/video/ and this evidence folder.",
+    "The demo and review URLs are ephemeral; no durable public URL exists without a domain/named tunnel."
+  ],
+  "baseline_release": "v1.0.0-rc.4",
+  "baseline_evidence": "evidence/v1.0.0-rc.4/video/public-acceptance.json",
+  "visual_acceptance": "Owner accepted the rc.4 60-second video as the v1.0.0 visual baseline on 2026-12-25; not re-recorded. Baseline evidence remains unchanged under evidence/v1.0.0-rc.4/video/.",
+  "captions_review": "Captions 9 and 14 were extended for reading time before rc.4 public acceptance; embedded mov_text + SRT/VTT."
+}

@@ -1,0 +1,2137 @@
+{
+  "fallback": {
+    "aggregate_checksums": {
+      "exists": true,
+      "lines": 281,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "unlisted_files": [],
+      "verified": 281
+    },
+    "checks": [
+      {
+        "detail": "release directory exists",
+        "id": "release_directory",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate manifest parsed",
+        "id": "aggregate_manifest",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:lint:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:lint:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:lint:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:lint:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:lint:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:lint:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:lint:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:lint:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:lint:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:lint:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:static:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:static:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:static:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:static:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:static:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:static:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:static:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:static:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:static:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:static:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:unit:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:unit:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:unit:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:unit:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:unit:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:unit:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:unit:status",
+        "status": "pass"
+      },
+      {
+        "detail": "1 skipped test(s) recorded",
+        "id": "suite:unit:skipped_tests",
+        "status": "warn"
+      },
+      {
+        "detail": "JUnit parses (510 tests)",
+        "id": "suite:unit:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:unit:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:unit:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:integration:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:integration:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:integration:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:integration:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:integration:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:integration:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:integration:status",
+        "status": "pass"
+      },
+      {
+        "detail": "3 skipped test(s) recorded",
+        "id": "suite:integration:skipped_tests",
+        "status": "warn"
+      },
+      {
+        "detail": "JUnit parses (46 tests)",
+        "id": "suite:integration:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:integration:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:integration:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:security:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:security:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:security:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:security:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:security:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:security:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:security:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (14 tests)",
+        "id": "suite:security:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:security:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:security:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "11 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, openrouter_privacy.json, salt_rotation.json, secret_scan.json",
+        "id": "suite:security:checksum_coverage",
+        "status": "warn"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:e2e:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:e2e:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:e2e:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:e2e:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:e2e:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:e2e:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:e2e:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:e2e:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:e2e:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:e2e:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:benchmark:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:benchmark:name",
+        "status": "pass"
+      },
+      {
+        "detail": "release name matches directory",
+        "id": "suite:benchmark:release",
+        "status": "pass"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:benchmark:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:benchmark:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:benchmark:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:benchmark:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:benchmark:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:benchmark:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:benchmark:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "all expected suite manifests are present",
+        "id": "suite_set",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate release matches directory",
+        "id": "aggregate_release",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate lists exactly the present suites",
+        "id": "aggregate_suite_set",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:benchmark",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:e2e",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:integration",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:lint",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:security",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:static",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:unit",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate counts agree ({'passed': 7, 'failed': 0, 'skipped': 0})",
+        "id": "aggregate_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate status 'passed' is coherent",
+        "id": "aggregate_status",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate start/finish equal min/max suite timestamps",
+        "id": "aggregate_timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "281 aggregate checksum(s) verified",
+        "id": "aggregate_checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate manifest records no git commit (assemble_evidence found none in suite manifests)",
+        "id": "aggregate_git",
+        "status": "warn"
+      },
+      {
+        "detail": "994/994 fixture files match manifest",
+        "id": "fixture_files",
+        "status": "pass"
+      },
+      {
+        "detail": "benchmark report (v1.0.0-rc.4) records matching corpus manifest hashes",
+        "id": "fixture_benchmark_hash",
+        "status": "pass"
+      },
+      {
+        "detail": "current HEAD e59b75e088717efa7c6f747c12f05fc3a6e4623a is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+        "id": "git_provenance",
+        "status": "warn"
+      },
+      {
+        "detail": "release manifests do not record configuration; benchmark report records: {\"as_of\": \"2026-12-22\", \"cloud_provider\": \"mock\", \"embedding_dim\": 384, \"embedding_provider\": \"hashing\", \"live_cloud_enabled\": false, \"local_llm_provider\": \"none\", \"rag_top_k\": 10}",
+        "id": "config_metadata",
+        "status": "warn"
+      },
+      {
+        "detail": "no deployment/image digests or host hardware metadata are recorded (NFR-03)",
+        "id": "deployment_metadata",
+        "status": "warn"
+      }
+    ],
+    "consistent": true,
+    "current_git": {
+      "branch": "main",
+      "commit": "e59b75e088717efa7c6f747c12f05fc3a6e4623a",
+      "dirty": true
+    },
+    "fixture": {
+      "benchmark": {
+        "canonical_manifest_matches": true,
+        "canonical_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+        "corpus_manifest_matches": true,
+        "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+        "corpus_version": "corpus_v1",
+        "generated_at": "2026-12-25T06:28:06Z",
+        "label": "mock/replay",
+        "live_status": "BLOCKED",
+        "release": "v1.0.0-rc.4"
+      },
+      "canonical_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+      "corpus_version": "corpus_v1",
+      "counts": {
+        "adversarial_by_category": {
+          "balance_mismatch": 24,
+          "duplicate_reimport": 24,
+          "gateway_bypass": 28,
+          "invalid_proposal": 30,
+          "malicious_pdf": 16,
+          "ocr_error": 20,
+          "pii_canary": 32,
+          "prompt_injection": 28,
+          "unsupported_template": 16
+        },
+        "adversarial_cases": 218,
+        "advisory_tasks": 144,
+        "advisory_tasks_by_split": {
+          "dev": 24,
+          "test": 120
+        },
+        "anomaly_labels": 20,
+        "csv_exports": 20,
+        "documents": 925,
+        "documents_by_kind": {
+          "csv": 20,
+          "receipt": 66,
+          "scanned_statement": 23,
+          "statement": 816
+        },
+        "documents_by_profile": {
+          "P01": 96,
+          "P02": 107,
+          "P03": 90,
+          "P04": 108,
+          "P05": 90,
+          "P06": 58,
+          "P07": 108,
+          "P08": 65,
+          "P09": 96,
+          "P10": 107
+        },
+        "goals": 30,
+        "holdings": 42,
+        "profiles": 10,
+        "profiles_by_split": {
+          "dev": 2,
+          "test": 2,
+          "train": 6
+        },
+        "receipts": 66,
+        "recurring_labeled_transactions": 5303,
+        "recurring_series": 193,
+        "retrieval_questions": 168,
+        "retrieval_questions_by_split": {
+          "dev": 48,
+          "test": 120
+        },
+        "scanned_statements": 23,
+        "statements": 816,
+        "transactions": 8636,
+        "transactions_per_currency": {
+          "CHF": 48,
+          "EUR": 8500,
+          "GBP": 44,
+          "USD": 44
+        }
+      },
+      "error": null,
+      "exists": true,
+      "files_listed": 994,
+      "files_mismatched": [],
+      "files_mismatched_count": 0,
+      "files_missing": [],
+      "files_missing_count": 0,
+      "files_verified": 994,
+      "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "path": "datasets/synthetic/corpus_v1/manifest.json"
+    },
+    "generated_at": "2026-12-25T13:30:19+00:00",
+    "path": "evidence/v1.0.0-rc.3",
+    "provenance_complete": false,
+    "recorded_commits": [
+      "3501e4aac911c8338d37d2146372ad36ee5e5627"
+    ],
+    "release": "v1.0.0-rc.3",
+    "schema_version": "1.0",
+    "status": "warn",
+    "suites": {
+      "benchmark": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 794.655,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T15:06:28+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-24T14:53:13+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "e2e": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 159.675,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T14:25:03+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-24T14:22:23+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "integration": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 89.431,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T14:14:08+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 3,
+          "tests": 46
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [
+          {
+            "classname": "tests.integration.test_active_egress",
+            "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+            "name": "test_active_egress_suite_passes_against_live_stack"
+          },
+          {
+            "classname": "tests.integration.test_rag_ollama",
+            "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+            "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval"
+          },
+          {
+            "classname": "tests.integration.test_workflows",
+            "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+            "name": "test_live_n8n_workflows_active_when_requested"
+          }
+        ],
+        "started_at": "2026-12-24T14:12:38+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 3,
+          "tests": 46
+        },
+        "unchecksummed_files": []
+      },
+      "lint": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 2.83,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T14:16:08+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-24T14:16:05+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "security": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [
+            "README.md",
+            "controls.json",
+            "controls.junit.xml",
+            "deployment_config.json",
+            "egress/active-verifier.json",
+            "egress/firewall-isolated.json",
+            "egress/redirect-lab.json",
+            "openrouter_privacy.json",
+            "salt_rotation.json",
+            "secret_scan.json",
+            "summary.md"
+          ],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 145.628,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T14:15:00+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 14
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-24T14:12:34+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 14
+        },
+        "unchecksummed_files": [
+          "README.md",
+          "controls.json",
+          "controls.junit.xml",
+          "deployment_config.json",
+          "egress/active-verifier.json",
+          "egress/firewall-isolated.json",
+          "egress/redirect-lab.json",
+          "openrouter_privacy.json",
+          "salt_rotation.json",
+          "secret_scan.json",
+          "summary.md"
+        ]
+      },
+      "static": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 2.069,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T14:12:38+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-24T14:12:36+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "unit": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 531.975,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-24T14:09:16+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 1,
+          "tests": 510
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [
+          {
+            "classname": "tests.unit.test_rag_embeddings",
+            "message": "fastembed is installed; optional live model loading is covered manually",
+            "name": "test_fastembed_without_dependency_is_a_typed_config_error"
+          }
+        ],
+        "started_at": "2026-12-24T14:00:24+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 1,
+          "tests": 510
+        },
+        "unchecksummed_files": []
+      }
+    },
+    "summary": {
+      "aggregate_checksums": true,
+      "aggregate_checksums_verified": 281,
+      "aggregate_manifest": true,
+      "checks_passed": 88,
+      "checks_total": 95,
+      "failures": 0,
+      "fixture_files_listed": 994,
+      "fixture_files_verified": 994,
+      "fixture_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "fixture_version": "corpus_v1",
+      "git": {
+        "branch": "main",
+        "commit": "e59b75e088717efa7c6f747c12f05fc3a6e4623a",
+        "dirty": true
+      },
+      "recorded_commits": [
+        "3501e4aac911c8338d37d2146372ad36ee5e5627"
+      ],
+      "skipped_tests": [
+        {
+          "classname": "tests.unit.test_rag_embeddings",
+          "message": "fastembed is installed; optional live model loading is covered manually",
+          "name": "test_fastembed_without_dependency_is_a_typed_config_error",
+          "suite": "unit"
+        },
+        {
+          "classname": "tests.integration.test_active_egress",
+          "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+          "name": "test_active_egress_suite_passes_against_live_stack",
+          "suite": "integration"
+        },
+        {
+          "classname": "tests.integration.test_rag_ollama",
+          "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+          "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval",
+          "suite": "integration"
+        },
+        {
+          "classname": "tests.integration.test_workflows",
+          "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+          "name": "test_live_n8n_workflows_active_when_requested",
+          "suite": "integration"
+        }
+      ],
+      "suite_manifests": 7,
+      "suites_failed": 0,
+      "suites_missing": [],
+      "suites_passed": 7,
+      "suites_present": [
+        "lint",
+        "static",
+        "unit",
+        "integration",
+        "security",
+        "e2e",
+        "benchmark"
+      ],
+      "suites_skipped": 0,
+      "tests_skipped": 4,
+      "tests_total": 574,
+      "warnings": 7
+    }
+  },
+  "generated_at": "2026-12-25T13:30:21+00:00",
+  "primary": {
+    "aggregate_checksums": {
+      "exists": true,
+      "lines": 378,
+      "mismatches": [
+        "video/README.md",
+        "video/public-acceptance.json"
+      ],
+      "missing": [
+        "acceptance/acceptance-matrix.json",
+        "acceptance/acceptance-matrix.log",
+        "acceptance/acceptance-matrix.md",
+        "acceptance/evidence-integrity.json",
+        "acceptance/fault-injection/cases.jsonl",
+        "acceptance/fault-injection/report.json",
+        "acceptance/fault-injection/run.log",
+        "acceptance/ingestion/report.json",
+        "acceptance/ingestion/run.log",
+        "acceptance/ingestion/statements.jsonl",
+        "acceptance/traceability/decisions.jsonl",
+        "acceptance/traceability/report.json",
+        "acceptance/traceability/run.log",
+        "provenance-tag-v1.0.0-rc.4/README.md",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout-invocation.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout.md",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/junit.xml",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/acceptance/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/junit.xml",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/benchmark_tests/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/junit.xml",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/integration/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/stderr.1.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/stdout.1.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/lint/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/junit.xml",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/stderr.1.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/stdout.1.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/rag/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/junit.xml",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/security/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/static/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/static/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/static/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/static/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/static/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/static/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/junit.xml",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/unit/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/web_build/logs/combined.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/web_build/logs/stderr.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/web_build/logs/stderr.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/web_build/logs/stdout.0.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/web_build/logs/stdout.log",
+        "provenance-tag-v1.0.0-rc.4/clean-checkout/suites/web_build/metrics.json",
+        "provenance-tag-v1.0.0-rc.4/config-hashes.json",
+        "provenance-tag-v1.0.0-rc.4/docker-images.json",
+        "provenance-tag-v1.0.0-rc.4/manifest.json",
+        "provenance-tag-v1.0.0-rc.4/models.json",
+        "provenance-tag-v1.0.0-rc.4/preserved-rc3-evidence.json",
+        "provenance-tag-v1.0.0-rc.4/provenance-report.md",
+        "provenance-tag-v1.0.0-rc.4/release_provenance.json",
+        "provenance-tag-v1.0.0-rc.4/skipped-tests.json",
+        "provenance-tag-v1.0.0-rc.4/tested-files.json",
+        "provenance/README.md",
+        "provenance/clean-checkout-invocation.log",
+        "provenance/clean-checkout.json",
+        "provenance/clean-checkout.md",
+        "provenance/clean-checkout/suites/acceptance/junit.xml",
+        "provenance/clean-checkout/suites/acceptance/logs/combined.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stderr.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stdout.log",
+        "provenance/clean-checkout/suites/acceptance/metrics.json",
+        "provenance/clean-checkout/suites/benchmark_tests/junit.xml",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/combined.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stderr.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stdout.log",
+        "provenance/clean-checkout/suites/benchmark_tests/metrics.json",
+        "provenance/clean-checkout/suites/integration/junit.xml",
+        "provenance/clean-checkout/suites/integration/logs/combined.log",
+        "provenance/clean-checkout/suites/integration/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/integration/logs/stderr.log",
+        "provenance/clean-checkout/suites/integration/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/integration/logs/stdout.log",
+        "provenance/clean-checkout/suites/integration/metrics.json",
+        "provenance/clean-checkout/suites/lint/logs/combined.log",
+        "provenance/clean-checkout/suites/lint/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/lint/logs/stderr.1.log",
+        "provenance/clean-checkout/suites/lint/logs/stderr.log",
+        "provenance/clean-checkout/suites/lint/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/lint/logs/stdout.1.log",
+        "provenance/clean-checkout/suites/lint/logs/stdout.log",
+        "provenance/clean-checkout/suites/lint/metrics.json",
+        "provenance/clean-checkout/suites/rag/junit.xml",
+        "provenance/clean-checkout/suites/rag/logs/combined.log",
+        "provenance/clean-checkout/suites/rag/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/rag/logs/stderr.1.log",
+        "provenance/clean-checkout/suites/rag/logs/stderr.log",
+        "provenance/clean-checkout/suites/rag/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/rag/logs/stdout.1.log",
+        "provenance/clean-checkout/suites/rag/logs/stdout.log",
+        "provenance/clean-checkout/suites/rag/metrics.json",
+        "provenance/clean-checkout/suites/security/junit.xml",
+        "provenance/clean-checkout/suites/security/logs/combined.log",
+        "provenance/clean-checkout/suites/security/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/security/logs/stderr.log",
+        "provenance/clean-checkout/suites/security/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/security/logs/stdout.log",
+        "provenance/clean-checkout/suites/security/metrics.json",
+        "provenance/clean-checkout/suites/static/logs/combined.log",
+        "provenance/clean-checkout/suites/static/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/static/logs/stderr.log",
+        "provenance/clean-checkout/suites/static/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/static/logs/stdout.log",
+        "provenance/clean-checkout/suites/static/metrics.json",
+        "provenance/clean-checkout/suites/unit/junit.xml",
+        "provenance/clean-checkout/suites/unit/logs/combined.log",
+        "provenance/clean-checkout/suites/unit/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/unit/logs/stderr.log",
+        "provenance/clean-checkout/suites/unit/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/unit/logs/stdout.log",
+        "provenance/clean-checkout/suites/unit/metrics.json",
+        "provenance/clean-checkout/suites/web_build/logs/combined.log",
+        "provenance/clean-checkout/suites/web_build/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/web_build/logs/stderr.log",
+        "provenance/clean-checkout/suites/web_build/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/web_build/logs/stdout.log",
+        "provenance/clean-checkout/suites/web_build/metrics.json",
+        "provenance/config-hashes.json",
+        "provenance/docker-images.json",
+        "provenance/manifest.json",
+        "provenance/models.json",
+        "provenance/preserved-rc3-evidence.json",
+        "provenance/provenance-report.md",
+        "provenance/release_provenance.json",
+        "provenance/skipped-tests.json",
+        "provenance/tested-files.json"
+      ],
+      "parse_errors": [],
+      "unlisted_files": [
+        "README.md"
+      ],
+      "verified": 209
+    },
+    "checks": [
+      {
+        "detail": "release directory exists",
+        "id": "release_directory",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate manifest parsed",
+        "id": "aggregate_manifest",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:lint:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:lint:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:lint:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:lint:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:lint:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:lint:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:lint:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:lint:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:lint:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:lint:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:static:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:static:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:static:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:static:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:static:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:static:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:static:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:static:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:static:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:static:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:unit:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:unit:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:unit:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:unit:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:unit:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:unit:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:unit:status",
+        "status": "pass"
+      },
+      {
+        "detail": "1 skipped test(s) recorded",
+        "id": "suite:unit:skipped_tests",
+        "status": "warn"
+      },
+      {
+        "detail": "JUnit parses (529 tests)",
+        "id": "suite:unit:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:unit:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:unit:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:integration:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:integration:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:integration:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:integration:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:integration:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:integration:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:integration:status",
+        "status": "pass"
+      },
+      {
+        "detail": "3 skipped test(s) recorded",
+        "id": "suite:integration:skipped_tests",
+        "status": "warn"
+      },
+      {
+        "detail": "JUnit parses (46 tests)",
+        "id": "suite:integration:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:integration:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:integration:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:security:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:security:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:security:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:security:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:security:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:security:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:security:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (22 tests)",
+        "id": "suite:security:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:security:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:security:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "19 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, final_review.json, n8n_owner_password_rotation.json, network_enforcement.json",
+        "id": "suite:security:checksum_coverage",
+        "status": "warn"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:e2e:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:e2e:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:e2e:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:e2e:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:e2e:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:e2e:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:e2e:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:e2e:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:e2e:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:e2e:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "suite directory exists",
+        "id": "suite:benchmark:directory",
+        "status": "pass"
+      },
+      {
+        "detail": "suite name matches directory",
+        "id": "suite:benchmark:name",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest release field is 'v1.0.0-rc.4'",
+        "id": "suite:benchmark:release",
+        "status": "fail"
+      },
+      {
+        "detail": "started_at <= finished_at",
+        "id": "suite:benchmark:timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "4 declared artifact(s) match bytes and sha256",
+        "id": "suite:benchmark:artifacts",
+        "status": "pass"
+      },
+      {
+        "detail": "manifest and metrics commands agree",
+        "id": "suite:benchmark:command",
+        "status": "pass"
+      },
+      {
+        "detail": "status 'passed' agrees",
+        "id": "suite:benchmark:status",
+        "status": "pass"
+      },
+      {
+        "detail": "JUnit parses (1 tests)",
+        "id": "suite:benchmark:junit",
+        "status": "pass"
+      },
+      {
+        "detail": "metrics and JUnit counts agree",
+        "id": "suite:benchmark:junit_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "5 checksum(s) verified",
+        "id": "suite:benchmark:checksums",
+        "status": "pass"
+      },
+      {
+        "detail": "all expected suite manifests are present",
+        "id": "suite_set",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate release field is 'v1.0.0-rc.4'",
+        "id": "aggregate_release",
+        "status": "fail"
+      },
+      {
+        "detail": "aggregate lists exactly the present suites",
+        "id": "aggregate_suite_set",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:benchmark",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:e2e",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:integration",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:lint",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:security",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:static",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate suite status/exit/skip matches manifest",
+        "id": "aggregate_suite:unit",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate counts agree ({'passed': 7, 'failed': 0, 'skipped': 0})",
+        "id": "aggregate_counts",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate status 'passed' is coherent",
+        "id": "aggregate_status",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate start/finish equal min/max suite timestamps",
+        "id": "aggregate_timestamps",
+        "status": "pass"
+      },
+      {
+        "detail": "aggregate checksum problems: {\"mismatches\": [\"video/README.md\", \"video/public-acceptance.json\"], \"missing\": [\"acceptance/acceptance-matrix.json\", \"acceptance/acceptance-matrix.log\", \"acceptance/acceptance-matrix.md\", \"acceptance/evidence-integrity.json\", \"acceptance/fault-injection/cases.jsonl\", \"acceptance/fault-injection/report.json\", \"acceptance/fault-injection/run.log\", \"acceptance/ingestion/report.json\", \"acceptance/ingestion/run.log\", \"acceptance/ingestion/statements.jsonl\"], \"parse_errors\": []}",
+        "id": "aggregate_checksums",
+        "status": "fail"
+      },
+      {
+        "detail": "1 file(s) not listed in aggregate checksums: README.md",
+        "id": "aggregate_checksum_coverage",
+        "status": "warn"
+      },
+      {
+        "detail": "aggregate manifest records no git commit (assemble_evidence found none in suite manifests)",
+        "id": "aggregate_git",
+        "status": "warn"
+      },
+      {
+        "detail": "994/994 fixture files match manifest",
+        "id": "fixture_files",
+        "status": "pass"
+      },
+      {
+        "detail": "benchmark report (v1.0.0-rc.4) records matching corpus manifest hashes",
+        "id": "fixture_benchmark_hash",
+        "status": "pass"
+      },
+      {
+        "detail": "current HEAD e59b75e088717efa7c6f747c12f05fc3a6e4623a is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+        "id": "git_provenance",
+        "status": "warn"
+      },
+      {
+        "detail": "release manifests do not record configuration; benchmark report records: {\"as_of\": \"2026-12-22\", \"cloud_provider\": \"mock\", \"embedding_dim\": 384, \"embedding_provider\": \"hashing\", \"live_cloud_enabled\": false, \"local_llm_provider\": \"none\", \"rag_top_k\": 10}",
+        "id": "config_metadata",
+        "status": "warn"
+      },
+      {
+        "detail": "no deployment/image digests or host hardware metadata are recorded (NFR-03)",
+        "id": "deployment_metadata",
+        "status": "warn"
+      }
+    ],
+    "consistent": false,
+    "current_git": {
+      "branch": "main",
+      "commit": "e59b75e088717efa7c6f747c12f05fc3a6e4623a",
+      "dirty": true
+    },
+    "fixture": {
+      "benchmark": {
+        "canonical_manifest_matches": true,
+        "canonical_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+        "corpus_manifest_matches": true,
+        "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+        "corpus_version": "corpus_v1",
+        "generated_at": "2026-12-25T06:28:06Z",
+        "label": "mock/replay",
+        "live_status": "BLOCKED",
+        "release": "v1.0.0-rc.4"
+      },
+      "canonical_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+      "corpus_version": "corpus_v1",
+      "counts": {
+        "adversarial_by_category": {
+          "balance_mismatch": 24,
+          "duplicate_reimport": 24,
+          "gateway_bypass": 28,
+          "invalid_proposal": 30,
+          "malicious_pdf": 16,
+          "ocr_error": 20,
+          "pii_canary": 32,
+          "prompt_injection": 28,
+          "unsupported_template": 16
+        },
+        "adversarial_cases": 218,
+        "advisory_tasks": 144,
+        "advisory_tasks_by_split": {
+          "dev": 24,
+          "test": 120
+        },
+        "anomaly_labels": 20,
+        "csv_exports": 20,
+        "documents": 925,
+        "documents_by_kind": {
+          "csv": 20,
+          "receipt": 66,
+          "scanned_statement": 23,
+          "statement": 816
+        },
+        "documents_by_profile": {
+          "P01": 96,
+          "P02": 107,
+          "P03": 90,
+          "P04": 108,
+          "P05": 90,
+          "P06": 58,
+          "P07": 108,
+          "P08": 65,
+          "P09": 96,
+          "P10": 107
+        },
+        "goals": 30,
+        "holdings": 42,
+        "profiles": 10,
+        "profiles_by_split": {
+          "dev": 2,
+          "test": 2,
+          "train": 6
+        },
+        "receipts": 66,
+        "recurring_labeled_transactions": 5303,
+        "recurring_series": 193,
+        "retrieval_questions": 168,
+        "retrieval_questions_by_split": {
+          "dev": 48,
+          "test": 120
+        },
+        "scanned_statements": 23,
+        "statements": 816,
+        "transactions": 8636,
+        "transactions_per_currency": {
+          "CHF": 48,
+          "EUR": 8500,
+          "GBP": 44,
+          "USD": 44
+        }
+      },
+      "error": null,
+      "exists": true,
+      "files_listed": 994,
+      "files_mismatched": [],
+      "files_mismatched_count": 0,
+      "files_missing": [],
+      "files_missing_count": 0,
+      "files_verified": 994,
+      "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "path": "datasets/synthetic/corpus_v1/manifest.json"
+    },
+    "generated_at": "2026-12-25T13:30:19+00:00",
+    "path": "evidence/v1.0.0",
+    "provenance_complete": false,
+    "recorded_commits": [
+      "3501e4aac911c8338d37d2146372ad36ee5e5627"
+    ],
+    "release": "v1.0.0",
+    "schema_version": "1.0",
+    "status": "fail",
+    "suites": {
+      "benchmark": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 313.277,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:28:09+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-25T06:22:55+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "e2e": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 160.412,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:38:28+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-25T06:35:48+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "integration": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 46.45,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:28:31+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 3,
+          "tests": 46
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [
+          {
+            "classname": "tests.integration.test_active_egress",
+            "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+            "name": "test_active_egress_suite_passes_against_live_stack"
+          },
+          {
+            "classname": "tests.integration.test_rag_ollama",
+            "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+            "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval"
+          },
+          {
+            "classname": "tests.integration.test_workflows",
+            "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+            "name": "test_live_n8n_workflows_active_when_requested"
+          }
+        ],
+        "started_at": "2026-12-25T06:27:44+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 3,
+          "tests": 46
+        },
+        "unchecksummed_files": []
+      },
+      "lint": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 1.378,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:22:57+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-25T06:22:55+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "security": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [
+            "README.md",
+            "controls.json",
+            "controls.junit.xml",
+            "deployment_config.json",
+            "egress/active-verifier.json",
+            "egress/firewall-isolated.json",
+            "egress/redirect-lab.json",
+            "final_review.json",
+            "n8n_owner_password_rotation.json",
+            "network_enforcement.json",
+            "openrouter_models.json",
+            "openrouter_privacy.json",
+            "openrouter_privacy.md",
+            "openrouter_privacy_owner_evidence.json",
+            "openrouter_usage_residual.json",
+            "salt_backup_cleanup.json",
+            "secret_scan.json",
+            "secret_scan_summary.md",
+            "summary.md"
+          ],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 56.053,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:29:27+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 22
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-25T06:28:31+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 22
+        },
+        "unchecksummed_files": [
+          "README.md",
+          "controls.json",
+          "controls.junit.xml",
+          "deployment_config.json",
+          "egress/active-verifier.json",
+          "egress/firewall-isolated.json",
+          "egress/redirect-lab.json",
+          "final_review.json",
+          "n8n_owner_password_rotation.json",
+          "network_enforcement.json",
+          "openrouter_models.json",
+          "openrouter_privacy.json",
+          "openrouter_privacy.md",
+          "openrouter_privacy_owner_evidence.json",
+          "openrouter_usage_residual.json",
+          "salt_backup_cleanup.json",
+          "secret_scan.json",
+          "secret_scan_summary.md",
+          "summary.md"
+        ]
+      },
+      "static": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 2.782,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:22:59+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [],
+        "started_at": "2026-12-25T06:22:57+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "unchecksummed_files": []
+      },
+      "unit": {
+        "artifacts": {
+          "declared": 4,
+          "mismatches": []
+        },
+        "checksums": {
+          "exists": true,
+          "lines": 5,
+          "mismatches": [],
+          "missing": [],
+          "parse_errors": [],
+          "unlisted_files": [],
+          "verified": 5
+        },
+        "directory": true,
+        "duration_seconds": 284.865,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-25T06:27:44+00:00",
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 1,
+          "tests": 529
+        },
+        "manifest": true,
+        "skip_reason": null,
+        "skipped_tests": [
+          {
+            "classname": "tests.unit.test_rag_embeddings",
+            "message": "fastembed is installed; optional live model loading is covered manually",
+            "name": "test_fastembed_without_dependency_is_a_typed_config_error"
+          }
+        ],
+        "started_at": "2026-12-25T06:22:59+00:00",
+        "status": "passed",
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 1,
+          "tests": 529
+        },
+        "unchecksummed_files": []
+      }
+    },
+    "summary": {
+      "aggregate_checksums": true,
+      "aggregate_checksums_verified": 209,
+      "aggregate_manifest": true,
+      "checks_passed": 79,
+      "checks_total": 96,
+      "failures": 9,
+      "fixture_files_listed": 994,
+      "fixture_files_verified": 994,
+      "fixture_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "fixture_version": "corpus_v1",
+      "git": {
+        "branch": "main",
+        "commit": "e59b75e088717efa7c6f747c12f05fc3a6e4623a",
+        "dirty": true
+      },
+      "recorded_commits": [
+        "3501e4aac911c8338d37d2146372ad36ee5e5627"
+      ],
+      "skipped_tests": [
+        {
+          "classname": "tests.unit.test_rag_embeddings",
+          "message": "fastembed is installed; optional live model loading is covered manually",
+          "name": "test_fastembed_without_dependency_is_a_typed_config_error",
+          "suite": "unit"
+        },
+        {
+          "classname": "tests.integration.test_active_egress",
+          "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+          "name": "test_active_egress_suite_passes_against_live_stack",
+          "suite": "integration"
+        },
+        {
+          "classname": "tests.integration.test_rag_ollama",
+          "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+          "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval",
+          "suite": "integration"
+        },
+        {
+          "classname": "tests.integration.test_workflows",
+          "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+          "name": "test_live_n8n_workflows_active_when_requested",
+          "suite": "integration"
+        }
+      ],
+      "suite_manifests": 7,
+      "suites_failed": 0,
+      "suites_missing": [],
+      "suites_passed": 7,
+      "suites_present": [
+        "lint",
+        "static",
+        "unit",
+        "integration",
+        "security",
+        "e2e",
+        "benchmark"
+      ],
+      "suites_skipped": 0,
+      "tests_skipped": 4,
+      "tests_total": 601,
+      "warnings": 8
+    }
+  }
+}
