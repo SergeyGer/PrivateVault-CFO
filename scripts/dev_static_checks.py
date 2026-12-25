@@ -79,6 +79,14 @@ SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 SECRET_ALLOWLIST_HINTS = ("change_me", "example", "placeholder", "your-", "xxxx", "<redacted>")
 
 
+def redact_secret_values(message: str) -> str:
+    """Defence in depth: never echo a provider-token-shaped value in CI output."""
+    redacted = message
+    for _, pattern in SECRET_PATTERNS:
+        redacted = pattern.sub("[REDACTED]", redacted)
+    return redacted
+
+
 class CheckResult:
     def __init__(self) -> None:
         self.failures: list[str] = []
@@ -90,7 +98,7 @@ class CheckResult:
 
     def fail(self, message: str) -> None:
         self.failures.append(message)
-        print(f"FAIL {message}")
+        print(f"FAIL {redact_secret_values(message)}")
 
 
 def _project_files() -> list[Path]:

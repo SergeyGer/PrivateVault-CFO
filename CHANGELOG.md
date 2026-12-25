@@ -12,7 +12,7 @@ Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
 commit adding only provenance/acceptance evidence and documentation on top (no
 runtime changes). The rc.4 evidence tree is `evidence/v1.0.0-rc.4/`, and the
 rc.3 commit/tag and evidence remain preserved. **`v1.0.0` is not authorized:**
-the final generated acceptance matrix (2026-12-25T09:49:33Z) records
+the final generated acceptance matrix (2026-12-25T12:04:18Z) records
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-11 passes on the rc.4 public demo
 and AC-12 on the rc.4 video/public-review evidence), and mandatory gates are
 separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
@@ -131,6 +131,37 @@ runtime commit are unchanged.
   mandatory gates are PASS and `release_ready_for_owner_approval=true`.
   Issue #6 closed. See `docs/release-readiness-report.md`,
   `docs/pv-1301-owner-confirmation.md`, `docs/openrouter-zdr-owner-actions.md`.
+
+### Release finalization (2026-12-25, after PV-1301 closure; owner-approved stage, $0)
+
+* Security final review of the four requested CodeQL categories: production
+  detector ReDoS fixed (bounded canary regex + manual account-label helper) and
+  DEV-ONLY mock password log removed, both with regression tests; rc.4 video
+  review server hardened to a constant 10-file allowlist (traversal returns
+  404); dev static-check output redacts provider-token-shaped values; rc.3
+  historical range-server copy intentionally unchanged and not running. Other
+  pre-existing CodeQL alerts outside the four categories are documented, not
+  auto-dismissed. See `docs/security-final-review.md`.
+* Read-only VPS network exposure review: UFW active (pre-existing; only SSH 22
+  allowed); app/DB/demo/LLM/UI ports loopback-only; Docker published ports
+  loopback-only; internal networks internal=true; external-IP probes closed;
+  only ephemeral demo and video review tunnels are public. Demo has no
+  OpenRouter key, provider mock, demo mode and synthetic data only. No firewall
+  or host changes. See `evidence/v1.0.0-rc.4/security/final_review.json`.
+* OpenRouter public-evidence audit: no full key public; unsigned draft/template
+  removed from current tree; masked label/workspace UUID removed from narrative
+  docs, residual and tests; binding identifiers remain only in signed/verifier
+  evidence; v2 hash-commitment proposal in
+  `docs/openrouter-public-evidence-sanitization.md` (owner re-sign required).
+* Release Notes v1.0.0 **draft** in `docs/release-notes-v1.0.0.md` (not
+  released); GitHub About topics set (20); README/wiki/release report/Issue #8
+  aligned; no `v1.0.0` tag/release.
+* Visual final set: captions 9 and 14 extended for reading time; MP4 re-muxed
+  (60.000 s, embedded `mov_text`), public review re-accepted 2026-12-25T12:02Z;
+  direct links and 1280×640 Social Preview in `docs/visual-acceptance.md`.
+* Fresh finalization provenance/clean-checkout and final GO/NO-GO report are
+  recorded in `docs/release-readiness-report.md` and the final provenance
+  directory; `v1.0.0` still requires the owner's explicit approval.
 
 ### Pending (owner decision)
 

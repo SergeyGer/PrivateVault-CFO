@@ -1,15 +1,25 @@
 # Visual acceptance — final rc.4 demo, video and Social Preview
 
-**Prepared for the owner's visual review (2026-12-25).** The owner's visual /
-real-device approval and Social Preview upload are still **pending**; the agent
-did not upload the Social Preview or promote the demo externally.
+**Prepared for the owner's visual review (2026-12-25, final).** The owner's
+visual / real-device approval and Social Preview upload are still **pending**;
+the agent did not upload the Social Preview or promote the demo externally.
+Final video re-muxed with improved caption timing; public review re-checked
+2026-12-25T12:02:13Z (`public-acceptance.json` PASS); hardened review server
+(allowlisted assets only) is running on 127.0.0.1:28100 behind the same
+ephemeral tunnel.
+
+**Demo isolation:** public demo has **no OpenRouter key** (blank), provider
+`mock`, `demo_mode=true`, `live_cloud_enabled=false`, synthetic P10 data only;
+anonymous API calls return 401; demo guards restrict writes/hybrid/benchmark.
+No paid OpenRouter access or real financial data is exposed. Local non-demo
+stack is loopback-only and not reachable through the demo tunnel.
 
 ## Ephemeral live links (Cloudflare Quick Tunnels; may stop without notice)
 
 | Item | Link | Notes |
 | --- | --- | --- |
 | rc.4 demo | <https://contests-namespace-indoor-timely.trycloudflare.com> | Isolated synthetic `pvcfo-demo` stack, API `1.0.0rc4`, P10, mock/replay, demo mode; authenticated demo session; login `demo` / demo password from local runbook (not committed) |
-| 60-second video review page | <https://taken-root-teenage-schools.trycloudflare.com/> | Byte-range server for `docs/video/privatevault-cfo-60s.mp4`; mobile playback verified; no YouTube upload |
+| 60-second video review page | <https://taken-root-teenage-schools.trycloudflare.com/> | Hardened byte-range server (allowlisted public assets only) for `docs/video/privatevault-cfo-60s.mp4`; mobile playback verified; no YouTube upload |
 | Video MP4 via review page | <https://taken-root-teenage-schools.trycloudflare.com/privatevault-cfo-60s.mp4> | 60.000 s, 1920×1080, 30 fps, H.264/AAC, SRT/VTT + embedded `mov_text` |
 | Local fallback demo | `make demo-up` → <http://127.0.0.1:28000> | Requires local stack; see `docs/demo.md` |
 | Local review page | `docs/video/index.html` with a local byte-range server on port 28100 | See `evidence/v1.0.0-rc.4/video/README.md` |
@@ -28,7 +38,7 @@ artifacts are the GitHub-hosted MP4/poster/captions and the evidence tree.
 | Screenshots (22 rc.4 PNGs, 1440×900 / 390×844) | <https://github.com/SergeyGer/PrivateVault-CFO/tree/main/docs/screenshots/rc4> |
 | Screenshot index + manifest | <https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/rc4/README.md> |
 | Social Preview 2560×1280 | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/social-preview/privatevault-cfo-social-preview-2560x1280.png> |
-| Social Preview 1280×640 | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/social-preview/privatevault-cfo-social-preview-1280x640.png> |
+| Social Preview 1280×640 (primary upload size) | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/social-preview/privatevault-cfo-social-preview-1280x640.png> |
 | Social Preview 640×320 | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/social-preview/privatevault-cfo-social-preview-640x320.png> |
 | Social Preview SVG / notes | <https://github.com/SergeyGer/PrivateVault-CFO/tree/main/docs/social-preview> |
 | Public repo | <https://github.com/SergeyGer/PrivateVault-CFO> |
@@ -52,7 +62,10 @@ upload it). Artwork contains no version label and is reused for rc.4.
    the first 5 s problem statement, final 5 s repository URL
    `https://github.com/SergeyGer/PrivateVault-CFO`, English narration, and that
    captions are available (SRT/VTT and embedded `mov_text`) without intrusive
-   burned-in subtitles; no credentials/real data appear.
+   burned-in subtitles; captions 9 (`never raw statements, IDs, or exact
+   balances.`, 30.05–32.10 s) and 14 (`show what was measured, and what was
+   not.`, 52.17–54.50 s) were extended for reading time; no credentials/real
+   data appear.
 3. **Screenshots:** review the 22 rc.4 screenshots vs the rc.3 historical set;
    check privacy redaction, synthetic-data labels, and that no old demo URLs or
    rc.3 version labels appear.

@@ -7,9 +7,7 @@
   "scope": "OpenRouter usage reconciliation for the PrivateVault CFO inference key; no inference or paid API calls were made for this review.",
   "current_observation": {
     "checked_at": "2026-12-25T08:47:26+00:00",
-    "masked_label": "sk-or-v1-9eb...e54",
     "fingerprint": "sha256:33b83cae96d67710",
-    "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
     "usage_usd": 4.16545738,
     "usage_daily_usd": 0,
     "limit_usd": 30,

@@ -7,8 +7,9 @@ owner; the owner supplied the signed file.
 * Signed file: `evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json`
   (`attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`,
   `sanitized=true`, 12 claims, fingerprint `sha256:4e9022c98c4150c1`).
-* Preserved template: `openrouter_privacy_owner_evidence.TEMPLATE.json`.
-* Unsigned draft history: `openrouter_privacy_owner_evidence.DRAFT_03.json`.
+* Unsigned working drafts/templates were removed from the current public tree
+  to minimize operational identifiers (they remain in git history); see
+  `docs/openrouter-public-evidence-sanitization.md`.
 * Final read-only run: 2026-12-25T09:39:47Z, `--guardrail-name
   "PrivateVault-CFO-Privacy"`, signed owner evidence, no Management Key, no
   paid/inference calls. Exit 0; `verdict=ready_for_closure`,

@@ -75,7 +75,7 @@ Management Key; no paid calls):
   `data_collection="deny"`, `allow_fallbacks=false`, `require_parameters=true`,
   `prompt_logging=false`, `safety_retention=false`;
 * target inference key: workspace `Default`
-  (`440802ba-bfcf-56c7-8d11-854f0a2704ee`), fingerprint
+  (Default Workspace ID recorded in the signed evidence), fingerprint
   `sha256:33b83cae96d67710`, usage `4.16545738`, limit `30` weekly; standard
   inference key; `paid_model_training_disabled=true` and
   `free_model_training_disabled=true`;

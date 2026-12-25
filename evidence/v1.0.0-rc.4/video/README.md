@@ -11,12 +11,12 @@ review page was live at report time.
 | Captions | [`privatevault-cfo-60s.srt`](privatevault-cfo-60s.srt), [`privatevault-cfo-60s.vtt`](privatevault-cfo-60s.vtt), embedded `mov_text` (English) |
 | Public review page | [https://taken-root-teenage-schools.trycloudflare.com/](https://taken-root-teenage-schools.trycloudflare.com/) |
 | Public-review type | Cloudflare Quick Tunnel → local byte-range review server; **ephemeral, no uptime guarantee** |
-| Tunnel / server at report time | cloudflared PID 2695395; byte-range server PID 2695070 on `127.0.0.1:28100` |
+| Tunnel / server at report time | cloudflared PID 2695395; hardened byte-range server PID 3204146 on `127.0.0.1:28100` (allowlisted public assets only) |
 | Source script | [`docs/video-script.md`](../../../docs/video-script.md) |
 | Target release | `v1.0.0-rc.4` |
 | Recorded build | Rebuilt isolated `pvcfo-demo` API image, API/package `1.0.0rc4`; frontend meta `1.0.0-rc.4`; git baseline `3501e4aac911c8338d37d2146372ad36ee5e5627` plus uncommitted rc.4 worktree changes |
 | Demo data | Synthetic corpus v1, profile P10, `as_of=2026-12-22`, `mock/replay`, demo mode, local only |
-| Verification | [`ffprobe.json`](ffprobe.json), [`public-acceptance.json`](public-acceptance.json), [`final-timeline.json`](final-timeline.json), manifest/checksums in this folder |
+| Verification | [`ffprobe.json`](ffprobe.json), [`public-acceptance.json`](public-acceptance.json), [`final-timeline.json`](final-timeline.json), manifest/checksums in this folder; captions reviewed for reading time (longest caption ~21 cps; brief captions 9/14 extended; no burned-in text) |
 
 No credentials, real data, `.env` content or live-provider traffic appear in the
 video. The recorded UI carries `SYNTHETIC DATA`, `DEMO MODE`, `MOCK/REPLAY` and

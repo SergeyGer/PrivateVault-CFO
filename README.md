@@ -35,7 +35,7 @@ firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
 through ephemeral Quick Tunnels.
 
 The **latest generated acceptance matrix** at the time of writing
-(`2026-12-25T09:49:33Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
+(`2026-12-25T12:04:18Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
 AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
 video/public-review evidence (the review link is an ephemeral Quick Tunnel).
 It is regenerated as final evidence lands, so use
@@ -60,8 +60,11 @@ settings are unchanged and **no account-wide ZDR claim is made**. All five
 mandatory gates PASS and `release_ready_for_owner_approval=true`; the only
 remaining release blockers are the owner approvals (v1.0.0, visual review,
 Social Preview upload, optional host firewall). See the
-[Release Readiness Report](docs/release-readiness-report.md) and
-[visual acceptance](docs/visual-acceptance.md). The host firewall is not applied.
+[Release Readiness Report](docs/release-readiness-report.md),
+[visual acceptance](docs/visual-acceptance.md), the
+[Release Notes draft](docs/release-notes-v1.0.0.md), the
+[security final review](docs/security-final-review.md) and the
+[OpenRouter public-evidence audit](docs/openrouter-public-evidence-sanitization.md). The host firewall is not applied.
 The default hybrid provider remains deterministic **mock/replay**; cloud is
 disabled by default. See [Known limitations](docs/known-limitations.md),
 [testing](docs/testing.md) and [release provenance](docs/release-provenance.md).
@@ -534,7 +537,7 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 **Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
 No `v1.0.0` tag or release is authorized; that requires separate explicit owner
-approval. The final generated acceptance matrix (2026-12-25T09:49:33Z) shows
+approval. The final generated acceptance matrix (2026-12-25T12:04:18Z) shows
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo
 and AC-12 passes on the rc.4 video/public-review evidence, though the review
 link is an ephemeral Quick Tunnel. Mandatory gates are separate:
@@ -611,7 +614,11 @@ rc.3 live A–D/F repeats are retained as history.
     acceptance, benchmark_tests, rag), images 11/11 and models PASS, preserved
     rc.3 evidence PASS, 4 skipped tests explained, 0 blockers. The release tag
     commit adds only evidence/docs on top of `816a6e6`.
-  * **Release approval:** explicit owner approval for any `v1.0.0` tag/release.
+  * **Release approval:** explicit owner approval for any `v1.0.0` tag/release;
+  draft notes in [docs/release-notes-v1.0.0.md](docs/release-notes-v1.0.0.md)
+  (not released). Visual acceptance, Social Preview upload, optional
+  public-evidence v2 sanitization and optional host firewall/durable URLs remain
+  owner actions. **`v1.0.0` is not authorized.**
   * **Host firewall:** optional and not applied; requires explicit owner approval
     and a tested rollback before any host/global change.
   * **Retrieval residual:** RAG-HARD-01 passes, but the authoring-bias and
@@ -629,8 +636,11 @@ rc.3 live A–D/F repeats are retained as history.
   `Schema, policy, secret and workflow scan`, `Integration tests (Qdrant service)`,
   `Security controls and privacy tests`, `RAG evidence gate and regression`),
   strict up-to-date branches, linear history, no force pushes/deletions and
-  rules enforced for administrators. CI run for `816a6e6` is green (7/7 required
-  jobs; nightly job skipped on push).
+  rules enforced for administrators. CI is green on the release and
+  finalization commits; nightly job skipped on push. GitHub About topics are set
+  (fintech, personal-finance, privacy-preserving, privacy-by-design,
+  data-masking, data-governance, ai-governance, llm, rag, local-llm, ollama,
+  qdrant, n8n, ocr, openrouter, cybersecurity, self-hosted and related tags).
 * **Reference infrastructure:** a shared CPU-only VPS (12 vCPU AMD EPYC, 47 GiB
   RAM / 48 GB nominal, no GPU, AVX2) ran the live OpenRouter benchmark and Ollama
   measurements. Default shared-service Ollama CPU inference is slow; the rc.4

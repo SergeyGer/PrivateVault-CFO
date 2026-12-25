@@ -10,7 +10,7 @@ and its guardrail only.
 
 | Item | Value | Verification |
 | --- | --- | --- |
-| Target key | `sk-or-v1-9eb...e54`, `sha256:33b83cae96d67710`, workspace `440802ba-bfcf-56c7-8d11-854f0a2704ee`, standard inference key | `GET /api/v1/key` 2026-12-25T08:47:26Z |
+| Target key | fingerprint `sha256:33b83cae96d67710`; masked label and workspace ID are binding identifiers recorded in the signed owner evidence; standard inference key | `GET /api/v1/key` 2026-12-25T08:47:26Z |
 | Effective ZDR | true for Anthropic, OpenAI, Google, xAI, Other | `GET /api/v1/key` |
 | Training | paid and free training disabled | `GET /api/v1/key` |
 | Usage / limit | USD 4.16545738 / USD 30 weekly; daily 0; no spend since rc.3 | `GET /api/v1/key` |
@@ -81,5 +81,7 @@ Management Key was used.
 
 Evidence: `openrouter_privacy.json`, `openrouter_privacy.md`,
 `openrouter_models.json`, `openrouter_usage_residual.json`,
-`openrouter_privacy_owner_evidence.json` (signed), `.TEMPLATE.json`,
-`.DRAFT_03.json` (unsigned history); `docs/release-readiness-report.md`.
+`openrouter_privacy_owner_evidence.json` (signed); `docs/release-readiness-report.md`.
+Unsigned working drafts/templates were removed from the current public tree to
+minimize operational identifiers (they remain in git history); see
+`docs/openrouter-public-evidence-sanitization.md`.

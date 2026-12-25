@@ -1,9 +1,45 @@
+import mimetypes
+import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import mimetypes, os, urllib.parse
 
-ROOT = Path('/root/projects/PrivateVault-CFO/docs/video').resolve()
+ROOT = Path(__file__).resolve().parents[3] / 'docs' / 'video'
+ROOT = ROOT.resolve()
 CHUNK = 256 * 1024
+
+# Explicit allowlist: the review server is a temporary, unauthenticated demo
+# helper and must never expose arbitrary files.  Map URL names to constant
+# files; path traversal, symlinks and unlisted assets are rejected.
+FILES = {
+    'index.html': ROOT / 'index.html',
+    'privatevault-cfo-60s.mp4': ROOT / 'privatevault-cfo-60s.mp4',
+    'privatevault-cfo-60s-nosubs.mp4': ROOT / 'privatevault-cfo-60s-nosubs.mp4',
+    'privatevault-cfo-60s-poster.png': ROOT / 'privatevault-cfo-60s-poster.png',
+    'privatevault-cfo-60s.srt': ROOT / 'privatevault-cfo-60s.srt',
+    'privatevault-cfo-60s.vtt': ROOT / 'privatevault-cfo-60s.vtt',
+    'opener-1920x1080.png': ROOT / 'opener-1920x1080.png',
+    'end-card-1920x1080.png': ROOT / 'end-card-1920x1080.png',
+    'benchmark-report-1920x1080.png': ROOT / 'benchmark-report-1920x1080.png',
+    'security-controls-1920x1080.png': ROOT / 'security-controls-1920x1080.png',
+}
+
+
+def resolve_request_path(raw_path: str) -> Path | None:
+    """Return only an allowlisted public review file, never an arbitrary path."""
+    parsed = urllib.parse.urlparse(raw_path).path
+    if parsed in ('', '/'):
+        parsed = '/index.html'
+    name = parsed.lstrip('/')
+    if not name or '/' in name or '\\' in name or name not in FILES:
+        return None
+    candidate = FILES[name]
+    try:
+        resolved = candidate.resolve()
+    except OSError:
+        return None
+    if resolved.parent != ROOT or not resolved.is_file():
+        return None
+    return resolved
 
 class Handler(BaseHTTPRequestHandler):
     server_version = 'PvcfoVideoReview/1.0'
@@ -13,13 +49,7 @@ class Handler(BaseHTTPRequestHandler):
         print(fmt % args, flush=True)
 
     def _resolve(self):
-        path = urllib.parse.urlparse(self.path).path
-        if path in ('', '/'):
-            path = '/index.html'
-        candidate = (ROOT / path.lstrip('/')).resolve()
-        if not str(candidate).startswith(str(ROOT) + os.sep):
-            return None
-        return candidate
+        return resolve_request_path(self.path)
 
     def _send(self, head_only=False):
         file_path = self._resolve()
