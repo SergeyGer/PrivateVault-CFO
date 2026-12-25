@@ -104,7 +104,7 @@
       "fallback_release": "v1.0.0-rc.3",
       "git": {
         "branch": "main",
-        "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
+        "commit": "7477af37bd1425d7c0ba9462d9137ca1b6531bfd",
         "dirty": true
       },
       "live_benchmark": {
@@ -130,11 +130,11 @@
     "spec": {
       "authority": "/tmp/spec.md",
       "engineering_contracts_sha256": "924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c",
-      "readme_sha256": "f3663e2235317d5040ab8a8053aacbc8e7a09c248e211ffe4152efcd7c3b19e8",
+      "readme_sha256": "bb908be115e7a12a9ecd2cfd8dcf633beb0156f9e868b05470bb57d8fb50f3aa",
       "spec_available": true,
       "spec_path": "/tmp/spec.md",
       "spec_sha256": "b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114",
-      "traceability_sha256": "e0eb4ac479acc1136d6f8e7c4835b70036f5cffab2dfa31aad52775c9788e8e6"
+      "traceability_sha256": "8840fa003ded661e62e86f53631df1498bed0aa157f8d0a082443a59f474c05c"
     }
   },
   "counts": {
@@ -1756,6 +1756,41 @@
             "key": "host_firewall.table",
             "path": "evidence/v1.0.0-rc.4/security/deployment_config.json",
             "value": "inet pvcfo_egress"
+          },
+          {
+            "key": "network_exposure.host_firewall",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": "dict"
+          },
+          {
+            "key": "network_exposure.host_firewall.ufw_status",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": "active"
+          },
+          {
+            "key": "network_exposure.host_firewall.default_incoming",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": "deny"
+          },
+          {
+            "key": "network_exposure.host_firewall.default_outgoing",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": "allow"
+          },
+          {
+            "key": "network_exposure.host_firewall.allowed_tcp",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": "list"
+          },
+          {
+            "key": "network_exposure.host_firewall.project_nftables_template_applied",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": false
+          },
+          {
+            "key": "network_exposure.host_firewall.changes_in_this_stage",
+            "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+            "value": "none"
           },
           {
             "key": "host_firewall",
@@ -3529,13 +3564,13 @@
           "browser": "Playwright Chromium (headless)",
           "can_play_type": "probably",
           "caption_track": "privatevault-cfo-60s.vtt",
-          "checked_at": "2026-12-25T07:14:02.801Z",
+          "checked_at": "2026-12-25T12:02:13.682Z",
           "console_errors": [],
           "duration_s": 60,
           "http_status": 200,
           "page_errors": [],
           "play_result": {
-            "currentTime": 2.06,
+            "currentTime": 2.186146,
             "error": null,
             "networkState": 1,
             "paused": false,
@@ -3545,7 +3580,7 @@
           "review_page_release": "PRIVATEVAULT CFO \u00b7 V1.0.0-RC.4",
           "review_page_title": "PrivateVault CFO \u2014 60-second product demo",
           "screenshot": "evidence/v1.0.0-rc.4/video/public-mobile.png",
-          "started_at": "2026-12-25T07:13:55.918Z",
+          "started_at": "2026-12-25T12:02:07.163Z",
           "video_height": 1080,
           "video_width": 1920,
           "viewport": "390x844@2x"
@@ -3554,7 +3589,7 @@
         "public_url": "https://taken-root-teenage-schools.trycloudflare.com/",
         "public_url_type": "Cloudflare Quick Tunnel to local review page; ephemeral, no uptime guarantee",
         "range_status": 206,
-        "sha256": "c7e9f68bc1fe8fa2d5a79d88db2016cd2af5a9fc3589b7bf00b2d6b7195bb232",
+        "sha256": "1765e78d412650bfbc55ef7729af8033a7a57ef0a14fa036c204b441ad1171f2",
         "subtitle_codecs": [
           "mov_text"
         ],
@@ -3611,7 +3646,7 @@
     ],
     "git": {
       "branch": "main",
-      "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
+      "commit": "7477af37bd1425d7c0ba9462d9137ca1b6531bfd",
       "dirty": true
     },
     "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
@@ -4106,7 +4141,7 @@
           "status": "pass"
         },
         {
-          "detail": "current HEAD da522f032a68e4605617d6874a0a01774f870d9b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+          "detail": "current HEAD 7477af37bd1425d7c0ba9462d9137ca1b6531bfd is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
           "id": "git_provenance",
           "status": "warn"
         },
@@ -4124,7 +4159,7 @@
       "consistent": true,
       "current_git": {
         "branch": "main",
-        "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
+        "commit": "7477af37bd1425d7c0ba9462d9137ca1b6531bfd",
         "dirty": true
       },
       "fixture": {
@@ -4217,7 +4252,7 @@
         "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "path": "datasets/synthetic/corpus_v1/manifest.json"
       },
-      "generated_at": "2026-12-25T09:49:28+00:00",
+      "generated_at": "2026-12-25T12:04:12+00:00",
       "path": "evidence/v1.0.0-rc.3",
       "provenance_complete": false,
       "recorded_commits": [
@@ -4553,7 +4588,7 @@
         "fixture_version": "corpus_v1",
         "git": {
           "branch": "main",
-          "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
+          "commit": "7477af37bd1425d7c0ba9462d9137ca1b6531bfd",
           "dirty": true
         },
         "recorded_commits": [
@@ -4612,13 +4647,26 @@
           "security/README.md",
           "security/openrouter_privacy.md",
           "security/openrouter_usage_residual.json",
-          "security/secret_scan.json",
-          "security/secret_scan_summary.md"
+          "video/README.md",
+          "video/manifest.json",
+          "video/privatevault-cfo-60s.mp4",
+          "video/privatevault-cfo-60s.srt",
+          "video/privatevault-cfo-60s.vtt",
+          "video/public-acceptance.json",
+          "video/public-http-checks.txt",
+          "video/public-video-mobile.json",
+          "video/range-server.py"
         ],
-        "missing": [],
+        "missing": [
+          "security/openrouter_privacy_owner_evidence.DRAFT_03.json",
+          "security/openrouter_privacy_owner_evidence.TEMPLATE.json"
+        ],
         "parse_errors": [],
-        "unlisted_files": [],
-        "verified": 296
+        "unlisted_files": [
+          "security/final_review.json",
+          "video/__pycache__/range-server.cpython-312.pyc"
+        ],
+        "verified": 287
       },
       "checks": [
         {
@@ -4892,7 +4940,7 @@
           "status": "pass"
         },
         {
-          "detail": "20 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_models.json",
+          "detail": "19 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, final_review.json, n8n_owner_password_rotation.json, network_enforcement.json",
           "id": "suite:security:checksum_coverage",
           "status": "warn"
         },
@@ -5062,9 +5110,14 @@
           "status": "pass"
         },
         {
-          "detail": "aggregate checksum problems: {\"mismatches\": [\"security/README.md\", \"security/openrouter_privacy.md\", \"security/openrouter_usage_residual.json\", \"security/secret_scan.json\", \"security/secret_scan_summary.md\"], \"missing\": [], \"parse_errors\": []}",
+          "detail": "aggregate checksum problems: {\"mismatches\": [\"security/README.md\", \"security/openrouter_privacy.md\", \"security/openrouter_usage_residual.json\", \"video/README.md\", \"video/manifest.json\", \"video/privatevault-cfo-60s.mp4\", \"video/privatevault-cfo-60s.srt\", \"video/privatevault-cfo-60s.vtt\", \"video/public-acceptance.json\", \"video/public-http-checks.txt\"], \"missing\": [\"security/openrouter_privacy_owner_evidence.DRAFT_03.json\", \"security/openrouter_privacy_owner_evidence.TEMPLATE.json\"], \"parse_errors\": []}",
           "id": "aggregate_checksums",
           "status": "fail"
+        },
+        {
+          "detail": "2 file(s) not listed in aggregate checksums: security/final_review.json, video/__pycache__/range-server.cpython-312.pyc",
+          "id": "aggregate_checksum_coverage",
+          "status": "warn"
         },
         {
           "detail": "aggregate manifest records no git commit (assemble_evidence found none in suite manifests)",
@@ -5082,7 +5135,7 @@
           "status": "pass"
         },
         {
-          "detail": "current HEAD da522f032a68e4605617d6874a0a01774f870d9b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+          "detail": "current HEAD 7477af37bd1425d7c0ba9462d9137ca1b6531bfd is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
           "id": "git_provenance",
           "status": "warn"
         },
@@ -5100,7 +5153,7 @@
       "consistent": false,
       "current_git": {
         "branch": "main",
-        "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
+        "commit": "7477af37bd1425d7c0ba9462d9137ca1b6531bfd",
         "dirty": true
       },
       "fixture": {
@@ -5193,7 +5246,7 @@
         "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "path": "datasets/synthetic/corpus_v1/manifest.json"
       },
-      "generated_at": "2026-12-25T09:49:28+00:00",
+      "generated_at": "2026-12-25T12:04:11+00:00",
       "path": "evidence/v1.0.0-rc.4",
       "provenance_complete": false,
       "recorded_commits": [
@@ -5390,13 +5443,12 @@
               "egress/active-verifier.json",
               "egress/firewall-isolated.json",
               "egress/redirect-lab.json",
+              "final_review.json",
               "n8n_owner_password_rotation.json",
               "network_enforcement.json",
               "openrouter_models.json",
               "openrouter_privacy.json",
               "openrouter_privacy.md",
-              "openrouter_privacy_owner_evidence.DRAFT_03.json",
-              "openrouter_privacy_owner_evidence.TEMPLATE.json",
               "openrouter_privacy_owner_evidence.json",
               "openrouter_usage_residual.json",
               "salt_backup_cleanup.json",
@@ -5436,13 +5488,12 @@
             "egress/active-verifier.json",
             "egress/firewall-isolated.json",
             "egress/redirect-lab.json",
+            "final_review.json",
             "n8n_owner_password_rotation.json",
             "network_enforcement.json",
             "openrouter_models.json",
             "openrouter_privacy.json",
             "openrouter_privacy.md",
-            "openrouter_privacy_owner_evidence.DRAFT_03.json",
-            "openrouter_privacy_owner_evidence.TEMPLATE.json",
             "openrouter_privacy_owner_evidence.json",
             "openrouter_usage_residual.json",
             "salt_backup_cleanup.json",
@@ -5536,10 +5587,10 @@
       },
       "summary": {
         "aggregate_checksums": true,
-        "aggregate_checksums_verified": 296,
+        "aggregate_checksums_verified": 287,
         "aggregate_manifest": true,
         "checks_passed": 87,
-        "checks_total": 95,
+        "checks_total": 96,
         "failures": 1,
         "fixture_files_listed": 994,
         "fixture_files_verified": 994,
@@ -5547,7 +5598,7 @@
         "fixture_version": "corpus_v1",
         "git": {
           "branch": "main",
-          "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
+          "commit": "7477af37bd1425d7c0ba9462d9137ca1b6531bfd",
           "dirty": true
         },
         "recorded_commits": [
@@ -5595,12 +5646,12 @@
         "suites_skipped": 0,
         "tests_skipped": 4,
         "tests_total": 601,
-        "warnings": 7
+        "warnings": 8
       }
     }
   },
   "fallback_release": "v1.0.0-rc.3",
-  "generated_at": "2026-12-25T09:49:33+00:00",
+  "generated_at": "2026-12-25T12:04:18+00:00",
   "mandatory_release_gates": [
     {
       "checks": {
@@ -16618,6 +16669,41 @@
         "key": "host_firewall.table",
         "path": "evidence/v1.0.0-rc.4/security/deployment_config.json",
         "value": "inet pvcfo_egress"
+      },
+      {
+        "key": "network_exposure.host_firewall",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": "dict"
+      },
+      {
+        "key": "network_exposure.host_firewall.ufw_status",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": "active"
+      },
+      {
+        "key": "network_exposure.host_firewall.default_incoming",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": "deny"
+      },
+      {
+        "key": "network_exposure.host_firewall.default_outgoing",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": "allow"
+      },
+      {
+        "key": "network_exposure.host_firewall.allowed_tcp",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": "list"
+      },
+      {
+        "key": "network_exposure.host_firewall.project_nftables_template_applied",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": false
+      },
+      {
+        "key": "network_exposure.host_firewall.changes_in_this_stage",
+        "path": "evidence/v1.0.0-rc.4/security/final_review.json",
+        "value": "none"
       },
       {
         "key": "host_firewall",

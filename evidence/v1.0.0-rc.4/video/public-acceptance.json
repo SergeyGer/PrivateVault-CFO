@@ -3,7 +3,7 @@
   "criterion": "AC-12 — 60-second video and public link",
   "release_target": "v1.0.0-rc.4",
   "status": "PASS",
-  "checked_at": "2026-12-25T07:14:02.981Z",
+  "checked_at": "2026-12-25T12:02:13.878Z",
   "public_url": "https://taken-root-teenage-schools.trycloudflare.com/",
   "public_url_type": "Cloudflare Quick Tunnel to local review page; ephemeral, no uptime guarantee",
   "ephemeral": true,
@@ -60,8 +60,8 @@
   },
   "mobile_playback": {
     "browser": "Playwright Chromium (headless)",
-    "checked_at": "2026-12-25T07:14:02.801Z",
-    "started_at": "2026-12-25T07:13:55.918Z",
+    "checked_at": "2026-12-25T12:02:13.682Z",
+    "started_at": "2026-12-25T12:02:07.163Z",
     "http_status": 200,
     "viewport": "390x844@2x",
     "can_play_type": "probably",
@@ -70,7 +70,7 @@
     "video_width": 1920,
     "video_height": 1080,
     "play_result": {
-      "currentTime": 2.06,
+      "currentTime": 2.186146,
       "paused": false,
       "readyState": 4,
       "networkState": 1,

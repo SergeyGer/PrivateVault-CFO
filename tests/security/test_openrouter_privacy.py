@@ -34,7 +34,7 @@ pytestmark = pytest.mark.security
 TARGET_KEY = "sk-or-v1-test-secret-value"
 MGMT_KEY = "management-test-key-value"
 TARGET_LABEL = "sk-or-v1-test...e54"
-WORKSPACE_ID = "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+WORKSPACE_ID = "11111111-2222-4333-8444-555555555555"
 KEY_HASH = "a" * 64
 OTHER_HASH = "b" * 64
 
@@ -730,13 +730,29 @@ def test_creation_of_guardrail_without_assignment_is_not_confirmed_by_owner_clai
 
 
 def test_owner_evidence_template_is_not_a_blanket_pass() -> None:
-    # The signed evidence is openrouter_privacy_owner_evidence.json; the
-    # preserved blank template must never be accepted as an attestation.
-    template_path = (
-        Path(__file__).resolve().parents[2]
-        / "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.TEMPLATE.json"
-    )
-    template = json.loads(template_path.read_text(encoding="utf-8"))
+    # A blank/pending owner sheet must never be accepted as an attestation.
+    # The public working template was removed from the tree to minimize
+    # operational identifiers; this in-memory sheet models the old blank form.
+    template = {
+        "schema_version": "2.0",
+        "release": "v1.0.0-rc.4",
+        "sanitized": True,
+        "attested_by": None,
+        "attested_at": None,
+        "source": "blank template",
+        "claims": {
+            "target_key": {
+                "status": "pending",
+                "evidence": "blank owner sheet",
+                "observed": {
+                    "fingerprint": _fingerprint(TARGET_KEY),
+                    "masked_label": TARGET_LABEL,
+                    "workspace_id": WORKSPACE_ID,
+                    "is_management_key": False,
+                },
+            }
+        },
+    }
     report = verify(
         {"OPENROUTER_API_KEY": TARGET_KEY},
         fetch=_key_only_fetch(_key_info()),

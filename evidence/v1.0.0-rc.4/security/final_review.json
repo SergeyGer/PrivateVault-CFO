@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-25T12:05:00+00:00",
+  "scope": "Final release-finalization security review: four named CodeQL alert categories and read-only VPS network exposure. No host/firewall changes; no paid calls.",
+  "codeql_review": [
+    {
+      "category": "range-server path-injection",
+      "alerts": [
+        "18",
+        "19",
+        "20",
+        "21 (rc.4; fixed)",
+        "3",
+        "4",
+        "5",
+        "6 (rc.3 historical)"
+      ],
+      "rule": "py/path-injection",
+      "severity": "high (CodeQL error)",
+      "component": "evidence/v1.0.0-rc.4/video/range-server.py (temporary public review helper; rc.3 copy preserved) / docs/video assets only",
+      "runtime_reachability": "Not part of the app, API, demo containers or CI runtime. Started manually on 127.0.0.1:28100 for the owner review page and exposed only through an ephemeral Cloudflare Quick Tunnel. Serves only docs/video public assets.",
+      "exploitability": "Before hardening: URL path was resolved with Path.resolve() and constrained by a prefix check to docs/video; no symlinks in the directory; urlparse does not percent-decode. No working traversal was found, but a blocklist/containment pattern is fragile and CodeQL correctly flagged it. Reachable by anyone with the ephemeral review URL while the server runs.",
+      "privacy_impact": "If bypassed, read access to files under docs/video only (public video/poster/captions/review page); no credentials, no application data, no evidence tree. Potential public exposure limited to review assets; no confidentiality impact on financial data.",
+      "disposition": "FIXED in rc.4 helper: explicit constant allowlist mapping (10 public files), no arbitrary path, rejects traversal/encoded traversal/symlink/unlisted names; regression test tests/security/test_final_security_review.py::test_range_server_allowlist_rejects_traversal. rc.3 historical copy left unchanged to preserve evidence checksums; it is not running and served only the same public assets; document as historical.",
+      "residual": "Ephemeral review server has no authentication by design and serves public review assets; stop it when owner review ends. rc.3 historical copy retains the pattern; do not run it."
+    },
+    {
+      "category": "mock-api logging",
+      "alerts": [
+        "17"
+      ],
+      "rule": "js/clear-text-logging",
+      "severity": "high (CodeQL error)",
+      "component": "apps/web/mock/mock-api.mjs (DEV-ONLY mock API, Node stdlib; 127.0.0.1:8010; never imported by app/build or shipped)",
+      "runtime_reachability": "Not in release config, containers, CI services or public demo (public demo uses the FastAPI demo API). Only a developer running npm run mock on loopback sees the console.",
+      "exploitability": "Local console/log reader could see the dev mock password (default vault-demo or MOCK_PASSWORD env). It is a synthetic/dev credential for the DEV-ONLY mock, not a real account, OpenRouter key or financial credential.",
+      "privacy_impact": "None for release data; low local-dev exposure only; no paid API or real financial data.",
+      "disposition": "FIXED: startup log now prints only the username and says the password is configured via MOCK_PASSWORD; the password is no longer interpolated into logs. Regression test test_mock_api_does_not_log_login_password. Mock README documents dev-only defaults.",
+      "residual": "Mock binds loopback only and remains DEV-ONLY; do not expose port 8010."
+    },
+    {
+      "category": "detector ReDoS",
+      "alerts": [
+        "15",
+        "16"
+      ],
+      "rule": "py/polynomial-redos",
+      "severity": "warning (CodeQL)",
+      "component": "pvcfo/masking/detectors.py (production masking path; untrusted statement text/PDF extraction)",
+      "runtime_reachability": "Reachable in release masking pipeline when text is scanned for PII (uploaded statements; ingestion/API).",
+      "exploitability": "A crafted long input could trigger expensive regex backtracking and consume CPU (availability/DoS); no read/write/confidentiality impact and no bypass of masking. Canary pattern was the main unbounded regex; account negative-label regex ran on a 48-char slice.",
+      "privacy_impact": "No direct confidentiality impact; potential CPU-availability degradation in the masking service.",
+      "disposition": "FIXED: canary regex made bounded/unambiguous (CANARY-PII- + 1..64 chars, no nested quantifiers); account negative-label regex replaced by a bounded manual suffix check (_account_negative_label). Regression tests test_detector_canary_and_account_checks_are_linear cover behavior and linear-time adversarial input; existing masking/synthetic unit tests pass.",
+      "residual": "Other regexes not flagged remain; full ReDoS audit out of scope. Long documents still consume CPU by design."
+    },
+    {
+      "category": "dev-static logging",
+      "alerts": [
+        "14"
+      ],
+      "rule": "py/clear-text-logging-sensitive-data",
+      "severity": "high (CodeQL error)",
+      "component": "scripts/dev_static_checks.py (CI/dev static secret scan; not runtime)",
+      "runtime_reachability": "CI/schema job and local developer runs only; not deployed.",
+      "exploitability": "Failure messages print file/line/rule label, not secret values; CodeQL over-approximated possible taint. No known path prints a credential.",
+      "privacy_impact": "None in release artifacts; defence-in-depth concern only.",
+      "disposition": "FIXED: fail() now passes every message through redact_secret_values() which replaces provider-token-shaped values with [REDACTED] before printing; regression test test_dev_static_failure_output_redacts_tokens; static secret scan still PASS.",
+      "residual": "Rule is heuristic; redaction is defence in depth."
+    }
+  ],
+  "other_open_codeql_alerts": "Out of the requested four-category scope: pre-existing alerts remain on bootstrap_n8n clear-text storage/logging, synthetic corpus clear-text storage, egress-proxy probe insecure TLS, rc.3 range-server historical alerts, weak-sensitive-data-hashing in verify_openrouter_privacy.py (same SHA-256 fingerprint false positive dismissed for verify_openrouter_models.py alert 22) and related pre-existing items. They were not auto-dismissed as pre-existing; recommend a separate triage. After push, CodeQL rescans; fixed rc.4 alerts are expected to close.",
+  "network_exposure": {
+    "method": "read-only: ss -lntup, docker ps/network inspect, UFW/nft/iptables status, loopback TCP checks, external-IP port checks from the host; no firewall/network changes.",
+    "host_firewall": {
+      "ufw_status": "active",
+      "default_incoming": "deny",
+      "default_outgoing": "allow",
+      "allowed_tcp": [
+        "22/tcp (v4 and v6) only"
+      ],
+      "project_nftables_template_applied": false,
+      "changes_in_this_stage": "none"
+    },
+    "public_tcp_listeners": {
+      "ssh": "0.0.0.0:22 and [::]:22 (UFW allows 22 only)",
+      "other_public_listeners": "none observed in ss; app/DB/LLM/UI ports bound to 127.0.0.1 or [::1] only"
+    },
+    "loopback_only_services": [
+      "pvcfo-api 127.0.0.1:8000",
+      "masking 127.0.0.1:8001",
+      "privacy-gateway 127.0.0.1:8002",
+      "n8n 127.0.0.1:5678",
+      "qdrant 127.0.0.1:6333",
+      "Ollama 11434",
+      "demo API 127.0.0.1:28000",
+      "demo masking 28001",
+      "demo gateway 28002",
+      "demo n8n 25678",
+      "demo qdrant 26333",
+      "video review 127.0.0.1:28100",
+      "cloudflared local control listeners 127.0.0.1:20241/20242",
+      "Harness GUI 127.0.0.1:3081"
+    ],
+    "external_probe": {
+      "target": "VPS public IPv4 (redacted here)",
+      "ports_tested": [
+        8000,
+        28000,
+        28100,
+        5678,
+        6333,
+        11434
+      ],
+      "result": "all closed (connection refused/timeout)"
+    },
+    "cloudflare_quick_tunnels": {
+      "count": 2,
+      "purpose": [
+        "demo http://127.0.0.1:28000",
+        "video review http://127.0.0.1:28100"
+      ],
+      "exposure": "Public unauthenticated HTTP(S) to the isolated synthetic demo (auth/CSRF for API; demo guards) and to the public video review assets; ephemeral, stop after acceptance.",
+      "other_services_exposed": false
+    },
+    "docker": {
+      "published_ports": "all pvcfo/demo published ports use 127.0.0.1 loopback bindings (compose port-relay); postgres/redis not published; no 0.0.0.0 bindings from project containers",
+      "networks": {
+        "pvcfo-net": "internal=true (postgres, qdrant, masking, api, gateway, port-relay, egress-proxy)",
+        "pvcfo-edge": "internal=false (port-relay only)",
+        "demo-net": "internal=true",
+        "demo-edge": "internal=false (port-relay only)"
+      },
+      "internal_services": "not reachable from public interface; reached only through loopback relay/containers"
+    },
+    "demo_isolation": {
+      "public_demo_provider": "mock",
+      "demo_mode": true,
+      "live_cloud_enabled": false,
+      "openrouter_key_in_demo_gateway": false,
+      "key_length": 0,
+      "anonymous_api": "401 AUTH_REQUIRED for overview/privacy decisions; root serves login SPA",
+      "synthetic_data_only": true,
+      "guards": "demo mode restricts benchmark/import/security-controls/hybrid; CSRF for writes",
+      "paid_or_real_data_exposure": "none: no OpenRouter key in demo gateway; provider mock; live_cloud_enabled=false; synthetic P10 corpus only"
+    },
+    "local_stack_note": "The local non-demo stack's privacy-gateway has the OpenRouter key and live_cloud_enabled=true from local configuration; its ports are loopback-only and it is not exposed through the public demo tunnel. No inference calls were made in this stage."
+  },
+  "openrouter_public_evidence_audit": {
+    "full_api_key_in_public_tree": false,
+    "credentials_in_public_tree": "none; .env and .git-token are ignored/untracked and absent from history; only masked/binding identifiers and a test-only fake key appear",
+    "binding_identifiers_public": [
+      "target-key fingerprint sha256:33b83cae96d67710",
+      "masked label and workspace UUID in the signed owner attestation, verifier output, model verification output and acceptance/manifest copies"
+    ],
+    "minimization_applied": "removed unsigned working draft and template files from the current tree; removed masked label/workspace UUID from residual evidence and narrative docs; replaced real workspace UUID in tests with a synthetic fixture; commands use placeholders; binding identifiers remain only where required for verification and in signed evidence",
+    "proposal": "see docs/openrouter-public-evidence-sanitization.md: v2 attestation with hash commitments for masked label/workspace, fingerprint retained, owner re-sign; or publish hash of signed evidence and keep full signed file in a private owner archive. Not implemented in this stage because it would require re-signing and a verifier schema change; current PV-1301 PASS preserved.",
+    "verification_classes": "API/gateway-verified controls and owner-attested controls are separated in every public summary; no account-wide ZDR, independent audit, or absolute confidentiality claim is made."
+  },
+  "tests": [
+    "tests/security/test_final_security_review.py (range-server allowlist, mock logging, detector linear-time/behavior, dev-static redaction)",
+    "tests/security/test_openrouter_privacy.py",
+    "tests/security/test_openrouter_models.py",
+    "masking/synthetic unit tests",
+    "dev_static_checks.py 6/6"
+  ],
+  "limitations": [
+    "CodeQL rescans asynchronously after push; fixed alerts may close after the next default-branch scan.",
+    "rc.3 historical range-server copy intentionally unchanged; do not run it; historical alerts remain.",
+    "Other pre-existing CodeQL alerts were not in the requested four-category review.",
+    "Public demo/video review tunnels are intentionally unauthenticated for public content and are ephemeral; stop them after acceptance.",
+    "Owner visual/social acceptance and v1.0.0 approval remain open."
+  ]
+}

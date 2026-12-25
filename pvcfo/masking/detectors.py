@@ -543,8 +543,11 @@ _CONTEXT_NAME_RE = re.compile(
     rf"(?:[ \t]+(?:{_NAME_PARTICLE}[ \t]+)?{_NAME_UNIT}){{0,4}}"
 )
 _TOKEN_RE = re.compile(r"\S+")
+# Bounded, unambiguous pattern: the canary marker is fixed-shape and at most
+# 64 following characters.  This keeps canary detection linear-time on
+# untrusted statement text (no nested quantifiers).
 _CANARY_RE = re.compile(
-    r"(?<![A-Za-z0-9])CANARY-PII-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![A-Za-z0-9])",
+    r"(?<![A-Za-z0-9])CANARY-PII-[A-Z0-9][A-Z0-9-]{0,63}(?![A-Za-z0-9])",
     re.IGNORECASE,
 )
 
@@ -803,13 +806,62 @@ _ACCOUNT_LABEL_RE = re.compile(
 # rejected below.  Masking an occasional extra numeric identifier is the
 # privacy-safe failure mode.
 _ACCOUNT_STANDALONE_RE = re.compile(r"(?<![A-Za-z0-9])(?P<digits>\d{8,9})(?![A-Za-z0-9])")
-_ACCOUNT_NEGATIVE_LABEL_RE = re.compile(
-    r"(?i)(?:account[ \t]*(?:ref(?:erence)?|id)|a/?c|ref(?:erence)?|invoice|rechnung|"
-    r"beleg|order|bestell(?:ung|nr)?|date|datum|amount|betrag|total|summe|"
-    r"tel(?:efon)?|phone|mobil|fax|page|seite|tax|steuer|vat|ust|iban|bic|swift|"
-    r"card|karte|transaction|txn|tracking|id)[ \t]*(?:no\.?|nr\.?|number|#)?[ \t]*"
-    r"[:#]?[ \t]*[-/]?[ \t]*$"
+# Suffix labels that mark a nearby bare digit run as a reference/amount/date,
+# not an account number.  Evaluated manually on a bounded prefix so untrusted
+# statement text cannot trigger regex backtracking (CodeQL ReDoS review).
+_ACCOUNT_NEGATIVE_LABELS = (
+    "account reference",
+    "account ref",
+    "account id",
+    "a/c",
+    "reference",
+    "ref",
+    "invoice",
+    "rechnung",
+    "beleg",
+    "order",
+    "bestellung",
+    "bestellnr",
+    "bestell",
+    "date",
+    "datum",
+    "amount",
+    "betrag",
+    "total",
+    "summe",
+    "telefon",
+    "tel",
+    "phone",
+    "mobil",
+    "fax",
+    "page",
+    "seite",
+    "tax",
+    "steuer",
+    "vat",
+    "ust",
+    "iban",
+    "bic",
+    "swift",
+    "card",
+    "karte",
+    "transaction",
+    "txn",
+    "tracking",
+    "id",
 )
+
+
+def _account_negative_label(prefix: str) -> bool:
+    """Return True when the bounded prefix ends in a non-account label."""
+    tail = prefix[-48:].lower().rstrip(" \t")
+    while tail and tail[-1] in ":#-/":
+        tail = tail[:-1].rstrip(" \t")
+    for suffix in ("number", "no.", "nr.", "no", "nr"):
+        if tail.endswith(suffix):
+            tail = tail[: -len(suffix)].rstrip(" \t")
+            break
+    return any(tail.endswith(label) for label in _ACCOUNT_NEGATIVE_LABELS)
 _ACCOUNT_CURRENCY_PREFIX_RE = re.compile(
     r"(?i)(?:[€$£¥]|EUR|USD|GBP|CHF|JPY|AUD|CAD|SEK|NOK|DKK|PLN|CZK|HUF)[ \t]*$"
 )
@@ -841,7 +893,7 @@ def _standalone_account_allowed(text: str, start: int, end: int, digits: str) ->
     if len(set(digits)) <= 1 or _is_compact_date(digits):
         return False
     prefix = text[max(0, start - 48) : start]
-    if _ACCOUNT_NEGATIVE_LABEL_RE.search(prefix):
+    if _account_negative_label(prefix):
         return False
     if _ACCOUNT_CURRENCY_PREFIX_RE.search(prefix):
         return False

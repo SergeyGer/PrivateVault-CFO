@@ -37,14 +37,15 @@ inference/paid calls; exit 0): `verdict=ready_for_closure`,
 mandatory checks pass or owner-attested, 0 unconfirmed, 0 conflicts. Owner
 evidence: `openrouter_privacy_owner_evidence.json`, `attested_by=SergeyGer`,
 `attested_at=2026-12-25T09:30:17.963Z`, fingerprint
-`sha256:4e9022c98c4150c1`; template preserved as `.TEMPLATE.json`; DRAFT_03 kept
-as unsigned history.
+`sha256:4e9022c98c4150c1`. Unsigned working drafts/templates were removed from
+the current tree to minimize operational identifiers
+(`docs/openrouter-public-evidence-sanitization.md`); git history retains them.
 
 API/gateway-verified (6): application request config (models
 `openai/gpt-4.1-mini,openai/gpt-4.1-nano`; provider `azure`; ZDR; data
 collection deny; no fallbacks; prompt logging off; safety retention off);
-target identity (`sk-or-v1-9eb...e54`, `sha256:33b83cae96d67710`, workspace
-`440802ba-bfcf-56c7-8d11-854f0a2704ee`, standard inference key); effective
+target identity (fingerprint `sha256:33b83cae96d67710`; masked label/workspace
+are binding identifiers in the signed evidence; standard inference key); effective
 `data_policy.zdr_required` **true all five groups**; `paid_model_training_disabled=true`
 and `free_model_training_disabled=true`; budget/usage USD 4.16545738 / limit USD
 30 weekly / daily 0 (no additional spend since rc.3); runtime key hash only in
@@ -177,9 +178,9 @@ evidence after the rc.4 image build is finalized.
 ```bash
 .venv/bin/python scripts/verify_openrouter_privacy.py \
   --guardrail-name "PrivateVault CFO" \
-  --workspace-id 440802ba-bfcf-56c7-8d11-854f0a2704ee \
+  --workspace-id <workspace-id-from-signed-evidence> \
   --key-fingerprint sha256:33b83cae96d67710 \
-  --key-label "sk-or-v1-9eb...e54"
+  --key-label "<masked-label-from-signed-evidence>"
 .venv/bin/python scripts/run_security_controls.py
 .venv/bin/python scripts/scan_secrets.py --gitleaks /tmp/gitleaks
 .venv/bin/python infra/scripts/verify_egress_matrix.py --active --json \

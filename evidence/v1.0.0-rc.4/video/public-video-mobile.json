@@ -1,7 +1,7 @@
 {
   "browser": "Playwright Chromium (headless)",
-  "checked_at": "2026-12-25T07:14:02.801Z",
-  "started_at": "2026-12-25T07:13:55.918Z",
+  "checked_at": "2026-12-25T12:02:13.682Z",
+  "started_at": "2026-12-25T12:02:07.163Z",
   "http_status": 200,
   "viewport": "390x844@2x",
   "can_play_type": "probably",
@@ -10,7 +10,7 @@
   "video_width": 1920,
   "video_height": 1080,
   "play_result": {
-    "currentTime": 2.06,
+    "currentTime": 2.186146,
     "paused": false,
     "readyState": 4,
     "networkState": 1,

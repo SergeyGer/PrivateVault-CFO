@@ -17,9 +17,9 @@ or paid calls. Exit code 0; all 18 mandatory checks are `pass` or
   `openai/gpt-4.1-nano`; provider `azure`; `zdr=true`; `data_collection=deny`;
   `allow_fallbacks=false`; `require_parameters=true`; prompt logging off;
   safety retention off;
-* target key identity: standard inference key, `sk-or-v1-9eb...e54`,
-  fingerprint `sha256:33b83cae96d67710`, workspace
-  `440802ba-bfcf-56c7-8d11-854f0a2704ee`;
+* target key identity: standard inference key, fingerprint
+  `sha256:33b83cae96d67710`; masked label and Default Workspace ID are binding
+  identifiers recorded in the signed owner evidence;
 * target-key effective `data_policy.zdr_required` = **true for Anthropic,
   OpenAI, Google, xAI and Other**;
 * `paid_model_training_disabled=true`; `free_model_training_disabled=true`;

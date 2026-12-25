@@ -2782,7 +2782,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`[mock] PrivateVault CFO DEV-ONLY mock API on http://${HOST}:${PORT}`);
-  console.log(`[mock] login: ${USERNAME} / ${PASSWORD}  (synthetic fixtures only, not evidence)`);
+  console.log(`[mock] login username: ${USERNAME} (password configured via MOCK_PASSWORD; synthetic fixtures only, not evidence)`);
   console.log(`[mock] hybrid=${HYBRID} demo=${DEMO} live_label=${LIVE} run_state=${RUN_STATE} gateway_down=${GATEWAY_DOWN}`);
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) console.log('[mock] apps/web/dist not found — run "npm run build" to serve the UI from this server');
 });

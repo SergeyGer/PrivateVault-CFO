@@ -32,7 +32,7 @@ purchase was made for this verification or closure.
 ## Acceptance matrix
 
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (final matrix regenerated
-2026-12-25T09:49:33Z; `docs/acceptance-matrix.md`). AC-11/AC-12 pass on the
+2026-12-25T12:04:18Z; `docs/acceptance-matrix.md`). AC-11/AC-12 pass on the
 rc.4 synthetic demo and 60-second video. 12/12 alone does not authorize
 `v1.0.0`.
 
@@ -49,7 +49,9 @@ rc.4 synthetic demo and 60-second video. 12/12 alone does not authorize
 Owner evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json`
 — signed `attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`,
 sanitized, 12 claims, SHA-256 fingerprint `sha256:4e9022c98c4150c1`; template
-preserved; DRAFT_03 kept as unsigned history. Owner decisions: account
+the unsigned working drafts/templates were removed from the current public tree
+(see `docs/openrouter-public-evidence-sanitization.md`; git history retains
+them). Owner decisions: account
 exclusively for PrivateVault CFO; key exclusivity confirmed; residual
 USD 0.01252510 reviewed and accepted as documented unresolved (no further
 investigation for this release); ZDR policy applies to the dedicated project
@@ -62,8 +64,9 @@ no paid calls; exit 0):
 * **API/gateway-verified:** application request config (allowlists
   `openai/gpt-4.1-mini`, `openai/gpt-4.1-nano` + provider `azure`; ZDR; data
   collection deny; no fallbacks; prompt logging off; safety retention off);
-  target identity `sk-or-v1-9eb...e54` / `sha256:33b83cae96d67710` / Default
-  Workspace; effective `data_policy.zdr_required` **true for all five groups**;
+  target identity (fingerprint `sha256:33b83cae96d67710`; masked label and
+  Default Workspace ID are binding identifiers in the signed evidence);
+  effective `data_policy.zdr_required` **true for all five groups**;
   paid and free training disabled; budget/usage unchanged USD 4.16545738 (limit
   USD 30 weekly, daily 0); runtime key hash only in `pvcfo-privacy-gateway`
   (14 containers scanned).
@@ -85,6 +88,50 @@ no paid calls; exit 0):
   `openrouter_usage_residual.json`); no extra spend since rc.3. Key-exclusivity
   confirmation is not treated as proof of the residual's origin.
 
+## Release finalization (2026-12-25, post-PV-1301)
+
+* **Security final review** (`docs/security-final-review.md`,
+  `evidence/v1.0.0-rc.4/security/final_review.json`): the four requested CodeQL
+  categories were reviewed on merit. Two real-code issues were fixed with
+  regression tests — production detector ReDoS (bounded canary regex + manual
+  account-label helper) and the DEV-ONLY mock's clear-text password log; the
+  rc.4 video review server was hardened to a constant 10-file allowlist (path
+  traversal/encoded traversal return 404); dev static-check output now redacts
+  provider-token-shaped values. The rc.3 historical range-server copy is
+  intentionally unchanged (historical checksums; not running). Other
+  pre-existing CodeQL alerts outside the requested categories remain and are
+  listed as limitations (no auto-dismissal).
+* **VPS network exposure (read-only; no firewall changes):** UFW is active
+  (pre-existing), default incoming deny, allowed TCP 22 only; only SSH is
+  publicly bound. All app/DB/demo/LLM/UI ports and cloudflared control listeners
+  bind 127.0.0.1/[::1]; Docker published ports are loopback-only; internal
+  networks are `internal=true`; external-IP probes on 8000/28000/28100/5678/6333/
+  11434 were closed. Two ephemeral Quick Tunnels expose only the synthetic demo
+  (no OpenRouter key, mock, demo mode, anonymous 401) and the public video review
+  assets; no other service is reachable through them.
+* **OpenRouter public evidence:** no full API key in the public tree/history
+  (`.env`/`.git-token` ignored); masked label, workspace UUID and fingerprint are
+  binding identifiers retained only in signed evidence/verifier/model outputs
+  and evidence aggregates. Unsigned draft/template and duplicate identifiers were
+  removed from the current tree; prose/tests minimized. A v2 hash-commitment
+  proposal (owner re-sign required) is in
+  `docs/openrouter-public-evidence-sanitization.md`; not implemented to preserve
+  PV-1301 PASS. API/gateway-verified vs owner-attested controls are separated in
+  public materials; no account-wide ZDR, independent-audit or absolute-
+  confidentiality claim is made.
+* **Repository finalization:** `docs/release-notes-v1.0.0.md` (DRAFT, not
+  released) prepared; README/wiki/CHANGELOG/release report/acceptance aligned;
+  Issue #8 updated; GitHub About topics set (20 tags); `v1.0.0-rc.4` tag
+  unchanged; no `v1.0.0` tag/release.
+* **Visual acceptance:** final demo/video/screenshots/Social Preview links are
+  in `docs/visual-acceptance.md`; video re-muxed with improved caption timing
+  and re-accepted publicly at 2026-12-25T12:02:13Z (`public-acceptance.json`
+  PASS); Social Preview 1280×640 provided but not uploaded.
+* **Final provenance:** a fresh clean-checkout/provenance run on the final
+  finalization commit is recorded in `evidence/v1.0.0-rc.4/provenance/` and
+  summarized below once the finalization commit is merged (the rc.4 tag's
+  provenance remains archived separately; see provenance README).
+
 ## Remaining limitations (for the owner's release decision)
 
 1. **`v1.0.0` is not authorized.** The owner's explicit approval is required
@@ -104,6 +151,9 @@ no paid calls; exit 0):
    Safety Retention/logging/publication/inheritance/guardrail scope and key
    exclusivity are owner-attested, not independently API-verified (no
    Management Key); the key-scoped API cannot prove absence of external use.
+   Public evidence retains masked label/workspace UUID as binding identifiers
+   in signed/verifier artifacts; optional v2 hash-commitment sanitization
+   requires owner re-sign (see sanitization audit).
 5. **Usage residual USD 0.01252510** remains unattributed; accepted as
    documented unresolved. Provider Activity/Billing evidence would be needed to
    attribute it precisely.
@@ -120,14 +170,14 @@ no paid calls; exit 0):
    reasoning coverage partial (21/40) and negative incremental value; benchmark
    oracle/ceiling effects; NFR-02 performance and NFR-03 coverage not measured;
    rc.2/rc.3 historical gaps remain documented.
-9. **Code scanning:** pre-existing open CodeQL alerts remain (range-server
-   path-injection in video review server, mock-api clear-text logging, masking
-   detector ReDoS, dev-static logging); they are not required CI checks and
-   were not introduced by the PV-1301 changes. The new model verifier's
-   SHA-256 fingerprint alert on the PR was a false positive (non-secret
-   equality fingerprint; not password storage) and is not in the open alert
-   list after merge; no open alert is attributed to the PV-1301 verification
-   scripts.
+9. **Code scanning:** the four requested categories were reviewed and the
+   reachable rc.4 issues fixed with regression tests (see
+   `docs/security-final-review.md`); rc.3 historical range-server alerts and
+   pre-existing alerts outside the four categories remain (bootstrap-n8n/synthetic
+   clear-text storage/logging, egress-proxy probe TLS). Two SHA-256 fingerprint
+   alerts were dismissed as false positives (non-secret equality fingerprint,
+   not password storage). CodeQL rescan status after push is recorded in the
+   final report/Issue #8; no claim is made that the entire backlog is closed.
 10. **No paid calls / GPU / hardware:** no additional paid LLM calls or
     repeated benchmarks were performed for closure; no GPU/hardware spend.
 
@@ -147,6 +197,13 @@ no paid calls; exit 0):
   secret check passes on the closure branch; no key values in evidence.
 * Issues: #1–#5, #7, #10 closed; **#6 closed on PV-1301 closure**; #8 (v1.0.0
   owner gate) and #9 (roadmap) open. PRs #11–#14 merged.
+* GitHub About topics set (20): fintech, personal-finance, financial-analytics,
+  privacy-preserving, privacy-by-design, data-masking, data-governance,
+  ai-governance, artificial-intelligence, llm, rag, local-llm, ollama, qdrant,
+  n8n, ocr, openrouter, financial-forecasting, cybersecurity, self-hosted.
+* Release Notes draft: `docs/release-notes-v1.0.0.md` (not released).
+* Security final review: `docs/security-final-review.md`; public-evidence audit:
+  `docs/openrouter-public-evidence-sanitization.md`.
 * Visual acceptance links: `docs/visual-acceptance.md`.
 * The only remaining release action is the owner's decision: approve `v1.0.0`
   (then fresh provenance + v1.0.0 tag), the visual/Social Preview items, and
