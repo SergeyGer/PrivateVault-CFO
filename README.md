@@ -35,7 +35,7 @@ firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
 through ephemeral Quick Tunnels.
 
 The **latest generated acceptance matrix** at the time of writing
-(`2026-12-25T07:39:33Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
+(`2026-12-25T07:54:54Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
 AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
 video/public-review evidence (the review link is an ephemeral Quick Tunnel).
 It is regenerated as final evidence lands, so use
@@ -518,7 +518,7 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 **Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
 No `v1.0.0` tag or release is authorized; that requires separate explicit owner
-approval. The final generated acceptance matrix (2026-12-25T07:39:33Z) shows
+approval. The final generated acceptance matrix (2026-12-25T07:54:54Z) shows
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo
 and AC-12 passes on the rc.4 video/public-review evidence, though the review
 link is an ephemeral Quick Tunnel. Mandatory gates are separate:
