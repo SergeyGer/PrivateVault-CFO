@@ -1,0 +1,260 @@
+{
+  "benchmark_live": {
+    "frozen_config": {
+      "budget_cap_usd": 5.0,
+      "cloud_model": "openai/gpt-4.1-nano",
+      "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+      "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "max_output_tokens": 400,
+      "prompt_digests_by_arm": {
+        "A": {
+          "prompt_count": 120,
+          "sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a"
+        },
+        "B": {
+          "prompt_count": 120,
+          "sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632"
+        },
+        "C": {
+          "prompt_count": 120,
+          "sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921"
+        },
+        "D": {
+          "prompt_count": 120,
+          "sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f"
+        },
+        "F": {
+          "prompt_count": 0,
+          "sha256": null
+        }
+      },
+      "prompt_digests_required_arms_sha256": "a2c1b357f97b4794790aecb8782896c1704b5cebf0c3dce2f72df7e05bbad52a",
+      "provider_allowlist": [
+        "azure"
+      ],
+      "response_format": "json_schema",
+      "response_schema": "strict",
+      "routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "only": [
+          "azure"
+        ],
+        "require_parameters": true,
+        "zdr": true
+      },
+      "seed": 42,
+      "task_count": 120,
+      "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e",
+      "temperature": 0.0
+    },
+    "frozen_config_sha256": "849833fcb60c62aa9e3d73caa1d7032f490065f9367da77f2fa8af8a6961f373",
+    "source": "evidence/v1.0.0-rc.3/benchmark-repeats/aggregate.json",
+    "source_sha256": "2a28f09b0730fd0be80134265eaf1fb112d2139c6dd9f4b3ef33bb58c9638f97"
+  },
+  "combined_sha256": "8eab2a9de64f0dcc3a94e91a1b34f41a7863865238dd8259c767a4857f44a30f",
+  "env_example": {
+    "key_count": 65,
+    "keys": [
+      "DEEPSEEK_API_KEY",
+      "LOCAL_LLM_BASE_URL",
+      "MASKING_SALT",
+      "N8N_API_KEY",
+      "N8N_BASIC_AUTH_ACTIVE",
+      "N8N_BASIC_AUTH_PASSWORD",
+      "N8N_BASIC_AUTH_USER",
+      "N8N_ENCRYPTION_KEY",
+      "N8N_HOST",
+      "N8N_OWNER_EMAIL",
+      "N8N_OWNER_PASSWORD",
+      "N8N_PORT",
+      "OPENROUTER_API_KEY",
+      "OPENROUTER_MANAGEMENT_KEY",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER",
+      "PVC_FO_API_TOKEN",
+      "PVC_FO_AS_OF_DATE",
+      "PVC_FO_BASE_CURRENCY",
+      "PVC_FO_CLOUD_BASE_URL",
+      "PVC_FO_CLOUD_MODEL",
+      "PVC_FO_CLOUD_PROVIDER",
+      "PVC_FO_CONSENT_SECRET",
+      "PVC_FO_CONTAINER_PREFIX",
+      "PVC_FO_DATABASE_URL",
+      "PVC_FO_DEMO_MODE",
+      "PVC_FO_EGRESS_ALLOWLIST",
+      "PVC_FO_EGRESS_ALLOWLIST_EXTRA",
+      "PVC_FO_EGRESS_PROXY_URL",
+      "PVC_FO_EMBEDDING_DIM",
+      "PVC_FO_EMBEDDING_PROVIDER",
+      "PVC_FO_GATEWAY_DATABASE_URL",
+      "PVC_FO_GATEWAY_SERVICE_TOKEN",
+      "PVC_FO_GATEWAY_URL",
+      "PVC_FO_HYBRID_CLOUD_MODEL",
+      "PVC_FO_HYBRID_CLOUD_PROVIDER",
+      "PVC_FO_HYBRID_ENABLED",
+      "PVC_FO_HYBRID_MODE",
+      "PVC_FO_LIVE_CLOUD_ENABLED",
+      "PVC_FO_LOCAL_LLM_BASE_URL",
+      "PVC_FO_LOCAL_LLM_PROVIDER",
+      "PVC_FO_MARKET_PROVIDER",
+      "PVC_FO_MARKET_PROXY_URL",
+      "PVC_FO_MASKING_URL",
+      "PVC_FO_MOCK_PROVIDER_CAPTURE",
+      "PVC_FO_MOCK_PROVIDER_MODE",
+      "PVC_FO_MODE",
+      "PVC_FO_OPENROUTER_DATA_COLLECTION",
+      "PVC_FO_OPENROUTER_MODEL_ALLOWLIST",
+      "PVC_FO_OPENROUTER_PROMPT_LOGGING",
+      "PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST",
+      "PVC_FO_OPENROUTER_SAFETY_RETENTION",
+      "PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS",
+      "PVC_FO_OPENROUTER_ZDR",
+      "PVC_FO_PROFILE",
+      "PVC_FO_QDRANT_API_KEY",
+      "PVC_FO_QDRANT_COLLECTION",
+      "PVC_FO_QDRANT_URL",
+      "PVC_FO_RISK_PROFILE",
+      "PVC_FO_SESSION_SECRET",
+      "PVC_FO_UI_PASSWORD",
+      "PVC_FO_UI_USERNAME",
+      "PVC_FO_WORKER_ENABLED",
+      "QDRANT_API_KEY"
+    ],
+    "keys_sha256": "bf94e8d2f801d9213923576fb91f010a3edd8e7fab3760251419acbe68ee5da8",
+    "path": ".env.example",
+    "sha256": "62608c04abcfc29beac4ed231153d4f864a330d137c61ad2e405d9e9de287313"
+  },
+  "env_file_present": true,
+  "generated_at": "2026-12-25T13:52:14+00:00",
+  "policies": {
+    "policies/controlled_hybrid.yaml": {
+      "mode": "controlled_hybrid",
+      "policy_id": "controlled_hybrid",
+      "policy_version": "1.0.0",
+      "purpose": "financial_advisory",
+      "schema_file": "outbound_controlled_hybrid.schema.json",
+      "schema_version": "1.0",
+      "sha256": "a172072e14542ecf5ef7277341403d882a2b4bf6ca1ade58b6f26e5a902f57a4",
+      "title": "PrivateVault CFO Controlled Hybrid policy"
+    },
+    "policies/registry.yaml": {
+      "schema_version": "1.0",
+      "sha256": "45d9a356209bcac81e737dc1f151dd7241b1f264b34fb234f8021cf780b57aed"
+    },
+    "policies/strict_hybrid.yaml": {
+      "mode": "strict_hybrid",
+      "policy_id": "strict_hybrid",
+      "policy_version": "1.0.0",
+      "purpose": "financial_advisory",
+      "schema_file": "outbound_strict_hybrid.schema.json",
+      "schema_version": "1.0",
+      "sha256": "d26ae22c042bcaa10a4b05b4372fb906861e7e7d6c1a64a3c7b1480475ed7370",
+      "title": "PrivateVault CFO Strict Hybrid policy"
+    }
+  },
+  "prompt_equivalence": {
+    "checks": {
+      "live_frozen_config": {
+        "cloud_model": true,
+        "max_output_tokens": true,
+        "provider_allowlist": true,
+        "routing.allow_fallbacks": true,
+        "routing.data_collection": true,
+        "routing.require_parameters": true,
+        "routing.zdr": true,
+        "seed": true,
+        "temperature": true
+      },
+      "live_system_prompt": {
+        "current": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+        "matches": true,
+        "rc3_values": [
+          "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b"
+        ]
+      },
+      "live_template_version": {
+        "current": "pvcfo-live-proposal-v1",
+        "matches": true,
+        "rc3": "pvcfo-live-proposal-v1"
+      },
+      "live_user_template_version": {
+        "current": "context-json-task-json-v1",
+        "matches": true,
+        "rc3": "context-json-task-json-v1"
+      },
+      "reasoning_system_prompt": {
+        "current": "c4f6b7a4796b41e2afe745d369fe66bd76874802b3fa28cfc0ca2fe71eda1e4d",
+        "matches": true,
+        "rc3": "c4f6b7a4796b41e2afe745d369fe66bd76874802b3fa28cfc0ca2fe71eda1e4d"
+      }
+    },
+    "matches_rc3": true
+  },
+  "prompts": {
+    "gateway_validation": {
+      "system_prompt_chars": 571,
+      "system_prompt_sha256": "a296c2b4077016be12e02b31ce43887fc79483b2370281f09f5808ec2e57af36"
+    },
+    "live": {
+      "local_base_url": "http://127.0.0.1:11434",
+      "local_model": "qwen2.5:7b-instruct-q4_K_M",
+      "max_output_tokens": 400,
+      "model": "openai/gpt-4.1-nano",
+      "model_allowlist": [
+        "openai/gpt-4.1-nano"
+      ],
+      "prompt_template_version": "pvcfo-live-proposal-v1",
+      "provider_allowlist": [
+        "azure"
+      ],
+      "routing": {
+        "allow_fallbacks": false,
+        "data_collection": "deny",
+        "require_parameters": true,
+        "zdr": true
+      },
+      "seed": 42,
+      "system_prompt_chars": 1236,
+      "system_prompt_sha256": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+      "temperature": 0.0,
+      "user_template_version": "context-json-task-json-v1"
+    },
+    "reasoning": {
+      "system_prompt_chars": 905,
+      "system_prompt_sha256": "c4f6b7a4796b41e2afe745d369fe66bd76874802b3fa28cfc0ca2fe71eda1e4d"
+    }
+  },
+  "release": "v1.0.0",
+  "risk_thresholds": {
+    "config_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+    "frozen_at": "2026-12-24T12:46:10+00:00",
+    "matches_rc3_frozen_file": true,
+    "path": "pvcfo/privacy/risk_thresholds.json",
+    "rc3_frozen_file_sha256": "96f05f40de7f6312eb79c654749d65ad816357a664051c48c6b8d22730f60076",
+    "sha256": "96f05f40de7f6312eb79c654749d65ad816357a664051c48c6b8d22730f60076",
+    "version": "pv-risk-v1"
+  },
+  "schema_version": "1.0",
+  "schemas": {
+    "schemas/cloud_proposal.schema.json": {
+      "$id": "https://privatevault.local/schemas/cloud_proposal.schema.json",
+      "sha256": "36c5d7a79013d88807d308e79cde7dc1b75ec248d3de198260a5f8fd1071775c",
+      "title": "PrivateVault CFO cloud proposal contract",
+      "type": "object"
+    },
+    "schemas/outbound_controlled_hybrid.schema.json": {
+      "$id": "https://privatevault.local/schemas/outbound_controlled_hybrid.schema.json",
+      "sha256": "21707b41a47c04bdffe3ed3f50febde6aa1a88568fb2b1d97f4d59a4e5231e88",
+      "title": "PrivateVault CFO outbound typed feature DTO (controlled_hybrid)",
+      "type": "object"
+    },
+    "schemas/outbound_strict_hybrid.schema.json": {
+      "$id": "https://privatevault.local/schemas/outbound_strict_hybrid.schema.json",
+      "sha256": "b4cdf4f84d464c15cd447aa91b8cdff079a19bb177a4e6d626abd5545afee782",
+      "title": "PrivateVault CFO outbound typed feature DTO (strict_hybrid)",
+      "type": "object"
+    }
+  }
+}

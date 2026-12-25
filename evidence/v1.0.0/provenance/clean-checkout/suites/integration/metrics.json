@@ -1,0 +1,45 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/integration",
+      "-q",
+      "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0/provenance/clean-checkout/suites/integration/junit.xml"
+    ]
+  ],
+  "description": "pytest tests/integration",
+  "duration_seconds": 22.969,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T13:49:31+00:00",
+  "notes": [],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [
+    {
+      "classname": "tests.integration.test_active_egress",
+      "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+      "name": "test_active_egress_suite_passes_against_live_stack"
+    },
+    {
+      "classname": "tests.integration.test_rag_ollama",
+      "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+      "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval"
+    },
+    {
+      "classname": "tests.integration.test_workflows",
+      "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+      "name": "test_live_n8n_workflows_active_when_requested"
+    }
+  ],
+  "started_at": "2026-12-25T13:49:08+00:00",
+  "status": "passed",
+  "suite": "integration",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 3,
+    "tests": 46
+  }
+}

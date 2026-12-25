@@ -1,19 +1,23 @@
 # Release and traceability
 
-## Current release candidate
+## Current stable release
 
-* Version metadata: `pyproject.toml` and `pvcfo/__init__.py` report `1.0.0rc4`.
-* Evidence labels use `v1.0.0-rc.4`; the package is **not** `v1.0.0`.
-* The rc.4 release tag `v1.0.0-rc.4` is published (tested runtime/provenance commit `816a6e6`). The rc.4 demo/video evidence
-  reports `1.0.0rc4`; the local API image may report `1.0.0rc3` and final
-  local/demo images still need a rebuild from the rc.4 commit. The rc.4
-  provenance directory is a scaffold.
-* Latest generated acceptance matrix: **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
-  RUN**. Regenerate with `scripts/acceptance_matrix.py`; do not
-  hand-edit the matrix. Mandatory gates are separate: RAG-HARD-01 PASS,
-  PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR PASS,
-  PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize
-  `v1.0.0`.
+* Version metadata: `pyproject.toml`, `pvcfo/__init__.py`, `apps/web/package*.json`,
+  `apps/web/index.html` and Docker image labels report `1.0.0`.
+* Stable release tag `v1.0.0` is published
+  (<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>);
+  runtime tested commit `a7d2327`; final evidence/tag commit adds fresh
+  provenance/final acceptance/docs only. Release images and the isolated demo
+  were rebuilt at `1.0.0`.
+* Acceptance matrix: **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**, 5/5 mandatory
+  gates PASS, `v1_0_0_authorized=true` (owner GO in
+  `evidence/v1.0.0/owner-approval.json`). Acceptance evidence under
+  `evidence/v1.0.0/` reuses the unchanged rc.4 baseline symlinks plus rc.3
+  fallback for older risk/detector evidence; fresh provenance is v1.0.0.
+* Historical rc.4 (`v1.0.0-rc.4` → `aa55b3a`, tested runtime `816a6e6`) and
+  rc.3 (`v1.0.0-rc.3` → `f85f943`) tags/evidence remain preserved unchanged.
+  Benchmark/evidence tooling remains pinned to the rc.4 namespace for historical
+  reproducibility.
 
 ## AC mapping at a glance
 

@@ -1,18 +1,50 @@
 # Known limitations
 
-Snapshot: `v1.0.0-rc.4` (2026-12-25; release tag `v1.0.0-rc.4` published; tested runtime/provenance commit `816a6e6`).
+Snapshot: **`v1.0.0` stable** (2026-12-25; release tag `v1.0.0` published; runtime tested commit `a7d2327`; final evidence/tag commit adds provenance/acceptance/docs only). Historical rc.4 (`816a6e6` / `aa55b3a`) and rc.3 evidence remain preserved unchanged.
 This file lists limits of the implementation and of the evidence. Absence from
 this list is not proof of completeness. See [traceability.md](traceability.md)
 for requirement-level status and [testing.md](testing.md) for executed vs
 unexecuted checks.
 
+## v1.0.0 release limits
+
+* **Not a certified production-ready financial product.** See the release notes
+  and Release Readiness Report; the OpenRouter guarantee is key-scoped and
+  partly owner-attested; no account-wide ZDR/independent-audit/absolute-
+  confidentiality claim.
+* **Visual baseline is rc.4.** The owner-accepted video/screenshots were not
+  re-recorded for v1.0.0 (the video shows the rc.4 topbar label); the isolated
+  demo instance was rebuilt at `1.0.0`. Social Preview 1280×640 is approved but
+  could not be uploaded through GitHub REST (no endpoint); manual upload via
+  Settings → Social preview remains optional.
+* **Benchmark/evidence baseline reuse.** v1.0.0 acceptance reuses the accepted
+  rc.4 baseline evidence (symlinks) and rc.3 fallback for older risk/detector
+  evidence; RAG-HARD/Arm E/risk figures were not recomputed as new v1.0.0
+  benchmark runs. Fresh provenance/clean-checkout verifies the 1.0.0 runtime.
+  Benchmark/evidence tooling remains pinned to the rc.4 namespace.
+* **CodeQL after v1.0.0 rescan:** **8 open alerts**, all synthetic/test (9–12,
+  synthetic corpus writers) or immutable rc.3 historical (3–6, non-running video
+  helper); **no open alert on release runtime code**. Alerts 1/7/8/13 were fixed
+  and closed; 2/22/23 dismissed as reviewed false positives; 24 closed.
+  Roadmap: Issue #18.
+* **Network/firewall:** read-only review; no changes. Pre-existing UFW active
+  (only SSH 22); app/demo/LLM/UI loopback; optional project nftables template
+  not applied; public demo/video review tunnels are ephemeral; no durable
+  deployment URL.
+* **OpenRouter:** v2 public-evidence hash-commitment sanitization deferred
+  (owner re-sign not requested); binding identifiers remain in signed/verifier
+  evidence; residual USD 0.01252510 accepted as documented unresolved.
+* **Budget:** $0 additional; no paid calls, GPU, purchases, Management Key or
+  OpenRouter guardrail changes.
+
+
 ## rc.4 changes
 
-* **Acceptance matrix current:** the latest generated matrix
-  (2026-12-25T12:35:30Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
-  RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public
-  review evidence (the review link is an ephemeral Quick Tunnel). A 12/12 AC
-  matrix would still not authorize `v1.0.0`; use
+* **Acceptance matrix current:** the v1.0.0 matrix (2026-12-25T13:52:29Z)
+  records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**, 5/5 gates, and
+  `v1_0_0_authorized=true` (owner GO recorded). AC-11/AC-12 use the accepted
+  rc.4 public-demo/video baseline (ephemeral review link), recorded in the
+  v1.0.0 evidence wrapper. Use
   [docs/acceptance-matrix.md](../docs/acceptance-matrix.md) for the current
   assessment.
 * **RAG-HARD-01 passes, with documented limits:** the frozen 235-query held-out

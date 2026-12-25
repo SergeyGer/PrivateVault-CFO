@@ -1,0 +1,735 @@
+{
+  "arm_e_equivalence": {
+    "added": [],
+    "changed": [
+      {
+        "current_sha256": "33cc0da3d8978590c272d54ab335dc7c27f11346b25c66d34566ff6617372d05",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/arm_e.py",
+        "reference_sha256": "533847a220230f3402e4b94c5eca24168698562c254f37911bfabb079d9e8674",
+        "status": "changed"
+      },
+      {
+        "current_sha256": "78bcb5586e3a71e7db2d373d841bd1c9a5600a8d38eb3466dab6e4933f3054df",
+        "mode": "100644",
+        "path": "scripts/run_arm_e.py",
+        "reference_sha256": "c9ff237ae4d175658dcff5778960570ea97c15dd9a0bd82374089765bfb754e2",
+        "status": "changed"
+      }
+    ],
+    "checked": 2,
+    "identical": 0,
+    "label_only": [],
+    "missing": [],
+    "review_required": [
+      "pvcfo/benchmark/arm_e.py",
+      "scripts/run_arm_e.py"
+    ],
+    "reviewed_changes": []
+  },
+  "arm_e_evidence": {
+    "checksum_verification": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/arm-e/checksums.sha256",
+      "verified": 34
+    },
+    "path": "evidence/v1.0.0-rc.3/arm-e"
+  },
+  "arm_e_status": "CHANGED_FOR_RC4",
+  "checksum_files": {
+    "evidence/v1.0.0-rc.3": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/checksums.sha256",
+      "verified": 281
+    },
+    "evidence/v1.0.0-rc.3/arm-e": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/arm-e/checksums.sha256",
+      "verified": 34
+    },
+    "evidence/v1.0.0-rc.3/benchmark": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/benchmark/checksums.sha256",
+      "verified": 5
+    },
+    "evidence/v1.0.0-rc.3/benchmark-repeats": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/benchmark-repeats/checksums.sha256",
+      "verified": 56
+    },
+    "evidence/v1.0.0-rc.3/reasoning": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/reasoning/checksums.sha256",
+      "verified": 12
+    }
+  },
+  "delta_from_rc3": {
+    "counts": {
+      "A": 25,
+      "M": 48
+    },
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "status": "M"
+      },
+      {
+        "path": "apps/web/index.html",
+        "status": "M"
+      },
+      {
+        "path": "apps/web/package-lock.json",
+        "status": "M"
+      },
+      {
+        "path": "apps/web/package.json",
+        "status": "M"
+      },
+      {
+        "path": "apps/web/src/components/Shell.tsx",
+        "status": "M"
+      },
+      {
+        "path": "apps/web/src/styles.css",
+        "status": "M"
+      },
+      {
+        "path": "datasets/synthetic/rag_hard_v1/expanded_unanswerable_labels.json",
+        "status": "A"
+      },
+      {
+        "path": "datasets/synthetic/rag_hard_v1/expanded_unanswerable_questions.jsonl",
+        "status": "A"
+      },
+      {
+        "path": "datasets/synthetic/rag_hard_v1/heldout_labels.json",
+        "status": "A"
+      },
+      {
+        "path": "datasets/synthetic/rag_hard_v1/heldout_questions.jsonl",
+        "status": "A"
+      },
+      {
+        "path": "datasets/synthetic/rag_hard_v1/manifest.json",
+        "status": "A"
+      },
+      {
+        "path": "docker-compose.demo.yml",
+        "status": "M"
+      },
+      {
+        "path": "infra/egress-proxy/probe.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/__init__.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/advisor/service.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/api/routes/rag.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/benchmark/arm_e.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/benchmark/harness.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/benchmark/lab.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/benchmark/live.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/benchmark/rag_hard.py",
+        "status": "A"
+      },
+      {
+        "path": "pvcfo/benchmark/reasoning.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/benchmark/security_lab.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/masking/detectors.py",
+        "status": "M"
+      },
+      {
+        "path": "pvcfo/rag/gate.py",
+        "status": "A"
+      },
+      {
+        "path": "pvcfo/rag/retrieval.py",
+        "status": "M"
+      },
+      {
+        "path": "pyproject.toml",
+        "status": "M"
+      },
+      {
+        "path": "scripts/acceptance_matrix.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/active_egress_tests.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/aggregate_live_repeats.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/assemble_evidence.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/bootstrap_n8n.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/build_rag_hard_dataset.py",
+        "status": "A"
+      },
+      {
+        "path": "scripts/collect_release_provenance.py",
+        "status": "A"
+      },
+      {
+        "path": "scripts/dev_static_checks.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/evaluate_classification.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/evaluate_ocr_accuracy.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/evaluate_pii_detection.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/reconcile_openrouter_usage.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/rescan_leakage_current_detector.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/rotate_masking_salt.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_acceptance_ingestion.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_acceptance_trace.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_arm_e.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_disclosure_budget_eval.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_fault_injection_acceptance.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_live_benchmark.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_rag_hard_gate.py",
+        "status": "A"
+      },
+      {
+        "path": "scripts/run_reasoning_benchmark.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_reidentification_eval.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/run_retrieval_eval.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/scan_secrets.py",
+        "status": "M"
+      },
+      {
+        "path": "scripts/verify_clean_checkout.py",
+        "status": "A"
+      },
+      {
+        "path": "scripts/verify_network_enforcement.py",
+        "status": "A"
+      },
+      {
+        "path": "scripts/verify_openrouter_models.py",
+        "status": "A"
+      },
+      {
+        "path": "scripts/verify_openrouter_privacy.py",
+        "status": "M"
+      },
+      {
+        "path": "services/api/Dockerfile",
+        "status": "M"
+      },
+      {
+        "path": "services/masking-api/Dockerfile",
+        "status": "M"
+      },
+      {
+        "path": "services/privacy-gateway/Dockerfile",
+        "status": "M"
+      },
+      {
+        "path": "tests/benchmark/test_arm_e.py",
+        "status": "M"
+      },
+      {
+        "path": "tests/e2e/rc4-demo.mjs",
+        "status": "A"
+      },
+      {
+        "path": "tests/e2e/rc4-public-video-check.mjs",
+        "status": "A"
+      },
+      {
+        "path": "tests/e2e/rc4-video-stills.mjs",
+        "status": "A"
+      },
+      {
+        "path": "tests/e2e/rc4-video.mjs",
+        "status": "A"
+      },
+      {
+        "path": "tests/e2e/rc4_public_checks.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/e2e/rc4_video_edit.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/security/test_final_security_review.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/security/test_final_security_triage.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/security/test_openrouter_models.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/security/test_openrouter_privacy.py",
+        "status": "M"
+      },
+      {
+        "path": "tests/security/test_secret_scan_integrity_hash.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/unit/test_rag_gate.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/unit/test_rag_hard_regression.py",
+        "status": "A"
+      }
+    ],
+    "note": "Tracked working-tree diff against the rc.3 commit, filtered to repository/runtime scope.",
+    "reference_commit": "f85f943ee48aabe104e41589f6677966e32a8378"
+  },
+  "evidence_hashes": {
+    "aggregate_script_hashes": {
+      "pvcfo/benchmark/live.py": "bf1203cf2f0b6bb3fee049926f58f63efde73dce514fe8e24d15b1f0f9bfe130",
+      "scripts/aggregate_live_repeats.py": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+      "scripts/reconcile_openrouter_usage.py": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181",
+      "scripts/run_live_benchmark.py": "2305dc50e96773d5ff97e0139f7e8b733e5294efc8fda137334ef8366e3e28af"
+    },
+    "run_methodology_final_script_hashes": {
+      "pvcfo/benchmark/arms.py": "88cd7b4a809d355133f3140a4d7ddcb09064641f16a92ab322fa8e4f939da475",
+      "pvcfo/benchmark/live.py": "89aba81c93930c930caf4cf6427b1aa83aedf5079548124e3dc84f92ef366a0a",
+      "pvcfo/masking/detectors.py": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+      "scripts/aggregate_live_repeats.py": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+      "scripts/reconcile_openrouter_usage.py": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181",
+      "scripts/run_live_benchmark.py": "2305dc50e96773d5ff97e0139f7e8b733e5294efc8fda137334ef8366e3e28af"
+    },
+    "run_methodology_note": "The owner/Lead continued rc.3 code edits after the paid repeats. The per-run script hashes above are the observed versions around each run; final_script_hashes records the worktree state at evidence finalization. previous_aggregation_script_hashes records the state when the first aggregate was written."
+  },
+  "evidence_tree": {
+    "bytes": 58106711,
+    "file_count": 301,
+    "path": "evidence/v1.0.0-rc.3",
+    "tree_sha256": "6478dd568b2ed65833b44983aa39c334f2a70aac386b668807faef0c708b206a"
+  },
+  "fixtures": {
+    "corpus": {
+      "advisory_task_count": 144,
+      "advisory_tasks_sha256": "260e2ba42882e49dcfccab5dd2b8eb0438beffbc8f458c9e787c0051fbf37a2f",
+      "available": true,
+      "canonical_manifest_matches_rc3": true,
+      "canonical_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+      "files_listed": 994,
+      "files_mismatched": [],
+      "files_missing": [],
+      "files_verified": 994,
+      "manifest_matches_rc3": true,
+      "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+      "path": "datasets/synthetic/corpus_v1",
+      "rc3_reference": {
+        "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+        "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+        "task_count": 120,
+        "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e"
+      },
+      "status": "PASS",
+      "task_count_matches_rc3": true,
+      "task_ids_match_rc3": true,
+      "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e",
+      "test_task_count": 120
+    },
+    "reasoning_dataset": {
+      "available": true,
+      "expected_answer_source": "deterministic local ledger/forecast/scenario/portfolio/evidence engine; no LLM",
+      "files_listed": 4,
+      "files_mismatched": [],
+      "files_verified": 4,
+      "manifest_sha256": "e2d49eb3b128926801ebfaa3d25d57b9465ce0560d67a191b206c77c45f351cd",
+      "manifest_sha_file": "0f2689d5b2d42edca72e4d73bbd1b6334638027e7e06a7ec4d9ca889a7c8491d",
+      "path": "datasets/synthetic/reasoning_v1",
+      "status": "PASS"
+    }
+  },
+  "generated_at": "2026-12-25T13:52:14+00:00",
+  "live_adf_equivalence": {
+    "added": [],
+    "changed": [
+      {
+        "current_sha256": "13a4ded792cd8cacd2a54be12eacda7b03562ecd9da48c2fbf9d3e3e43d5a2e9",
+        "path": "pvcfo/__init__.py",
+        "reference_sha256": "142dd111ba04c959ddfe7aa888b59b9ce0679df054b0ffbd851fdf27531863c6",
+        "status": "release_label_only"
+      },
+      {
+        "current_sha256": "6779c3102f2e29dfd3ba951da3f49d5d114b35ec3f71aea0a55ea6c26205e53f",
+        "mode": "100644",
+        "path": "pvcfo/advisor/service.py",
+        "reference_sha256": "23f47de05e8bd5327629d649b48a51e9cfee80f05005bd130f5af9e9ba9f2b38",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "d70e15a68e906493669c817d78c1dfd49de5af5fb021996ca9e3405512c17425",
+        "mode": "100644",
+        "path": "pvcfo/api/routes/rag.py",
+        "reference_sha256": "38d9a0080521701bf0b520735fff47dcbd41f7a60ebf8c3d5743eb657128d928",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "48d2680a6c50b6883b67bdfc9f0996ed9399e967fb5a0d2f31e6a636a3b6b960",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/harness.py",
+        "reference_sha256": "e615a4aab459c67d37525b56c362786eaaf94c789edf52ba4ffa783618c69a35",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "78fc1d9e3d0e1b42c97ff5c274571737292dbfe97b3fd560af3c460f32d6658b",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/lab.py",
+        "reference_sha256": "199a7e45152fde7bfa52287b4984a4d47689179ea7731bee3a20fbdc4f47ee4c",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "3fa09b55b4ba74af6c4d7be3bd21485084082c5633a1e07ebe515ddf567c7366",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/live.py",
+        "reference_sha256": "bf1203cf2f0b6bb3fee049926f58f63efde73dce514fe8e24d15b1f0f9bfe130",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "63d7b47f954217d14758f1da93ec427762dbc30acc23580df2ecb2971681a8ef",
+        "path": "pvcfo/benchmark/rag_hard.py",
+        "status": "added_reviewed"
+      },
+      {
+        "current_sha256": "970ff2098451aa39d0d1a29b5c27339d64a966420f672d147db90e25f8119820",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/reasoning.py",
+        "reference_sha256": "65994c497e5da94eed72bdb136eb82357c7d02c13bbcf17abca1262243dec44f",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "f1558f029b7d069d23da59c9c207da929b79500a65333e6293ef860b60ba643e",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/security_lab.py",
+        "reference_sha256": "aeeaf0558057c9305273effd54b282c26371f46afaa1f509405d92b1670450ca",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "3989b3e41f988003bec1a6809050d3651654ae7d19dc29dc00b4c231e22f16fe",
+        "mode": "100644",
+        "path": "pvcfo/masking/detectors.py",
+        "reference_sha256": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "d2d31a4fbb4ce8197483274b4f1124e6f71b53d7717737774c9de002819612c5",
+        "path": "pvcfo/rag/gate.py",
+        "status": "added_reviewed"
+      },
+      {
+        "current_sha256": "e265f4d9825ec9c8aab4821ac13b3a3d3959f2e72f7bde67bb99c1ff8ab56248",
+        "mode": "100644",
+        "path": "pvcfo/rag/retrieval.py",
+        "reference_sha256": "ce43de45b84d868caec676f7be137340b08d10f920b4fed7978f0895e0b51299",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "2a1d52851243fed9e20545fbafe3d6248127141b2a093bbbd67394474245aaea",
+        "mode": "100644",
+        "path": "scripts/aggregate_live_repeats.py",
+        "reference_sha256": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "67ab450d1c298842404a20a0d4386563ec55077f80a289d862804716aa964b5f",
+        "mode": "100644",
+        "path": "scripts/reconcile_openrouter_usage.py",
+        "reference_sha256": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181",
+        "status": "changed_reviewed"
+      },
+      {
+        "current_sha256": "28d00cded2864fdd59723d4c5009383e3b4459e97cc43fd47da512adafe2f1bb",
+        "mode": "100644",
+        "path": "scripts/run_live_benchmark.py",
+        "reference_sha256": "2305dc50e96773d5ff97e0139f7e8b733e5294efc8fda137334ef8366e3e28af",
+        "status": "changed_reviewed"
+      }
+    ],
+    "checked": 1133,
+    "identical": 1118,
+    "label_only": [
+      "pvcfo/__init__.py"
+    ],
+    "missing": [],
+    "review_required": [],
+    "reviewed_changes": [
+      {
+        "path": "pvcfo/advisor/service.py",
+        "reason": "rc.4 splits retrieve_evidence into the legacy typed-advisory path and a deterministic evidence gate for evidence_retrieval questions. The six typed advisory intents (all 120 test tasks) take the legacy path; numeric answer and legacy evidence collection are unchanged. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+        "reference_sha256": "23f47de05e8bd5327629d649b48a51e9cfee80f05005bd130f5af9e9ba9f2b38",
+        "reviewed_at": "2026-12-24",
+        "sha256": "6779c3102f2e29dfd3ba951da3f49d5d114b35ec3f71aea0a55ea6c26205e53f",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/api/routes/rag.py",
+        "reason": "rc.4 adds /v1/rag/answer using the deterministic gate. The isolated live A-D/F runner does not call the API route. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+        "reference_sha256": "38d9a0080521701bf0b520735fff47dcbd41f7a60ebf8c3d5743eb657128d928",
+        "reviewed_at": "2026-12-24",
+        "sha256": "d70e15a68e906493669c817d78c1dfd49de5af5fb021996ca9e3405512c17425",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/benchmark/harness.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "e615a4aab459c67d37525b56c362786eaaf94c789edf52ba4ffa783618c69a35",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "48d2680a6c50b6883b67bdfc9f0996ed9399e967fb5a0d2f31e6a636a3b6b960",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/benchmark/lab.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "199a7e45152fde7bfa52287b4984a4d47689179ea7731bee3a20fbdc4f47ee4c",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "78fc1d9e3d0e1b42c97ff5c274571737292dbfe97b3fd560af3c460f32d6658b",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/benchmark/live.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "bf1203cf2f0b6bb3fee049926f58f63efde73dce514fe8e24d15b1f0f9bfe130",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "3fa09b55b4ba74af6c4d7be3bd21485084082c5633a1e07ebe515ddf567c7366",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/benchmark/rag_hard.py",
+        "reason": "New RAG-HARD-01 held-out evaluation helper added in rc.4. It imports live helpers but live.py/harness.py do not import it, so its presence does not alter the A-D/F run path. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+        "reviewed_at": "2026-12-24",
+        "sha256": "63d7b47f954217d14758f1da93ec427762dbc30acc23580df2ecb2971681a8ef",
+        "status": "added_reviewed"
+      },
+      {
+        "path": "pvcfo/benchmark/reasoning.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "65994c497e5da94eed72bdb136eb82357c7d02c13bbcf17abca1262243dec44f",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "970ff2098451aa39d0d1a29b5c27339d64a966420f672d147db90e25f8119820",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/benchmark/security_lab.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "aeeaf0558057c9305273effd54b282c26371f46afaa1f509405d92b1670450ca",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "f1558f029b7d069d23da59c9c207da929b79500a65333e6293ef860b60ba643e",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/masking/detectors.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "3989b3e41f988003bec1a6809050d3651654ae7d19dc29dc00b4c231e22f16fe",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "pvcfo/rag/gate.py",
+        "reason": "RAG-HARD-01 deterministic evidence gate added in rc.4. It is invoked only for questions classified as evidence_retrieval; all 120 frozen advisory questions classify to their six typed intents, so the live A-D/F typed-answer path does not enter this module. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+        "reviewed_at": "2026-12-24",
+        "sha256": "d2d31a4fbb4ce8197483274b4f1124e6f71b53d7717737774c9de002819612c5",
+        "status": "added_reviewed"
+      },
+      {
+        "path": "pvcfo/rag/retrieval.py",
+        "reason": "rc.4 adds optional query_vector/source fields to search_hybrid_reranked; the default live A-D/F path does not pass query_vector and proposal/evidence scoring does not consume source. Reviewed by the benchmark-methodology/provenance workstream; no change to the default request, prompt or scoring path.",
+        "reference_sha256": "ce43de45b84d868caec676f7be137340b08d10f920b4fed7978f0895e0b51299",
+        "reviewed_at": "2026-12-24",
+        "sha256": "e265f4d9825ec9c8aab4821ac13b3a3d3959f2e72f7bde67bb99c1ff8ab56248",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "scripts/aggregate_live_repeats.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "0418d5814aff804e65c925c6c6d9210e4cc5c30c2f6533b146d0a3f28cf6b2f9",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "2a1d52851243fed9e20545fbafe3d6248127141b2a093bbbd67394474245aaea",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "scripts/reconcile_openrouter_usage.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "2147fa14868b43419c13e65f868225d71b11ef3e73d4601b8b45def337092181",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "67ab450d1c298842404a20a0d4386563ec55077f80a289d862804716aa964b5f",
+        "status": "changed_reviewed"
+      },
+      {
+        "path": "scripts/run_live_benchmark.py",
+        "reason": "ReDoS hardening (bounded canary regex + manual account-label helper) and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change; masking/synthetic tests and clean-checkout pass.",
+        "reference_sha256": "2305dc50e96773d5ff97e0139f7e8b733e5294efc8fda137334ef8366e3e28af",
+        "reviewed_at": "2026-12-25T13:52:14+00:00",
+        "sha256": "28d00cded2864fdd59723d4c5009383e3b4459e97cc43fd47da512adafe2f1bb",
+        "status": "changed_reviewed"
+      }
+    ]
+  },
+  "live_cloud_evidence": {
+    "checksum_verification": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/benchmark-repeats/checksums.sha256",
+      "verified": 56
+    },
+    "checksums_verified": true,
+    "path": "evidence/v1.0.0-rc.3/benchmark-repeats"
+  },
+  "notes": [
+    "Release-label-only changes since rc.3: pvcfo/__init__.py",
+    "Reviewed changes accepted: pvcfo/advisor/service.py, pvcfo/api/routes/rag.py, pvcfo/benchmark/harness.py, pvcfo/benchmark/lab.py, pvcfo/benchmark/live.py, pvcfo/benchmark/rag_hard.py, pvcfo/benchmark/reasoning.py, pvcfo/benchmark/security_lab.py, pvcfo/masking/detectors.py, pvcfo/rag/gate.py, pvcfo/rag/retrieval.py, scripts/aggregate_live_repeats.py, scripts/reconcile_openrouter_usage.py, scripts/run_live_benchmark.py"
+  ],
+  "reason": "rc.3 live-cloud evidence checksums pass and A-D/F runtime, policies, prompts and frozen fixtures are equivalent to the rc.3 release commit after release-label normalisation and the explicitly reviewed change list.",
+  "reasoning_equivalence": {
+    "added": [],
+    "changed": [
+      {
+        "current_sha256": "970ff2098451aa39d0d1a29b5c27339d64a966420f672d147db90e25f8119820",
+        "mode": "100644",
+        "path": "pvcfo/benchmark/reasoning.py",
+        "reference_sha256": "65994c497e5da94eed72bdb136eb82357c7d02c13bbcf17abca1262243dec44f",
+        "status": "changed"
+      },
+      {
+        "current_sha256": "06afb73bb8f99edbc29d00513ded2368cf07e30c0864158ea5aa1044de4d5cdd",
+        "mode": "100644",
+        "path": "scripts/run_reasoning_benchmark.py",
+        "reference_sha256": "ef87a0f8e85fb7d71ab250e4f8b3455fa1d2bbf15c7f6e959074b1f79897d997",
+        "status": "changed"
+      }
+    ],
+    "checked": 10,
+    "identical": 8,
+    "label_only": [],
+    "missing": [],
+    "review_required": [
+      "pvcfo/benchmark/reasoning.py",
+      "scripts/run_reasoning_benchmark.py"
+    ],
+    "reviewed_changes": []
+  },
+  "reasoning_evidence": {
+    "checksum_verification": {
+      "exists": true,
+      "mismatches": [],
+      "missing": [],
+      "parse_errors": [],
+      "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/reasoning/checksums.sha256",
+      "verified": 12
+    },
+    "path": "evidence/v1.0.0-rc.3/reasoning"
+  },
+  "reasoning_status": "REVIEW_REQUIRED",
+  "reference_commit": "f85f943ee48aabe104e41589f6677966e32a8378",
+  "reference_commit_source": "git log (release: v1.0.0-rc.3)",
+  "reference_subject": "release: v1.0.0-rc.3 final validation and release hardening",
+  "release": "v1.0.0",
+  "schema_version": "1.0",
+  "status": "PASS"
+}

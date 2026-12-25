@@ -6,6 +6,45 @@ how the clean-checkout release gate is executed. It accompanies
 and
 [`scripts/verify_clean_checkout.py`](../scripts/verify_clean_checkout.py).
 
+## v1.0.0 stable release provenance (final)
+
+**PASS** on runtime tested commit `a7d2327c332b74cafd9e8b493129b05cc5c31d35`
+(clean-checkout 9/9, 0 skipped, 0 blockers; tested files 1,363/1,363;
+images PASS at version `1.0.0`, 12 images / 14 containers; models PASS; rc.3
+A–D/F PASS with 14 reviewed changes; `tested_equals_committed=True`; worktree
+clean). Evidence: `evidence/v1.0.0/provenance/`; report:
+`docs/release-readiness-report.md`; release:
+<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>.
+
+The final evidence/tag commit (`v1.0.0`) adds provenance/final acceptance/
+release notes/docs only; application runtime files equal the tested commit. The
+rc.4 tag provenance is archived under
+`evidence/v1.0.0-rc.4/provenance-tag-v1.0.0-rc.4/`. Fresh v1.0.0 command (run on
+a clean tree after the evidence baseline commit; reviewed changes include the
+ReDoS hardening and eight benchmark/evidence-tooling files pinned to the rc.4
+namespace):
+
+```bash
+.venv/bin/python scripts/collect_release_provenance.py \
+  --release v1.0.0 --run-clean-checkout --strict \
+  --output-dir evidence/v1.0.0/provenance \
+  --accept-reviewed-change pvcfo/masking/detectors.py \
+  --accept-reviewed-change pvcfo/benchmark/harness.py \
+  --accept-reviewed-change pvcfo/benchmark/lab.py \
+  --accept-reviewed-change pvcfo/benchmark/live.py \
+  --accept-reviewed-change pvcfo/benchmark/reasoning.py \
+  --accept-reviewed-change pvcfo/benchmark/security_lab.py \
+  --accept-reviewed-change scripts/aggregate_live_repeats.py \
+  --accept-reviewed-change scripts/reconcile_openrouter_usage.py \
+  --accept-reviewed-change scripts/run_live_benchmark.py \
+  --reviewed-change-reason "ReDoS hardening and benchmark/evidence tooling pinned to the rc.4 release-label/evidence namespace for historical reproducibility; no v1.0.0 runtime behavior change."
+```
+
+`evidence/v1.0.0/README.md` explains the stable evidence layout (fresh
+provenance/acceptance; unchanged rc.4 baseline symlinks; rc.3 fallback for older
+risk/detector evidence; v1.0.0 wrapper for the accepted rc.4 video baseline).
+The rc.4 section below is retained as historical tooling documentation.
+
 > **Status at tooling completion (2026-12-24).** The final rc.4 commit and the
 > complete suite evidence did not exist yet; partial rc.4 security/RAG-gate
 > evidence was still landing and the working tree was still receiving the

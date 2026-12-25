@@ -35,16 +35,24 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   USD 0.01252510 accepted as documented unresolved. Guarantee is key-scoped; no
   account-wide ZDR claim and no independent verification of owner-attested
   settings (no Management Key).
+* **v1.0.0 visual baseline:** owner-accepted rc.4 demo/video/screenshots (video
+  not re-recorded; stable demo rebuilt at 1.0.0); Social Preview approved but
+  GitHub REST has no upload endpoint (manual upload optional); review tunnels
+  ephemeral.
+* **Benchmark/evidence baseline:** v1.0.0 acceptance reuses unchanged rc.4
+  baseline evidence (symlinks) and rc.3 fallback for older risk/detector
+  evidence; no new v1.0.0 benchmark runs. Fresh provenance/clean-checkout
+  verifies the 1.0.0 runtime; benchmark tooling pinned to rc.4 namespace.
 * **Host firewall / network:** project nftables template not applied; pre-existing
   UFW is active (default deny, only SSH 22 allowed); app/DB/demo/LLM/UI ports
   loopback-only; external-IP probes closed; only ephemeral Quick Tunnels expose
   the synthetic demo and public video review assets. Active egress 107/107,
   redirect 16/16 and isolated netns 8/8 pass, but this remains a residual layer.
-* **CodeQL/public evidence:** reviewed four categories have no open rc.4 alerts;
-  12 pre-existing alerts remain (bootstrap-n8n/synthetic storage, rc.3 historical
-  range-server, egress-probe TLS); 2/22/23 dismissed as reviewed false positives.
-  Public evidence retains masked label/workspace UUID as binding identifiers;
-  optional v2 hash-commitment sanitization requires owner re-sign.
+* **CodeQL/public evidence:** **8 open alerts remain** (synthetic corpus 9–12;
+  rc.3 historical range-server 3–6); **none on release runtime code**; alerts
+  1/7/8/13 fixed/closed; 2/22/23 reviewed false positives. Public evidence
+  retains masked label/workspace UUID as binding identifiers; optional v2
+  hash-commitment sanitization deferred (owner re-sign).
 * **RAG-HARD-01 limits:** the gate passes, but held-out questions were authored
   after observing the v2 development set (authoring bias), three `FX Transfer`
   queries add extra citations, and one German query misses the validated

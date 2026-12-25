@@ -1,273 +1,244 @@
-# Release Readiness Report — PrivateVault CFO v1.0.0-rc.4 → v1.0.0
+# Release Readiness Report — PrivateVault CFO v1.0.0
 
 **Date:** 2026-12-25 · **Prepared by:** development agent ·
-**Decision authority:** owner (Sergey Ger) · **Final for release finalization; rc.4 closure record completed.**
+**Decision authority:** owner (Sergey Ger) · **Status: stable v1.0.0 RELEASED.**
 
 ## Decision
 
-**READY FOR OWNER APPROVAL — `v1.0.0` is NOT yet authorized.** All acceptance
-criteria and all five mandatory gates **PASS**; PV-1301 is closed on the basis
-of the signed owner attestation (owner-attested checks clearly labelled; no
-account-wide ZDR claim). `release_ready_for_owner_approval=true` in the
-acceptance matrix. **GO/NO-GO recommendation: GO** for the owner to approve the
-`v1.0.0` release, conditional on the owner's visual/real-device acceptance and
-explicit tag approval; **NO-GO for creating any tag/release before that
-approval**. The remaining blockers in the release decision are the explicit
-owner approvals listed below, not technical failures. Release-finalization
-fixes, fresh provenance on `b6a1df9`, security/network review and the visual
-final set are complete; evidence commit follows.
+**RELEASED — `v1.0.0` is tagged and published.** The owner granted **GO** for
+stable `v1.0.0` on 2026-12-25 (recorded in
+`evidence/v1.0.0/owner-approval.json`). Final state: **12/12 AC PASS**, **5/5
+mandatory gates PASS**, `v1_0_0_authorized=true` in the v1.0.0 acceptance
+matrix, fresh provenance **PASS**, 7/7 required CI checks, and clean-checkout
+9/9. GitHub Release:
+<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>.
+Tag `v1.0.0` points to the final evidence commit; the tested runtime commit is
+`a7d2327c332b74cafd9e8b493129b05cc5c31d35` (application runtime files are
+identical in the tag commit, which adds fresh provenance, final acceptance,
+release notes/report and docs only). `v1.0.0` was published without a
+pre-release flag.
 
-`v1.0.0` requires the owner's separate explicit approval. No `v1.0.0` tag or
-GitHub release exists. No paid inference/benchmark calls, GPU rental or hardware
-purchase was made for this verification or closure.
+`v1.0.0-rc.4` (`aa55b3a`) and `v1.0.0-rc.3` (`f85f943`) tags and their evidence
+remain unchanged. No paid calls, GPU rental, purchases, OpenRouter guardrail
+changes, Management Key or host firewall changes were made; budget **$0**.
 
 ## Release identity
 
 | Item | Value |
 | --- | --- |
-| rc.4 tag | `v1.0.0-rc.4` → `aa55b3a` (annotated tag `d3712cc`) |
-| Tested runtime/provenance commit | `816a6e6` — clean-checkout 9/9, 0 blockers |
-| Tag commit | `aa55b3a` — adds only provenance/acceptance/docs (0 runtime-file changes vs `816a6e6`) |
-| Main before PV-1301 closure | `da522f0` (verification/model/residual/release-readiness report, PR #13) |
-| PV-1301 closure commit | `7477af3` (PR #14: signed owner evidence, final acceptance, README/CHANGELOG/wiki/report/visual links) |
-| Release-finalization commits | `d9d4922` (PR #15: security review fixes/tests, network exposure review, public-evidence minimization, Release Notes draft, visual/caption update, topics); `b6a1df9` (PR #16: static mock startup logs, CodeQL rescan documentation, rc.4 tag provenance archive) |
-| Fresh provenance candidate | `b6a1df9` — fresh `tested_equals_committed=True`, worktree clean, clean-checkout 9/9, 0 blockers (final evidence commit after it adds only provenance/report/evidence) |
-| Final provenance/evidence commit | this commit — adds the fresh provenance, final acceptance/report, sanitized docs and wiki sync only; no application runtime changes. Exact SHA in final handoff/git history; the existing `v1.0.0-rc.4` tag is unchanged |
-| Fresh provenance | `PASS` on `b6a1df9`: 9/9 clean-checkout suites (529 unit, 46 integration, 39 security, 7 acceptance, 51 benchmark, 19 rag; 0 skipped); 1,362 tested files matched/0 modified; images PASS (11 images, 14 containers, no missing core services); models PASS; rc.3 provenance PASS (1,133 A–D/F checks: 1,118 identical, 9 label-only, 6 reviewed changes incl. the ReDoS hardening with recorded reason); blockers 0 |
-| Versions | Python `1.0.0rc4`, API `1.0.0rc4`, web `1.0.0-rc.4`, UI `v1.0.0-rc.4` |
-| CI | 7/7 required checks green on `816a6e6`, `aa55b3a`, `672315c`, `da522f0`, `7477af3`, `d9d4922`, `b6a1df9` and the final evidence commit; `main` protected |
-| `v1.0.0` | **not created / not authorized**; GitHub releases list is empty |
+| Stable release / tag | **`v1.0.0`** — <https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0> (not pre-release) |
+| Runtime tested commit | `a7d2327c332b74cafd9e8b493129b05cc5c31d35` — clean-checkout 9/9, 0 skipped, 0 blockers; owner GO + acceptance authorization |
+| Stable packaging commit | `e59b75e` — version 1.0.0, security triage fixes/tests, architecture visuals, docs |
+| Evidence baseline commit | `8cb649f` — v1.0.0 evidence directory (symlinked rc.4 baseline + fresh acceptance) |
+| Release candidate commits | `e59b75e` (PR #19), `8cb649f` (PR #20), `a7d2327` (PR #21) |
+| Final provenance/evidence/tag commit | the `v1.0.0` tag commit — adds fresh `evidence/v1.0.0/provenance`, final `acceptance`, release notes/report and docs only; application runtime identical to `a7d2327` |
+| rc.4 tag (unchanged) | `v1.0.0-rc.4` → `aa55b3a` (tested runtime `816a6e6`) |
+| rc.3 tag (unchanged) | `v1.0.0-rc.3` → `f85f943` |
+| Versions | Python `1.0.0`, API `1.0.0`, web `1.0.0`, UI `v1.0.0`; Docker images `org.opencontainers.image.version=1.0.0`; demo API health `1.0.0` |
+| CI | 7/7 required checks green on `e59b75e`, `8cb649f`, `a7d2327` and the final evidence/tag commit; `main` protected |
+| Release assets | MP4, Social Preview 1280×640, architecture PNG/SVG, n8n screenshots, provenance JSON, acceptance JSON, release notes |
 | GitHub About topics | 20 topics set (fintech, personal-finance, financial-analytics, privacy-preserving, privacy-by-design, data-masking, data-governance, ai-governance, artificial-intelligence, llm, rag, local-llm, ollama, qdrant, n8n, ocr, openrouter, financial-forecasting, cybersecurity, self-hosted) |
 
-## Acceptance matrix
+## Acceptance matrix and gates
 
-**12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (final matrix regenerated
-2026-12-25T12:35:30Z; `docs/acceptance-matrix.md`). AC-11/AC-12 pass on the
-rc.4 synthetic demo and 60-second video. 12/12 alone does not authorize
-`v1.0.0`.
+* **Acceptance:** **12/12 PASS**, 0 FAIL, 0 BLOCKED, 0 NOT RUN — generated
+  2026-12-25T13:52:29Z from `evidence/v1.0.0/` by
+  `scripts/acceptance_matrix.py --release v1.0.0 --fallback-release v1.0.0-rc.3`.
+  `release_decision`: `v1_0_0_authorized=true`, `owner_approval_required=false`,
+  `release_ready_for_owner_approval=true`, `blockers=[]`. Owner GO is recorded
+  in `evidence/v1.0.0/owner-approval.json`. Matrix:
+  [docs/acceptance-matrix.md](acceptance-matrix.md).
+* **Mandatory gates: 5/5 PASS** — RAG-HARD-01, PV-1302-ARM-E,
+  PV-1301-OPENROUTER-ZDR, PV-1305-PROVENANCE, NET-ENFORCE-01.
+* **Stable evidence layout:** `evidence/v1.0.0/README.md` documents fresh
+  v1.0.0 provenance/acceptance, unchanged rc.4 baseline evidence referenced by
+  symlinks, and a v1.0.0 wrapper for the owner-accepted video baseline. The
+  rc.4 tag's earlier provenance is archived under
+  `evidence/v1.0.0-rc.4/provenance-tag-v1.0.0-rc.4/`.
 
-| Gate | Status | Summary |
-| --- | --- | --- |
-| RAG-HARD-01 | **PASS** | Frozen held-out 235 (177 answerable/58 unanswerable) + expanded 58: Tx R@10 1.000000, Doc R@10 0.994350, Tx precision 0.988701, Doc precision 0.985876, unanswerable detection 1.000000, false abstention 0.000000, false citations 0, cross-profile 0, oracle 1.000000; old 9 → 9/9; expanded 58/58; BGE-M3 primary; MiniLM/hashing identical decisions |
-| PV-1302-ARM-E | **PASS** | 3/3 repeats, 120/120 E+F; R1 0.89375, R2/R3 0.854167, combined 0.867361 (CI 0.854167–0.879861), validity 0.575 / 0.469444; 191/360 invalid rejected, 0 accepted; 7B reference: 12 attempted, 9 complete, 3 `PROPOSAL_JSON_PARSE_ERROR`, 0 timeouts; selected model remains 3B |
-| PV-1301-OPENROUTER-ZDR | **PASS** | Final read-only run 2026-12-25T09:39:47Z with signed owner evidence: `ready_for_closure` / `owner_attested_ready`; 18/18 mandatory checks pass or owner-attested; 0 unconfirmed; 0 conflicts; models/Azure PASS; residual accepted as documented unresolved; no account-wide claim |
-| PV-1305-PROVENANCE | **PASS** | tested runtime == `816a6e6`; worktree clean; clean-checkout 9/9; images 11/11, 14 containers, 0 version mismatches; models PASS; rc.3 evidence preserved (1 133 A–D/F checks, 5 reviewed RAG changes); 4 skipped explained; 0 blockers |
-| NET-ENFORCE-01 | **PASS** | Egress 107/107, redirect 16/16, netns 8/8; host firewall **not applied** (optional) |
+## Fresh provenance (PV-1305) — PASS
 
-## PV-1301 / OpenRouter closure
+Provenance report: `evidence/v1.0.0/provenance/release_provenance.json`.
 
-Owner evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json`
-— signed `attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`,
-sanitized, 12 claims, SHA-256 fingerprint `sha256:4e9022c98c4150c1`; template
-the unsigned working drafts/templates were removed from the current public tree
-(see `docs/openrouter-public-evidence-sanitization.md`; git history retains
-them). Owner decisions: account
-exclusively for PrivateVault CFO; key exclusivity confirmed; residual
-USD 0.01252510 reviewed and accepted as documented unresolved (no further
-investigation for this release); ZDR policy applies to the dedicated project
-key; Management Key not provided.
+* `tested_equals_committed=True`, worktree clean, branch `main`.
+* Clean-checkout **9/9 suites** (lint, static, web_build, unit, integration,
+  security, acceptance, benchmark_tests, rag), **0 skipped**, **0 blockers**;
+  tests ran in an isolated clone of the target commit.
+* Tested files: **1,363 matched / 0 modified**; tested runtime/package/tests/
+  tooling/config categories match the commit.
+* Docker: **PASS**, expected version `1.0.0`, 12 images, 14 running project
+  containers, no missing core services; local + demo stacks rebuilt/recreated
+  on 1.0.0. Models: PASS. Config hashes recorded.
+* Preserved rc.3 cloud evidence: **PASS** — 1,133 A–D/F checks, 1,118 identical,
+  9 release-label-only, **14 reviewed changes**: six rc.4 RAG/ReDoS changes
+  (including the explicitly reviewed detector ReDoS hardening) plus eight
+  benchmark/evidence-tooling files explicitly accepted as pinned to the rc.4
+  release-label/evidence namespace for historical reproducibility. No v1.0.0
+  runtime behavior change.
+* CI: 7/7 required checks on finalization commits; production `main` protection
+  restored after each merge (PR-only, 7 required checks, strict, linear
+  history, no force-push/deletion, admin enforcement, conversation resolution).
 
-Final verification (`openrouter_privacy.json`, emit 2026-12-25T09:39:47Z;
-`--guardrail-name "PrivateVault-CFO-Privacy"`; no Management Key, no inference,
-no paid calls; exit 0):
+## Security final review and triage
 
-* **API/gateway-verified:** application request config (allowlists
-  `openai/gpt-4.1-mini`, `openai/gpt-4.1-nano` + provider `azure`; ZDR; data
-  collection deny; no fallbacks; prompt logging off; safety retention off);
-  target identity (fingerprint `sha256:33b83cae96d67710`; masked label and
-  Default Workspace ID are binding identifiers in the signed evidence);
-  effective `data_policy.zdr_required` **true for all five groups**;
-  paid and free training disabled; budget/usage unchanged USD 4.16545738 (limit
-  USD 30 weekly, daily 0); runtime key hash only in `pvcfo-privacy-gateway`
-  (14 containers scanned).
-* **Owner-attested (12 checks, labelled):** dedicated
-  `PrivateVault-CFO-Privacy` guardrail assigned directly to the key (not
-  workspace default); key-only scope/global unchanged; Safety Retention
-  exceptions Google/OpenAI/All other off; guardrail ZDR all five; OpenRouter use
-  of inputs/outputs off; no active Broadcast; free-model prompt publication off;
-  allowlists; inheritance (account ZDR false, guardrail true, effective true;
-  account Safety Retention defaults true, guardrail false, effective false; ZDR
-  OR / retention AND); key/account exclusivity.
-* **Models/Azure (`openrouter_models.json`, PASS):** `/api/v1/models/user` returns
-  exactly the two approved IDs; canonical slugs `...-2025-04-14` match the
-  public catalog; `openai/gpt-4.1-mini:batch` public but absent from the key;
-  Azure routes `status=0`, `uptime_last_30m=100`; privacy requirements not
-  loosened.
-* **Residual:** USD 0.01252510 remains unattributed; reviewed and accepted as
-  documented unresolved (`docs/openrouter-usage-residual.md`,
-  `openrouter_usage_residual.json`); no extra spend since rc.3. Key-exclusivity
-  confirmation is not treated as proof of the residual's origin.
+* **Four rc.4 CodeQL categories reviewed/fixed** in the finalization stage:
+  rc.4 video review server constant 10-file allowlist (path-injection); DEV-ONLY
+  mock static startup logs; production detector ReDoS (bounded canary regex +
+  manual account-label helper); dev-static output redaction. Details:
+  [security final review](security-final-review.md).
+* **Final triage of all 12 remaining alerts** ([triage](security-triage-v1.0.0.md),
+  [Issue #18](https://github.com/SergeyGer/PrivateVault-CFO/issues/18)):
+  * **Fixed in v1.0.0 and closed on rescan:** egress-probe TLS (alert 1 —
+    explicit TLS ≥ 1.2, certificate/hostname verification; regression test);
+    bootstrap-n8n logging/storage (alerts 13, 7, 8 — static log, owner-only 0600
+    files created before content, atomic `.env` replacement; regression tests).
+  * **False positives:** alerts 2/22 (SHA-256 equality fingerprint), 23
+    (dev-static redaction; no secret passed; regression test); 24 closed
+    earlier.
+  * **8 open alerts remain, none on release runtime code:** 3–6 rc.3 immutable,
+    non-running historical range-server (do not run it); 9–12 synthetic/test
+    corpus writers (synthetic CANARY fixtures; no real data; no production
+    route). Not auto-dismissed; roadmap #18; no artificial zero target.
+* **Network exposure (read-only; no changes):** UFW active (pre-existing),
+  default deny, only TCP 22 allowed; only SSH public; all app/DB/demo/LLM/UI/
+  cloudflared-control listeners loopback; Docker published ports loopback;
+  internal networks; external-IP probes on 8000/28000/28100/5678/6333/11434
+  closed. Two ephemeral Quick Tunnels expose only the synthetic demo and public
+  video review assets.
+* **Demo isolation:** public demo rebuilt at `1.0.0`; no OpenRouter key,
+  provider `mock`, `demo_mode=true`, `live_cloud_enabled=false`, anonymous API
+  401, synthetic P10 only; local non-demo stack loopback-only. No paid
+  OpenRouter access or real financial data is exposed.
 
-## Release finalization (2026-12-25, post-PV-1301)
+## OpenRouter evidence (PV-1301 — PASS preserved)
 
-* **Security final review** (`docs/security-final-review.md`,
-  `evidence/v1.0.0-rc.4/security/final_review.json`): the four requested CodeQL
-  categories were reviewed on merit. Two real-code issues were fixed with
-  regression tests — production detector ReDoS (bounded canary regex + manual
-  account-label helper) and the DEV-ONLY mock's clear-text password log; the
-  rc.4 video review server was hardened to a constant 10-file allowlist (path
-  traversal/encoded traversal return 404); dev static-check output now redacts
-  provider-token-shaped values. The rc.3 historical range-server copy is
-  intentionally unchanged (historical checksums; not running). Other
-  pre-existing CodeQL alerts outside the requested categories remain and are
-  listed as limitations (no auto-dismissal).
-* **VPS network exposure (read-only; no firewall changes):** UFW is active
-  (pre-existing), default incoming deny, allowed TCP 22 only; only SSH is
-  publicly bound. All app/DB/demo/LLM/UI ports and cloudflared control listeners
-  bind 127.0.0.1/[::1]; Docker published ports are loopback-only; internal
-  networks are `internal=true`; external-IP probes on 8000/28000/28100/5678/6333/
-  11434 were closed. Two ephemeral Quick Tunnels expose only the synthetic demo
-  (no OpenRouter key, mock, demo mode, anonymous 401) and the public video review
-  assets; no other service is reachable through them.
-* **OpenRouter public evidence:** no full API key in the public tree/history
-  (`.env`/`.git-token` ignored); masked label, workspace UUID and fingerprint are
-  binding identifiers retained only in signed evidence/verifier/model outputs
-  and evidence aggregates. Unsigned draft/template and duplicate identifiers were
-  removed from the current tree; prose/tests minimized. A v2 hash-commitment
-  proposal (owner re-sign required) is in
-  `docs/openrouter-public-evidence-sanitization.md`; not implemented to preserve
-  PV-1301 PASS. API/gateway-verified vs owner-attested controls are separated in
-  public materials; no account-wide ZDR, independent-audit or absolute-
-  confidentiality claim is made.
-* **Repository finalization:** `docs/release-notes-v1.0.0.md` (DRAFT, not
-  released) prepared; README/wiki/CHANGELOG/release report/acceptance aligned;
-  Issue #8 updated; GitHub About topics set (20 tags); `v1.0.0-rc.4` tag
-  unchanged; no `v1.0.0` tag/release.
-* **Visual acceptance:** final demo/video/screenshots/Social Preview links are
-  in `docs/visual-acceptance.md`; video re-muxed with improved caption timing
-  and re-accepted publicly at 2026-12-25T12:02:13Z (`public-acceptance.json`
-  PASS); Social Preview 1280×640 provided but not uploaded.
-* **Final provenance PASS:** a fresh clean-checkout/provenance run on release-
-  finalization commit `b6a1df9` is recorded in
-  `evidence/v1.0.0-rc.4/provenance/`: `tested_equals_committed=True`,
-  worktree clean, clean-checkout **9/9** suites (529 unit, 46 integration, 39
-  security, 7 acceptance, 51 benchmark, 19 rag; **0 skipped**), tested files
-  1,362/1,362 matched/0 modified, images PASS (11 images, 14 containers, no
-  missing core services), models PASS, rc.3 provenance PASS (1,133 A–D/F checks:
-  1,118 identical, 9 label-only, 6 reviewed changes — the five rc.4 RAG changes
-  plus the explicitly reviewed ReDoS hardening of `pvcfo/masking/detectors.py`),
-  blockers **0**. The previous rc.4 **tag** provenance (target `816a6e6`,
-  tested_equals_committed) is archived under
-  `provenance-tag-v1.0.0-rc.4/`; the rc.4 tag remains `aa55b3a`. The final
-  evidence commit after `b6a1df9` changes only provenance/report/evidence/docs.
+* 18/18 mandatory checks pass or owner-attested; `ready_for_closure` /
+  `owner_attested_ready`; 0 conflicts/unconfirmed; **6 API/gateway-verified**
+  (effective `zdr_required` true all five groups; paid/free training disabled;
+  exact two-model allowlist with canonical slugs and Azure routes; gateway key
+  match; no fallbacks) and **12 owner-attested** (dedicated
+  `PrivateVault-CFO-Privacy` guardrail assigned directly to the target key, not
+  workspace-wide; Safety Retention/logging/publication/inheritance/key
+  exclusivity; exclusive account/key use).
+* Guarantee scope is the **dedicated project key only**; **no account-wide ZDR,
+  independent-audit or absolute-confidentiality claim**; global account privacy
+  unchanged; no Management Key. Residual **USD 0.01252510** accepted by the
+  owner as documented unresolved; no extra spend since rc.3.
+* Public evidence: no full API key in the public tree/history. Binding
+  identifiers (masked label, workspace UUID, fingerprint) remain only in signed
+  evidence/verifier/model outputs and aggregates; unsigned drafts/templates were
+  removed from the current tree, narrative/residual/tests minimized. V2
+  hash-commitment sanitization is deferred to the roadmap (owner re-sign not
+  requested now). See [public-evidence audit](openrouter-public-evidence-sanitization.md).
 
-## Remaining limitations (for the owner's release decision)
+## Stable packaging and architecture
 
-1. **`v1.0.0` is not authorized.** The owner's explicit approval is required
-   before creating any `v1.0.0` tag/release; no v1.0.0 tag/release exists.
-2. **Fresh provenance / tag mechanics.** The PV-1305 report for the rc.4 tag
-   covers tested runtime `816a6e6` / tag `aa55b3a`; the fresh finalization
-   provenance covers `b6a1df9` (PASS, 9/9 clean-checkout, 0 blockers). The final
-   evidence commit after `b6a1df9` adds only provenance/report/evidence/docs. A
-   fresh `v1.0.0` tag must be created on the approved final commit; the rc.4 tag
-   must not be moved or reused. If the owner wants provenance on the exact
-   evidence commit, rerun it after the tag approval (no runtime change).
-3. **Owner visual/real-device acceptance and Social Preview upload** are
-   pending: demo/video links, 22 screenshots and artwork are in
-   `docs/visual-acceptance.md` and `evidence/v1.0.0-rc.4/{screenshots,video,public-demo,social-preview}`.
-4. **No account-wide ZDR claim.** The guarantee is the dedicated project key
-   and guardrail; account privacy was not independently verified or changed.
-   Safety Retention/logging/publication/inheritance/guardrail scope and key
-   exclusivity are owner-attested, not independently API-verified (no
-   Management Key); the key-scoped API cannot prove absence of external use.
-   Public evidence retains masked label/workspace UUID as binding identifiers
-   in signed/verifier artifacts; optional v2 hash-commitment sanitization
-   requires owner re-sign (see sanitization audit).
-5. **Usage residual USD 0.01252510** remains unattributed; accepted as
-   documented unresolved. Provider Activity/Billing evidence would be needed to
-   attribute it precisely.
-6. **Host firewall not applied.** Optional; needs explicit owner approval and a
-   tested rollback before any global/host change. Network enforcement PASS is
-   at the container/egress-proxy/redirect/netns layers.
-7. **Durable demo/video URLs not provided.** Public acceptance and video review
-   used ephemeral Cloudflare Quick Tunnels; durable artifacts are the
-   GitHub-hosted video/poster/captions and evidence. No YouTube upload, no
-   per-visitor isolation or session reset in the shared synthetic demo.
-8. **Evidence limitations carried forward:** RAG-HARD authoring bias, 3
-   `FX Transfer` extra-citation queries and 1 doc miss; 7B is a post-selection
-   reference with 3 parse failures (no 7B utility claim; selected model 3B);
-   reasoning coverage partial (21/40) and negative incremental value; benchmark
-   oracle/ceiling effects; NFR-02 performance and NFR-03 coverage not measured;
-   rc.2/rc.3 historical gaps remain documented.
-9. **Code scanning:** the four requested categories were reviewed and the
-   reachable rc.4 issues fixed with regression tests (see
-   `docs/security-final-review.md`); rc.3 historical range-server alerts and
-   pre-existing alerts outside the four categories remain (bootstrap-n8n/synthetic
-   clear-text storage/logging, egress-proxy probe TLS). Two SHA-256 fingerprint
-   alerts were dismissed as false positives (non-secret equality fingerprint,
-   not password storage). After the PR #15 rescan, rc.4 range-server (18–21) and
-   detector (15–16) alerts closed; follow-up mock/env-log alert 24 was fixed by
-   static startup logs, and dev-static alert 23 was dismissed as a reviewed
-   false positive (no secret value is passed; output redacted; regression test).
-   Final rescan after `b6a1df9`: alert 24 closed; **no open alert remains in the
-   four reviewed rc.4 categories**. Remaining 12 pre-existing alerts: bootstrap-
-   n8n (7, 8, 13), synthetic storage (9–12), rc.3 historical range-server (3–6),
-   egress-proxy probe TLS (1). Alerts 2/22/23 are dismissed false positives. No
-   claim is made that the entire backlog is closed; separate triage recommended.
-10. **No paid calls / GPU / hardware:** no additional paid LLM calls or
-    repeated benchmarks were performed for closure; no GPU/hardware spend.
+* Version bump to `1.0.0`: `pyproject.toml`, `pvcfo/__init__.py`,
+  `apps/web/package*.json`, `apps/web/index.html`, `services/*/Dockerfile`.
+  Release images rebuilt; local stack and isolated demo recreated; health
+  reports `1.0.0`; demo has no provider key.
+* Benchmark/evidence tooling remains pinned to the **rc.4 evidence namespace**
+  for historical reproducibility; stable evidence/acceptance handle baseline
+  reuse explicitly (README + reviewed provenance changes).
+* **Architecture visualization:** end-to-end trust-boundary diagram (SVG +
+  2500×1460 PNG) and real local n8n editor screenshots of
+  `PVC_Workflow_A_Ingestion` and `PVC_Workflow_C_Advice` (n8n 3.7.4, loopback
+  only; no external n8n access; no secrets/execution payloads). Added to README,
+  `docs/architecture.md`, `docs/architecture/README.md`, Wiki; release assets.
+  See [architecture visuals](architecture/README.md).
+* **Visual acceptance:** owner recorded acceptance of the rc.4 demo, 60-second
+  video and screenshots as the v1.0.0 visual baseline (2026-12-25); video not
+  re-recorded (shows `v1.0.0-rc.4` label), stable demo rebuilt at 1.0.0;
+  captions 9/14 extended; public review re-accepted 2026-12-25T12:02:13Z.
+  Social Preview 1280×640 approved; GitHub REST has no social-preview upload
+  endpoint (`/social_preview` → 404), so manual upload via repository Settings
+  remains optional. See [visual acceptance](visual-acceptance.md).
 
-## Public-repository readiness checks
+## Repository finalization
 
-* Repository public: <https://github.com/SergeyGer/PrivateVault-CFO>; default
-  branch `main`; protection enabled (PR-only, 7 required checks, strict,
-  linear history, no force-push/deletion, admin enforcement, 0 approving
-  reviews, conversation resolution).
-* CI 7/7 green on the release and post-release commits; `main` clean.
-* Tags: `v1.0.0-rc.3`, `v1.0.0-rc.4`; **no `v1.0.0`**; GitHub releases empty.
-* Final secret scan on the closure tree (`evidence/v1.0.0-rc.4/security/secret_scan.json`,
-  commit before closure): **PASS, 190 findings, 0 real/suspected** (61
-  placeholder, 86 synthetic, 34 test fixture, 5 docs, 4 SHA-256 integrity
-  hashes); 17 commits, 2,298 tracked files, 2 untracked closure files committed
-  immediately after; `.env` and `.git-token` ignored/untracked; the static
-  secret check passes on the closure branch; no key values in evidence.
-* Issues: #1–#5, #7, #10 closed; **#6 closed on PV-1301 closure**; #8 (v1.0.0
-  owner gate) and #9 (roadmap) open. PRs #11–#15 merged.
-* GitHub About topics set (20): fintech, personal-finance, financial-analytics,
-  privacy-preserving, privacy-by-design, data-masking, data-governance,
-  ai-governance, artificial-intelligence, llm, rag, local-llm, ollama, qdrant,
-  n8n, ocr, openrouter, financial-forecasting, cybersecurity, self-hosted.
-* Release Notes draft: `docs/release-notes-v1.0.0.md` (not released).
-* Security final review: `docs/security-final-review.md`; public-evidence audit:
-  `docs/openrouter-public-evidence-sanitization.md`.
-* Visual acceptance links: `docs/visual-acceptance.md`.
-* The only remaining release action is the owner's decision: approve `v1.0.0`
-  (then fresh provenance + v1.0.0 tag), the visual/Social Preview items, and
-  optionally the host firewall/durable URLs.
+* Release Notes: [release-notes-v1.0.0.md](release-notes-v1.0.0.md); Release
+  Readiness Report: this file; README/CHANGELOG/Wiki/acceptance aligned.
+* Wiki HEAD synced; GitHub About topics 20 set; Issue #8 closed on release;
+  post-v1.0.0 backlog in Issues #9 and #18; PRs #19–#22.
+* `v1.0.0` tag and GitHub Release published (not pre-release); `v1.0.0-rc.4`
+  and `v1.0.0-rc.3` unchanged.
 
-## Final Release Gate — GO/NO-GO
+## Final Release Gate — decision
 
 | Gate item | Result |
 | --- | --- |
-| Clean-checkout verification (fresh, `b6a1df9`) | **PASS** — 9/9 suites, 0 skipped, 0 blockers |
-| Fresh provenance (`b6a1df9`) | **PASS** — tested == committed, worktree clean; images/models/rc.3 PASS |
-| Required CI checks | **7/7 green** on `b6a1df9` and each finalization commit; strict/protected main |
-| Mandatory gates | **5/5 PASS** (RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR, PV-1305-PROVENANCE, NET-ENFORCE-01) |
-| Acceptance criteria | **12/12 PASS**, 0 FAIL/BLOCKED/NOT RUN |
-| Security final review | Four requested CodeQL rc.4 categories reviewed/fixed; **0 open alerts in those categories**; 12 pre-existing alerts documented (no auto-dismissal); read-only network exposure review complete; demo isolated (no key/mock/synthetic/auth) |
-| Known limitations | Recorded below and in `docs/release-notes-v1.0.0.md`; none is a technical release blocker; owner decisions/acceptance remain |
-| `v1.0.0` authorization | **NOT authorized**; no tag or GitHub Release exists; `v1.0.0-rc.4` tag unchanged |
+| Clean-checkout verification (`a7d2327`) | **PASS** — 9/9 suites, 0 skipped, 0 blockers |
+| Fresh provenance (`a7d2327`) | **PASS** — tested == committed, worktree clean, images/models/rc.3 PASS |
+| Required CI checks | **7/7 green** on release commits and final evidence/tag commit; main protected |
+| Mandatory gates | **5/5 PASS** |
+| Acceptance criteria | **12/12 PASS**, 0 FAIL/BLOCKED/NOT RUN; authorized with owner GO |
+| Security final review/triage | rc.4 four categories fixed; **no open alert on release runtime code**; 8 synthetic/historical alerts deferred; network exposure reviewed; demo isolated |
+| Known limitations | Recorded below and in release notes; none is a release blocker |
+| Release authorization | **Granted** — owner GO 2026-12-25; tag and GitHub Release published |
 
-**Recommendation: GO** — all technical gates, fresh provenance, clean-checkout
-and CI pass; the release is ready for the owner's decision. **NO-GO** for
-creating the `v1.0.0` tag/GitHub Release until the owner explicitly approves and
-confirms visual/real-device acceptance. No paid calls/resources were used in
-this stage ($0), no OpenRouter guardrail/Management Key changes, and no host
-firewall changes.
+**Recommendation: GO — granted and executed.** `v1.0.0` is released; no further
+owner approval is required for the tag/release. Remaining items are non-blocking
+and tracked in the roadmap.
 
-## Owner approvals still required
+## Known limitations (for v1.0.0)
 
-1. Explicit approval to create the `v1.0.0` tag and GitHub release (not granted;
-   rc.4 only). After approval: create the `v1.0.0` tag on the final evidence
-   commit (fresh provenance already PASS on its runtime parent `b6a1df9`; rerun
-   provenance on the exact tag commit only if desired), CI verification, no
-   change to the rc.4 tag.
-2. Visual/real-device acceptance of the final demo, screenshots and 60-second
-   video (captions 9/14 extended; public review re-accepted 2026-12-25T12:02:13Z;
-   links in `docs/visual-acceptance.md`).
-3. Approval to upload the Social Preview artwork to GitHub (1280×640 prepared,
-   not uploaded by automation).
-4. Optional: approve the v2 public-evidence hash-commitment sanitization (owner
-   re-sign required; see `docs/openrouter-public-evidence-sanitization.md`).
-5. Optional: host firewall change (requires tested rollback) and durable
-   demo/video URLs.
+1. **Not certified/audited production finance software.** Self-hosted,
+   synthetic-data-first demonstrator; no absolute confidentiality/anonymity or
+   account-wide ZDR guarantee. OpenRouter guarantee is key-scoped; Safety
+   Retention/logging/publication/inheritance/guardrail scope/key exclusivity are
+   owner-attested where not API-visible (no Management Key); key-scoped API
+   cannot prove absence of external use. Global account privacy is unchanged.
+2. **Residual USD 0.01252510** remains unattributed (owner-accepted as
+   documented unresolved); provider billing/Activity evidence would be needed
+   for precise attribution.
+3. **Visual baseline is rc.4.** Accepted video/screenshots were not re-recorded
+   for v1.0.0; the stable demo was rebuilt at 1.0.0. Social Preview upload is
+   manual (GitHub REST limitation). Quick-tunnel links are ephemeral; no durable
+   public deployment; public demo is a shared synthetic workspace without
+   per-visitor isolation/reset.
+4. **Benchmark/evidence baseline.** v1.0.0 acceptance reuses accepted rc.4
+   baseline evidence (symlinks) and rc.3 fallback for older risk/detector
+   evidence; RAG-HARD/Arm E/risk figures were not recomputed as new v1.0.0
+   benchmark runs (no paid calls; deterministic local baseline preserved).
+   Fresh provenance/clean-checkout verifies the v1.0.0 runtime. Benchmark/
+   evidence tooling stays pinned to the rc.4 namespace.
+5. **RAG/Arm E limits.** RAG-HARD authoring bias, three extra-citation
+   `FX Transfer` queries, one document miss; gate is a citation-support gate,
+   not a prose generator. 7B pilot is post-selection with parse failures and no
+   utility claim; partial reasoning coverage (21/40) and negative incremental
+   value; NFR-02 performance and NFR-03 coverage not measured.
+6. **CodeQL:** 8 open alerts remain, all synthetic/test (9–12) or immutable
+   rc.3 historical (3–6); no open alert on release runtime code. Deferred in
+   Issue #18.
+7. **Host firewall:** project nftables template not applied; pre-existing UFW
+   allows SSH 22 only; no changes made. Optional host firewall/durable URL work
+   requires owner approval and tested rollback.
+8. **Historical evidence:** rc.3/rc.4 tags and evidence are preserved unchanged;
+   do not move/reuse them or run the rc.3 video helper.
+9. **OpenRouter evidence v2:** hash-commitment sanitization deferred; binding
+   identifiers remain in signed/verifier evidence; owner re-sign not requested.
+10. **Budget:** $0 additional; no paid LLM calls, GPU rental, purchases or
+    infrastructure expansion; no Management Key; OpenRouter guardrails unchanged.
+
+## Owner actions remaining (non-blocking)
+
+1. Upload the approved Social Preview via GitHub Settings → Social preview
+   (REST has no endpoint); release asset/raw 1280×640 available.
+2. Optional: approve v2 public-evidence hash-commitment sanitization (owner
+   re-sign) — roadmap.
+3. Optional: host firewall change with tested rollback; durable demo/video URLs.
+4. Further functional development proceeds in subsequent versions; post-v1.0.0
+   backlog in Issues #9 and #18.
+
+## Artifacts
+
+* GitHub Release: <https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>
+* Repository: <https://github.com/SergeyGer/PrivateVault-CFO> · Wiki:
+  <https://github.com/SergeyGer/PrivateVault-CFO/wiki>
+* Acceptance: `docs/acceptance-matrix.md`, `evidence/v1.0.0/acceptance/`
+* Provenance: `evidence/v1.0.0/provenance/`
+* Security: `docs/security-final-review.md`, `docs/security-triage-v1.0.0.md`,
+  `evidence/v1.0.0-rc.4/security/final_review.json`
+* OpenRouter: `evidence/v1.0.0-rc.4/security/openrouter_*`
+* Visual: `docs/visual-acceptance.md`, `docs/video/`, `docs/social-preview/`
+* Architecture: `docs/architecture/README.md`

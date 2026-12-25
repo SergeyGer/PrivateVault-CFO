@@ -25,11 +25,11 @@ changes.
 * **No substantial vulnerability in the release configuration** was found in the
   remaining set; the two actionable items (egress probe TLS, bootstrap log) are
   fixed with regression tests.
-* **No open alert is expected in the four originally reviewed rc.4 categories**;
-  final CodeQL state is recorded after the v1.0.0 push/rescan in the release
-  report/Issue #8.
-* Remaining alerts are either test/synthetic/historical components or accepted
-  ops-only local secret persistence; they are documented here, linked to
+* **Final CodeQL state after the v1.0.0 rescan (commit `e59b75e0`): 8 open
+  alerts**, all synthetic/test (9–12) or immutable rc.3 historical (3–6); no
+  open alert on release runtime code. Alerts 1, 7, 8 and 13 are fixed and
+  closed. Final state is recorded in the release report/Issue #8.
+* Remaining alerts are test/synthetic/historical components; they are documented here, linked to
   [Issue #18](https://github.com/SergeyGer/PrivateVault-CFO/issues/18), and are
   **not** claimed closed.
 * No secrets were printed or committed in this triage; no host firewall,
