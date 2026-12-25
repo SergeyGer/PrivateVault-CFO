@@ -730,9 +730,11 @@ def test_creation_of_guardrail_without_assignment_is_not_confirmed_by_owner_clai
 
 
 def test_owner_evidence_template_is_not_a_blanket_pass() -> None:
+    # The signed evidence is openrouter_privacy_owner_evidence.json; the
+    # preserved blank template must never be accepted as an attestation.
     template_path = (
         Path(__file__).resolve().parents[2]
-        / "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json"
+        / "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.TEMPLATE.json"
     )
     template = json.loads(template_path.read_text(encoding="utf-8"))
     report = verify(

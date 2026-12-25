@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T08:49:33.041684+00:00",
+  "generated_at": "2026-12-25T09:39:49.162016+00:00",
   "release": "v1.0.0-rc.4",
   "target_key": {
     "fingerprint": "sha256:33b83cae96d67710",
@@ -123,7 +123,7 @@
     },
     "owner_target_match": {
       "status": "pass",
-      "owner_evidence_path": "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.DRAFT_03.json",
+      "owner_evidence_path": "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json",
       "owner_target_key": {
         "fingerprint": "sha256:33b83cae96d67710",
         "masked_label": "sk-or-v1-9eb...e54",

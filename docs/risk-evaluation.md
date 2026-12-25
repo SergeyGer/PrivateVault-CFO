@@ -159,6 +159,9 @@ not match `dev_calibration.json` or if the freeze timestamp is in the future.
 * The held-out suite is synthetic and small (N=16 high-risk combinations). It is not a
   completeness claim and should be extended before any live release decision.
 * These results are independent of Arm E performance and do not by themselves
-  unblock a live release. rc.4 has Arm E 3/3 complete and RAG-HARD-01 PASS, but
-  OpenRouter PV-1301 and provenance PV-1305 remain BLOCKED; the rc.4 public demo
-  and video pass AC-11/AC-12 via ephemeral tunnels. `v1.0.0` is not authorized.
+  unblock a live release. rc.4 has Arm E 3/3 complete and RAG-HARD-01 PASS;
+  OpenRouter PV-1301 and provenance PV-1305 are PASS; all five mandatory gates
+  are PASS; the rc.4 public demo and video pass AC-11/AC-12 via ephemeral
+  tunnels. `v1.0.0` remains not authorized pending explicit owner approval and
+  visual acceptance; the OpenRouter guarantee is key-scoped/owner-attested with
+  an accepted documented residual.

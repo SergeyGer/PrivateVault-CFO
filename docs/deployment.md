@@ -11,14 +11,16 @@ secret rotation and evidence.
 The rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS. rc.4 adds the
 RAG-HARD-01 evidence/abstention gate, the completed Arm E repeat matrix (3/3
 repeats plus a 7B post-selection reference), and security hardening. The
-OpenRouter app request config passes, but the target inference key's effective
-`data_policy.zdr_required` is **true for all five model groups** (observed
-noncompliance); paid- and free-model training are disabled. Effective ZDR-only is
-**BLOCKED (PV-1301)** pending the owner's dedicated **PrivateVault CFO**
-project-key Guardrail Policy in the existing Default Workspace (not a
-workspace-wide default), key-exclusivity confirmation, sanitized attestation
-and prompt/observability logging confirmation; global account privacy is
-unchanged and no ZDR-only or account-wide claim is made.
+OpenRouter app request config passes and the target inference key's effective
+`data_policy.zdr_required` is **true for all five model groups** (API-verified
+2026-12-25T08:49Z); paid- and free-model training are disabled; the two
+approved models are available via Azure. The signed owner evidence confirms the
+dedicated **PrivateVault-CFO-Privacy** guardrail in the existing Default
+Workspace (not a workspace-wide default), Safety Retention exceptions off,
+logging/Broadcast/data-use discount off, exclusive account/key use and the
+reviewed residual USD 0.01252510. Final read-only verification is
+`ready_for_closure` / `owner_attested_ready`; PV-1301 is **PASS**; global account
+privacy is unchanged and no account-wide claim is made.
 `OPENROUTER_MANAGEMENT_KEY` stays intentionally absent. The exposed n8n owner password was rotated and validated,
 and the obsolete old-salt `.env` backup was validated and removed. The host
 firewall is **not applied** and no host change was made. The rc.4 demo/video
@@ -188,7 +190,7 @@ Important variables (see `.env.example` for the full list):
 | `PVC_FO_HYBRID_CLOUD_PROVIDER`, `PVC_FO_HYBRID_CLOUD_MODEL` | hybrid override defaults: `openrouter` / `openai/gpt-4.1-mini` |
 | `OPENROUTER_API_KEY` | injected **only** into `privacy-gateway`; required for live OpenRouter calls |
 | `PVC_FO_OPENROUTER_MODEL_ALLOWLIST`, `PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST` | runtime model allowlist (reference: `openai/gpt-4.1-mini,openai/gpt-4.1-nano`) and provider allowlist (`azure`) |
-| `PVC_FO_OPENROUTER_ZDR`, `PVC_FO_OPENROUTER_DATA_COLLECTION`, `PVC_FO_OPENROUTER_PROMPT_LOGGING`, `PVC_FO_OPENROUTER_SAFETY_RETENTION`, `PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS` | OpenRouter routing/privacy flags; defaults `true`, `deny`, `false`, `false`, `true`. The owner reports a dedicated project-key guardrail with Safety Retention excluded; API effective ZDR is true all five groups (2026-12-25T08:49Z). PV-1301 remains BLOCKED pending the unsigned owner attestation/8 confirmations; no account-wide claim. |
+| `PVC_FO_OPENROUTER_ZDR`, `PVC_FO_OPENROUTER_DATA_COLLECTION`, `PVC_FO_OPENROUTER_PROMPT_LOGGING`, `PVC_FO_OPENROUTER_SAFETY_RETENTION`, `PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS` | OpenRouter routing/privacy flags; defaults `true`, `deny`, `false`, `false`, `true`. The signed owner evidence confirms the dedicated project-key guardrail with Safety Retention excluded; API effective ZDR is true all five groups (2026-12-25T08:49Z); final verification is `ready_for_closure` / `owner_attested_ready`; PV-1301 is PASS; no account-wide claim. |
 | `PVC_FO_EMBEDDING_PROVIDER`, `PVC_FO_EMBEDDING_MODEL`, `PVC_FO_EMBEDDING_DIM` | local embedding provider (`hashing` default, optional `fastembed`/`ollama`) |
 | `PVC_FO_LOCAL_LLM_PROVIDER`, `PVC_FO_LOCAL_LLM_BASE_URL` | optional local Ollama chat provider; default `none` |
 | `PVC_FO_MARKET_PROVIDER`, `PVC_FO_MARKET_PROXY_URL` | `fixture` default; hybrid ECB refresh uses the egress proxy |
@@ -323,12 +325,13 @@ invalid provider/model allowlists or Safety Retention providers before egress.
 Effective ZDR-only requires the owner's **separate project-key Guardrail
 Policy in the existing Default Workspace** (owner decision; global account
 privacy unchanged), because request-level `zdr` follows that guardrail/account
-setting. **rc.4 status is BLOCKED (PV-1301)**
-(`evidence/v1.0.0-rc.4/security/openrouter_privacy.json`): the app request
-config passes, but the target inference key's effective `zdr_required` is
+setting. **rc.4 status is PASS (PV-1301)**
+(`evidence/v1.0.0-rc.4/security/openrouter_privacy.json`): with the signed
+owner evidence the final read-only verification is `ready_for_closure` /
+`owner_attested_ready`; the target inference key's effective `zdr_required` is
 **true for all five groups** (API-verified 2026-12-25T08:49Z);
-`paid_model_training_disabled=true`; `free_model_training_disabled=true` is
-reported `not_applicable` because the app allowlist is paid-only.
+`paid_model_training_disabled=true` and `free_model_training_disabled=true`;
+the two approved models are available via Azure.
 `OPENROUTER_MANAGEMENT_KEY` is intentionally absent, so guardrail assignment,
 key exclusivity, Safety Retention exclusion, the exact allowlist and
 prompt/observability logging remain owner-attested, not independently verified.
@@ -533,7 +536,7 @@ Rotate by editing `.env`, then recreating the affected containers. Never commit
 | `PVC_FO_CONSENT_SECRET` | Shared by API and gateway: rotate together, recreate both. Outstanding consent tokens become invalid (expected). |
 | `MASKING_SALT` | Rotating changes deterministic tokens/fingerprints and account matching. Plan a re-mask/re-index; do not rotate casually. `masking_data` vault is keyed from salt/encryption key. |
 | `DEEPSEEK_API_KEY` | Rotate at the provider, update `.env`, recreate `privacy-gateway` (and `api` for provider labels). Keep live disabled until verified. |
-| `OPENROUTER_API_KEY` | Rotate at OpenRouter, update `.env`, recreate `privacy-gateway` only (the key is not mounted in `api`). Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until the new key and the project-key ZDR-only guardrail are verified. **rc.4:** app request config passes and the target key's effective `zdr_required` is true for all five groups (API-verified 2026-12-25T08:49Z); models are available via Azure. PV-1301 remains BLOCKED pending the unsigned owner attestation/8 confirmations and the documented usage residual; no account-wide claim. |
+| `OPENROUTER_API_KEY` | Rotate at OpenRouter, update `.env`, recreate `privacy-gateway` only (the key is not mounted in `api`). Keep `PVC_FO_LIVE_CLOUD_ENABLED=false` until the new key and the project-key ZDR-only guardrail are verified. **rc.4:** app request config passes, target-key effective `zdr_required` is true for all five groups (API-verified 2026-12-25T08:49Z), models are available via Azure and the signed owner evidence yields `ready_for_closure` / `owner_attested_ready`; PV-1301 is PASS. No account-wide claim. |
 | `QDRANT_API_KEY` | Update Qdrant and API together (Qdrant reads `QDRANT__SERVICE__API_KEY` from `.env`); recreate both. |
 | `POSTGRES_PASSWORD` | Change in `.env` and in the database (`ALTER USER ... PASSWORD ...`) then recreate API/gateway; role password is set on first init only. |
 | `N8N_ENCRYPTION_KEY` | Do not rotate without a full n8n data migration; losing it loses encrypted data. |

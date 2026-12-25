@@ -32,7 +32,7 @@ pre-rotation tokens cannot be re-derived; do not reuse the old salt.
 
 `N8N_OWNER_PASSWORD` was rotated and validated in rc.4 (fingerprints only;
 `evidence/v1.0.0-rc.4/security/n8n_owner_password_rotation.json`). The rc.4
-secret scan classified **188 findings with 0 real/suspected** (placeholders,
+secret scan classified **190 findings with 0 real/suspected** (placeholders,
 tests, synthetic corpus values, documentation examples). `.env` and
 `.git-token` are ignored, untracked and absent from git history; `.git-token`
 content is not read. No history rewrite was performed.
@@ -45,7 +45,7 @@ bare/labelled recall 45/45, masking 45/45, 41 adversarial fixtures exact, non-PI
 false positives 0/21. This explains the as-run repeat-2 `ACCOUNT_NUMBER` false
 positives that the current-detector rescan reports as zero.
 
-## OpenRouter project-key guardrail — BLOCKED only on owner attestation (PV-1301)
+## OpenRouter project-key feature — PASS (PV-1301)
 
 Application request config passes (allowlist, provider `azure`, `zdr=true`,
 `data_collection=deny`, `allow_fallbacks=false`, prompt logging false, safety
@@ -55,18 +55,20 @@ are disabled; `/api/v1/models/user` returns exactly the two approved models,
 canonical slugs match the public catalog, batch is absent and Azure routes are
 available; the gateway key hash matches the target key/dashboard label.
 
-The owner reports the dedicated `PrivateVault-CFO-Privacy` guardrail in the
-existing Default Workspace (not workspace-wide default), Safety Retention
-exceptions off (Google/OpenAI/All other), logging/Broadcast off and exclusive
-key use. The sanitized owner attestation is **unsigned** (8 confirmations open:
-`docs/pv-1301-owner-confirmation.md`), so PV-1301 remains **BLOCKED** pending
-owner signature. The rc.3 usage residual USD 0.01252510 remains unattributed
-(`docs/openrouter-usage-residual.md`). Global account privacy settings are
-unchanged; **no account-wide ZDR claim** is made.
+The signed owner evidence (`attested_by=SergeyGer`,
+`attested_at=2026-12-25T09:30:17.963Z`, `sha256:4e9022c98c4150c1`, all 8
+confirmations supplied) confirms the dedicated `PrivateVault-CFO-Privacy`
+guardrail in the existing Default Workspace (not workspace-wide default),
+Safety Retention exceptions off (Google/OpenAI/All other), logging/Broadcast/
+data-use discount off, prompt publication off, inheritance and exclusive
+account/key use. Final read-only verification is **`ready_for_closure` /
+`owner_attested_ready`**; PV-1301 is **PASS**. The rc.3 usage residual
+USD 0.01252510 is reviewed and accepted as documented unresolved. Global account
+privacy settings are unchanged; **no account-wide ZDR claim** is made.
 
 Evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`,
 `openrouter_models.json`, `openrouter_usage_residual.json`,
-`openrouter_privacy_owner_evidence.DRAFT_03.json`; release gate:
+`openrouter_privacy_owner_evidence.json (signed)`; release gate:
 [`docs/release-readiness-report.md`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-readiness-report.md).
 
 ## References

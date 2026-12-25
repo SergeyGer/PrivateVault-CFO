@@ -4,10 +4,10 @@ Generated independently from the recorded evidence by `scripts/acceptance_matrix
 
 ## Snapshot and authority
 
-- Assessment generated: `2026-12-25T08:53:01+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
+- Assessment generated: `2026-12-25T09:49:33+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
 - Suite evidence sources: `benchmark` ← `v1.0.0-rc.4`, `e2e` ← `v1.0.0-rc.4`, `integration` ← `v1.0.0-rc.4`, `lint` ← `v1.0.0-rc.4`, `security` ← `v1.0.0-rc.4`, `static` ← `v1.0.0-rc.4`, `unit` ← `v1.0.0-rc.4`
-- Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `0b3eb4bbabc5a1f71eacd8e8ad3ffe3dbf01bad258346aa5df865bb7940e1b42`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
-- Code snapshot: commit `672315c80a173039ef383de8acad0121d5f5f11b` on `main` (dirty=True).
+- Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `e0eb4ac479acc1136d6f8e7c4835b70036f5cffab2dfa31aad52775c9788e8e6`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
+- Code snapshot: commit `da522f032a68e4605617d6874a0a01774f870d9b` on `main` (dirty=True).
 - Frozen corpus `corpus_v1`, manifest sha256 `b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2`, 994/994 fixture files verified.
 - Benchmark report (mock/replay baseline): release `v1.0.0-rc.4`, generated `2026-12-25T06:28:06Z`, label `mock/replay`, live `BLOCKED`.
 - Live benchmark report: release `v1.0.0-rc.2`, label `live`, live `RAN`, report `benchmarks/results/live-20261224T121508Z/report.json`.
@@ -28,9 +28,9 @@ Status policy:
 - NOT RUN: **0**
 - Total: **12**
 
-**Release decision:** candidate `v1.0.0-rc.4`; `v1.0.0` authorized: **False**. Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner approval and then tag/release v1.0.0.
+**Release decision:** candidate `v1.0.0-rc.4`; `v1.0.0` authorized: **False**. All recorded AC and mandatory release gates pass; v1.0.0 still requires separate explicit owner approval before tagging/publishing.
 
-- blocker: PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.
+- blocker: Explicit owner approval for the v1.0.0 tag/release has not been recorded.
 
 ## Mandatory release gates (separate from AC-01..AC-12)
 
@@ -40,7 +40,7 @@ These gates are additional mandatory release requirements. They are reported sep
 | --- | --- | --- | --- |
 | RAG-HARD-01 | **PASS** | Evidence grounding and abstention | All mandatory RAG-HARD-01 thresholds satisfied simultaneously on the frozen held-out set. |
 | PV-1302-ARM-E | **PASS** | Arm E full 3 repeats and 7B dev pilot | Arm E has 3/3 complete repeats and the 12-task 7B dev pilot is complete. |
-| PV-1301-OPENROUTER-ZDR | **BLOCKED** | Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist | PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made. |
+| PV-1301-OPENROUTER-ZDR | **PASS** | Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist | OpenRouter privacy verification is READY_FOR_CLOSURE (owner-attested checks labelled; no account-wide ZDR claim); allowed models available through Azure with canonical mapping verified. |
 | PV-1305-PROVENANCE | **PASS** | Tested runtime == released commit; clean-checkout release-gate tests; image/model/config hashes | Tested runtime hashes equal the rc.4 commit; clean-checkout release-gate suites PASS; image/model/config hashes recorded; rc.3 cloud evidence preserved with equivalence; skipped tests explained. |
 | NET-ENFORCE-01 | **PASS** | Deployment-specific network enforcement (egress allowlist, gateway source restriction, isolated networks); no unapproved host firewall change | Deployment-specific network enforcement verified: backend containers are internal-only, only egress-proxy reaches the non-internal egress network, port-relay exposes loopback-only ports through a non-masqueraded edge network, proxy destination/source allowlists and gateway OpenRouter restrictions match the release, and the active/isolated egress suites pass. The optional host firewall is intentionally not applied and no host firewall change was made. |
 
@@ -535,27 +535,28 @@ Skipped tests:
 
 ## Evidence integrity
 
-### Primary: `v1.0.0-rc.4` — warn (consistent=True, provenance_complete=False)
+### Primary: `v1.0.0-rc.4` — fail (consistent=False, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=300; checks passed 88/95 (failures=0, warnings=7).
-- Fixture files 994/994; current git `672315c80a173039ef383de8acad0121d5f5f11b`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=296; checks passed 87/95 (failures=1, warnings=7).
+- Fixture files 994/994; current git `da522f032a68e4605617d6874a0a01774f870d9b`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
-- [warn] `suite:security:checksum_coverage`: 19 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_models.json
+- [warn] `suite:security:checksum_coverage`: 20 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_models.json
+- [fail] `aggregate_checksums`: aggregate checksum problems: {"mismatches": ["security/README.md", "security/openrouter_privacy.md", "security/openrouter_usage_residual.json", "security/secret_scan.json", "security/secret_scan_summary.md"], "missing": [], "parse_errors": []}
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
-- [warn] `git_provenance`: current HEAD 672315c80a173039ef383de8acad0121d5f5f11b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
+- [warn] `git_provenance`: current HEAD da522f032a68e4605617d6874a0a01774f870d9b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
 ### Fallback: `v1.0.0-rc.3` — warn (consistent=True, provenance_complete=False)
 
 - Suites 7/7 (missing=[]), tests=574, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=281; checks passed 88/95 (failures=0, warnings=7).
-- Fixture files 994/994; current git `672315c80a173039ef383de8acad0121d5f5f11b`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- Fixture files 994/994; current git `da522f032a68e4605617d6874a0a01774f870d9b`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 11 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, openrouter_privacy.json, salt_rotation.json, secret_scan.json
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
-- [warn] `git_provenance`: current HEAD 672315c80a173039ef383de8acad0121d5f5f11b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
+- [warn] `git_provenance`: current HEAD da522f032a68e4605617d6874a0a01774f870d9b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
@@ -564,7 +565,6 @@ Skipped tests:
 
 ## Cross-cutting gaps
 
-- PV-1301 OpenRouter privacy/ZDR verification is not ready for closure (verdict=blocked, models=PASS). App request config, target-key effective ZDR, model availability and owner-attested checks are tracked; see evidence/security/openrouter_privacy.json, openrouter_models.json and openrouter_usage_residual.json. No account-wide ZDR claim is made.
 - PV-1205 extended retrieval v2: base 120 questions score 1.0/1.0 for all three providers, but on the 180-query hard set bge-m3 citation precision is 0.84072 / 0.841715 (below the 0.90 target), unanswerable abstention is 0/None and false citations 9/None; no answer-generation abstention policy is implemented. Report the limitation, not a blanket 0.90 claim for the extended set.
 - FR-08 base benchmark document retrieval is NOT_RUN (profile DB has no Document/DocumentChunk rows); extended retrieval v2 separately evaluates OCR scanned/receipt documents and reports the quality gaps above.
 - PV-1205 cloud repeats: 3/3 full repeats A/B/C/D/F complete; AC-09 PASS in all 3; F deterministic stable; arm B repeat #2 is a masked-string-v2 prompt variant, and repeat #2 as-run ACCOUNT_NUMBER leakage counts reflect the pre-fix broad detector; the current-detector rescan gives B/C/D/F zero (A synthetic control). Documented live spend $4.152829 of $5; account usage and residual are in cost_reconciliation.json.

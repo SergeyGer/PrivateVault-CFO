@@ -182,16 +182,21 @@ SHA256_FIELD_RE = re.compile(r'"(?:[A-Za-z0-9_]*sha256|digest|fingerprint)"\s*:'
 
 def _integrity_hash_context(path: str, line: int | None, value: str) -> bool:
     """Return True when a 64-hex value is a JSON SHA-256 integrity digest."""
-    if not line or not HEX64_RE.fullmatch(value):
+    if not HEX64_RE.fullmatch(value):
         return False
     try:
         with open(path, encoding="utf-8", errors="ignore") as handle:
-            for number, text in enumerate(handle, start=1):
-                if number == line:
-                    return bool(SHA256_FIELD_RE.search(text))
+            lines = handle.read().splitlines()
     except OSError:
         return False
-    return False
+    if line and 1 <= line <= len(lines) and SHA256_FIELD_RE.search(lines[line - 1]):
+        return True
+    # History findings carry the line from the old commit; evidence files are
+    # appended to over time, so the same digest can sit on a different current
+    # line.  Accept only when the value is bound to a hash field in the file.
+    return path.startswith("evidence/") and any(
+        SHA256_FIELD_RE.search(text) and value in text for text in lines
+    )
 
 
 def _classify(

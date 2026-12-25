@@ -145,10 +145,10 @@ document. They are snapshots and may be superseded by a later run.
 
 | Artifact | Result summary |
 | --- | --- |
-| `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` and `docs/acceptance-matrix.md` | rc.4 generated matrix (2026-12-25T08:53:01Z): **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review evidence. Mandatory gates are separate: RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED, PV-1305-PROVENANCE PASS. Final matrix regenerated after provenance PASS (2026-12-25T08:53:01Z; 12/12). |
+| `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` and `docs/acceptance-matrix.md` | rc.4 generated matrix (2026-12-25T09:49:33Z): **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review evidence. Mandatory gates are separate: RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR PASS, PV-1305-PROVENANCE PASS. Final matrix regenerated after provenance PASS (2026-12-25T09:49:33Z; 12/12). |
 | `evidence/v1.0.0-rc.4/rag-hard/` and `metrics/rag_hard_gate.json` | **RAG-HARD-01 PASS** on frozen 235 held-out (177 answerable/58 unanswerable) plus separate 58 unanswerable; BGE-M3 primary: Tx R@10 1.000000, Doc R@10 0.994350, Tx precision 0.988701, Doc precision 0.985876, detection 1.000000, false abstention 0.000000, false citations 0, cross-profile 0, oracle 120/120; old nine 9/9, expanded 58/58; MiniLM/hashing identical decisions. |
 | `evidence/v1.0.0-rc.4/arm-e/` and `metrics/arm_e_summary.json` | **Arm E 3/3 repeats**, 120/120 E + 120/120 F each; repeat 1 0.89375, repeats 2/3 0.854167, combined 0.867361 (CI 0.854167–0.879861), validity 0.469444, failures 0, outbound leakage 0, response leakage 192, p50/p95 50.99/109.38 s, 2.4332 tok/s pooled. 7B post-selection reference: 12 attempted, 9 complete, 3 parse errors, utility 0.666667. |
-| `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 **16/16 PASS**, active egress **107/107**, redirect 16/16, firewall netns 8/8; N8N owner-password rotation, obsolete salt-backup removal, secret scan 188 findings/0 real; OpenRouter project-key guardrail **BLOCKED**; host firewall not applied. |
+| `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 **16/16 PASS**, active egress **107/107**, redirect 16/16, firewall netns 8/8; N8N owner-password rotation, obsolete salt-backup removal, secret scan 190 findings/0 real; OpenRouter project-key guardrail **BLOCKED**; host firewall not applied. |
 | `evidence/v1.0.0-rc.4/{lint,static,unit,integration,security,e2e,benchmark}/` and `manifest.json` | rc.4 suite runs passed on 2026-12-25; `benchmark` is the mock/replay rerun. Suite bundles do not equal AC compliance. |
 | `evidence/v1.0.0-rc.4/{public-demo,screenshots,e2e}/` | rc.4 local and public demo acceptance passed (22 screenshots each, desktop + mobile), e2e suite passed; **AC-11 PASS**. Public URL is an ephemeral Cloudflare quick tunnel. |
 | `evidence/v1.0.0-rc.4/video/` | 60.000 s 1920×1080 H.264/AAC media checks, public HTTP 200/206, mobile 390×844 playback and review evidence; **AC-12 PASS**. Review URL is an ephemeral Quick Tunnel; no YouTube upload. |
@@ -179,7 +179,7 @@ document. They are snapshots and may be superseded by a later run.
 **Suite success is not AC compliance.** The rc.4 suite runs passed (lint,
 static, unit, integration, security, benchmark), yet the rc.4 acceptance matrix
 records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** and the mandatory
-gates PV-1301/PV-1305 remain BLOCKED. rc.3's 12/12 matrix was historical and
+gates PV-1301 and PV-1305 are PASS. rc.3's 12/12 matrix was historical and
 included rc.3 evidence. Always read the latest generated acceptance matrix and
 the evidence it cites; do not infer AC PASS from a green pytest run or a suite
 manifest. A 12/12 matrix would still not authorize `v1.0.0`.
@@ -207,7 +207,7 @@ claim.
 | Path | Current environment |
 | --- | --- |
 | Provider | `MockProvider` deterministic, default and test provider; modes include valid, invalid_allocation, invalid_schema, invalid_ids, invalid_response, timeout, unavailable, rate_limit, bad_json. |
-| Live OpenRouter | **RAN** in rc.2 (six-intent smoke 6/6; benchmark A–D/F) and rc.3 (three complete A–D/F repeats; AC-09 PASS). rc.4 made **no new paid cloud calls**. Live status is separately labelled; OpenRouter API checks now pass (effective ZDR true all five groups, models available via Azure), while PV-1301 remains BLOCKED pending the unsigned owner attestation/8 confirmations and the documented usage residual. |
+| Live OpenRouter | **RAN** in rc.2 (six-intent smoke 6/6; benchmark A–D/F) and rc.3 (three complete A–D/F repeats; AC-09 PASS). rc.4 made **no new paid cloud calls**. Live status is separately labelled; OpenRouter final read-only verification with the signed owner evidence is `ready_for_closure` / `owner_attested_ready` (effective ZDR true all five groups, models available via Azure; residual accepted as documented unresolved); PV-1301 is PASS. |
 | Live DeepSeek | Direct DeepSeek was **NOT RUN** in rc.2; OpenRouter was the live route. |
 | Local LLM (Ollama) | Optional, default `none`; Ollama 0.40.25 is deployed on the VPS. rc.4 selected `qwen2.5:3b-instruct-q4_K_M` on frozen dev tasks and completed **3/3** held-out repeats (120/120 E, 120/120 F each; combined utility 0.867361, CI 0.854167–0.879861, validity 0.469444, failures 0, outbound leakage 0, response leakage 192, p50/p95 50.99/109.38 s). The 7B row is a post-selection reference (12 attempted, 9 complete, 3 parse errors, utility 0.666667). Classification unit tests use deterministic rules and fakes. |
 | Local embeddings | Default hashing; rc.2 text-only evaluation reached recall@10 1.0 / precision 1.0. rc.3 extended v2 (180 queries, 203 docs/448 chunks) reported lower hard-query precision (best bge-m3 0.8407/0.8417) and 0/9 unanswerable abstention; rc.4 **RAG-HARD-01 PASS** on a new frozen 235-query set + separate 58 unanswerable (BGE-M3 primary; Tx R@10 1.000000, Doc R@10 0.994350, precision 0.988701/0.985876, detection 1.000000, false abstention 0.000000, false citations 0, oracle 120/120). |
@@ -244,20 +244,22 @@ deletions, enforced for administrators).
 * **Acceptance:** AC-11 (public demo) and AC-12 (60-second video) are **PASS**
   on the rc.4 evidence (ephemeral quick tunnels; 22 screenshots; video 60.000 s,
   public HTTP 200/206, mobile playback). rc.3 demo/video media is historical,
-  not rc.4 evidence. Mandatory gates PV-1301/PV-1305 remain BLOCKED; a 12/12 AC
+  not rc.4 evidence. Mandatory gates PV-1301 and PV-1305 are PASS; a 12/12 AC
   matrix would still not authorize `v1.0.0`.
 * **Host firewall:** not applied on the shared host (rc.4 active egress 107/107,
   redirect 16/16 pass; isolated netns 8/8); no host change was made. See
   [threat-model.md](threat-model.md) and [operations.md](operations.md).
-* **Provenance (PV-1305):** `evidence/v1.0.0-rc.4/provenance/` is a scaffold;
-  the final clean-checkout run waits for the rc.4 commit and image rebuilds.
-* **OpenRouter project-key guardrail (PV-1301):** BLOCKED. The app request
-  config passes, but the target inference key's effective `zdr_required` is
-  true for all five groups (API-verified 2026-12-25T08:49Z); paid-model training is
-  disabled. Pending the owner's dedicated project-key Guardrail Policy in the
-  existing Default Workspace (global account privacy unchanged), key
-  exclusivity, Safety Retention exclusion, exact allowlist and
-  prompt/observability logging attestation. No ZDR-only or account-wide claim.
+* **Provenance (PV-1305):** `evidence/v1.0.0-rc.4/provenance/` is final:
+  tested runtime == `816a6e6`, clean-checkout 9/9, images/models/rc.3
+  preservation PASS, 0 blockers. A fresh provenance run on the final v1.0.0
+  commit is required before a v1.0.0 tag.
+* **OpenRouter project-key ZDR (PV-1301): PASS.** Final read-only verification
+  with the signed owner evidence is `ready_for_closure` / `owner_attested_ready`
+  (18/18 checks pass or owner-attested; effective ZDR true all five groups; paid
+  and free training disabled; models/Azure PASS; dedicated
+  PrivateVault-CFO-Privacy guardrail, Safety Retention/logging/publication/
+  inheritance/key exclusivity owner-attested; residual USD 0.01252510 accepted
+  as documented unresolved). No account-wide ZDR claim.
 * **Forecasting gaps:** non-EUR forecast accuracy and statistical by-scenario
   accuracy are `NOT_RUN` (base EUR only; no scenario labels). The deterministic
   scenario oracle passed 5/5.

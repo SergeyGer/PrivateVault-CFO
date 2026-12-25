@@ -9,7 +9,7 @@ not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGe
 release is authorized. The latest generated acceptance matrix records **12 PASS,
 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 and AC-12 pass on the rc.4 public demo
 and video, while final provenance is PASS. Mandatory gates are separate: RAG-HARD-01 PASS,
-PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED,
+PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR PASS,
 PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
 
 ## Still open / blocked
@@ -27,14 +27,14 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   historical. Owner visual review and Social Preview upload remain pending.
 * **Provenance (PV-1305 PASS):** final clean-checkout run PASS on `816a6e6` (9/9 suites), 0 blockers; the tag commit adds only evidence/docs;
   image rebuilds; the rc.4 provenance directory is a scaffold.
-* **OpenRouter project-key guardrail (PV-1301):** app request config passes, but
-  the target inference key's effective `zdr_required` is true for all five groups
-  (API-verified 2026-12-25T08:49Z); paid- and free-model training are disabled. Effective ZDR-only
-  is BLOCKED pending the owner's dedicated PrivateVault CFO project-key
-  Guardrail Policy in the existing Default Workspace (not a workspace-wide
-  default; global account privacy unchanged), key-exclusivity confirmation,
-  sanitized attestation, Safety Retention exclusion and prompt/observability
-  logging confirmation. No ZDR-only or account-wide claim.
+* **OpenRouter project-key guarantee (PV-1301 PASS; owner-attested checks
+  labelled):** signed owner evidence verified `ready_for_closure` /
+  `owner_attested_ready`; effective ZDR true all five groups, training disabled,
+  two models available via Azure, guardrail/Safety Retention/logging/
+  publication/inheritance/exclusive account+key use owner-attested; residual
+  USD 0.01252510 accepted as documented unresolved. Guarantee is key-scoped; no
+  account-wide ZDR claim and no independent verification of owner-attested
+  settings (no Management Key).
 * **Host firewall:** not applied; active egress 107/107, redirect 16/16 and
   isolated netns 8/8 pass, but this remains a residual layer.
 * **RAG-HARD-01 limits:** the gate passes, but held-out questions were authored
@@ -51,7 +51,7 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   rc.4 commit.
 * **Resolved in rc.4:** Arm E is complete at 3/3 repeats; N8N owner password was
   rotated; the obsolete old-salt backup was validated and removed; secret scan
-  has 188 findings/0 real or suspected.
+  has 190 findings/0 real or suspected.
 
 ## Scope and non-claims
 

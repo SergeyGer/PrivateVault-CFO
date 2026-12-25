@@ -20,7 +20,7 @@ live run below is separate evidence and is labelled **live** throughout.
 > spend is **$4.15282928 of $5.00**, account residual $0.01252510. Arm E is still
 > incomplete: a 12-task dev pilot selected `qwen2.5:3b-instruct-q4_K_M`
 > (utility 0.9167), the 7B pilot did not complete, and the full 120-task run has
-> 1/3 repeats complete. OpenRouter account/ZDR verification is FAIL/BLOCKED.
+> 1/3 repeats complete. OpenRouter project-key ZDR verification is PASS/READY_FOR_CLOSURE.
 >
 > **Interpretation (PV-1304):** see
 > [`benchmark-methodology.md`](benchmark-methodology.md) for the ceiling and

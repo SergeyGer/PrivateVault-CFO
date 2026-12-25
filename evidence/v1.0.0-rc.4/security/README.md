@@ -17,83 +17,63 @@ fingerprints. The rc.3 evidence tree was preserved unchanged.
 | Isolated nftables netns test | **PASS 8/8** | `egress/firewall-isolated.json` |
 | Host firewall | **not applied** (`inet pvcfo_egress` absent); no host firewall change | `deployment_config.json`, `network_enforcement.json` |
 | Deployment network enforcement | **PASS** | `network_enforcement.json`, `deployment_config.json` |
-| OpenRouter project-key privacy | **BLOCKED** (target effective ZDR observed false; owner checks unverified) | `openrouter_privacy.json` |
+| OpenRouter project-key privacy | **PASS/READY_FOR_CLOSURE** (signed owner evidence verified; effective ZDR true all five; owner-attested checks labelled) | `openrouter_privacy.json`, `openrouter_models.json`, `openrouter_usage_residual.json` |
 | n8n owner password rotation | **PASS** | `n8n_owner_password_rotation.json` |
 | Obsolete masking-salt backup cleanup | **PASS** (backup removed; DB/Qdrant/audit validated; isolated restore passed) | `salt_backup_cleanup.json` |
-| Secret exposure scan | **PASS** (0 real/suspected; 188 classified findings) | `secret_scan.json` |
+| Secret exposure scan | **PASS** (0 real/suspected; 190 classified findings) | `secret_scan.json` |
 | Security tests | **PASS** (30 tests) | `/tmp` output; rerun command below |
 | Ruff on changed security files | **PASS** | rerun command below |
 
-## OpenRouter project-key privacy — BLOCKED
+## OpenRouter project-key privacy — PASS (ready_for_closure)
 
-**PV-1202 status: BLOCKED. Guarantee scope: PrivateVault CFO inference API key
-and its dedicated guardrail only — no account-wide ZDR claim.** Per the owner
-clarification, global account privacy settings are not being changed; the
-account may be shared with other projects. The owner-only checks therefore
-target a separate Guardrail Policy inside the Default Workspace, not Settings >
-Privacy.
+**PV-1202/PV-1301: READY_FOR_CLOSURE / PASS. Guarantee scope: PrivateVault CFO
+inference API key and its dedicated guardrail only — no account-wide ZDR
+claim.** Global account privacy settings are unchanged (owner-confirmed).
 
-The 2026-12-25 target-key `GET /api/v1/key` re-fetch (no management key; no
-inference/paid call) shows masked label `sk-or-v1-9eb...e54`, fingerprint
-`sha256:33b83cae96d67710`, workspace
-`440802ba-bfcf-56c7-8d11-854f0a2704ee`, limit USD 30 weekly, usage USD
-4.16545738 and daily usage 0. `data_policy.zdr_required` is **true for all five
-groups** (API-verified 2026-12-25T08:49Z); paid- and free-model training are
-disabled. The API-only run keeps `verdict=blocked`, `verdict_class=unverified`
-and `pv1202_status=BLOCKED` only because the owner attestation is unsigned and
-the owner-attested checks are not yet confirmed; owner evidence cannot override
-any API failure. See `openrouter_models.json` (models PASS),
-`openrouter_usage_residual.json` (residual documented) and
-`docs/pv-1301-owner-confirmation.md` (8 remaining confirmations).
+Final read-only verification (2026-12-25T09:39:47Z; `--guardrail-name
+"PrivateVault-CFO-Privacy"`; signed owner evidence; no Management Key, no
+inference/paid calls; exit 0): `verdict=ready_for_closure`,
+`verdict_class=owner_attested_ready`, `pv1202_status=READY_FOR_CLOSURE`, 18/18
+mandatory checks pass or owner-attested, 0 unconfirmed, 0 conflicts. Owner
+evidence: `openrouter_privacy_owner_evidence.json`, `attested_by=SergeyGer`,
+`attested_at=2026-12-25T09:30:17.963Z`, fingerprint
+`sha256:4e9022c98c4150c1`; template preserved as `.TEMPLATE.json`; DRAFT_03 kept
+as unsigned history.
 
-Independently verified in `openrouter_privacy.json`:
+API/gateway-verified (6): application request config (models
+`openai/gpt-4.1-mini,openai/gpt-4.1-nano`; provider `azure`; ZDR; data
+collection deny; no fallbacks; prompt logging off; safety retention off);
+target identity (`sk-or-v1-9eb...e54`, `sha256:33b83cae96d67710`, workspace
+`440802ba-bfcf-56c7-8d11-854f0a2704ee`, standard inference key); effective
+`data_policy.zdr_required` **true all five groups**; `paid_model_training_disabled=true`
+and `free_model_training_disabled=true`; budget/usage USD 4.16545738 / limit USD
+30 weekly / daily 0 (no additional spend since rc.3); runtime key hash only in
+`pvcfo-privacy-gateway` (14 containers scanned).
 
-* application request config: `zdr=true`, `data_collection=deny`,
-  `allow_fallbacks=false`, `require_parameters=true`, provider `azure`, models
-  `openai/gpt-4.1-mini,openai/gpt-4.1-nano`, prompt logging false;
-* target-key identity, standard inference key scope, workspace, masked label
-  and key-scoped budget/usage;
-* `paid_model_training_disabled=true`; `free_model_training_disabled=true`
-  (both paid and free training disabled after the dedicated guardrail was
-  saved); target effective ZDR true all five groups;
-* allowed-model verification: `/api/v1/models/user` returns exactly the two
-  approved models, canonical slugs match the public catalog, batch variant
-  absent, Azure routes available (`openrouter_models.json` PASS);
-* runtime key hash found only in `pvcfo-privacy-gateway` (14 containers
-  scanned); target fingerprint/label/workspace match `/api/v1/key`.
+Models (`openrouter_models.json`, PASS): `/api/v1/models/user` returns exactly
+the two approved IDs; canonical slugs `...-2025-04-14` match the public catalog;
+`openai/gpt-4.1-mini:batch` exists publicly but is absent from the key allowlist;
+Azure routes available for both (`status=0`, `uptime_last_30m=100`); privacy
+requirements not loosened.
 
-Blocked/unverified until the owner confirms and signs:
+Owner-attested (12, labelled): dedicated `PrivateVault-CFO-Privacy` guardrail
+in the Default Workspace assigned directly to the key (not workspace default);
+key-only scope/global unchanged; Safety Retention exceptions Google, OpenAI and
+All other off; guardrail ZDR all five; input/output logging off; OpenRouter use
+of inputs/outputs off; no active Broadcast forwarding; free-model prompt
+publication off; allowlists; inheritance (account ZDR false, guardrail true,
+effective true; account Safety Retention defaults true, guardrail false,
+effective false; ZDR OR / retention AND); exclusive account/key use. Owner
+decisions: account and key exclusively PrivateVault CFO; residual
+USD 0.01252510 accepted as documented unresolved (origin not established; no
+further investigation for this release); ZDR policy applies to the dedicated
+project key; Management Key not provided.
 
-* target-key guardrail assignment and dedicated (not workspace-default) scope;
-* workspace scope and global-account-unchanged confirmation;
-* Safety Retention exclusion (owner reports Google/OpenAI/All other off),
-  OpenRouter use of inputs/outputs, prompt-publication disabling and logging /
-  Broadcast / 1% discount off;
-* inheritance reasoning (account/guardrail/effective values) and key
-  exclusivity (owner-confirmed; other projects' separate keys and residual
-  review to confirm);
-* the signed sanitized owner evidence: DRAFT_03 at
-  `openrouter_privacy_owner_evidence.DRAFT_03.json` is unsigned; the original
-  template is `openrouter_privacy_owner_evidence.json`. The rc.3 residual
-  USD 0.01252510 remains unattributed (`openrouter_usage_residual.json`,
-  `docs/openrouter-usage-residual.md`).
-
-Guardrail selection includes only guardrails assigned to the target key or
-PrivateVault CFO-named workspace defaults; unrelated other-project guardrails
-are recorded as ignored and are never aggregated. The verifier uses read-only
-policy list/detail and legacy assignment lists, never the per-key assignment GET
-that requires Read & Write and can create missing assignments. The minimum
-temporary management-key grants are Guardrails Read Only + API keys Read Only
-(no Billing, no organization scope, no writes). See `openrouter_privacy.md` and
-[`docs/openrouter-zdr-owner-actions.md`](../../../docs/openrouter-zdr-owner-actions.md)
-for the exact UI steps, evidence schema, key-exclusivity assessment and
-revocation procedure.
-
-Key exclusivity remains **not proven**: local/repo/runtime inspection finds the
-target key only in `pvcfo-privacy-gateway`, and key usage is unchanged from rc.3
-(USD 4.16545738; documented private ledger USD 4.15282928; rc.3 left USD
-0.0125251 unexplained). External consumers and the residual still require
-owner/provider attestation.
+Residual: `openrouter_usage_residual.json`, `docs/openrouter-usage-residual.md`.
+No account-wide claim. Runbook/evidence:
+`docs/openrouter-zdr-owner-actions.md`, `docs/pv-1301-owner-confirmation.md`,
+`docs/release-readiness-report.md`, `openrouter_privacy.json`,
+`openrouter_privacy.md`, `openrouter_models.json`.
 
 ## n8n owner password rotation — PASS
 
@@ -150,7 +130,7 @@ files, 1 untracked non-ignored file (the new scanner test, committed immediately
 after) and 2,262 current files (plus evidence, logs and test fixtures). `.env` and `.git-token` are ignored, untracked and
 absent from history; `.git-token` was not read. Results:
 
-* 188 findings, **0 real/suspected**: 59 placeholder, 86 synthetic corpus
+* 190 findings, **0 real/suspected**: 61 placeholder, 86 synthetic corpus
   value, 34 test fixture, 5 documentation example, 4 integrity hash;
 * gitleaks produced 1,413 raw history matches (mostly synthetic corpus values);
 * classification now recognizes synthetic account keys (`P07-fx-gbp`) and

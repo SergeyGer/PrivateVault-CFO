@@ -222,7 +222,8 @@ Even when every implemented control works:
 7. rc.3 active ST-09 egress checks passed 107/107 (redirect 16/16, netns 8/8),
    but the optional host firewall is not applied and residual DNS/source-
    restriction limits remain; T09 remains Medium residual. Live OpenRouter
-   evidence exists; the OpenRouter account/ZDR check is FAIL/BLOCKED, the full
+   evidence exists; the OpenRouter project-key ZDR check is PASS/READY_FOR_CLOSURE
+   with owner-attested checks labelled and no account-wide claim; the full
    local-LLM arm run is incomplete, and AC-10 is recorded PASS on the separate
    risk-gate evidence.
 
