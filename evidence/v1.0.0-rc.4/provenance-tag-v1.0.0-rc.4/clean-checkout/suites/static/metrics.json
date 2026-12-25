@@ -1,0 +1,25 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "scripts/dev_static_checks.py"
+    ]
+  ],
+  "description": "scripts/dev_static_checks.py",
+  "duration_seconds": 1.972,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T07:29:53+00:00",
+  "notes": [],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [],
+  "started_at": "2026-12-25T07:29:51+00:00",
+  "status": "passed",
+  "suite": "static",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 0
+  }
+}

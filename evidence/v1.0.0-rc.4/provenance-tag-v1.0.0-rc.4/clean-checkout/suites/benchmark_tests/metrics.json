@@ -1,0 +1,29 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/benchmark",
+      "-q",
+      "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/benchmark_tests/junit.xml"
+    ]
+  ],
+  "description": "pytest tests/benchmark (deterministic harness tests)",
+  "duration_seconds": 18.372,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T07:38:32+00:00",
+  "notes": [],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [],
+  "started_at": "2026-12-25T07:38:14+00:00",
+  "status": "passed",
+  "suite": "benchmark_tests",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 51
+  }
+}

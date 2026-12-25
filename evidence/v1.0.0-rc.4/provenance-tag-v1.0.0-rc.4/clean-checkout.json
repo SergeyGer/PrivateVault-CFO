@@ -1,0 +1,848 @@
+{
+  "checkout": {
+    "commit": "816a6e61dddc05814c1c0db5a558875589673592",
+    "path": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+    "removed": true
+  },
+  "clean_checkout": {
+    "commit": "816a6e61dddc05814c1c0db5a558875589673592",
+    "isolation": {
+      "method": "git clone --no-hardlinks of the target commit into a temporary directory; tests run with cwd=clone and PYTHONPATH=clone using the existing .venv",
+      "pvcfo_file": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo/pvcfo/__init__.py",
+      "test_environment": {
+        "env_file": "/root/projects/PrivateVault-CFO/.env",
+        "env_file_used": true,
+        "env_keys_loaded": 57,
+        "note": "The worktree .env, when present, is loaded into the test subprocess for service credentials; it is not copied into the clone and its values are not recorded. Test profile/data-directory and paid-cloud flags are overridden, and real paid LLM provider keys are removed, so the clean run cannot make a paid cloud call.",
+        "overrides": [
+          "PVC_FO_AS_OF_DATE",
+          "PVC_FO_CLOUD_PROVIDER",
+          "PVC_FO_DATABASE_URL",
+          "PVC_FO_DATA_DIR",
+          "PVC_FO_GATEWAY_DATABASE_URL",
+          "PVC_FO_LIVE_CLOUD_ENABLED",
+          "PVC_FO_MASKING_DATABASE_URL",
+          "PVC_FO_PROFILE",
+          "PVC_FO_WORKER_ENABLED"
+        ],
+        "redacted_secret_count": 14,
+        "removed_paid_provider_keys": [
+          "OPENROUTER_API_KEY",
+          "DEEPSEEK_API_KEY"
+        ],
+        "values_recorded": false
+      },
+      "worktree_source_modules": []
+    },
+    "isolation_verified": true,
+    "optional_skipped": [],
+    "pre_test_clean": true,
+    "release": "v1.0.0-rc.4",
+    "required_suites": [
+      "lint",
+      "static",
+      "web_build",
+      "unit",
+      "integration",
+      "security",
+      "acceptance",
+      "benchmark_tests",
+      "rag"
+    ],
+    "selected_suites": [
+      "lint",
+      "static",
+      "web_build",
+      "unit",
+      "integration",
+      "security",
+      "acceptance",
+      "benchmark_tests",
+      "rag"
+    ],
+    "skipped_required": [],
+    "status": "PASS",
+    "suite_statuses": {
+      "acceptance": "passed",
+      "benchmark_tests": "passed",
+      "integration": "passed",
+      "lint": "passed",
+      "rag": "passed",
+      "security": "passed",
+      "static": "passed",
+      "unit": "passed",
+      "web_build": "passed"
+    },
+    "version_actual": "1.0.0rc4",
+    "version_expected": "1.0.0rc4",
+    "version_matches_release": true
+  },
+  "commit": "816a6e61dddc05814c1c0db5a558875589673592",
+  "commit_subject": "ci: fix rc.4 lint findings and build web assets for ST-07 security job",
+  "generated_at": "2026-12-25T07:38:40+00:00",
+  "isolation": {
+    "clean_root": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+    "error": null,
+    "method": "git clone --no-hardlinks of the target commit into a temporary directory; tests run with cwd=clone and PYTHONPATH=clone using the existing .venv",
+    "module_count": 74,
+    "pvcfo_file": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo/pvcfo/__init__.py",
+    "sys_path_prefix": [
+      "",
+      "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+      "/usr/lib/python312.zip",
+      "/usr/lib/python3.12",
+      "/usr/lib/python3.12/lib-dynload",
+      "/root/projects/PrivateVault-CFO/.venv/lib/python3.12/site-packages"
+    ],
+    "verified": true,
+    "version": "1.0.0rc4",
+    "worktree_root": "/root/projects/PrivateVault-CFO",
+    "worktree_source_modules": []
+  },
+  "notes": [
+    "The clean clone is removed after the run unless --keep-checkout is used; suite logs and JUnit files remain under the report directory."
+  ],
+  "post_test": {
+    "git_status": [
+      "?? apps/web/node_modules"
+    ],
+    "git_status_lines": 1,
+    "note": "Test-generated files are expected in the temporary clone; they are not release source files."
+  },
+  "pre_test": {
+    "git_status": [],
+    "git_status_lines": 0,
+    "head": "816a6e61dddc05814c1c0db5a558875589673592",
+    "head_matches_target": true,
+    "index_diff_clean": true,
+    "tree": "279c8f14b8b4fc373521d7f09f0cdb89df6c8f17",
+    "untracked_file_list": [],
+    "untracked_files": 0,
+    "working_tree_diff_clean": true
+  },
+  "release": "v1.0.0-rc.4",
+  "required_suites": [
+    "lint",
+    "static",
+    "web_build",
+    "unit",
+    "integration",
+    "security",
+    "acceptance",
+    "benchmark_tests",
+    "rag"
+  ],
+  "runner": {
+    "matches_target_commit": true,
+    "present_in_target_commit": true,
+    "script": "/root/projects/PrivateVault-CFO/scripts/verify_clean_checkout.py",
+    "sha256": "3be5325cf54c9a169e9bbf5aeaf20da02b03f9f4745d4c7c0ee92913a312e20a",
+    "target_commit_sha256": "3be5325cf54c9a169e9bbf5aeaf20da02b03f9f4745d4c7c0ee92913a312e20a"
+  },
+  "schema_version": "1.0",
+  "selected_suites": [
+    "lint",
+    "static",
+    "web_build",
+    "unit",
+    "integration",
+    "security",
+    "acceptance",
+    "benchmark_tests",
+    "rag"
+  ],
+  "skipped_tests": [
+    {
+      "classname": "tests.unit.test_rag_embeddings",
+      "message": "fastembed is installed; optional live model loading is covered manually",
+      "name": "test_fastembed_without_dependency_is_a_typed_config_error",
+      "suite": "unit"
+    },
+    {
+      "classname": "tests.integration.test_active_egress",
+      "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+      "name": "test_active_egress_suite_passes_against_live_stack",
+      "suite": "integration"
+    },
+    {
+      "classname": "tests.integration.test_rag_ollama",
+      "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+      "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval",
+      "suite": "integration"
+    },
+    {
+      "classname": "tests.integration.test_workflows",
+      "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+      "name": "test_live_n8n_workflows_active_when_requested",
+      "suite": "integration"
+    }
+  ],
+  "suites": [
+    {
+      "artifacts": [
+        "clean-checkout/suites/lint/logs/combined.log",
+        "clean-checkout/suites/lint/logs/stderr.0.log",
+        "clean-checkout/suites/lint/logs/stderr.1.log",
+        "clean-checkout/suites/lint/logs/stderr.log",
+        "clean-checkout/suites/lint/logs/stdout.0.log",
+        "clean-checkout/suites/lint/logs/stdout.1.log",
+        "clean-checkout/suites/lint/logs/stdout.log",
+        "clean-checkout/suites/lint/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/ruff",
+            "check",
+            "."
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 0.52,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/lint/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/lint/logs/stdout.0.log"
+        },
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "compileall",
+            "-q",
+            "pvcfo",
+            "services",
+            "scripts",
+            "tests"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 1.753,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/lint/logs/stderr.1.log",
+          "stdout": "clean-checkout/suites/lint/logs/stdout.1.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/ruff",
+          "check",
+          "."
+        ],
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "compileall",
+          "-q",
+          "pvcfo",
+          "services",
+          "scripts",
+          "tests"
+        ]
+      ],
+      "description": "ruff check . + python -m compileall",
+      "duration_seconds": 2.287,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:29:51+00:00",
+      "junit": null,
+      "logs": {
+        "combined": "clean-checkout/suites/lint/logs/combined.log",
+        "stderr": "clean-checkout/suites/lint/logs/stderr.log",
+        "stdout": "clean-checkout/suites/lint/logs/stdout.log"
+      },
+      "name": "lint",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:29:49+00:00",
+      "status": "passed",
+      "suite": "lint",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 0
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/static/logs/combined.log",
+        "clean-checkout/suites/static/logs/stderr.0.log",
+        "clean-checkout/suites/static/logs/stderr.log",
+        "clean-checkout/suites/static/logs/stdout.0.log",
+        "clean-checkout/suites/static/logs/stdout.log",
+        "clean-checkout/suites/static/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "scripts/dev_static_checks.py"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 1.971,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/static/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/static/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "scripts/dev_static_checks.py"
+        ]
+      ],
+      "description": "scripts/dev_static_checks.py",
+      "duration_seconds": 1.972,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:29:53+00:00",
+      "junit": null,
+      "logs": {
+        "combined": "clean-checkout/suites/static/logs/combined.log",
+        "stderr": "clean-checkout/suites/static/logs/stderr.log",
+        "stdout": "clean-checkout/suites/static/logs/stdout.log"
+      },
+      "name": "static",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:29:51+00:00",
+      "status": "passed",
+      "suite": "static",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 0
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/web_build/logs/combined.log",
+        "clean-checkout/suites/web_build/logs/stderr.0.log",
+        "clean-checkout/suites/web_build/logs/stderr.log",
+        "clean-checkout/suites/web_build/logs/stdout.0.log",
+        "clean-checkout/suites/web_build/logs/stdout.log",
+        "clean-checkout/suites/web_build/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/snap/bin/npm",
+            "run",
+            "build"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo/apps/web",
+          "duration_seconds": 47.338,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/web_build/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/web_build/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/snap/bin/npm",
+          "run",
+          "build"
+        ]
+      ],
+      "description": "npm --prefix apps/web run build (needed by security ST-07)",
+      "duration_seconds": 47.34,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:30:41+00:00",
+      "junit": null,
+      "logs": {
+        "combined": "clean-checkout/suites/web_build/logs/combined.log",
+        "stderr": "clean-checkout/suites/web_build/logs/stderr.log",
+        "stdout": "clean-checkout/suites/web_build/logs/stdout.log"
+      },
+      "name": "web_build",
+      "notes": [
+        "Web dependencies reused from the main worktree node_modules; web source comes from the clean checkout"
+      ],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:29:53+00:00",
+      "status": "passed",
+      "suite": "web_build",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 0
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/unit/junit.xml",
+        "clean-checkout/suites/unit/logs/combined.log",
+        "clean-checkout/suites/unit/logs/stderr.0.log",
+        "clean-checkout/suites/unit/logs/stderr.log",
+        "clean-checkout/suites/unit/logs/stdout.0.log",
+        "clean-checkout/suites/unit/logs/stdout.log",
+        "clean-checkout/suites/unit/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "pytest",
+            "tests/unit",
+            "-q",
+            "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/unit/junit.xml"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 249.562,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/unit/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/unit/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/unit",
+          "-q",
+          "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/unit/junit.xml"
+        ]
+      ],
+      "description": "pytest tests/unit",
+      "duration_seconds": 249.566,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:34:50+00:00",
+      "junit": "clean-checkout/suites/unit/junit.xml",
+      "logs": {
+        "combined": "clean-checkout/suites/unit/logs/combined.log",
+        "stderr": "clean-checkout/suites/unit/logs/stderr.log",
+        "stdout": "clean-checkout/suites/unit/logs/stdout.log"
+      },
+      "name": "unit",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [
+        {
+          "classname": "tests.unit.test_rag_embeddings",
+          "message": "fastembed is installed; optional live model loading is covered manually",
+          "name": "test_fastembed_without_dependency_is_a_typed_config_error"
+        }
+      ],
+      "started_at": "2026-12-25T07:30:41+00:00",
+      "status": "passed",
+      "suite": "unit",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1,
+        "tests": 529
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/integration/junit.xml",
+        "clean-checkout/suites/integration/logs/combined.log",
+        "clean-checkout/suites/integration/logs/stderr.0.log",
+        "clean-checkout/suites/integration/logs/stderr.log",
+        "clean-checkout/suites/integration/logs/stdout.0.log",
+        "clean-checkout/suites/integration/logs/stdout.log",
+        "clean-checkout/suites/integration/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "pytest",
+            "tests/integration",
+            "-q",
+            "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/integration/junit.xml"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 42.792,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/integration/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/integration/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/integration",
+          "-q",
+          "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/integration/junit.xml"
+        ]
+      ],
+      "description": "pytest tests/integration",
+      "duration_seconds": 42.793,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:35:33+00:00",
+      "junit": "clean-checkout/suites/integration/junit.xml",
+      "logs": {
+        "combined": "clean-checkout/suites/integration/logs/combined.log",
+        "stderr": "clean-checkout/suites/integration/logs/stderr.log",
+        "stdout": "clean-checkout/suites/integration/logs/stdout.log"
+      },
+      "name": "integration",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [
+        {
+          "classname": "tests.integration.test_active_egress",
+          "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+          "name": "test_active_egress_suite_passes_against_live_stack"
+        },
+        {
+          "classname": "tests.integration.test_rag_ollama",
+          "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+          "name": "test_real_ollama_embedding_outbox_and_reranked_retrieval"
+        },
+        {
+          "classname": "tests.integration.test_workflows",
+          "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+          "name": "test_live_n8n_workflows_active_when_requested"
+        }
+      ],
+      "started_at": "2026-12-25T07:34:50+00:00",
+      "status": "passed",
+      "suite": "integration",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 3,
+        "tests": 46
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/security/junit.xml",
+        "clean-checkout/suites/security/logs/combined.log",
+        "clean-checkout/suites/security/logs/stderr.0.log",
+        "clean-checkout/suites/security/logs/stderr.log",
+        "clean-checkout/suites/security/logs/stdout.0.log",
+        "clean-checkout/suites/security/logs/stdout.log",
+        "clean-checkout/suites/security/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "pytest",
+            "tests/security",
+            "-q",
+            "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/security/junit.xml"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 50.347,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/security/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/security/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/security",
+          "-q",
+          "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/security/junit.xml"
+        ]
+      ],
+      "description": "pytest tests/security",
+      "duration_seconds": 50.348,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:36:23+00:00",
+      "junit": "clean-checkout/suites/security/junit.xml",
+      "logs": {
+        "combined": "clean-checkout/suites/security/logs/combined.log",
+        "stderr": "clean-checkout/suites/security/logs/stderr.log",
+        "stdout": "clean-checkout/suites/security/logs/stdout.log"
+      },
+      "name": "security",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:35:33+00:00",
+      "status": "passed",
+      "suite": "security",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 30
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/acceptance/junit.xml",
+        "clean-checkout/suites/acceptance/logs/combined.log",
+        "clean-checkout/suites/acceptance/logs/stderr.0.log",
+        "clean-checkout/suites/acceptance/logs/stderr.log",
+        "clean-checkout/suites/acceptance/logs/stdout.0.log",
+        "clean-checkout/suites/acceptance/logs/stdout.log",
+        "clean-checkout/suites/acceptance/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "pytest",
+            "tests/acceptance",
+            "-q",
+            "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/acceptance/junit.xml"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 110.699,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/acceptance/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/acceptance/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/acceptance",
+          "-q",
+          "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/acceptance/junit.xml"
+        ]
+      ],
+      "description": "pytest tests/acceptance",
+      "duration_seconds": 110.709,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:38:14+00:00",
+      "junit": "clean-checkout/suites/acceptance/junit.xml",
+      "logs": {
+        "combined": "clean-checkout/suites/acceptance/logs/combined.log",
+        "stderr": "clean-checkout/suites/acceptance/logs/stderr.log",
+        "stdout": "clean-checkout/suites/acceptance/logs/stdout.log"
+      },
+      "name": "acceptance",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:36:23+00:00",
+      "status": "passed",
+      "suite": "acceptance",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 7
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/benchmark_tests/junit.xml",
+        "clean-checkout/suites/benchmark_tests/logs/combined.log",
+        "clean-checkout/suites/benchmark_tests/logs/stderr.0.log",
+        "clean-checkout/suites/benchmark_tests/logs/stderr.log",
+        "clean-checkout/suites/benchmark_tests/logs/stdout.0.log",
+        "clean-checkout/suites/benchmark_tests/logs/stdout.log",
+        "clean-checkout/suites/benchmark_tests/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "pytest",
+            "tests/benchmark",
+            "-q",
+            "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/benchmark_tests/junit.xml"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 18.371,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/benchmark_tests/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/benchmark_tests/logs/stdout.0.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/benchmark",
+          "-q",
+          "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/benchmark_tests/junit.xml"
+        ]
+      ],
+      "description": "pytest tests/benchmark (deterministic harness tests)",
+      "duration_seconds": 18.372,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:38:32+00:00",
+      "junit": "clean-checkout/suites/benchmark_tests/junit.xml",
+      "logs": {
+        "combined": "clean-checkout/suites/benchmark_tests/logs/combined.log",
+        "stderr": "clean-checkout/suites/benchmark_tests/logs/stderr.log",
+        "stdout": "clean-checkout/suites/benchmark_tests/logs/stdout.log"
+      },
+      "name": "benchmark_tests",
+      "notes": [],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:38:14+00:00",
+      "status": "passed",
+      "suite": "benchmark_tests",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 51
+      }
+    },
+    {
+      "artifacts": [
+        "clean-checkout/suites/rag/junit.xml",
+        "clean-checkout/suites/rag/logs/combined.log",
+        "clean-checkout/suites/rag/logs/stderr.0.log",
+        "clean-checkout/suites/rag/logs/stderr.1.log",
+        "clean-checkout/suites/rag/logs/stderr.log",
+        "clean-checkout/suites/rag/logs/stdout.0.log",
+        "clean-checkout/suites/rag/logs/stdout.1.log",
+        "clean-checkout/suites/rag/logs/stdout.log",
+        "clean-checkout/suites/rag/metrics.json"
+      ],
+      "command_records": [
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-m",
+            "pytest",
+            "tests/unit/test_rag_gate.py",
+            "tests/unit/test_rag_hard_regression.py",
+            "-q",
+            "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/rag/junit.xml"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 7.036,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/rag/logs/stderr.0.log",
+          "stdout": "clean-checkout/suites/rag/logs/stdout.0.log"
+        },
+        {
+          "command": [
+            "/root/projects/PrivateVault-CFO/.venv/bin/python",
+            "-c",
+            "\nimport importlib.util\nimport json\nimport sys\nfrom pathlib import Path\n\nrelease = sys.argv[1]\npath = Path(\"evidence\") / release / \"metrics\" / \"rag_hard_gate.json\"\nspec = importlib.util.spec_from_file_location(\"pvcfo_acceptance_matrix\", \"scripts/acceptance_matrix.py\")\nif spec is None or spec.loader is None:\n    raise SystemExit(\"could not load scripts/acceptance_matrix.py\")\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\npayload = json.loads(path.read_text(encoding=\"utf-8\"))\nresult = module._rag_hard_evaluate(payload)\nprint(json.dumps(result, indent=2, sort_keys=True))\nraise SystemExit(0 if result.get(\"status\") == \"PASS\" else 1)\n",
+            "v1.0.0-rc.4"
+          ],
+          "cwd": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo",
+          "duration_seconds": 0.195,
+          "exit_code": 0,
+          "stderr": "clean-checkout/suites/rag/logs/stderr.1.log",
+          "stdout": "clean-checkout/suites/rag/logs/stdout.1.log"
+        }
+      ],
+      "commands": [
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/unit/test_rag_gate.py",
+          "tests/unit/test_rag_hard_regression.py",
+          "-q",
+          "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/rag/junit.xml"
+        ],
+        [
+          "/root/projects/PrivateVault-CFO/.venv/bin/python",
+          "-c",
+          "\nimport importlib.util\nimport json\nimport sys\nfrom pathlib import Path\n\nrelease = sys.argv[1]\npath = Path(\"evidence\") / release / \"metrics\" / \"rag_hard_gate.json\"\nspec = importlib.util.spec_from_file_location(\"pvcfo_acceptance_matrix\", \"scripts/acceptance_matrix.py\")\nif spec is None or spec.loader is None:\n    raise SystemExit(\"could not load scripts/acceptance_matrix.py\")\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\npayload = json.loads(path.read_text(encoding=\"utf-8\"))\nresult = module._rag_hard_evaluate(payload)\nprint(json.dumps(result, indent=2, sort_keys=True))\nraise SystemExit(0 if result.get(\"status\") == \"PASS\" else 1)\n",
+          "v1.0.0-rc.4"
+        ]
+      ],
+      "description": "RAG gate pytest tests and/or evidence/<release>/metrics/rag_hard_gate.json",
+      "duration_seconds": 7.242,
+      "exit_code": 0,
+      "finished_at": "2026-12-25T07:38:40+00:00",
+      "junit": "clean-checkout/suites/rag/junit.xml",
+      "logs": {
+        "combined": "clean-checkout/suites/rag/logs/combined.log",
+        "stderr": "clean-checkout/suites/rag/logs/stderr.log",
+        "stdout": "clean-checkout/suites/rag/logs/stdout.log"
+      },
+      "name": "rag",
+      "notes": [
+        "RAG gate pytest files: tests/unit/test_rag_gate.py, tests/unit/test_rag_hard_regression.py",
+        "RAG-HARD gate evidence present: evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json"
+      ],
+      "required": true,
+      "skip_reason": null,
+      "skipped_tests": [],
+      "started_at": "2026-12-25T07:38:32+00:00",
+      "status": "passed",
+      "suite": "rag",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 19
+      }
+    }
+  ],
+  "summary": {
+    "failed": 0,
+    "failed_suites": [],
+    "optional_skipped_suites": [],
+    "passed": 9,
+    "passed_suites": [
+      "lint",
+      "static",
+      "web_build",
+      "unit",
+      "integration",
+      "security",
+      "acceptance",
+      "benchmark_tests",
+      "rag"
+    ],
+    "required_skipped_suites": [],
+    "skipped": 0,
+    "skipped_suites": []
+  },
+  "test_environment": {
+    "env_file": "/root/projects/PrivateVault-CFO/.env",
+    "env_file_used": true,
+    "env_keys_loaded": 57,
+    "note": "The worktree .env, when present, is loaded into the test subprocess for service credentials; it is not copied into the clone and its values are not recorded. Test profile/data-directory and paid-cloud flags are overridden, and real paid LLM provider keys are removed, so the clean run cannot make a paid cloud call.",
+    "overrides": [
+      "PVC_FO_AS_OF_DATE",
+      "PVC_FO_CLOUD_PROVIDER",
+      "PVC_FO_DATABASE_URL",
+      "PVC_FO_DATA_DIR",
+      "PVC_FO_GATEWAY_DATABASE_URL",
+      "PVC_FO_LIVE_CLOUD_ENABLED",
+      "PVC_FO_MASKING_DATABASE_URL",
+      "PVC_FO_PROFILE",
+      "PVC_FO_WORKER_ENABLED"
+    ],
+    "redacted_secret_count": 14,
+    "removed_paid_provider_keys": [
+      "OPENROUTER_API_KEY",
+      "DEEPSEEK_API_KEY"
+    ],
+    "values_recorded": false
+  },
+  "tool": {
+    "git_version": "git version 2.43.0",
+    "node_version": "v22.23.5",
+    "npm_version": "10.9.9",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "python": "/root/projects/PrivateVault-CFO/.venv/bin/python",
+    "python_version": "3.12.3",
+    "ruff_version": "ruff 0.17.8"
+  }
+}

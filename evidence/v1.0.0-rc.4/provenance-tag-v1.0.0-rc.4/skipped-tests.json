@@ -1,0 +1,77 @@
+{
+  "baseline_rc3": {
+    "available": true,
+    "expected_counts": {
+      "integration": 3,
+      "unit": 1
+    },
+    "explanations": [
+      {
+        "message": "fastembed is installed; optional live model loading is covered manually",
+        "nodeid": "tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error",
+        "suite": "unit"
+      },
+      {
+        "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+        "nodeid": "tests.integration.test_active_egress::test_active_egress_suite_passes_against_live_stack",
+        "suite": "integration"
+      },
+      {
+        "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+        "nodeid": "tests.integration.test_rag_ollama::test_real_ollama_embedding_outbox_and_reranked_retrieval",
+        "suite": "integration"
+      },
+      {
+        "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+        "nodeid": "tests.integration.test_workflows::test_live_n8n_workflows_active_when_requested",
+        "suite": "integration"
+      }
+    ],
+    "skipped_test_count": 4,
+    "suite_skips": []
+  },
+  "clean_checkout": {
+    "available": true,
+    "skipped_test_count": 4
+  },
+  "comparison_source": "evidence/v1.0.0-rc.4",
+  "comparison_suites": [
+    "benchmark",
+    "e2e",
+    "integration",
+    "lint",
+    "security",
+    "static",
+    "unit"
+  ],
+  "explained_skips": [
+    {
+      "message": "fastembed is installed; optional live model loading is covered manually",
+      "nodeid": "tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error",
+      "suite": "unit"
+    },
+    {
+      "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+      "nodeid": "tests.integration.test_active_egress::test_active_egress_suite_passes_against_live_stack",
+      "suite": "integration"
+    },
+    {
+      "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+      "nodeid": "tests.integration.test_rag_ollama::test_real_ollama_embedding_outbox_and_reranked_retrieval",
+      "suite": "integration"
+    },
+    {
+      "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+      "nodeid": "tests.integration.test_workflows::test_live_n8n_workflows_active_when_requested",
+      "suite": "integration"
+    }
+  ],
+  "explanation": "rc.3 baseline skips are environment/optional-integration skips: unit:tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error (fastembed is installed; optional live model loading is covered manually); integration:tests.integration.test_active_egress::test_active_egress_suite_passes_against_live_stack (set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack); integration:tests.integration.test_rag_ollama::test_real_ollama_embedding_outbox_and_reranked_retrieval (local Ollama is not reachable at http://docker.internal: ConnectError); integration:tests.integration.test_workflows::test_live_n8n_workflows_active_when_requested (live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)). Compared against evidence/v1.0.0-rc.4: 4 baseline skip(s) reproduced, 0 new/unexplained skip(s).",
+  "rc4_evidence": {
+    "available": true,
+    "skipped_test_count": 4,
+    "suite_skips": []
+  },
+  "resolved_baseline_skips": [],
+  "unexplained": []
+}

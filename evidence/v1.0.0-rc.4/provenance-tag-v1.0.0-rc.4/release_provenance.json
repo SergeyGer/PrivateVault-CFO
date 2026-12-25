@@ -1,0 +1,1715 @@
+{
+  "artifacts": {
+    "checksums": "checksums.sha256",
+    "config_hashes": "config-hashes.json",
+    "docker_images": "docker-images.json",
+    "manifest": "manifest.json",
+    "models": "models.json",
+    "preserved_rc3_evidence": "preserved-rc3-evidence.json",
+    "report": "provenance-report.md",
+    "skipped_tests": "skipped-tests.json",
+    "tested_files": "tested-files.json"
+  },
+  "blockers": [],
+  "branch": "main",
+  "clean_checkout": {
+    "commit": "816a6e61dddc05814c1c0db5a558875589673592",
+    "isolation": {
+      "method": "git clone --no-hardlinks of the target commit into a temporary directory; tests run with cwd=clone and PYTHONPATH=clone using the existing .venv",
+      "pvcfo_file": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo/pvcfo/__init__.py",
+      "test_environment": {
+        "env_file": "/root/projects/PrivateVault-CFO/.env",
+        "env_file_used": true,
+        "env_keys_loaded": 57,
+        "note": "The worktree .env, when present, is loaded into the test subprocess for service credentials; it is not copied into the clone and its values are not recorded. Test profile/data-directory and paid-cloud flags are overridden, and real paid LLM provider keys are removed, so the clean run cannot make a paid cloud call.",
+        "overrides": [
+          "PVC_FO_AS_OF_DATE",
+          "PVC_FO_CLOUD_PROVIDER",
+          "PVC_FO_DATABASE_URL",
+          "PVC_FO_DATA_DIR",
+          "PVC_FO_GATEWAY_DATABASE_URL",
+          "PVC_FO_LIVE_CLOUD_ENABLED",
+          "PVC_FO_MASKING_DATABASE_URL",
+          "PVC_FO_PROFILE",
+          "PVC_FO_WORKER_ENABLED"
+        ],
+        "redacted_secret_count": 14,
+        "removed_paid_provider_keys": [
+          "OPENROUTER_API_KEY",
+          "DEEPSEEK_API_KEY"
+        ],
+        "values_recorded": false
+      },
+      "worktree_source_modules": []
+    },
+    "isolation_verified": true,
+    "optional_skipped": [],
+    "pre_test_clean": true,
+    "release": "v1.0.0-rc.4",
+    "report": "clean-checkout.json",
+    "report_sha256": "57ef2ab5f814e1e905c0ee964d4293423b19a6ddb8615313f0522d23dddfb1b9",
+    "required_suites": [
+      "lint",
+      "static",
+      "web_build",
+      "unit",
+      "integration",
+      "security",
+      "acceptance",
+      "benchmark_tests",
+      "rag"
+    ],
+    "selected_suites": [
+      "lint",
+      "static",
+      "web_build",
+      "unit",
+      "integration",
+      "security",
+      "acceptance",
+      "benchmark_tests",
+      "rag"
+    ],
+    "skipped_required": [],
+    "status": "PASS",
+    "suite_statuses": {
+      "acceptance": "passed",
+      "benchmark_tests": "passed",
+      "integration": "passed",
+      "lint": "passed",
+      "rag": "passed",
+      "security": "passed",
+      "static": "passed",
+      "unit": "passed",
+      "web_build": "passed"
+    },
+    "version_actual": "1.0.0rc4",
+    "version_expected": "1.0.0rc4",
+    "version_matches_release": true
+  },
+  "clean_checkout_report": "clean-checkout.json",
+  "clean_checkout_run": {
+    "command": [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "/root/projects/PrivateVault-CFO/scripts/verify_clean_checkout.py",
+      "--release",
+      "v1.0.0-rc.4",
+      "--commit",
+      "816a6e61dddc05814c1c0db5a558875589673592",
+      "--report-dir",
+      "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance"
+    ],
+    "exit_code": 0,
+    "finished_at": "2026-12-25T07:38:42+00:00",
+    "log": "clean-checkout-invocation.log",
+    "ran": true,
+    "started_at": "2026-12-25T07:29:37+00:00"
+  },
+  "commit": "816a6e61dddc05814c1c0db5a558875589673592",
+  "commit_subject": "ci: fix rc.4 lint findings and build web assets for ST-07 security job",
+  "computed_status": "PASS",
+  "config_hashes": {
+    "benchmark_live": {
+      "frozen_config": {
+        "budget_cap_usd": 5.0,
+        "cloud_model": "openai/gpt-4.1-nano",
+        "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+        "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+        "max_output_tokens": 400,
+        "prompt_digests_by_arm": {
+          "A": {
+            "prompt_count": 120,
+            "sha256": "c6e435b30d348ffe6cbef702f60ea13b589995ea93403e752e830652fb6f366a"
+          },
+          "B": {
+            "prompt_count": 120,
+            "sha256": "d2185daa837a0dffcd180fe077c0f7bfe7069f89fd0cfb9e25416ed6ef8aa632"
+          },
+          "C": {
+            "prompt_count": 120,
+            "sha256": "a52a61d126ab7f66e94a206c375d772cd30c0813e9275fd2aa4df4991d70b921"
+          },
+          "D": {
+            "prompt_count": 120,
+            "sha256": "2810a91b9d4bdc6b652747eb0fe2b1171cae6a8fe9870cf26e3bab39c9df697f"
+          },
+          "F": {
+            "prompt_count": 0,
+            "sha256": null
+          }
+        },
+        "prompt_digests_required_arms_sha256": "a2c1b357f97b4794790aecb8782896c1704b5cebf0c3dce2f72df7e05bbad52a",
+        "provider_allowlist": [
+          "azure"
+        ],
+        "response_format": "json_schema",
+        "response_schema": "strict",
+        "routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "only": [
+            "azure"
+          ],
+          "require_parameters": true,
+          "zdr": true
+        },
+        "seed": 42,
+        "task_count": 120,
+        "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e",
+        "temperature": 0.0
+      },
+      "frozen_config_sha256": "849833fcb60c62aa9e3d73caa1d7032f490065f9367da77f2fa8af8a6961f373",
+      "source": "evidence/v1.0.0-rc.3/benchmark-repeats/aggregate.json",
+      "source_sha256": "2a28f09b0730fd0be80134265eaf1fb112d2139c6dd9f4b3ef33bb58c9638f97"
+    },
+    "combined_sha256": "8eab2a9de64f0dcc3a94e91a1b34f41a7863865238dd8259c767a4857f44a30f",
+    "env_example": {
+      "key_count": 65,
+      "keys": [
+        "DEEPSEEK_API_KEY",
+        "LOCAL_LLM_BASE_URL",
+        "MASKING_SALT",
+        "N8N_API_KEY",
+        "N8N_BASIC_AUTH_ACTIVE",
+        "N8N_BASIC_AUTH_PASSWORD",
+        "N8N_BASIC_AUTH_USER",
+        "N8N_ENCRYPTION_KEY",
+        "N8N_HOST",
+        "N8N_OWNER_EMAIL",
+        "N8N_OWNER_PASSWORD",
+        "N8N_PORT",
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_MANAGEMENT_KEY",
+        "POSTGRES_DB",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_USER",
+        "PVC_FO_API_TOKEN",
+        "PVC_FO_AS_OF_DATE",
+        "PVC_FO_BASE_CURRENCY",
+        "PVC_FO_CLOUD_BASE_URL",
+        "PVC_FO_CLOUD_MODEL",
+        "PVC_FO_CLOUD_PROVIDER",
+        "PVC_FO_CONSENT_SECRET",
+        "PVC_FO_CONTAINER_PREFIX",
+        "PVC_FO_DATABASE_URL",
+        "PVC_FO_DEMO_MODE",
+        "PVC_FO_EGRESS_ALLOWLIST",
+        "PVC_FO_EGRESS_ALLOWLIST_EXTRA",
+        "PVC_FO_EGRESS_PROXY_URL",
+        "PVC_FO_EMBEDDING_DIM",
+        "PVC_FO_EMBEDDING_PROVIDER",
+        "PVC_FO_GATEWAY_DATABASE_URL",
+        "PVC_FO_GATEWAY_SERVICE_TOKEN",
+        "PVC_FO_GATEWAY_URL",
+        "PVC_FO_HYBRID_CLOUD_MODEL",
+        "PVC_FO_HYBRID_CLOUD_PROVIDER",
+        "PVC_FO_HYBRID_ENABLED",
+        "PVC_FO_HYBRID_MODE",
+        "PVC_FO_LIVE_CLOUD_ENABLED",
+        "PVC_FO_LOCAL_LLM_BASE_URL",
+        "PVC_FO_LOCAL_LLM_PROVIDER",
+        "PVC_FO_MARKET_PROVIDER",
+        "PVC_FO_MARKET_PROXY_URL",
+        "PVC_FO_MASKING_URL",
+        "PVC_FO_MOCK_PROVIDER_CAPTURE",
+        "PVC_FO_MOCK_PROVIDER_MODE",
+        "PVC_FO_MODE",
+        "PVC_FO_OPENROUTER_DATA_COLLECTION",
+        "PVC_FO_OPENROUTER_MODEL_ALLOWLIST",
+        "PVC_FO_OPENROUTER_PROMPT_LOGGING",
+        "PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST",
+        "PVC_FO_OPENROUTER_SAFETY_RETENTION",
+        "PVC_FO_OPENROUTER_STRUCTURED_OUTPUTS",
+        "PVC_FO_OPENROUTER_ZDR",
+        "PVC_FO_PROFILE",
+        "PVC_FO_QDRANT_API_KEY",
+        "PVC_FO_QDRANT_COLLECTION",
+        "PVC_FO_QDRANT_URL",
+        "PVC_FO_RISK_PROFILE",
+        "PVC_FO_SESSION_SECRET",
+        "PVC_FO_UI_PASSWORD",
+        "PVC_FO_UI_USERNAME",
+        "PVC_FO_WORKER_ENABLED",
+        "QDRANT_API_KEY"
+      ],
+      "keys_sha256": "bf94e8d2f801d9213923576fb91f010a3edd8e7fab3760251419acbe68ee5da8",
+      "path": ".env.example",
+      "sha256": "62608c04abcfc29beac4ed231153d4f864a330d137c61ad2e405d9e9de287313"
+    },
+    "env_file_present": true,
+    "policies": {
+      "policies/controlled_hybrid.yaml": "a172072e14542ecf5ef7277341403d882a2b4bf6ca1ade58b6f26e5a902f57a4",
+      "policies/registry.yaml": "45d9a356209bcac81e737dc1f151dd7241b1f264b34fb234f8021cf780b57aed",
+      "policies/strict_hybrid.yaml": "d26ae22c042bcaa10a4b05b4372fb906861e7e7d6c1a64a3c7b1480475ed7370"
+    },
+    "policy_metadata": {
+      "policies/controlled_hybrid.yaml": {
+        "mode": "controlled_hybrid",
+        "policy_id": "controlled_hybrid",
+        "policy_version": "1.0.0",
+        "schema_file": "outbound_controlled_hybrid.schema.json",
+        "schema_version": "1.0"
+      },
+      "policies/registry.yaml": {
+        "schema_version": "1.0"
+      },
+      "policies/strict_hybrid.yaml": {
+        "mode": "strict_hybrid",
+        "policy_id": "strict_hybrid",
+        "policy_version": "1.0.0",
+        "schema_file": "outbound_strict_hybrid.schema.json",
+        "schema_version": "1.0"
+      }
+    },
+    "prompt_equivalence": {
+      "checks": {
+        "live_frozen_config": {
+          "cloud_model": true,
+          "max_output_tokens": true,
+          "provider_allowlist": true,
+          "routing.allow_fallbacks": true,
+          "routing.data_collection": true,
+          "routing.require_parameters": true,
+          "routing.zdr": true,
+          "seed": true,
+          "temperature": true
+        },
+        "live_system_prompt": {
+          "current": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+          "matches": true,
+          "rc3_values": [
+            "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b"
+          ]
+        },
+        "live_template_version": {
+          "current": "pvcfo-live-proposal-v1",
+          "matches": true,
+          "rc3": "pvcfo-live-proposal-v1"
+        },
+        "live_user_template_version": {
+          "current": "context-json-task-json-v1",
+          "matches": true,
+          "rc3": "context-json-task-json-v1"
+        },
+        "reasoning_system_prompt": {
+          "current": "c4f6b7a4796b41e2afe745d369fe66bd76874802b3fa28cfc0ca2fe71eda1e4d",
+          "matches": true,
+          "rc3": "c4f6b7a4796b41e2afe745d369fe66bd76874802b3fa28cfc0ca2fe71eda1e4d"
+        }
+      },
+      "matches_rc3": true
+    },
+    "prompts": {
+      "gateway_validation": {
+        "system_prompt_chars": 571,
+        "system_prompt_sha256": "a296c2b4077016be12e02b31ce43887fc79483b2370281f09f5808ec2e57af36"
+      },
+      "live": {
+        "local_base_url": "http://127.0.0.1:11434",
+        "local_model": "qwen2.5:7b-instruct-q4_K_M",
+        "max_output_tokens": 400,
+        "model": "openai/gpt-4.1-nano",
+        "model_allowlist": [
+          "openai/gpt-4.1-nano"
+        ],
+        "prompt_template_version": "pvcfo-live-proposal-v1",
+        "provider_allowlist": [
+          "azure"
+        ],
+        "routing": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "require_parameters": true,
+          "zdr": true
+        },
+        "seed": 42,
+        "system_prompt_chars": 1236,
+        "system_prompt_sha256": "e523b5ca04c9b01ce7df48d3026a02ad1334c97ede488fcb62e899ddeeaf9f9b",
+        "temperature": 0.0,
+        "user_template_version": "context-json-task-json-v1"
+      },
+      "reasoning": {
+        "system_prompt_chars": 905,
+        "system_prompt_sha256": "c4f6b7a4796b41e2afe745d369fe66bd76874802b3fa28cfc0ca2fe71eda1e4d"
+      }
+    },
+    "report": "config-hashes.json",
+    "risk_thresholds": {
+      "config_sha256": "ce397c059fa4f7e04273512a26c6d0245672d19ffb709105d5b64a28047e430c",
+      "frozen_at": "2026-12-24T12:46:10+00:00",
+      "matches_rc3_frozen_file": true,
+      "path": "pvcfo/privacy/risk_thresholds.json",
+      "rc3_frozen_file_sha256": "96f05f40de7f6312eb79c654749d65ad816357a664051c48c6b8d22730f60076",
+      "sha256": "96f05f40de7f6312eb79c654749d65ad816357a664051c48c6b8d22730f60076",
+      "version": "pv-risk-v1"
+    },
+    "schemas": {
+      "schemas/cloud_proposal.schema.json": "36c5d7a79013d88807d308e79cde7dc1b75ec248d3de198260a5f8fd1071775c",
+      "schemas/outbound_controlled_hybrid.schema.json": "21707b41a47c04bdffe3ed3f50febde6aa1a88568fb2b1d97f4d59a4e5231e88",
+      "schemas/outbound_strict_hybrid.schema.json": "b4cdf4f84d464c15cd447aa91b8cdff079a19bb177a4e6d626abd5545afee782"
+    }
+  },
+  "environment": {
+    "cpu_count": 12,
+    "generated_at": "2026-12-25T07:39:01+00:00",
+    "hostname": "vmd217536",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_executable": "/root/projects/PrivateVault-CFO/.venv/bin/python"
+  },
+  "generated_at": "2026-12-25T07:39:01+00:00",
+  "head": "816a6e61dddc05814c1c0db5a558875589673592",
+  "images": {
+    "all_running_container_count": 14,
+    "compose_projects": [
+      "privatevault-cfo",
+      "pvcfo-demo"
+    ],
+    "containers": [
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.demo.yml"
+        ],
+        "compose_project": "pvcfo-demo",
+        "compose_service": "api",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "ddd0049abcb9e12be4d11374a5d8593eef0bbbf66b395799a64bc9090a38df21",
+        "created": "2026-12-25T06:35:46.901339782Z",
+        "health": "healthy",
+        "image": "pvcfo-api:local",
+        "image_created": "2026-12-25T07:35:07.696705647+01:00",
+        "image_id": "sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646",
+        "image_size": 278153519,
+        "labels": {
+          "com.docker.compose.config-hash": "2692c67b242124eaadd54682b012f1a99c985b13a8f3fb8a7c384e7f0cc8a098",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "postgres:service_healthy:false,qdrant:service_healthy:false,masking-api:service_healthy:false,privacy-gateway:service_healthy:false",
+          "com.docker.compose.image": "sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "pvcfo-demo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.demo.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-demo-api",
+          "com.docker.compose.service": "api",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO API",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "name": "pvcfo-demo-api",
+        "repo_digests": [
+          "pvcfo-api@sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646"
+        ],
+        "repo_tags": [
+          "pvcfo-api:local"
+        ],
+        "running": true,
+        "runtime_version": "1.0.0rc4",
+        "runtime_version_error": null,
+        "started_at": "2026-12-25T06:36:05.251090933Z",
+        "status": "running",
+        "version_matches_release": true
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.demo.yml"
+        ],
+        "compose_project": "pvcfo-demo",
+        "compose_service": "masking-api",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "f3725537e97a76c21d0cb6e47be3c2f10077cf1f9241c1d9a8a4734001d924d0",
+        "created": "2026-12-25T06:35:36.218746951Z",
+        "health": "healthy",
+        "image": "pvcfo-masking-api:local",
+        "image_created": "2026-12-25T07:28:14.811719947+01:00",
+        "image_id": "sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6",
+        "image_size": 268731177,
+        "labels": {
+          "com.docker.compose.config-hash": "463008caac7a7ebcf632e00ef73ffdc985c13ea884d308985c2977a43e3c8c8f",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "pvcfo-demo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.demo.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-demo-masking-api",
+          "com.docker.compose.service": "masking-api",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO Masking API",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "name": "pvcfo-demo-masking-api",
+        "repo_digests": [
+          "pvcfo-masking-api@sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6"
+        ],
+        "repo_tags": [
+          "pvcfo-masking-api:local"
+        ],
+        "running": true,
+        "runtime_version": "1.0.0rc4",
+        "runtime_version_error": null,
+        "started_at": "2026-12-25T06:35:57.096089714Z",
+        "status": "running",
+        "version_matches_release": true
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.demo.yml"
+        ],
+        "compose_project": "pvcfo-demo",
+        "compose_service": "privacy-gateway",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "2c7a5ae15143726ad0f9af83ee781c96149d751ba256950cbc21ed724b8abc74",
+        "created": "2026-12-25T06:35:36.195335965Z",
+        "health": "healthy",
+        "image": "pvcfo-privacy-gateway:local",
+        "image_created": "2026-12-25T07:26:36.316138546+01:00",
+        "image_id": "sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e",
+        "image_size": 77274795,
+        "labels": {
+          "com.docker.compose.config-hash": "2a01cc031653684d6cef5fc0f1c79df5b94ca1d388611b32c90bd8f6ecc3b994",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "postgres:service_healthy:false",
+          "com.docker.compose.image": "sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "pvcfo-demo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.demo.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-demo-privacy-gateway",
+          "com.docker.compose.service": "privacy-gateway",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO Privacy Gateway",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "name": "pvcfo-demo-privacy-gateway",
+        "repo_digests": [
+          "pvcfo-privacy-gateway@sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e"
+        ],
+        "repo_tags": [
+          "pvcfo-privacy-gateway:local"
+        ],
+        "running": true,
+        "runtime_version": "1.0.0rc4",
+        "runtime_version_error": null,
+        "started_at": "2026-12-25T06:56:22.68683167Z",
+        "status": "running",
+        "version_matches_release": true
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "api",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "c59b0cbc82bc9a6ce0c4fca0e21082f75fd62df77188cec0a88754936c1da592",
+        "created": "2026-12-25T06:34:47.683112108Z",
+        "health": "healthy",
+        "image": "pvcfo-api:local",
+        "image_created": null,
+        "image_id": "sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7",
+        "image_size": null,
+        "labels": {
+          "com.docker.compose.config-hash": "a45d8546ce7f7e28bef3470180892c5048600c9107134b39a7205c3f7c52b745",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "qdrant:service_healthy:false,masking-api:service_healthy:false,privacy-gateway:service_healthy:false,egress-proxy:service_healthy:false,postgres:service_healthy:false",
+          "com.docker.compose.image": "sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-api",
+          "com.docker.compose.service": "api",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO API",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "name": "pvcfo-api",
+        "repo_digests": [],
+        "repo_tags": [],
+        "running": true,
+        "runtime_version": "1.0.0rc4",
+        "runtime_version_error": null,
+        "started_at": "2026-12-25T06:35:14.974574961Z",
+        "status": "running",
+        "version_matches_release": true
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "n8n",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "75a08229d094a6b18e651d492df363336e3a88bfd1d3256acef179b607f8d37f",
+        "created": "2026-12-25T06:34:34.862668928Z",
+        "health": "starting",
+        "image": "n8nio/n8n:3.7.4",
+        "image_created": "2026-12-18T09:58:32.340341661Z",
+        "image_id": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
+        "image_size": 311605798,
+        "labels": {
+          "com.docker.compose.config-hash": "529176050e1675669f74d116782939f26a4dbf6a3814360cbdc588f1730e2744",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-n8n",
+          "com.docker.compose.service": "n8n",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.description": "Workflow Automation Tool",
+          "org.opencontainers.image.source": "https://github.com/n8n-io/n8n",
+          "org.opencontainers.image.title": "n8n",
+          "org.opencontainers.image.url": "https://n8n.io",
+          "org.opencontainers.image.version": "3.7.4"
+        },
+        "name": "pvcfo-n8n",
+        "repo_digests": [
+          "n8nio/n8n@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c"
+        ],
+        "repo_tags": [
+          "n8nio/n8n:3.7.4",
+          "n8nio/n8n:latest"
+        ],
+        "running": true,
+        "started_at": "2026-12-25T07:38:41.464350588Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "masking-api",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "5a4d11c8656afda0b6d1ba7cbf93d9e5672cf9387ec4b85ece7dfa4fe478569a",
+        "created": "2026-12-25T06:34:34.514921607Z",
+        "health": "healthy",
+        "image": "pvcfo-masking-api:local",
+        "image_created": null,
+        "image_id": "sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295",
+        "image_size": null,
+        "labels": {
+          "com.docker.compose.config-hash": "7a47f659219b8fd61f4519dd42653f8e877348419f24f4640ef0fab3f523d783",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-masking-api",
+          "com.docker.compose.service": "masking-api",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO Masking API",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "name": "pvcfo-masking-api",
+        "repo_digests": [],
+        "repo_tags": [],
+        "running": true,
+        "runtime_version": "1.0.0rc4",
+        "runtime_version_error": null,
+        "started_at": "2026-12-25T06:34:58.419983015Z",
+        "status": "running",
+        "version_matches_release": true
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "privacy-gateway",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "fa7340e9599e0e0f2996b0feee825734382c86a01b01032cdc5ca70de70e4a8e",
+        "created": "2026-12-25T06:34:34.440070533Z",
+        "health": "healthy",
+        "image": "pvcfo-privacy-gateway:local",
+        "image_created": null,
+        "image_id": "sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6",
+        "image_size": null,
+        "labels": {
+          "com.docker.compose.config-hash": "82a4d988b3053c99a45eab0d68b3260ad898da1073150dbfc8aa7c7c941568ec",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "egress-proxy:service_healthy:false,postgres:service_healthy:false",
+          "com.docker.compose.image": "sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-privacy-gateway",
+          "com.docker.compose.service": "privacy-gateway",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO Privacy Gateway",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "name": "pvcfo-privacy-gateway",
+        "repo_digests": [],
+        "repo_tags": [],
+        "running": true,
+        "runtime_version": "1.0.0rc4",
+        "runtime_version_error": null,
+        "started_at": "2026-12-25T06:34:58.887477726Z",
+        "status": "running",
+        "version_matches_release": true
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "port-relay",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "88d7f430c199afe73c52c39b3e15b572e6257961df28091500bcd51d2f4d6ea4",
+        "created": "2026-12-25T06:34:34.021070221Z",
+        "health": "healthy",
+        "image": "pvcfo-port-relay:local",
+        "image_created": "2026-12-22T20:22:16.47953159+01:00",
+        "image_id": "sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa",
+        "image_size": 18103524,
+        "labels": {
+          "com.docker.compose.config-hash": "b0322ab71ab4e347d801790be44b34f8f49699559844499fad182be7ef13c0f2",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-port-relay",
+          "com.docker.compose.service": "port-relay",
+          "com.docker.compose.version": "2.40.3"
+        },
+        "name": "pvcfo-port-relay",
+        "repo_digests": [
+          "pvcfo-port-relay@sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa"
+        ],
+        "repo_tags": [
+          "pvcfo-port-relay:local"
+        ],
+        "running": true,
+        "started_at": "2026-12-25T06:34:58.410750681Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.demo.yml"
+        ],
+        "compose_project": "pvcfo-demo",
+        "compose_service": "postgres",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "0789b9f6e38f32a2b556a94b2b02907ba58615814bbefa7a8d328d17a2ddcda3",
+        "created": "2026-12-24T13:27:13.65816614Z",
+        "health": "healthy",
+        "image": "postgres:16-alpine",
+        "image_created": "2026-12-16T02:25:08.689666272Z",
+        "image_id": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+        "image_size": 119022384,
+        "labels": {
+          "com.docker.compose.config-hash": "dd5bc6b401ab155b329573749726ba12029957c1ee77fbece0aa8e00ef5829f8",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "pvcfo-demo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.demo.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.service": "postgres",
+          "com.docker.compose.version": "2.40.3"
+        },
+        "name": "pvcfo-demo-postgres",
+        "repo_digests": [
+          "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
+        ],
+        "repo_tags": [
+          "postgres:16-alpine"
+        ],
+        "running": true,
+        "started_at": "2026-12-24T13:27:19.46491185Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.demo.yml"
+        ],
+        "compose_project": "pvcfo-demo",
+        "compose_service": "qdrant",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "9852cf954797e45eab0c5839418a31c3f5a5be7fccb568b44f536ece62d0a9a9",
+        "created": "2026-12-24T13:27:13.597417098Z",
+        "health": "healthy",
+        "image": "qdrant/qdrant:v1.21.0",
+        "image_created": "2026-12-21T15:24:39.116711438Z",
+        "image_id": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+        "image_size": 75130077,
+        "labels": {
+          "com.docker.compose.config-hash": "5e2e849e1f98bacbe1d6cde10474c8ea45bd5a7ee8a10c2779106c751786d215",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "pvcfo-demo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.demo.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.service": "qdrant",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.description": "Official Qdrant image",
+          "org.opencontainers.image.documentation": "https://qdrant.com/docs",
+          "org.opencontainers.image.source": "https://github.com/qdrant/qdrant",
+          "org.opencontainers.image.title": "Qdrant",
+          "org.opencontainers.image.url": "https://qdrant.com/",
+          "org.opencontainers.image.vendor": "Qdrant",
+          "org.opencontainers.image.version": "v1.21.0"
+        },
+        "name": "pvcfo-demo-qdrant",
+        "repo_digests": [
+          "qdrant/qdrant@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23"
+        ],
+        "repo_tags": [
+          "qdrant/qdrant:latest",
+          "qdrant/qdrant:v1.21.0"
+        ],
+        "running": true,
+        "started_at": "2026-12-24T13:27:18.675602785Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.demo.yml"
+        ],
+        "compose_project": "pvcfo-demo",
+        "compose_service": "port-relay",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "2f3fe02c6976bcf357109659c3be3b916f26939aeab69cc05704ea18472095be",
+        "created": "2026-12-24T13:27:13.443536985Z",
+        "health": "healthy",
+        "image": "pvcfo-port-relay:local",
+        "image_created": "2026-12-22T20:22:16.47953159+01:00",
+        "image_id": "sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa",
+        "image_size": 18103524,
+        "labels": {
+          "com.docker.compose.config-hash": "a2360b276b27d3eb5e87cfb0b89587841d9e7f075e482d66e97ca67a6042a1df",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "pvcfo-demo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.demo.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.service": "port-relay",
+          "com.docker.compose.version": "2.40.3"
+        },
+        "name": "pvcfo-demo-port-relay",
+        "repo_digests": [
+          "pvcfo-port-relay@sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa"
+        ],
+        "repo_tags": [
+          "pvcfo-port-relay:local"
+        ],
+        "running": true,
+        "started_at": "2026-12-24T13:27:19.59915657Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "qdrant",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "3f936bba3a9079886b81b9c10ec3710b13df918c038c5786671bccbd282aafab",
+        "created": "2026-12-23T10:46:03.959670321Z",
+        "health": "healthy",
+        "image": "qdrant/qdrant:v1.21.0",
+        "image_created": "2026-12-21T15:24:39.116711438Z",
+        "image_id": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+        "image_size": 75130077,
+        "labels": {
+          "com.docker.compose.config-hash": "6bf76c6b406f0c0163bee061ba3d08ef44efbaa4fa1160b2b7dbf61cfa2eaaa0",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-qdrant",
+          "com.docker.compose.service": "qdrant",
+          "com.docker.compose.version": "2.40.3",
+          "org.opencontainers.image.description": "Official Qdrant image",
+          "org.opencontainers.image.documentation": "https://qdrant.com/docs",
+          "org.opencontainers.image.source": "https://github.com/qdrant/qdrant",
+          "org.opencontainers.image.title": "Qdrant",
+          "org.opencontainers.image.url": "https://qdrant.com/",
+          "org.opencontainers.image.vendor": "Qdrant",
+          "org.opencontainers.image.version": "v1.21.0"
+        },
+        "name": "pvcfo-qdrant",
+        "repo_digests": [
+          "qdrant/qdrant@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23"
+        ],
+        "repo_tags": [
+          "qdrant/qdrant:latest",
+          "qdrant/qdrant:v1.21.0"
+        ],
+        "running": true,
+        "started_at": "2026-12-23T10:46:08.207737773Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "egress-proxy",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "bfb14be6bbc03d273970e152387881100b3648528025431a7672567748bf5db0",
+        "created": "2026-12-23T08:34:57.890324017Z",
+        "health": "healthy",
+        "image": "pvcfo-egress-proxy:local",
+        "image_created": "2026-12-23T09:34:50.712051001+01:00",
+        "image_id": "sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf",
+        "image_size": 18112402,
+        "labels": {
+          "com.docker.compose.config-hash": "9c3b034832dd2531f5f86d674c5ec3d9e4f90a3b5d4dd98609b31d61d3e40fe2",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml,/root/projects/PrivateVault-CFO/docker-compose.hybrid.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.replace": "pvcfo-egress-proxy",
+          "com.docker.compose.service": "egress-proxy",
+          "com.docker.compose.version": "2.40.3"
+        },
+        "name": "pvcfo-egress-proxy",
+        "repo_digests": [
+          "pvcfo-egress-proxy@sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf"
+        ],
+        "repo_tags": [
+          "pvcfo-egress-proxy:local"
+        ],
+        "running": true,
+        "started_at": "2026-12-23T08:35:20.691308382Z",
+        "status": "running"
+      },
+      {
+        "compose_config_files": [
+          "/root/projects/PrivateVault-CFO/docker-compose.yml"
+        ],
+        "compose_project": "privatevault-cfo",
+        "compose_service": "postgres",
+        "compose_version": "2.40.3",
+        "compose_working_dir": "/root/projects/PrivateVault-CFO",
+        "container_id": "1cd7633b9b9d700d6f3219a98c64a759cf73d63f28dd3fa2b7298f1495d57118",
+        "created": "2026-12-22T19:34:06.450575384Z",
+        "health": "healthy",
+        "image": "postgres:16-alpine",
+        "image_created": "2026-12-16T02:25:08.689666272Z",
+        "image_id": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+        "image_size": 119022384,
+        "labels": {
+          "com.docker.compose.config-hash": "ccc648260fb966a54d8904ca4188042f349856d052f72b6224fa81ae5e0ffbbf",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "privatevault-cfo",
+          "com.docker.compose.project.config_files": "/root/projects/PrivateVault-CFO/docker-compose.yml",
+          "com.docker.compose.project.working_dir": "/root/projects/PrivateVault-CFO",
+          "com.docker.compose.service": "postgres",
+          "com.docker.compose.version": "2.40.3"
+        },
+        "name": "pvcfo-postgres",
+        "repo_digests": [
+          "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
+        ],
+        "repo_tags": [
+          "postgres:16-alpine"
+        ],
+        "running": true,
+        "started_at": "2026-12-22T19:34:12.824723655Z",
+        "status": "running"
+      }
+    ],
+    "docker_available": true,
+    "docker_server_version": "29.1.3",
+    "expected_version": "1.0.0rc4",
+    "image_count": 11,
+    "images": [
+      {
+        "architecture": "amd64",
+        "created": "2026-12-21T15:24:39.116711438Z",
+        "id": "sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+        "labels": {
+          "org.opencontainers.image.description": "Official Qdrant image",
+          "org.opencontainers.image.documentation": "https://qdrant.com/docs",
+          "org.opencontainers.image.source": "https://github.com/qdrant/qdrant",
+          "org.opencontainers.image.title": "Qdrant",
+          "org.opencontainers.image.url": "https://qdrant.com/",
+          "org.opencontainers.image.vendor": "Qdrant",
+          "org.opencontainers.image.version": "v1.21.0"
+        },
+        "os": "linux",
+        "repo_digests": [
+          "qdrant/qdrant@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23"
+        ],
+        "repo_tags": [
+          "qdrant/qdrant:latest",
+          "qdrant/qdrant:v1.21.0"
+        ],
+        "size": 75130077
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-25T07:26:36.316138546+01:00",
+        "id": "sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e",
+        "labels": {
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO Privacy Gateway",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "os": "linux",
+        "repo_digests": [
+          "pvcfo-privacy-gateway@sha256:32241cd8abe5a572cb70510a2d53f37531e90bff99050bdc77c32d135db6b77e"
+        ],
+        "repo_tags": [
+          "pvcfo-privacy-gateway:local"
+        ],
+        "size": 77274795
+      },
+      {
+        "error": "Error response from daemon: No such image: sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7",
+        "id": "sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7",
+        "repo_digests": [],
+        "repo_tags": []
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-18T09:58:32.340341661Z",
+        "id": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
+        "labels": {
+          "org.opencontainers.image.description": "Workflow Automation Tool",
+          "org.opencontainers.image.source": "https://github.com/n8n-io/n8n",
+          "org.opencontainers.image.title": "n8n",
+          "org.opencontainers.image.url": "https://n8n.io",
+          "org.opencontainers.image.version": "3.7.4"
+        },
+        "os": "linux",
+        "repo_digests": [
+          "n8nio/n8n@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c"
+        ],
+        "repo_tags": [
+          "n8nio/n8n:3.7.4",
+          "n8nio/n8n:latest"
+        ],
+        "size": 311605798
+      },
+      {
+        "error": "Error response from daemon: No such image: sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295",
+        "id": "sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295",
+        "repo_digests": [],
+        "repo_tags": []
+      },
+      {
+        "error": "Error response from daemon: No such image: sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6",
+        "id": "sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6",
+        "repo_digests": [],
+        "repo_tags": []
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-25T07:35:07.696705647+01:00",
+        "id": "sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646",
+        "labels": {
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO API",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "os": "linux",
+        "repo_digests": [
+          "pvcfo-api@sha256:aa2d4385b6a2629c5b1f797acbe1199ed85a49eba81701e72b8784247e5a3646"
+        ],
+        "repo_tags": [
+          "pvcfo-api:local"
+        ],
+        "size": 278153519
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-23T09:34:50.712051001+01:00",
+        "id": "sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf",
+        "labels": {},
+        "os": "linux",
+        "repo_digests": [
+          "pvcfo-egress-proxy@sha256:cf327ffff494dca298e890907985a8747d621a0c5519b4fa391da3330db70dbf"
+        ],
+        "repo_tags": [
+          "pvcfo-egress-proxy:local"
+        ],
+        "size": 18112402
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-25T07:28:14.811719947+01:00",
+        "id": "sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6",
+        "labels": {
+          "org.opencontainers.image.revision": "3501e4aac911c8338d37d2146372ad36ee5e5627+rc4-worktree",
+          "org.opencontainers.image.title": "PVC FO Masking API",
+          "org.opencontainers.image.version": "1.0.0-rc.4"
+        },
+        "os": "linux",
+        "repo_digests": [
+          "pvcfo-masking-api@sha256:d26de6d74c2a714b120dad1b19c62c2ac26cc36eb7a1d7006f43e4f3d664a2c6"
+        ],
+        "repo_tags": [
+          "pvcfo-masking-api:local"
+        ],
+        "size": 268731177
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-16T02:25:08.689666272Z",
+        "id": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+        "labels": {},
+        "os": "linux",
+        "repo_digests": [
+          "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
+        ],
+        "repo_tags": [
+          "postgres:16-alpine"
+        ],
+        "size": 119022384
+      },
+      {
+        "architecture": "amd64",
+        "created": "2026-12-22T20:22:16.47953159+01:00",
+        "id": "sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa",
+        "labels": {},
+        "os": "linux",
+        "repo_digests": [
+          "pvcfo-port-relay@sha256:f2eeba9fee01a5acf7dbadbf681becb91ac29b48c8bc1b7924954afa27370baa"
+        ],
+        "repo_tags": [
+          "pvcfo-port-relay:local"
+        ],
+        "size": 18103524
+      }
+    ],
+    "missing_core_services": [],
+    "notes": [
+      "docker image inspect sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7 failed: Error response from daemon: No such image: sha256:3e2c0faba4fc359c22ed5b80ec917856429592866337efea7f471da64f2444b7",
+      "docker image inspect sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295 failed: Error response from daemon: No such image: sha256:4663591d05ea35db56cd7fc92c82ca7811099377bfdb46e7d57b20967035d295",
+      "docker image inspect sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6 failed: Error response from daemon: No such image: sha256:5a429c74f57a2609af138dcbf0482426cb423c093fa902ff97808cf3c48faab6"
+    ],
+    "other_running_containers": [],
+    "pvcfo_container_count": 14,
+    "reason": "all running pvcfo core containers report the expected package version",
+    "services_seen": [
+      "api",
+      "egress-proxy",
+      "masking-api",
+      "n8n",
+      "port-relay",
+      "postgres",
+      "privacy-gateway",
+      "qdrant"
+    ],
+    "status": "PASS",
+    "unverified_services": [],
+    "version_mismatches": []
+  },
+  "mode": "final",
+  "models": {
+    "all_models": [
+      {
+        "details": {
+          "context_length": 8192,
+          "embedding_length": 1024,
+          "families": [
+            "bert"
+          ],
+          "family": "bert",
+          "format": "gguf",
+          "parameter_size": "566.70M",
+          "parent_model": "",
+          "quantization_level": "F16",
+          "runner": "ggml"
+        },
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "model": "bge-m3:latest",
+        "modified_at": "2026-12-23T08:35:17.435198291+01:00",
+        "name": "bge-m3:latest",
+        "size": 1157672605
+      },
+      {
+        "details": {
+          "context_length": 131072,
+          "embedding_length": 2560,
+          "families": [
+            "gemma3"
+          ],
+          "family": "gemma3",
+          "format": "gguf",
+          "parameter_size": "3.88B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "e5a625c803c6a844731d6ab90e29abee6ead89405491900dbaae64ebd1dbbcf6",
+        "model": "gemma3:4b",
+        "modified_at": "2026-12-23T09:43:24.524532215+01:00",
+        "name": "gemma3:4b",
+        "size": 3341010115
+      },
+      {
+        "details": {
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "families": [
+            "qwen2"
+          ],
+          "family": "qwen2",
+          "format": "gguf",
+          "parameter_size": "7.62B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+        "model": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+        "modified_at": "2026-12-23T09:23:20.471658392+01:00",
+        "name": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+        "size": 4683076291
+      },
+      {
+        "details": {
+          "context_length": 131072,
+          "embedding_length": 2560,
+          "families": [
+            "gemma3"
+          ],
+          "family": "gemma3",
+          "format": "gguf",
+          "parameter_size": "3.88B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "e5a625c803c6a844731d6ab90e29abee6ead89405491900dbaae64ebd1dbbcf6",
+        "model": "hf.co/ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+        "modified_at": "2026-12-23T09:42:01.651688876+01:00",
+        "name": "hf.co/ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+        "size": 3341010115
+      },
+      {
+        "details": {
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "families": [
+            "qwen3"
+          ],
+          "family": "qwen3",
+          "format": "gguf",
+          "parameter_size": "4.02B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+        "model": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+        "modified_at": "2026-12-23T09:44:09.858896737+01:00",
+        "name": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+        "size": 2497283341
+      },
+      {
+        "details": {
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "families": [
+            "qwen2"
+          ],
+          "family": "qwen2",
+          "format": "gguf",
+          "parameter_size": "3.1B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "modified_at": "2026-12-24T13:36:29.454764674+01:00",
+        "name": "qwen2.5:3b-instruct-q4_K_M",
+        "size": 1929912432
+      },
+      {
+        "details": {
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "families": [
+            "qwen2"
+          ],
+          "family": "qwen2",
+          "format": "gguf",
+          "parameter_size": "7.62B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "modified_at": "2026-12-23T09:24:04.632229151+01:00",
+        "name": "qwen2.5:7b-instruct-q4_K_M",
+        "size": 4683076291
+      },
+      {
+        "details": {
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "families": [
+            "qwen3"
+          ],
+          "family": "qwen3",
+          "format": "gguf",
+          "parameter_size": "4.02B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M",
+          "runner": "ggml"
+        },
+        "digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+        "model": "qwen3:4b-instruct-2507",
+        "modified_at": "2026-12-23T09:46:34.21186241+01:00",
+        "name": "qwen3:4b-instruct-2507",
+        "size": 2497283341
+      }
+    ],
+    "digest_mismatches": [],
+    "missing": [],
+    "ollama_available": true,
+    "ollama_version": "0.40.25",
+    "reason": "all required Ollama models are present with the expected digests",
+    "required": [
+      {
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "digest_matches_expected": true,
+        "expected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "matched_via_alias": null,
+        "modified_at": "2026-12-24T13:36:29.454764674+01:00",
+        "name": "qwen2.5:3b-instruct-q4_K_M",
+        "present": true,
+        "role": "Arm E dev-selected/held-out model and rc.3 reasoning run",
+        "size": 1929912432
+      },
+      {
+        "digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+        "digest_matches_expected": true,
+        "expected_digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+        "matched_via_alias": null,
+        "modified_at": "2026-12-23T09:46:34.21186241+01:00",
+        "name": "qwen3:4b-instruct-2507",
+        "present": true,
+        "role": "Arm E dev-pilot candidate",
+        "size": 2497283341
+      },
+      {
+        "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+        "digest_matches_expected": true,
+        "expected_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+        "matched_via_alias": null,
+        "modified_at": "2026-12-23T09:24:04.632229151+01:00",
+        "name": "qwen2.5:7b-instruct-q4_K_M",
+        "present": true,
+        "role": "Arm E 7B dev pilot",
+        "size": 4683076291
+      },
+      {
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "digest_matches_expected": true,
+        "expected_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "matched_via_alias": null,
+        "modified_at": "2026-12-23T08:35:17.435198291+01:00",
+        "name": "bge-m3:latest",
+        "present": true,
+        "role": "RAG extended retrieval embeddings",
+        "size": 1157672605
+      }
+    ],
+    "status": "PASS"
+  },
+  "preserved_rc3_cloud_evidence": {
+    "arm_e_equivalence": {
+      "added": [],
+      "checked": 2,
+      "identical": 0,
+      "missing": [],
+      "review_required": [
+        "pvcfo/benchmark/arm_e.py",
+        "scripts/run_arm_e.py"
+      ]
+    },
+    "evidence_tree": {
+      "bytes": 58106711,
+      "file_count": 301,
+      "path": "evidence/v1.0.0-rc.3",
+      "tree_sha256": "6478dd568b2ed65833b44983aa39c334f2a70aac386b668807faef0c708b206a"
+    },
+    "fixtures": {
+      "corpus": {
+        "advisory_task_count": 144,
+        "advisory_tasks_sha256": "260e2ba42882e49dcfccab5dd2b8eb0438beffbc8f458c9e787c0051fbf37a2f",
+        "available": true,
+        "canonical_manifest_matches_rc3": true,
+        "canonical_manifest_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+        "files_listed": 994,
+        "files_mismatched": [],
+        "files_missing": [],
+        "files_verified": 994,
+        "manifest_matches_rc3": true,
+        "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+        "path": "datasets/synthetic/corpus_v1",
+        "rc3_reference": {
+          "corpus_manifest_canonical_sha256": "63126003873afd90d5ce74c53e4dce4b113ce669d97f08c000ca2c5d5e0d5646",
+          "corpus_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
+          "task_count": 120,
+          "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e"
+        },
+        "status": "PASS",
+        "task_count_matches_rc3": true,
+        "task_ids_match_rc3": true,
+        "task_ids_sha256": "7e9ec056f6987a30f0a307346b190bb3b4c01cc6908fe0d9dab137a93a3aac4e",
+        "test_task_count": 120
+      },
+      "reasoning_dataset": {
+        "available": true,
+        "expected_answer_source": "deterministic local ledger/forecast/scenario/portfolio/evidence engine; no LLM",
+        "files_listed": 4,
+        "files_mismatched": [],
+        "files_verified": 4,
+        "manifest_sha256": "e2d49eb3b128926801ebfaa3d25d57b9465ce0560d67a191b206c77c45f351cd",
+        "manifest_sha_file": "0f2689d5b2d42edca72e4d73bbd1b6334638027e7e06a7ec4d9ca889a7c8491d",
+        "path": "datasets/synthetic/reasoning_v1",
+        "status": "PASS"
+      }
+    },
+    "live_adf_equivalence": {
+      "added": [],
+      "checked": 1133,
+      "identical": 1119,
+      "label_only": [
+        "pvcfo/__init__.py",
+        "pvcfo/benchmark/harness.py",
+        "pvcfo/benchmark/lab.py",
+        "pvcfo/benchmark/live.py",
+        "pvcfo/benchmark/reasoning.py",
+        "pvcfo/benchmark/security_lab.py",
+        "scripts/aggregate_live_repeats.py",
+        "scripts/reconcile_openrouter_usage.py",
+        "scripts/run_live_benchmark.py"
+      ],
+      "missing": [],
+      "review_required": [],
+      "reviewed_changes": [
+        {
+          "path": "pvcfo/advisor/service.py",
+          "reason": "rc.4 splits retrieve_evidence into the legacy typed-advisory path and a deterministic evidence gate for evidence_retrieval questions. The six typed advisory intents (all 120 test tasks) take the legacy path; numeric answer and legacy evidence collection are unchanged. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+          "reference_sha256": "23f47de05e8bd5327629d649b48a51e9cfee80f05005bd130f5af9e9ba9f2b38",
+          "reviewed_at": "2026-12-24",
+          "sha256": "6779c3102f2e29dfd3ba951da3f49d5d114b35ec3f71aea0a55ea6c26205e53f",
+          "status": "changed_reviewed"
+        },
+        {
+          "path": "pvcfo/api/routes/rag.py",
+          "reason": "rc.4 adds /v1/rag/answer using the deterministic gate. The isolated live A-D/F runner does not call the API route. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+          "reference_sha256": "38d9a0080521701bf0b520735fff47dcbd41f7a60ebf8c3d5743eb657128d928",
+          "reviewed_at": "2026-12-24",
+          "sha256": "d70e15a68e906493669c817d78c1dfd49de5af5fb021996ca9e3405512c17425",
+          "status": "changed_reviewed"
+        },
+        {
+          "path": "pvcfo/benchmark/rag_hard.py",
+          "reason": "New RAG-HARD-01 held-out evaluation helper added in rc.4. It imports live helpers but live.py/harness.py do not import it, so its presence does not alter the A-D/F run path. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+          "reviewed_at": "2026-12-24",
+          "sha256": "63d7b47f954217d14758f1da93ec427762dbc30acc23580df2ecb2971681a8ef",
+          "status": "added_reviewed"
+        },
+        {
+          "path": "pvcfo/rag/gate.py",
+          "reason": "RAG-HARD-01 deterministic evidence gate added in rc.4. It is invoked only for questions classified as evidence_retrieval; all 120 frozen advisory questions classify to their six typed intents, so the live A-D/F typed-answer path does not enter this module. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
+          "reviewed_at": "2026-12-24",
+          "sha256": "d2d31a4fbb4ce8197483274b4f1124e6f71b53d7717737774c9de002819612c5",
+          "status": "added_reviewed"
+        },
+        {
+          "path": "pvcfo/rag/retrieval.py",
+          "reason": "rc.4 adds optional query_vector/source fields to search_hybrid_reranked; the default live A-D/F path does not pass query_vector and proposal/evidence scoring does not consume source. Reviewed by the benchmark-methodology/provenance workstream; no change to the default request, prompt or scoring path.",
+          "reference_sha256": "ce43de45b84d868caec676f7be137340b08d10f920b4fed7978f0895e0b51299",
+          "reviewed_at": "2026-12-24",
+          "sha256": "e265f4d9825ec9c8aab4821ac13b3a3d3959f2e72f7bde67bb99c1ff8ab56248",
+          "status": "changed_reviewed"
+        }
+      ]
+    },
+    "live_cloud_evidence": {
+      "checksum_verification": {
+        "exists": true,
+        "mismatches": [],
+        "missing": [],
+        "parse_errors": [],
+        "path": "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.3/benchmark-repeats/checksums.sha256",
+        "verified": 56
+      },
+      "checksums_verified": true,
+      "path": "evidence/v1.0.0-rc.3/benchmark-repeats"
+    },
+    "notes": [
+      "Release-label-only changes since rc.3: pvcfo/__init__.py, pvcfo/benchmark/harness.py, pvcfo/benchmark/lab.py, pvcfo/benchmark/live.py, pvcfo/benchmark/reasoning.py, pvcfo/benchmark/security_lab.py, scripts/aggregate_live_repeats.py, scripts/reconcile_openrouter_usage.py, scripts/run_live_benchmark.py",
+      "Reviewed changes accepted: pvcfo/advisor/service.py, pvcfo/api/routes/rag.py, pvcfo/benchmark/rag_hard.py, pvcfo/rag/gate.py, pvcfo/rag/retrieval.py"
+    ],
+    "reason": "rc.3 live-cloud evidence checksums pass and A-D/F runtime, policies, prompts and frozen fixtures are equivalent to the rc.3 release commit after release-label normalisation and the explicitly reviewed change list.",
+    "reasoning_equivalence": {
+      "added": [],
+      "checked": 10,
+      "identical": 8,
+      "label_only": [
+        "pvcfo/benchmark/reasoning.py",
+        "scripts/run_reasoning_benchmark.py"
+      ],
+      "missing": [],
+      "review_required": []
+    },
+    "reference_commit": "f85f943ee48aabe104e41589f6677966e32a8378",
+    "reference_subject": "release: v1.0.0-rc.3 final validation and release hardening",
+    "report": "preserved-rc3-evidence.json",
+    "status": "PASS"
+  },
+  "release": "v1.0.0-rc.4",
+  "release_evidence_present": true,
+  "repo_root": "/root/projects/PrivateVault-CFO",
+  "reviewed_change_overrides": {},
+  "schema_version": "1.0",
+  "skipped_tests": {
+    "baseline_rc3": {
+      "available": true,
+      "expected_counts": {
+        "integration": 3,
+        "unit": 1
+      },
+      "explanations": [
+        {
+          "message": "fastembed is installed; optional live model loading is covered manually",
+          "nodeid": "tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error",
+          "suite": "unit"
+        },
+        {
+          "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+          "nodeid": "tests.integration.test_active_egress::test_active_egress_suite_passes_against_live_stack",
+          "suite": "integration"
+        },
+        {
+          "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+          "nodeid": "tests.integration.test_rag_ollama::test_real_ollama_embedding_outbox_and_reranked_retrieval",
+          "suite": "integration"
+        },
+        {
+          "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+          "nodeid": "tests.integration.test_workflows::test_live_n8n_workflows_active_when_requested",
+          "suite": "integration"
+        }
+      ],
+      "skipped_test_count": 4,
+      "suite_skips": []
+    },
+    "clean_checkout": {
+      "available": true,
+      "skipped_test_count": 4
+    },
+    "comparison_source": "evidence/v1.0.0-rc.4",
+    "comparison_suites": [
+      "benchmark",
+      "e2e",
+      "integration",
+      "lint",
+      "security",
+      "static",
+      "unit"
+    ],
+    "explained_skips": [
+      {
+        "message": "fastembed is installed; optional live model loading is covered manually",
+        "nodeid": "tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error",
+        "suite": "unit"
+      },
+      {
+        "message": "set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack",
+        "nodeid": "tests.integration.test_active_egress::test_active_egress_suite_passes_against_live_stack",
+        "suite": "integration"
+      },
+      {
+        "message": "local Ollama is not reachable at http://docker.internal: ConnectError",
+        "nodeid": "tests.integration.test_rag_ollama::test_real_ollama_embedding_outbox_and_reranked_retrieval",
+        "suite": "integration"
+      },
+      {
+        "message": "live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)",
+        "nodeid": "tests.integration.test_workflows::test_live_n8n_workflows_active_when_requested",
+        "suite": "integration"
+      }
+    ],
+    "explanation": "rc.3 baseline skips are environment/optional-integration skips: unit:tests.unit.test_rag_embeddings::test_fastembed_without_dependency_is_a_typed_config_error (fastembed is installed; optional live model loading is covered manually); integration:tests.integration.test_active_egress::test_active_egress_suite_passes_against_live_stack (set PVC_FO_RUN_ACTIVE_EGRESS=1 with a running Compose stack); integration:tests.integration.test_rag_ollama::test_real_ollama_embedding_outbox_and_reranked_retrieval (local Ollama is not reachable at http://docker.internal: ConnectError); integration:tests.integration.test_workflows::test_live_n8n_workflows_active_when_requested (live n8n check disabled (set PVC_FO_N8N_LIVE_TEST=1 to enable)). Compared against evidence/v1.0.0-rc.4: 4 baseline skip(s) reproduced, 0 new/unexplained skip(s).",
+    "rc4_evidence": {
+      "available": true,
+      "skipped_test_count": 4,
+      "suite_skips": []
+    },
+    "resolved_baseline_skips": [],
+    "unexplained": []
+  },
+  "status": "PASS",
+  "target_is_head": true,
+  "tested_equals_committed": true,
+  "tested_file_hash_mismatches": [],
+  "tested_files_report": "tested-files.json",
+  "tested_files_summary": {
+    "by_category": {
+      "build_config": {
+        "match": 8
+      },
+      "ci": {
+        "match": 1
+      },
+      "fixture": {
+        "match": 1013
+      },
+      "policy_schema": {
+        "match": 6
+      },
+      "runtime_pkg": {
+        "match": 130
+      },
+      "runtime_services": {
+        "match": 8
+      },
+      "runtime_web": {
+        "match": 31
+      },
+      "tests": {
+        "match": 103
+      },
+      "tooling": {
+        "match": 56
+      },
+      "workflow": {
+        "match": 2
+      }
+    },
+    "extra": 0,
+    "match": 1358,
+    "missing": 0,
+    "modified": 0,
+    "total": 1358,
+    "untracked_runtime": 0
+  },
+  "worktree": {
+    "allowed_dirty_paths": [
+      "evidence/v1.0.0-rc.4/provenance/"
+    ],
+    "dirty_entries": [
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout.md",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/acceptance/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/benchmark_tests/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/integration/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/lint/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/rag/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/security/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/static/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/unit/metrics.json",
+        "status": "??"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/web_build/metrics.json",
+        "status": "??"
+      }
+    ],
+    "tracked_dirty_count": 0,
+    "unallowed_dirty_paths": [],
+    "untracked_count": 11,
+    "worktree_clean": true
+  },
+  "worktree_clean": true
+}
