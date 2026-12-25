@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0",
+  "decision": "GO",
+  "approved_by": "SergeyGer",
+  "approved_at": "2026-12-25T13:53:01+01:00",
+  "source": "Owner authorization in the project chat (2026-12-25): accepted the Final Release Report and Results of Release Finalization; GO for stable v1.0.0 after the listed final actions.",
+  "authorized_actions": [
+    "Create annotated tag v1.0.0 and publish GitHub Release (not pre-release)",
+    "Finalize stable packaging: Python package/API/frontend/UI and metadata at 1.0.0",
+    "Rebuild release images and update the demo instance",
+    "Final security triage of the 12 remaining CodeQL alerts; fix substantial release-config issues; defer synthetic/test/historical items to roadmap",
+    "Complete architecture visualization (n8n screenshots and end-to-end trust-boundary diagram)",
+    "Fresh clean-checkout/provenance for the stable version; update release notes and evidence",
+    "Close Issue #8 and move remaining non-critical improvements to the roadmap"
+  ],
+  "confirmed_decisions": [
+    "PV-1301 remains PASS",
+    "No Management Key; OpenRouter Guardrails unchanged",
+    "V2 hash-commitment public-evidence sanitization deferred to roadmap; no re-signing now",
+    "Residual USD 0.01252510 remains documented unresolved",
+    "Host firewall unchanged; permanent deployment URL optional",
+    "Social Preview approved for upload",
+    "Budget USD 0; no new paid LLM calls, GPU, purchases or infrastructure expansion"
+  ],
+  "visual_acceptance": {
+    "accepted": true,
+    "accepted_at": "2026-12-25",
+    "baseline_release": "v1.0.0-rc.4",
+    "scope": "demo, 60-second video and screenshots; recorded as v1.0.0 visual baseline without re-recording",
+    "social_preview_upload": "approved; GitHub REST has no social-preview endpoint; manual upload remains optional"
+  },
+  "tag": "v1.0.0",
+  "release_url": "https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0",
+  "repository": "https://github.com/SergeyGer/PrivateVault-CFO",
+  "budget_usd": 0,
+  "sanitized": true,
+  "secret_values_recorded": false
+}
