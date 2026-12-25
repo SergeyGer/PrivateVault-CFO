@@ -171,13 +171,19 @@ are not rewritten.
 untracked tree, logs, evidence and tests. Final evidence
 `evidence/v1.0.0-rc.4/security/secret_scan.json`:
 
-* 7 commits, 1,968 tracked files, 42 untracked non-ignored files and 1,971
-  current files scanned (10 MB limit/binary skips recorded), plus history;
+* 10 commits, 2,289 tracked files, 1 untracked non-ignored file (the new
+  scanner test, committed immediately after) and 2,262 current files scanned (10 MB limit/binary skips recorded), plus history;
   `.env` and `.git-token` are ignored, untracked and absent from git history;
   `.git-token` content was not read;
-* gitleaks produced 1,183 raw history matches; after deduplication, 160
-  findings remain, all non-secret: 57 placeholder, 66 synthetic corpus value,
-  32 test fixture and 5 documentation example; **0 real/suspected**;
+* gitleaks produced 1,413 raw history matches; after deduplication, 188
+  findings remain, all non-secret: 59 placeholder, 86 synthetic corpus value,
+  34 test fixture, 5 documentation example and 4 integrity hash; **0
+  real/suspected**;
+* integrity-hash classification: a 64-hex value is exempt only when the same
+  JSON line is a `sha256`/`keys_sha256`/`digest`/`fingerprint` field, so the
+  config hashes of `.env.example` in provenance/acceptance/manifest evidence are
+  classified as `integrity_hash`; the same digest under any other field is not
+  exempt (unit-tested in `tests/security/test_secret_scan_integrity_hash.py`);
 * classification now recognizes synthetic account-key (`P07-fx-gbp`-style)
   and acceptance run/document-key (`acceptance-…`-style) identifiers matched
   by gitleaks' generic-api-key rule, without suppressing known provider tokens
@@ -383,7 +389,7 @@ and its limitations.
   committed. Compose images currently use pinned tags (no `:latest` found).
 * **PV-1202 secret scan**: the dedicated scanner is broader than ST-08 (git
   history via gitleaks and custom rules, ignored logs/evidence/tests). rc.4
-  reports 160 non-secret findings and 0 real/suspected; the exposed
+  reports 188 non-secret findings and 0 real/suspected; the exposed
   `N8N_OWNER_PASSWORD` was rotated, the obsolete salt/env backup removed, and
   no history rewrite was performed. The scanner now classifies synthetic
   account/acceptance identifiers that trigger gitleaks' generic-api-key rule.

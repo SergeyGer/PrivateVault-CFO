@@ -4,10 +4,10 @@ Generated independently from the recorded evidence by `scripts/acceptance_matrix
 
 ## Snapshot and authority
 
-- Assessment generated: `2026-12-25T07:39:33+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
+- Assessment generated: `2026-12-25T07:54:54+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
 - Suite evidence sources: `benchmark` ← `v1.0.0-rc.4`, `e2e` ← `v1.0.0-rc.4`, `integration` ← `v1.0.0-rc.4`, `lint` ← `v1.0.0-rc.4`, `security` ← `v1.0.0-rc.4`, `static` ← `v1.0.0-rc.4`, `unit` ← `v1.0.0-rc.4`
-- Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `e3eb06fcce0903683c305c81e733b7a166ee4e33ff87ef588260584d34af9149`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
-- Code snapshot: commit `816a6e61dddc05814c1c0db5a558875589673592` on `main` (dirty=True).
+- Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `7a4abc2a34bdb1e5ebac0fb804b556e719294d2d26d046195403e2da406f3f8e`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
+- Code snapshot: commit `aa55b3a7050d34ec63dd15de096bdb05ffeedd5e` on `post-rc4/scan-integrity-hash` (dirty=True).
 - Frozen corpus `corpus_v1`, manifest sha256 `b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2`, 994/994 fixture files verified.
 - Benchmark report (mock/replay baseline): release `v1.0.0-rc.4`, generated `2026-12-25T06:28:06Z`, label `mock/replay`, live `BLOCKED`.
 - Live benchmark report: release `v1.0.0-rc.2`, label `live`, live `RAN`, report `benchmarks/results/live-20261224T121508Z/report.json`.
@@ -537,26 +537,25 @@ Skipped tests:
 
 ### Primary: `v1.0.0-rc.4` — warn (consistent=True, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=221; checks passed 88/96 (failures=0, warnings=8).
-- Fixture files 994/994; current git `816a6e61dddc05814c1c0db5a558875589673592`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=297; checks passed 88/95 (failures=0, warnings=7).
+- Fixture files 994/994; current git `aa55b3a7050d34ec63dd15de096bdb05ffeedd5e`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 16 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_privacy.json
-- [warn] `aggregate_checksum_coverage`: 76 file(s) not listed in aggregate checksums: provenance/clean-checkout-invocation.log, provenance/clean-checkout.json, provenance/clean-checkout.md, provenance/clean-checkout/suites/acceptance/junit.xml, provenance/clean-checkout/suites/acceptance/logs/combined.log, provenance/clean-checkout/suites/acceptance/logs/stderr.0.log, provenance/clean-checkout/suites/acceptance/logs/stderr.log, provenance/clean-checkout/suites/acceptance/logs/stdout.0.log, provenance/clean-checkout/suites/acceptance/logs/stdout.log, provenance/clean-checkout/suites/acceptance/metrics.json
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
-- [warn] `git_provenance`: current HEAD 816a6e61dddc05814c1c0db5a558875589673592 is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
+- [warn] `git_provenance`: current HEAD aa55b3a7050d34ec63dd15de096bdb05ffeedd5e is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
 ### Fallback: `v1.0.0-rc.3` — warn (consistent=True, provenance_complete=False)
 
 - Suites 7/7 (missing=[]), tests=574, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=281; checks passed 88/95 (failures=0, warnings=7).
-- Fixture files 994/994; current git `816a6e61dddc05814c1c0db5a558875589673592`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- Fixture files 994/994; current git `aa55b3a7050d34ec63dd15de096bdb05ffeedd5e`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 11 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, openrouter_privacy.json, salt_rotation.json, secret_scan.json
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
-- [warn] `git_provenance`: current HEAD 816a6e61dddc05814c1c0db5a558875589673592 is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
+- [warn] `git_provenance`: current HEAD aa55b3a7050d34ec63dd15de096bdb05ffeedd5e is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 

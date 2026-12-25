@@ -51,7 +51,7 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   rc.4 commit.
 * **Resolved in rc.4:** Arm E is complete at 3/3 repeats; N8N owner password was
   rotated; the obsolete old-salt backup was validated and removed; secret scan
-  has 160 findings/0 real or suspected.
+  has 188 findings/0 real or suspected.
 
 ## Scope and non-claims
 
