@@ -28,11 +28,19 @@ follow-up alerts were opened on the new lines: **24** (mock API: the log still
 interpolated the env-derived username) and **23** (dev-static: CodeQL still
 reads the `fail()` parameter as secret-tainted). Alert 24 was fixed by making
 all mock startup logs fully static (no env values interpolated) and by
-extending the regression test; the next rescan should close it. Alert 23 was
-dismissed as a reviewed false positive: `fail()` receives only rule labels, file
-paths/lines and exception text — never a credential value — and all output is
-additionally passed through `redact_secret_values()` with a regression test.
-These were not dismissed merely because they were pre-existing.
+extending the regression test; the rescan after `b6a1df9` **closed alert 24**.
+Alert 23 was dismissed as a reviewed false positive: `fail()` receives only rule
+labels, file paths/lines and exception text — never a credential value — and all
+output is additionally passed through `redact_secret_values()` with a regression
+test. These were not dismissed merely because they were pre-existing.
+
+**Final open CodeQL set (12 alerts, all outside the reviewed rc.4 categories):**
+bootstrap-n8n clear-text storage/logging (`7`, `8`, `13`), synthetic-corpus
+clear-text storage (`9`–`12`), historical rc.3 range-server (`3`–`6`),
+egress-proxy probe insecure TLS (`1`). No open alert remains for the rc.4
+range-server, mock API, detector ReDoS or dev-static categories; alerts `2`,
+`22` and `23` are dismissed false positives. A separate triage of the remaining
+12 is recommended and is not claimed complete here.
 
 The rc.3 historical `range-server.py` copy keeps alerts 3–6 because it is
 immutable historical evidence and is not running; do not run it. Other

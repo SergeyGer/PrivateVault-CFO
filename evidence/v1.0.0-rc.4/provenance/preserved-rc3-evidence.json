@@ -83,8 +83,8 @@
   },
   "delta_from_rc3": {
     "counts": {
-      "A": 20,
-      "M": 44
+      "A": 24,
+      "M": 46
     },
     "files": [
       {
@@ -176,6 +176,10 @@
         "status": "M"
       },
       {
+        "path": "pvcfo/masking/detectors.py",
+        "status": "M"
+      },
+      {
         "path": "pvcfo/rag/gate.py",
         "status": "A"
       },
@@ -210,6 +214,10 @@
       {
         "path": "scripts/collect_release_provenance.py",
         "status": "A"
+      },
+      {
+        "path": "scripts/dev_static_checks.py",
+        "status": "M"
       },
       {
         "path": "scripts/evaluate_classification.py",
@@ -288,6 +296,10 @@
         "status": "A"
       },
       {
+        "path": "scripts/verify_openrouter_models.py",
+        "status": "A"
+      },
+      {
         "path": "scripts/verify_openrouter_privacy.py",
         "status": "M"
       },
@@ -332,8 +344,20 @@
         "status": "A"
       },
       {
+        "path": "tests/security/test_final_security_review.py",
+        "status": "A"
+      },
+      {
+        "path": "tests/security/test_openrouter_models.py",
+        "status": "A"
+      },
+      {
         "path": "tests/security/test_openrouter_privacy.py",
         "status": "M"
+      },
+      {
+        "path": "tests/security/test_secret_scan_integrity_hash.py",
+        "status": "A"
       },
       {
         "path": "tests/unit/test_rag_gate.py",
@@ -408,7 +432,7 @@
       "status": "PASS"
     }
   },
-  "generated_at": "2026-12-25T07:38:59+00:00",
+  "generated_at": "2026-12-25T12:34:12+00:00",
   "live_adf_equivalence": {
     "added": [],
     "changed": [
@@ -468,6 +492,13 @@
         "status": "release_label_only"
       },
       {
+        "current_sha256": "3989b3e41f988003bec1a6809050d3651654ae7d19dc29dc00b4c231e22f16fe",
+        "mode": "100644",
+        "path": "pvcfo/masking/detectors.py",
+        "reference_sha256": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+        "status": "changed_reviewed"
+      },
+      {
         "current_sha256": "d2d31a4fbb4ce8197483274b4f1124e6f71b53d7717737774c9de002819612c5",
         "path": "pvcfo/rag/gate.py",
         "status": "added_reviewed"
@@ -499,7 +530,7 @@
       }
     ],
     "checked": 1133,
-    "identical": 1119,
+    "identical": 1118,
     "label_only": [
       "pvcfo/__init__.py",
       "pvcfo/benchmark/harness.py",
@@ -538,6 +569,14 @@
         "status": "added_reviewed"
       },
       {
+        "path": "pvcfo/masking/detectors.py",
+        "reason": "ReDoS hardening: bounded canary regex + manual account-label helper; masking/synthetic tests and clean-checkout pass; no change to masking semantics.",
+        "reference_sha256": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+        "reviewed_at": "2026-12-25T12:34:12+00:00",
+        "sha256": "3989b3e41f988003bec1a6809050d3651654ae7d19dc29dc00b4c231e22f16fe",
+        "status": "changed_reviewed"
+      },
+      {
         "path": "pvcfo/rag/gate.py",
         "reason": "RAG-HARD-01 deterministic evidence gate added in rc.4. It is invoked only for questions classified as evidence_retrieval; all 120 frozen advisory questions classify to their six typed intents, so the live A-D/F typed-answer path does not enter this module. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
         "reviewed_at": "2026-12-24",
@@ -568,7 +607,7 @@
   },
   "notes": [
     "Release-label-only changes since rc.3: pvcfo/__init__.py, pvcfo/benchmark/harness.py, pvcfo/benchmark/lab.py, pvcfo/benchmark/live.py, pvcfo/benchmark/reasoning.py, pvcfo/benchmark/security_lab.py, scripts/aggregate_live_repeats.py, scripts/reconcile_openrouter_usage.py, scripts/run_live_benchmark.py",
-    "Reviewed changes accepted: pvcfo/advisor/service.py, pvcfo/api/routes/rag.py, pvcfo/benchmark/rag_hard.py, pvcfo/rag/gate.py, pvcfo/rag/retrieval.py"
+    "Reviewed changes accepted: pvcfo/advisor/service.py, pvcfo/api/routes/rag.py, pvcfo/benchmark/rag_hard.py, pvcfo/masking/detectors.py, pvcfo/rag/gate.py, pvcfo/rag/retrieval.py"
   ],
   "reason": "rc.3 live-cloud evidence checksums pass and A-D/F runtime, policies, prompts and frozen fixtures are equivalent to the rc.3 release commit after release-label normalisation and the explicitly reviewed change list.",
   "reasoning_equivalence": {

@@ -17,14 +17,14 @@
     ]
   ],
   "description": "ruff check . + python -m compileall",
-  "duration_seconds": 2.287,
+  "duration_seconds": 1.864,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:29:51+00:00",
+  "finished_at": "2026-12-25T12:27:26+00:00",
   "notes": [],
   "required": true,
   "skip_reason": null,
   "skipped_tests": [],
-  "started_at": "2026-12-25T07:29:49+00:00",
+  "started_at": "2026-12-25T12:27:24+00:00",
   "status": "passed",
   "suite": "lint",
   "tests": {

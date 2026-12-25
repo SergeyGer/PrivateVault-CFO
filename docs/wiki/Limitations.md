@@ -35,8 +35,16 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   USD 0.01252510 accepted as documented unresolved. Guarantee is key-scoped; no
   account-wide ZDR claim and no independent verification of owner-attested
   settings (no Management Key).
-* **Host firewall:** not applied; active egress 107/107, redirect 16/16 and
-  isolated netns 8/8 pass, but this remains a residual layer.
+* **Host firewall / network:** project nftables template not applied; pre-existing
+  UFW is active (default deny, only SSH 22 allowed); app/DB/demo/LLM/UI ports
+  loopback-only; external-IP probes closed; only ephemeral Quick Tunnels expose
+  the synthetic demo and public video review assets. Active egress 107/107,
+  redirect 16/16 and isolated netns 8/8 pass, but this remains a residual layer.
+* **CodeQL/public evidence:** reviewed four categories have no open rc.4 alerts;
+  12 pre-existing alerts remain (bootstrap-n8n/synthetic storage, rc.3 historical
+  range-server, egress-probe TLS); 2/22/23 dismissed as reviewed false positives.
+  Public evidence retains masked label/workspace UUID as binding identifiers;
+  optional v2 hash-commitment sanitization requires owner re-sign.
 * **RAG-HARD-01 limits:** the gate passes, but held-out questions were authored
   after observing the v2 development set (authoring bias), three `FX Transfer`
   queries add extra citations, and one German query misses the validated

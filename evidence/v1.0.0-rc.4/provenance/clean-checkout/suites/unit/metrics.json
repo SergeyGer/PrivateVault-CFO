@@ -10,9 +10,9 @@
     ]
   ],
   "description": "pytest tests/unit",
-  "duration_seconds": 249.566,
+  "duration_seconds": 171.009,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:34:50+00:00",
+  "finished_at": "2026-12-25T12:30:33+00:00",
   "notes": [],
   "required": true,
   "skip_reason": null,
@@ -23,7 +23,7 @@
       "name": "test_fastembed_without_dependency_is_a_typed_config_error"
     }
   ],
-  "started_at": "2026-12-25T07:30:41+00:00",
+  "started_at": "2026-12-25T12:27:42+00:00",
   "status": "passed",
   "suite": "unit",
   "tests": {

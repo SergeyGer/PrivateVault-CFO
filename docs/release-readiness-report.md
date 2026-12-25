@@ -1,7 +1,7 @@
 # Release Readiness Report — PrivateVault CFO v1.0.0-rc.4 → v1.0.0
 
 **Date:** 2026-12-25 · **Prepared by:** development agent ·
-**Decision authority:** owner (Sergey Ger) · **Final for rc.4 closure.**
+**Decision authority:** owner (Sergey Ger) · **Final for release finalization; rc.4 closure record completed.**
 
 ## Decision
 
@@ -9,8 +9,13 @@
 criteria and all five mandatory gates **PASS**; PV-1301 is closed on the basis
 of the signed owner attestation (owner-attested checks clearly labelled; no
 account-wide ZDR claim). `release_ready_for_owner_approval=true` in the
-acceptance matrix. The remaining blockers in the release decision are the
-explicit owner approvals listed below, not technical failures.
+acceptance matrix. **GO/NO-GO recommendation: GO** for the owner to approve the
+`v1.0.0` release, conditional on the owner's visual/real-device acceptance and
+explicit tag approval; **NO-GO for creating any tag/release before that
+approval**. The remaining blockers in the release decision are the explicit
+owner approvals listed below, not technical failures. Release-finalization
+fixes, fresh provenance on `b6a1df9`, security/network review and the visual
+final set are complete; evidence commit follows.
 
 `v1.0.0` requires the owner's separate explicit approval. No `v1.0.0` tag or
 GitHub release exists. No paid inference/benchmark calls, GPU rental or hardware
@@ -25,17 +30,19 @@ purchase was made for this verification or closure.
 | Tag commit | `aa55b3a` — adds only provenance/acceptance/docs (0 runtime-file changes vs `816a6e6`) |
 | Main before PV-1301 closure | `da522f0` (verification/model/residual/release-readiness report, PR #13) |
 | PV-1301 closure commit | `7477af3` (PR #14: signed owner evidence, final acceptance, README/CHANGELOG/wiki/report/visual links) |
-| Release-finalization commit | `d9d4922` (PR #15: security review fixes/tests, network exposure review, public-evidence minimization, Release Notes draft, visual/caption update, topics) |
-| Final provenance/evidence commit | follows `d9d4922` (provenance + final report/evidence only; no application runtime changes) |
+| Release-finalization commits | `d9d4922` (PR #15: security review fixes/tests, network exposure review, public-evidence minimization, Release Notes draft, visual/caption update, topics); `b6a1df9` (PR #16: static mock startup logs, CodeQL rescan documentation, rc.4 tag provenance archive) |
+| Fresh provenance candidate | `b6a1df9` — fresh `tested_equals_committed=True`, worktree clean, clean-checkout 9/9, 0 blockers (final evidence commit after it adds only provenance/report/evidence) |
+| Final provenance/evidence commit | this commit — adds the fresh provenance, final acceptance/report, sanitized docs and wiki sync only; no application runtime changes. Exact SHA in final handoff/git history; the existing `v1.0.0-rc.4` tag is unchanged |
+| Fresh provenance | `PASS` on `b6a1df9`: 9/9 clean-checkout suites (529 unit, 46 integration, 39 security, 7 acceptance, 51 benchmark, 19 rag; 0 skipped); 1,362 tested files matched/0 modified; images PASS (11 images, 14 containers, no missing core services); models PASS; rc.3 provenance PASS (1,133 A–D/F checks: 1,118 identical, 9 label-only, 6 reviewed changes incl. the ReDoS hardening with recorded reason); blockers 0 |
 | Versions | Python `1.0.0rc4`, API `1.0.0rc4`, web `1.0.0-rc.4`, UI `v1.0.0-rc.4` |
-| CI | 7/7 required checks green on `816a6e6`, `aa55b3a`, `672315c`, `da522f0` and the closure commit; `main` protected |
+| CI | 7/7 required checks green on `816a6e6`, `aa55b3a`, `672315c`, `da522f0`, `7477af3`, `d9d4922`, `b6a1df9` and the final evidence commit; `main` protected |
 | `v1.0.0` | **not created / not authorized**; GitHub releases list is empty |
 | GitHub About topics | 20 topics set (fintech, personal-finance, financial-analytics, privacy-preserving, privacy-by-design, data-masking, data-governance, ai-governance, artificial-intelligence, llm, rag, local-llm, ollama, qdrant, n8n, ocr, openrouter, financial-forecasting, cybersecurity, self-hosted) |
 
 ## Acceptance matrix
 
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (final matrix regenerated
-2026-12-25T12:04:18Z; `docs/acceptance-matrix.md`). AC-11/AC-12 pass on the
+2026-12-25T12:35:30Z; `docs/acceptance-matrix.md`). AC-11/AC-12 pass on the
 rc.4 synthetic demo and 60-second video. 12/12 alone does not authorize
 `v1.0.0`.
 
@@ -130,23 +137,31 @@ no paid calls; exit 0):
   in `docs/visual-acceptance.md`; video re-muxed with improved caption timing
   and re-accepted publicly at 2026-12-25T12:02:13Z (`public-acceptance.json`
   PASS); Social Preview 1280×640 provided but not uploaded.
-* **Final provenance:** a fresh clean-checkout/provenance run on release-
-  finalization commit `d9d4922` is recorded in
-  `evidence/v1.0.0-rc.4/provenance/` (the previous rc.4 tag provenance is
-  archived under `provenance-tag-v1.0.0-rc.4/`); results are added in the final
-  evidence commit. The rc.4 tag remains `aa55b3a`.
+* **Final provenance PASS:** a fresh clean-checkout/provenance run on release-
+  finalization commit `b6a1df9` is recorded in
+  `evidence/v1.0.0-rc.4/provenance/`: `tested_equals_committed=True`,
+  worktree clean, clean-checkout **9/9** suites (529 unit, 46 integration, 39
+  security, 7 acceptance, 51 benchmark, 19 rag; **0 skipped**), tested files
+  1,362/1,362 matched/0 modified, images PASS (11 images, 14 containers, no
+  missing core services), models PASS, rc.3 provenance PASS (1,133 A–D/F checks:
+  1,118 identical, 9 label-only, 6 reviewed changes — the five rc.4 RAG changes
+  plus the explicitly reviewed ReDoS hardening of `pvcfo/masking/detectors.py`),
+  blockers **0**. The previous rc.4 **tag** provenance (target `816a6e6`,
+  tested_equals_committed) is archived under
+  `provenance-tag-v1.0.0-rc.4/`; the rc.4 tag remains `aa55b3a`. The final
+  evidence commit after `b6a1df9` changes only provenance/report/evidence/docs.
 
 ## Remaining limitations (for the owner's release decision)
 
 1. **`v1.0.0` is not authorized.** The owner's explicit approval is required
    before creating any `v1.0.0` tag/release; no v1.0.0 tag/release exists.
-2. **Fresh provenance before `v1.0.0`.** The PV-1305 report covers tested
-   runtime `816a6e6` / tag `aa55b3a`. Post-tag commits (`672315c`, `da522f0`,
-   the PV-1301 closure commit and the future v1.0.0 tag commit) add verification
-   tooling, evidence and documentation only (no application runtime change).
-   A fresh provenance/clean-checkout run on the final v1.0.0 commit and a fresh
-   `v1.0.0` tag are required before release; rc.4 tag must not be reused for
-   `v1.0.0`.
+2. **Fresh provenance / tag mechanics.** The PV-1305 report for the rc.4 tag
+   covers tested runtime `816a6e6` / tag `aa55b3a`; the fresh finalization
+   provenance covers `b6a1df9` (PASS, 9/9 clean-checkout, 0 blockers). The final
+   evidence commit after `b6a1df9` adds only provenance/report/evidence/docs. A
+   fresh `v1.0.0` tag must be created on the approved final commit; the rc.4 tag
+   must not be moved or reused. If the owner wants provenance on the exact
+   evidence commit, rerun it after the tag approval (no runtime change).
 3. **Owner visual/real-device acceptance and Social Preview upload** are
    pending: demo/video links, 22 screenshots and artwork are in
    `docs/visual-acceptance.md` and `evidence/v1.0.0-rc.4/{screenshots,video,public-demo,social-preview}`.
@@ -184,8 +199,11 @@ no paid calls; exit 0):
    detector (15–16) alerts closed; follow-up mock/env-log alert 24 was fixed by
    static startup logs, and dev-static alert 23 was dismissed as a reviewed
    false positive (no secret value is passed; output redacted; regression test).
-   Final rescan status is in the final report/Issue #8; no claim is made that
-   the entire backlog is closed.
+   Final rescan after `b6a1df9`: alert 24 closed; **no open alert remains in the
+   four reviewed rc.4 categories**. Remaining 12 pre-existing alerts: bootstrap-
+   n8n (7, 8, 13), synthetic storage (9–12), rc.3 historical range-server (3–6),
+   egress-proxy probe TLS (1). Alerts 2/22/23 are dismissed false positives. No
+   claim is made that the entire backlog is closed; separate triage recommended.
 10. **No paid calls / GPU / hardware:** no additional paid LLM calls or
     repeated benchmarks were performed for closure; no GPU/hardware spend.
 
@@ -217,13 +235,39 @@ no paid calls; exit 0):
   (then fresh provenance + v1.0.0 tag), the visual/Social Preview items, and
   optionally the host firewall/durable URLs.
 
+## Final Release Gate — GO/NO-GO
+
+| Gate item | Result |
+| --- | --- |
+| Clean-checkout verification (fresh, `b6a1df9`) | **PASS** — 9/9 suites, 0 skipped, 0 blockers |
+| Fresh provenance (`b6a1df9`) | **PASS** — tested == committed, worktree clean; images/models/rc.3 PASS |
+| Required CI checks | **7/7 green** on `b6a1df9` and each finalization commit; strict/protected main |
+| Mandatory gates | **5/5 PASS** (RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR, PV-1305-PROVENANCE, NET-ENFORCE-01) |
+| Acceptance criteria | **12/12 PASS**, 0 FAIL/BLOCKED/NOT RUN |
+| Security final review | Four requested CodeQL rc.4 categories reviewed/fixed; **0 open alerts in those categories**; 12 pre-existing alerts documented (no auto-dismissal); read-only network exposure review complete; demo isolated (no key/mock/synthetic/auth) |
+| Known limitations | Recorded below and in `docs/release-notes-v1.0.0.md`; none is a technical release blocker; owner decisions/acceptance remain |
+| `v1.0.0` authorization | **NOT authorized**; no tag or GitHub Release exists; `v1.0.0-rc.4` tag unchanged |
+
+**Recommendation: GO** — all technical gates, fresh provenance, clean-checkout
+and CI pass; the release is ready for the owner's decision. **NO-GO** for
+creating the `v1.0.0` tag/GitHub Release until the owner explicitly approves and
+confirms visual/real-device acceptance. No paid calls/resources were used in
+this stage ($0), no OpenRouter guardrail/Management Key changes, and no host
+firewall changes.
+
 ## Owner approvals still required
 
 1. Explicit approval to create the `v1.0.0` tag and GitHub release (not granted;
-   rc.4 only). After approval: fresh provenance on the final commit, v1.0.0 tag,
-   CI verification, no change to the rc.4 tag.
-2. Visual/real-device acceptance of rc.4 demo, screenshots and 60-second video.
-3. Approval to upload the Social Preview artwork to GitHub (not uploaded by
-   automation).
-4. Optional: host firewall change (requires tested rollback) and durable
+   rc.4 only). After approval: create the `v1.0.0` tag on the final evidence
+   commit (fresh provenance already PASS on its runtime parent `b6a1df9`; rerun
+   provenance on the exact tag commit only if desired), CI verification, no
+   change to the rc.4 tag.
+2. Visual/real-device acceptance of the final demo, screenshots and 60-second
+   video (captions 9/14 extended; public review re-accepted 2026-12-25T12:02:13Z;
+   links in `docs/visual-acceptance.md`).
+3. Approval to upload the Social Preview artwork to GitHub (1280×640 prepared,
+   not uploaded by automation).
+4. Optional: approve the v2 public-evidence hash-commitment sanitization (owner
+   re-sign required; see `docs/openrouter-public-evidence-sanitization.md`).
+5. Optional: host firewall change (requires tested rollback) and durable
    demo/video URLs.

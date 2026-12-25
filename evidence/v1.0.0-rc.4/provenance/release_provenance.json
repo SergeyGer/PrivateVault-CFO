@@ -13,10 +13,10 @@
   "blockers": [],
   "branch": "main",
   "clean_checkout": {
-    "commit": "816a6e61dddc05814c1c0db5a558875589673592",
+    "commit": "b6a1df9d4ebe71970d697df71968716677eb0c9d",
     "isolation": {
       "method": "git clone --no-hardlinks of the target commit into a temporary directory; tests run with cwd=clone and PYTHONPATH=clone using the existing .venv",
-      "pvcfo_file": "/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo/pvcfo/__init__.py",
+      "pvcfo_file": "/tmp/pvcfo-clean-v1.0.0-rc.4-0g34nvjx/repo/pvcfo/__init__.py",
       "test_environment": {
         "env_file": "/root/projects/PrivateVault-CFO/.env",
         "env_file_used": true,
@@ -47,7 +47,7 @@
     "pre_test_clean": true,
     "release": "v1.0.0-rc.4",
     "report": "clean-checkout.json",
-    "report_sha256": "57ef2ab5f814e1e905c0ee964d4293423b19a6ddb8615313f0522d23dddfb1b9",
+    "report_sha256": "c5a74177b4deb782b933ceb98963dee219fa98caf123d0741c1ebba525388d66",
     "required_suites": [
       "lint",
       "static",
@@ -95,18 +95,18 @@
       "--release",
       "v1.0.0-rc.4",
       "--commit",
-      "816a6e61dddc05814c1c0db5a558875589673592",
+      "b6a1df9d4ebe71970d697df71968716677eb0c9d",
       "--report-dir",
       "/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance"
     ],
     "exit_code": 0,
-    "finished_at": "2026-12-25T07:38:42+00:00",
+    "finished_at": "2026-12-25T12:33:59+00:00",
     "log": "clean-checkout-invocation.log",
     "ran": true,
-    "started_at": "2026-12-25T07:29:37+00:00"
+    "started_at": "2026-12-25T12:27:15+00:00"
   },
-  "commit": "816a6e61dddc05814c1c0db5a558875589673592",
-  "commit_subject": "ci: fix rc.4 lint findings and build web assets for ST-07 security job",
+  "commit": "b6a1df9d4ebe71970d697df71968716677eb0c9d",
+  "commit_subject": "release-finalization: static mock startup logs and CodeQL rescan documentation (#16)",
   "computed_status": "PASS",
   "config_hashes": {
     "benchmark_live": {
@@ -351,14 +351,14 @@
   },
   "environment": {
     "cpu_count": 12,
-    "generated_at": "2026-12-25T07:39:01+00:00",
+    "generated_at": "2026-12-25T12:34:14+00:00",
     "hostname": "vmd217536",
     "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
     "python": "3.12.3",
     "python_executable": "/root/projects/PrivateVault-CFO/.venv/bin/python"
   },
-  "generated_at": "2026-12-25T07:39:01+00:00",
-  "head": "816a6e61dddc05814c1c0db5a558875589673592",
+  "generated_at": "2026-12-25T12:34:14+00:00",
+  "head": "b6a1df9d4ebe71970d697df71968716677eb0c9d",
   "images": {
     "all_running_container_count": 14,
     "compose_projects": [
@@ -557,7 +557,7 @@
         "compose_working_dir": "/root/projects/PrivateVault-CFO",
         "container_id": "75a08229d094a6b18e651d492df363336e3a88bfd1d3256acef179b607f8d37f",
         "created": "2026-12-25T06:34:34.862668928Z",
-        "health": "starting",
+        "health": "unhealthy",
         "image": "n8nio/n8n:3.7.4",
         "image_created": "2026-12-18T09:58:32.340341661Z",
         "image_id": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
@@ -589,8 +589,8 @@
           "n8nio/n8n:latest"
         ],
         "running": true,
-        "started_at": "2026-12-25T07:38:41.464350588Z",
-        "status": "running"
+        "started_at": "2026-12-25T12:33:52.3383047Z",
+        "status": "restarting"
       },
       {
         "compose_config_files": [
@@ -1430,7 +1430,7 @@
     "live_adf_equivalence": {
       "added": [],
       "checked": 1133,
-      "identical": 1119,
+      "identical": 1118,
       "label_only": [
         "pvcfo/__init__.py",
         "pvcfo/benchmark/harness.py",
@@ -1469,6 +1469,14 @@
           "status": "added_reviewed"
         },
         {
+          "path": "pvcfo/masking/detectors.py",
+          "reason": "ReDoS hardening: bounded canary regex + manual account-label helper; masking/synthetic tests and clean-checkout pass; no change to masking semantics.",
+          "reference_sha256": "05e3ce22acbc3251baaeece065207c3f101826ad479e050ef987d012e564c139",
+          "reviewed_at": "2026-12-25T12:34:12+00:00",
+          "sha256": "3989b3e41f988003bec1a6809050d3651654ae7d19dc29dc00b4c231e22f16fe",
+          "status": "changed_reviewed"
+        },
+        {
           "path": "pvcfo/rag/gate.py",
           "reason": "RAG-HARD-01 deterministic evidence gate added in rc.4. It is invoked only for questions classified as evidence_retrieval; all 120 frozen advisory questions classify to their six typed intents, so the live A-D/F typed-answer path does not enter this module. Reviewed by the benchmark-methodology/provenance workstream; hash pinned so later edits require review.",
           "reviewed_at": "2026-12-24",
@@ -1499,7 +1507,7 @@
     },
     "notes": [
       "Release-label-only changes since rc.3: pvcfo/__init__.py, pvcfo/benchmark/harness.py, pvcfo/benchmark/lab.py, pvcfo/benchmark/live.py, pvcfo/benchmark/reasoning.py, pvcfo/benchmark/security_lab.py, scripts/aggregate_live_repeats.py, scripts/reconcile_openrouter_usage.py, scripts/run_live_benchmark.py",
-      "Reviewed changes accepted: pvcfo/advisor/service.py, pvcfo/api/routes/rag.py, pvcfo/benchmark/rag_hard.py, pvcfo/rag/gate.py, pvcfo/rag/retrieval.py"
+      "Reviewed changes accepted: pvcfo/advisor/service.py, pvcfo/api/routes/rag.py, pvcfo/benchmark/rag_hard.py, pvcfo/masking/detectors.py, pvcfo/rag/gate.py, pvcfo/rag/retrieval.py"
     ],
     "reason": "rc.3 live-cloud evidence checksums pass and A-D/F runtime, policies, prompts and frozen fixtures are equivalent to the rc.3 release commit after release-label normalisation and the explicitly reviewed change list.",
     "reasoning_equivalence": {
@@ -1521,7 +1529,14 @@
   "release": "v1.0.0-rc.4",
   "release_evidence_present": true,
   "repo_root": "/root/projects/PrivateVault-CFO",
-  "reviewed_change_overrides": {},
+  "reviewed_change_overrides": {
+    "pvcfo/masking/detectors.py": {
+      "reason": "ReDoS hardening: bounded canary regex + manual account-label helper; masking/synthetic tests and clean-checkout pass; no change to masking semantics.",
+      "reviewed_at": "2026-12-25T12:34:12+00:00",
+      "sha256": "3989b3e41f988003bec1a6809050d3651654ae7d19dc29dc00b4c231e22f16fe",
+      "source": "cli"
+    }
+  },
   "schema_version": "1.0",
   "skipped_tests": {
     "baseline_rc3": {
@@ -1629,20 +1644,20 @@
         "match": 31
       },
       "tests": {
-        "match": 103
+        "match": 106
       },
       "tooling": {
-        "match": 56
+        "match": 57
       },
       "workflow": {
         "match": 2
       }
     },
     "extra": 0,
-    "match": 1358,
+    "match": 1362,
     "missing": 0,
     "modified": 0,
-    "total": 1358,
+    "total": 1362,
     "untracked_runtime": 0
   },
   "worktree": {
@@ -1652,63 +1667,103 @@
     "dirty_entries": [
       {
         "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/checksums.sha256",
+        "status": " M"
+      },
+      {
+        "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout.md",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/acceptance/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/benchmark_tests/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/integration/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/lint/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/rag/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/security/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/static/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/unit/metrics.json",
-        "status": "??"
+        "status": " M"
       },
       {
         "allowed": true,
         "path": "evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/web_build/metrics.json",
-        "status": "??"
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/config-hashes.json",
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/docker-images.json",
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/manifest.json",
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/preserved-rc3-evidence.json",
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/provenance-report.md",
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/release_provenance.json",
+        "status": " M"
+      },
+      {
+        "allowed": true,
+        "path": "evidence/v1.0.0-rc.4/provenance/tested-files.json",
+        "status": " M"
       }
     ],
-    "tracked_dirty_count": 0,
+    "tracked_dirty_count": 19,
     "unallowed_dirty_paths": [],
-    "untracked_count": 11,
+    "untracked_count": 0,
     "worktree_clean": true
   },
   "worktree_clean": true

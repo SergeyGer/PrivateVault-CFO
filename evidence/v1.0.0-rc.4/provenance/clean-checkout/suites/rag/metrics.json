@@ -17,9 +17,9 @@
     ]
   ],
   "description": "RAG gate pytest tests and/or evidence/<release>/metrics/rag_hard_gate.json",
-  "duration_seconds": 7.242,
+  "duration_seconds": 6.62,
   "exit_code": 0,
-  "finished_at": "2026-12-25T07:38:40+00:00",
+  "finished_at": "2026-12-25T12:33:58+00:00",
   "notes": [
     "RAG gate pytest files: tests/unit/test_rag_gate.py, tests/unit/test_rag_hard_regression.py",
     "RAG-HARD gate evidence present: evidence/v1.0.0-rc.4/metrics/rag_hard_gate.json"
@@ -27,7 +27,7 @@
   "required": true,
   "skip_reason": null,
   "skipped_tests": [],
-  "started_at": "2026-12-25T07:38:32+00:00",
+  "started_at": "2026-12-25T12:33:51+00:00",
   "status": "passed",
   "suite": "rag",
   "tests": {

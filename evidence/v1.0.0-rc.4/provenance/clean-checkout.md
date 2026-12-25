@@ -1,7 +1,7 @@
 # Clean-checkout release gate — v1.0.0-rc.4
 
-- Commit: `816a6e61dddc05814c1c0db5a558875589673592` (ci: fix rc.4 lint findings and build web assets for ST-07 security job)
-- Generated: 2026-12-25T07:38:40+00:00
+- Commit: `b6a1df9d4ebe71970d697df71968716677eb0c9d` (release-finalization: static mock startup logs and CodeQL rescan documentation (#16))
+- Generated: 2026-12-25T12:33:58+00:00
 - Status: **PASS**
 - Required suites: lint, static, web_build, unit, integration, security, acceptance, benchmark_tests, rag
 - Selected suites: lint, static, web_build, unit, integration, security, acceptance, benchmark_tests, rag
@@ -12,15 +12,15 @@
 
 | Suite | Required | Status | Tests | Failures | Errors | Skipped | Duration (s) |
 |---|---:|---|---:|---:|---:|---:|---:|
-| lint | yes | passed | 0 | 0 | 0 | 0 | 2.287 |
-| static | yes | passed | 0 | 0 | 0 | 0 | 1.972 |
-| web_build | yes | passed | 0 | 0 | 0 | 0 | 47.34 |
-| unit | yes | passed | 529 | 0 | 0 | 1 | 249.566 |
-| integration | yes | passed | 46 | 0 | 0 | 3 | 42.793 |
-| security | yes | passed | 30 | 0 | 0 | 0 | 50.348 |
-| acceptance | yes | passed | 7 | 0 | 0 | 0 | 110.709 |
-| benchmark_tests | yes | passed | 51 | 0 | 0 | 0 | 18.372 |
-| rag | yes | passed | 19 | 0 | 0 | 0 | 7.242 |
+| lint | yes | passed | 0 | 0 | 0 | 0 | 1.864 |
+| static | yes | passed | 0 | 0 | 0 | 0 | 1.586 |
+| web_build | yes | passed | 0 | 0 | 0 | 0 | 15.009 |
+| unit | yes | passed | 529 | 0 | 0 | 1 | 171.009 |
+| integration | yes | passed | 46 | 0 | 0 | 3 | 41.674 |
+| security | yes | passed | 39 | 0 | 0 | 0 | 43.764 |
+| acceptance | yes | passed | 7 | 0 | 0 | 0 | 96.735 |
+| benchmark_tests | yes | passed | 51 | 0 | 0 | 0 | 15.56 |
+| rag | yes | passed | 19 | 0 | 0 | 0 | 6.62 |
 
 - Passed: 9
 - Failed: 0
@@ -29,9 +29,9 @@
 
 ## Isolation
 
-- Clone path: `/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo`
+- Clone path: `/tmp/pvcfo-clean-v1.0.0-rc.4-0g34nvjx/repo`
 - Removed after run: True
-- `pvcfo` imported from: `/tmp/pvcfo-clean-v1.0.0-rc.4-c34cotv6/repo/pvcfo/__init__.py`
+- `pvcfo` imported from: `/tmp/pvcfo-clean-v1.0.0-rc.4-0g34nvjx/repo/pvcfo/__init__.py`
 - Worktree source modules loaded: 0
 - Pre-test untracked runtime files: 0
 - Worktree .env used for service credentials: True (keys=57, values not recorded)

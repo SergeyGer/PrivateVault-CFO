@@ -6,7 +6,7 @@ the rc.4 public demo and video have passed AC-11 and AC-12. Requirements are fro
 the technical specification v1.0
 (`FR-01`–`FR-21`, `SEC-01`–`SEC-09`, `NFR-01`–`NFR-03`, `AC-01`–`AC-12`,
 `T01`–`T16`, `ST-01`–`ST-16`). This matrix records what the repository contains
-**at this snapshot**; the latest generated acceptance matrix (2026-12-25T12:04:18Z)
+**at this snapshot**; the latest generated acceptance matrix (2026-12-25T12:35:30Z)
 records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** and may be regenerated
 again. Use that generated matrix for current AC status; this table records
 requirement-level evidence and gaps. Mandatory gates are reported separately:
@@ -30,7 +30,7 @@ A mock/replay or in-process result is not evidence of live provider behaviour.
 
 | Path | What it records | Limit |
 | --- | --- | --- |
-| `evidence/v1.0.0-rc.4/acceptance/` | rc.4 generated matrix (12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN), ingestion/traceability/fault-injection reruns, integrity log. | Final matrix regenerated after provenance PASS (2026-12-25T12:04:18Z). |
+| `evidence/v1.0.0-rc.4/acceptance/` | rc.4 generated matrix (12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN), ingestion/traceability/fault-injection reruns, integrity log. | Final matrix regenerated after provenance PASS (2026-12-25T12:35:30Z). |
 | `evidence/v1.0.0-rc.4/rag-hard/` and `metrics/rag_hard_gate.json` | RAG-HARD-01 PASS: frozen 235 (177 answerable/58 unanswerable) + separate 58 unanswerable; BGE-M3 primary, metrics and provider baselines. | Held-out authoring bias; three FX Transfer extra citations; one German document-recall miss. |
 | `evidence/v1.0.0-rc.4/arm-e/` and `metrics/arm_e_summary.json` | Arm E 3/3 repeats, 120/120 E+F each, combined utility 0.867361, 7B post-selection reference; integrity/freeze. | CPU-only shared host; small local models; raw validity 0.469444 (all invalid rejected). |
 | `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 16/16; active egress 107/107; N8N password rotation; salt-backup cleanup; secret scan 190 findings/0 real; OpenRouter privacy PASS (API effective `zdr_required` true all five groups; models/Azure PASS; signed owner attestation verified `ready_for_closure`/`owner_attested_ready`; residual accepted as documented unresolved). | Host firewall not applied; residual USD 0.01252510 unattributed; no account-wide ZDR claim. |
