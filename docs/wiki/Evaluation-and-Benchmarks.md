@@ -15,7 +15,7 @@ audit or certification is made.
 
 | Area | Result | Kind |
 | --- | --- | --- |
-| **RAG-HARD-01** retrieval/citation gate | Frozen 235 queries (177 answerable, 58 unanswerable) + 58 expanded unanswerables: Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**, Doc precision **0.985876**, unanswerable detection **1.000000**, false abstention **0**, false citations **0**, cross-profile **0**, oracle **1.000000**. Limits: authoring bias, 3 extra-citation `FX Transfer` queries, 1 document miss (`rh-P09-0027`). | Deterministic local RAG; no cloud calls |
+| **RAG-HARD-01** retrieval/citation gate | Frozen 235 queries (177 answerable, 58 unanswerable) + 58 expanded unanswerables: Tx R@10 **1.000000**, Doc R@10 **0.994350**, Tx precision **0.988701**, Doc precision **0.985876**, unanswerable detection **1.000000**, false abstention **0**, **false citations 0 on the unanswerable sets**, cross-profile **0**, oracle **1.000000**. Limits: authoring bias, 3 answerable `FX Transfer` queries with extra citations (per-query precision 0.333), 1 document miss (`rh-P09-0027`). | Deterministic local RAG; no cloud calls |
 | **Arm E local LLM** | 3/3 repeats; 120/120 E + 120/120 F each; combined utility **0.867361** (95% CI 0.854167–0.879861); validity **0.469444**; **191/360** invalid proposals rejected, **0 accepted**; p50/p95 **50.99/109.38 s**, **2.4332 tok/s**; 7B post-selection pilot: 12 attempted, 9 complete, 3 parse errors, 0 timeouts; selected model 3B. | Local CPU inference; mock/replay benchmark |
 | **Security controls** | ST-01–ST-16 **16/16**; active egress **107/107**; redirect lab **16/16**; isolated netns **8/8**; secret scan **190 findings / 0 real or suspected**. Final CodeQL: **8 open**, all synthetic/test or rc.3 historical, none on release runtime code. | Local evidence |
 | **Synthetic-data leakage** | Mock/replay arm A: **840** canary events, **2,520** PII events; arms B–F **0**; Arm E outbound leakage **0**, response leakage **192** (rejected/still locally validated). | Mock/replay; not live |
@@ -35,7 +35,11 @@ audit or certification is made.
   and is a post-selection reference, not the selected model.
 * **RAG-HARD is a citation-support/abstention gate**, not a prose answer
   generator; its frozen set has documented authoring bias and a small number of
-  known misses. It is deterministic and does not depend on cloud inference.
+  known misses. The `false citations = 0` result covers unanswerable queries;
+  three answerable `FX Transfer` queries returned extra citations (per-query
+  precision 0.333) and one document miss remains, separately from the
+  unanswerable false-citation measure. It is deterministic and does not depend
+  on cloud inference.
 * **Security results are local controls**, not a third-party audit; the host
   firewall template is not applied; pre-existing UFW allows only SSH; app/demo/
   LLM/UI ports are loopback.

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111c"/><stop offset="0.6" stop-color="#0b1f2b"/><stop offset="1" stop-color="#0f2e2a"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+ <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#5eead4"/></marker>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1480" cy="80" r="260" fill="#14b8a6" opacity="0.08"/>
+<text x="64" y="86" font-size="22" letter-spacing="4" fill="#99f6e4" font-weight="700">PRIVATEVAULT CFO · ARCHITECTURE AT A GLANCE</text>
+<text x="64" y="158" font-size="56" font-weight="800" fill="#ffffff">Privacy-controlled hybrid AI</text>
+<text x="66" y="202" font-size="26" fill="#cbd5e1">AI proposes. Code verifies. Privacy policies enforce.</text>
+<g>
+ <rect x="64" y="250" width="330" height="300" rx="16" fill="#0f172a" stroke="#14b8a6" stroke-opacity="0.6"/>
+ <text x="88" y="290" font-size="18" fill="#5eead4" font-weight="700" letter-spacing="2">LOCAL-FIRST</text>
+ <text x="88" y="330" font-size="22" fill="#fff" font-weight="700">React UI + n8n</text>
+ <text x="88" y="366" font-size="18" fill="#cbd5e1">Financial dashboard</text>
+ <text x="88" y="394" font-size="18" fill="#cbd5e1">Documents · Advisor</text>
+ <text x="88" y="422" font-size="18" fill="#cbd5e1">Scenario Lab · Privacy Inspector</text>
+ <text x="88" y="450" font-size="18" fill="#cbd5e1">Audit Trail · local API</text>
+ <text x="88" y="492" font-size="16" fill="#94a3b8">Workflows A &amp; C call only the local API.</text>
+ <rect x="414" y="250" width="390" height="300" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55"/>
+ <text x="438" y="290" font-size="18" fill="#7dd3fc" font-weight="700" letter-spacing="2">LOCAL ENGINE</text>
+ <text x="438" y="330" font-size="22" fill="#fff" font-weight="700">OCR · ledger · RAG</text>
+ <text x="438" y="366" font-size="18" fill="#cbd5e1">Statement ingestion &amp; reconciliation</text>
+ <text x="438" y="394" font-size="18" fill="#cbd5e1">Double-entry multi-currency ledger</text>
+ <text x="438" y="422" font-size="18" fill="#cbd5e1">Deterministic forecast / scenarios</text>
+ <text x="438" y="450" font-size="18" fill="#cbd5e1">Qdrant + local embeddings</text>
+ <text x="438" y="478" font-size="18" fill="#cbd5e1">Ollama local LLM (CPU-only)</text>
+ <text x="438" y="518" font-size="16" fill="#94a3b8">Raw statements stay local.</text>
+ <path d="M394 400 L410 400" stroke="#5eead4" stroke-width="3" marker-end="url(#a)"/>
+ <path d="M804 400 L830 400" stroke="#f59e0b" stroke-width="3" marker-end="url(#a)"/>
+ <rect x="836" y="250" width="330" height="300" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.65"/>
+ <text x="860" y="290" font-size="18" fill="#fbbf24" font-weight="700" letter-spacing="2">PRIVACY GATEWAY</text>
+ <text x="860" y="330" font-size="22" fill="#fff" font-weight="700">Typed DTO only</text>
+ <text x="860" y="366" font-size="18" fill="#cbd5e1">Privacy Compiler → coarse features</text>
+ <text x="860" y="394" font-size="18" fill="#cbd5e1">Consent enforcement</text>
+ <text x="860" y="422" font-size="18" fill="#cbd5e1">Policy · schema · risk checks</text>
+ <text x="860" y="450" font-size="18" fill="#cbd5e1">Disclosure budget + audit</text>
+ <text x="860" y="486" font-size="16" fill="#94a3b8">Fail-closed before any egress.</text>
+ <path d="M1166 400 L1192 400" stroke="#ef4444" stroke-width="3" marker-end="url(#a)"/>
+ <rect x="1198" y="250" width="338" height="300" rx="16" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.6"/>
+ <text x="1222" y="290" font-size="18" fill="#fca5a5" font-weight="700" letter-spacing="2">CLOUD PROPOSAL</text>
+ <text x="1222" y="330" font-size="22" fill="#fff" font-weight="700">OpenRouter · Azure</text>
+ <text x="1222" y="366" font-size="18" fill="#cbd5e1">Structured JSON proposal</text>
+ <text x="1222" y="394" font-size="18" fill="#cbd5e1">Untrusted → local validation</text>
+ <text x="1222" y="422" font-size="18" fill="#cbd5e1">Deterministic recalc / fallback</text>
+ <text x="1222" y="458" font-size="16" fill="#94a3b8">Dedicated project key</text>
+ <text x="1222" y="482" font-size="16" fill="#94a3b8">Key-scoped ZDR config</text>
+ <text x="1222" y="506" font-size="16" fill="#94a3b8">No account-wide ZDR claim</text>
+</g>
+<rect x="64" y="600" width="1472" height="150" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#334155"/>
+<text x="92" y="642" font-size="19" fill="#5eead4" font-weight="700">WHAT CROSSES THE BOUNDARY</text>
+<text x="92" y="678" font-size="19" fill="#e2e8f0">Only allowlisted, coarse, typed features plus destination/policy metadata — never raw statements, identifiers, merchant text or exact balances.</text>
+<text x="92" y="712" font-size="19" fill="#e2e8f0">Every proposal is schema-checked and deterministically validated; rejected outputs are never treated as truth. Local-only is the default.</text>
+<text x="64" y="820" font-size="20" fill="#94a3b8">PrivateVault CFO v1.0.0 · synthetic-data reference implementation · local-first · consent-gated hybrid AI · auditable decisions</text>
+<text x="64" y="856" font-size="17" fill="#64748b">Open-source: github.com/SergeyGer/PrivateVault-CFO · not a certified financial product · no absolute-confidentiality or account-wide ZDR claim</text>
+</svg>

@@ -232,6 +232,15 @@ States: `RESPONSE_VALIDATED`, `DENIED` (pre-send or budget denial),
 retry, or open circuit), `REJECTED_RESPONSE` (malformed/schema/semantics
 invalid provider response).
 
+**Pre-egress vs post-egress:** `DENIED` is a pre-egress outcome — no provider
+call, no DTO sent and no disclosure reserved. Once approved, step 8 reserves the
+disclosure budget before the provider call; therefore `DEGRADED_LOCAL` and
+`REJECTED_RESPONSE` are post-egress outcomes: the approved DTO may already have
+been sent and the disclosure budget was already reserved. Local fallback or
+rejection does not undo or refund the disclosure; audit records the budget use.
+A circuit-open short-circuit can occur after reservation with no provider
+attempt, but it is still a post-approval outcome, not a pre-egress denial.
+
 Reason codes used: `POLICY_UNAVAILABLE`, `POLICY_DIGEST_MISMATCH`,
 `SCHEMA_INVALID`, `DTO_DIGEST_MISMATCH`, `UNKNOWN_FIELD`,
 `FIELD_NOT_ALLOWED_FOR_INTENT`, `MISSING_REQUIRED_FIELD`, `INVALID_ENUM`,

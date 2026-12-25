@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111c"/><stop offset="0.55" stop-color="#0a1b28"/><stop offset="1" stop-color="#0d2b28"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.5"/></filter>
+ <clipPath id="shotclip"><rect x="700" y="96" width="530" height="331" rx="18"/></clipPath>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1160" cy="60" r="240" fill="#14b8a6" opacity="0.10"/>
+<circle cx="60" cy="700" r="220" fill="#38bdf8" opacity="0.07"/>
+<rect x="0" y="0" width="1280" height="8" fill="url(#accent)"/>
+<text x="56" y="64" font-size="20" letter-spacing="3.2" fill="#99f6e4" font-weight="700">OPEN-SOURCE REFERENCE IMPLEMENTATION · v1.0.0</text>
+<text x="54" y="160" font-size="64" font-weight="800" fill="#ffffff">PrivateVault CFO</text>
+<text x="56" y="220" font-size="40" font-weight="800" fill="#5eead4">Privacy-first financial AI</text>
+<text x="56" y="260" font-size="23" fill="#cbd5e1">AI proposes. Code verifies. Privacy policies enforce.</text>
+<g font-size="21" font-weight="600">
+ <rect x="56" y="292" width="128" height="42" rx="21" fill="#0f172a" stroke="#14b8a6" stroke-opacity="0.6"/>
+ <text x="120" y="320" fill="#99f6e4" text-anchor="middle">Local-first</text>
+ <rect x="196" y="292" width="264" height="42" rx="21" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.6"/>
+ <text x="328" y="320" fill="#fcd34d" text-anchor="middle">Consent-gated hybrid AI</text>
+ <rect x="472" y="292" width="142" height="42" rx="21" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.6"/>
+ <text x="543" y="320" fill="#c4b5fd" text-anchor="middle">Auditable</text>
+</g>
+<text x="56" y="394" font-size="29" font-weight="700" fill="#e2e8f0">Raw statements stay local.</text>
+<text x="56" y="432" font-size="29" font-weight="700" fill="#e2e8f0">Only typed, coarse features can cross.</text>
+<text x="56" y="470" font-size="21" fill="#94a3b8">Separate Privacy Gateway · explicit consent · local validation</text>
+<text x="56" y="650" font-size="21" fill="#94a3b8">Synthetic demo · mock/replay · no live provider call depicted</text>
+<text x="56" y="684" font-size="22" fill="#cbd5e1" font-weight="600">github.com/SergeyGer/PrivateVault-CFO</text>
+<!-- app screenshot -->
+<rect x="692" y="88" width="546" height="347" rx="22" fill="#0f172a" stroke="#14b8a6" stroke-opacity="0.55" stroke-width="2" filter="url(#shadow)"/>
+<image href="../screenshots/rc4/02-overview-desktop.png" x="700" y="96" width="530" height="331" preserveAspectRatio="xMidYMid slice" clip-path="url(#shotclip)"/>
+<rect x="700" y="96" width="530" height="331" rx="18" fill="none" stroke="#5eead4" stroke-opacity="0.35" stroke-width="2"/>
+<rect x="716" y="368" width="252" height="40" rx="10" fill="#07111c" fill-opacity="0.86" stroke="#334155"/>
+<text x="732" y="395" font-size="18" fill="#e2e8f0" font-weight="600">Real app · synthetic demo</text>
+<text x="700" y="476" font-size="23" fill="#e2e8f0" font-weight="700">Local ledger · OCR · local RAG · n8n</text>
+<text x="700" y="508" font-size="20" fill="#94a3b8">Deterministic engine computes the numbers</text>
+<text x="700" y="536" font-size="20" fill="#94a3b8">Cloud proposals are untrusted</text>
+
+<rect x="700" y="558" width="530" height="1.5" fill="#1e293b"/>
+<text x="700" y="592" font-size="19" fill="#fca5a5" font-weight="600">Pre-egress denial: no provider call, no budget reserved</text>
+<text x="700" y="626" font-size="19" fill="#fbbf24" font-weight="600">Post-egress failure: local fallback/rejection;</text>
+<text x="700" y="654" font-size="19" fill="#fbbf24" font-weight="600">disclosure already counted and not undone</text>
+<text x="700" y="694" font-size="17" fill="#64748b">Not certified · key-scoped ZDR · no account-wide claim</text>
+</svg>

@@ -1,3 +1,45 @@
+## Post-v1.0.0 documentation/media refinement — 2026-12-25 (tag `v1.0.0` unchanged)
+
+Second docs/media-only refinement PR; **no runtime change, no new tag/release,
+no modification to `v1.0.0` or historical rc.3/rc.4 evidence**, budget $0, no
+paid inference/GPU/procurement, no external publication.
+
+* **Architecture accuracy:** `hybrid-ai-data-flow.{svg,png}` now separates
+  **pre-egress refusal** (consent/policy/schema/risk/destination/budget denial:
+  no provider call, no DTO sent, no disclosure reserved) from **post-egress
+  failure/invalid proposal** (`DEGRADED_LOCAL` / `REJECTED_RESPONSE`: approved
+  DTO may already have been sent, disclosure budget already reserved; local
+  fallback/rejection does not undo disclosure). `system-architecture.*`, README,
+  Wiki, DEV article, LinkedIn/DEV notes and technical docs (`architecture.md`,
+  `privacy-gateway.md`, `n8n-workflows.md`, `known-limitations.md`) updated.
+  Consent token is required for **every** hybrid request and gateway validation
+  is independent of n8n; noted in all public summaries.
+* **Benchmark accuracy:** `false citations = 0` is qualified as **0 on the
+  unanswerable sets** in README, Wiki evaluation/benchmarks, DEV article and
+  notes; three answerable `FX Transfer` queries with extra citations (per-query
+  precision 0.333) and one document miss are preserved as known limits.
+* **Presentation:** four compact n8n presentation crops (1920-wide, empty canvas
+  removed; `<name>-compact.png`) added under `docs/screenshots/n8n/`; full-size
+  originals 3840×2160 / 2560×1440 retained. New **1280×720 YouTube thumbnail**
+  (`docs/video/privatevault-cfo-youtube-thumbnail.{svg,png}`) with app view,
+  title, privacy-first emphasis and pre/post accuracy strip. New
+  **mobile-first 4:5 LinkedIn architecture graphic** (`linkedin-architecture.png`,
+  1080×1350; editable SVG); previous 1600×900 landscape preserved as
+  `linkedin-architecture-wide.*`. Mobile readability tested at 390/360 px; prior
+  landscape failed at 390 px. New 176-word first-person LinkedIn compact post
+  (`linkedin-post-video-short.md`); long video (324) and architecture (421)
+  posts updated with accuracy wording.
+* **DEV article:** editorially revised to **1,450 words** (10 sections, 4 tags,
+  4 figures using compact n8n overviews); exact historical spend/residual
+  amounts removed and replaced with evidence links; pre/post-egress,
+  consent/gateway independence and false-citation scope corrected; covers
+  `article-cover.png` unchanged.
+* **Preservation/verification:** `v1.0.0` tag → `86060dc`, release assets (10),
+  baseline video hash and rc.3/rc.4 evidence unchanged; v2 video, SRT/VTT,
+  poster and hashes unchanged (no re-render). New refinement evidence under
+  `evidence/post-v1.0.0/promotion/refinement/` (mobile readability, thumbnail
+  previews, link/scan checks). No new live calls; budget $0.
+
 # Changelog
 
 All notable changes are documented here. Dates are UTC unless noted. The

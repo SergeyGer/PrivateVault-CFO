@@ -208,19 +208,21 @@
 <text x="1506" y="724" font-size="12" font-weight="700" fill="#b42318" text-anchor="start">RAW PII ✕</text>
 <text x="1506" y="741" font-size="11.5" font-weight="500" fill="#b42318" text-anchor="start">never crosses</text>
 <rect x="40" y="1100" width="2920" height="410" rx="16" fill="#0f172a"/>
-<text x="72" y="1142" font-size="16" font-weight="700" fill="#e2e8f0" text-anchor="start">DATA CROSSING RULES — what may cross, when, and what happens on refusal</text>
+<text x="72" y="1142" font-size="16" font-weight="700" fill="#e2e8f0" text-anchor="start">DATA CROSSING RULES — what may cross, and what pre-egress denial vs post-egress fallback means</text>
 <text x="72" y="1184" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">1 · Raw data stays local</text>
 <text x="72" y="1209" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Statements, identifiers, merchant text and exact balances never leave the private environment.</text>
 <text x="1512" y="1184" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">2 · Typed crossing only</text>
-<text x="1512" y="1209" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Privacy Compiler sends allowlisted coarse features + consent token. The gateway independently checks</text>
-<text x="1512" y="1231" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">consent, policy, schema, disclosure budget and risk.</text>
+<text x="1512" y="1209" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Privacy Compiler sends allowlisted coarse features + a consent token required for every hybrid request. The</text>
+<text x="1512" y="1231" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">gateway independently checks consent, policy, schema, disclosure budget and risk, whether or not n8n is</text>
+<text x="1512" y="1253" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">used. Pre-egress denial: no provider call, no DTO leaves, no disclosure reserved.</text>
 <text x="72" y="1296" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">3 · Provider path</text>
 <text x="72" y="1321" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Only approved requests reach the egress proxy; the provider key lives only in the gateway. OpenRouter uses</text>
 <text x="72" y="1343" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">approved Azure routes with key-scoped ZDR.</text>
-<text x="1512" y="1296" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">4 · Untrusted response</text>
-<text x="1512" y="1321" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Gateway schema validation + API deterministic validation and recalculation → accept, reject or degrade to</text>
-<text x="1512" y="1343" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">local-only. Both sides record audit evidence.</text>
-<text x="72" y="1456" font-size="12.8" font-weight="500" fill="#94a3b8" text-anchor="start">Orchestration note: n8n calls the local API only (Workflow C refuses hybrid preview/run without consent); the Financial Privacy Gateway is a separate service, not an n8n node. No cloud credentials are present in n8n.</text>
-<text x="72" y="1482" font-size="12.8" font-weight="500" fill="#94a3b8" text-anchor="start">Claim note: ZDR request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested (no Management Key). No account-wide ZDR, independent-audit or absolute-confidentiality claim.</text>
+<text x="1512" y="1296" font-size="14.5" font-weight="700" fill="#99f6e4" text-anchor="start">4 · Post-egress fallback / rejection</text>
+<text x="1512" y="1321" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Once approved, the disclosure budget is reserved before the provider call and the DTO may already be sent.</text>
+<text x="1512" y="1343" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">Provider failure or invalid proposal → local fallback/rejection (DEGRADED_LOCAL / REJECTED_RESPONSE), with</text>
+<text x="1512" y="1365" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="start">gateway schema + API validation; disclosure is not undone. Both sides record audit.</text>
+<text x="72" y="1456" font-size="12.8" font-weight="500" fill="#94a3b8" text-anchor="start">Orchestration note: n8n calls the local API only; the Financial Privacy Gateway is a separate service, not an n8n node. A consent token is required for every hybrid request, whether it comes through n8n or directly; gateway validation runs independently of n8n. No cloud credentials are in n8n.</text>
+<text x="72" y="1482" font-size="12.8" font-weight="500" fill="#94a3b8" text-anchor="start">Claim note: ZDR request configuration is API/gateway-verified; guardrail scope, Safety Retention/logging, inheritance and key exclusivity are owner-attested (no Management Key). No account-wide ZDR, independent-audit or absolute-confidentiality claim; local fallback after egress does not undo a disclosure.</text>
 <text x="72" y="1508" font-size="12.3" font-weight="500" fill="#64748b" text-anchor="start">PrivateVault CFO v1.0.0 · synthetic-data reference implementation · not a certified financial product · Evidence: docs/architecture.md · docs/privacy-gateway.md · docs/hybrid-ai-data-flow.svg</text>
 </svg>

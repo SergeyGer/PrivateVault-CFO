@@ -32,7 +32,7 @@ for current counts.
 | Item | Status |
 | --- | --- |
 | Acceptance matrix | 12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN |
-| RAG-HARD-01 | PASS: frozen 235 queries + 58 expanded unanswerables; BGE-M3 Tx R@10 1.000000, Doc R@10 0.994350, false abstention 0, false citations 0, oracle 120/120 |
+| RAG-HARD-01 | PASS: frozen 235 queries + 58 expanded unanswerables; BGE-M3 Tx R@10 1.000000, Doc R@10 0.994350, false abstention 0, **false citations 0 on unanswerable sets**, oracle 120/120; 3 answerable `FX Transfer` extra-citation queries + 1 doc miss remain limits |
 | Full ingestion / decision trace / fault injection | rc.3 evidence retained; rc.4 reruns exist |
 | Live benchmark A–D/F | rc.3 3/3 complete, AC-09 PASS; documented spend $4.15282928 of $5; rc.4 made no new paid cloud calls |
 | Arm E local LLM | rc.4 3/3 repeats complete (120/120 E+F each; combined utility 0.867361); 7B post-selection reference |
@@ -43,7 +43,8 @@ for current counts.
 | Security review | Four requested CodeQL categories reviewed/fixed; final triage: **8 open alerts**, all synthetic/test (9–12) or rc.3 historical (3–6); **none on release runtime code**; 1/7/8/13 fixed/closed; UFW active/SSH 22 only; app ports loopback-only; demo has no OpenRouter key |
 | Host firewall | Not applied; optional owner approval only |
 | CI / governance | 7/7 required checks green on release commits; main protected (PR-only, strict, linear, admin enforcement); Issue #8 closed; #9/#18 roadmap; 20 About topics |
-| Architecture & workflows | System architecture + hybrid AI data flow diagrams; 4 real n8n screenshots; Workflow A/C docs; updated 60 s video with n8n scene |
+| Architecture & workflows | System architecture + hybrid AI data flow diagrams (pre/post-egress split); real n8n 4K originals + compact crops; Workflow A/C docs; updated 60 s video with n8n scene |
+| Refinement (post-v1.0.0) | Accuracy: pre-egress denial vs post-egress fallback; consent token for every hybrid request; gateway independent of n8n; RAG false citations qualified to unanswerable sets. Presentation: compact n8n crops, mobile-first 4:5 LinkedIn graphic, 1280×720 YouTube thumbnail, 176-word first-person LinkedIn post; DEV article 1,450 words. No external publication; tag/release unchanged |
 
 ## Start here
 
@@ -69,7 +70,11 @@ acceptance and Social Preview approval recorded). PV-1301 is PASS; 12/12 AC and
 0.01252510 accepted as documented unresolved. The updated 60 s video (v2)
 adds a real n8n scene; the accepted v1.0.0 baseline video/screenshots remain
 unchanged. n8n calls only the local API; the Financial Privacy Gateway is a
-separate service. Quick-tunnel links are ephemeral and not permanent. OpenRouter
+separate service, and its validation applies to every hybrid request whether or
+not n8n is used. Pre-egress denial makes no provider call and reserves no
+disclosure; post-egress provider failure or invalid proposal can occur after the
+approved DTO was sent and budget reserved, with local fallback/rejection not
+undoing disclosure. Quick-tunnel links are ephemeral and not permanent. OpenRouter
 ZDR is key-scoped: request config is API/gateway-verified, guardrail scope is
 owner-attested (no Management Key); no account-wide ZDR, independent-audit or
 absolute-confidentiality claim. Non-blocking owner actions: manual Social

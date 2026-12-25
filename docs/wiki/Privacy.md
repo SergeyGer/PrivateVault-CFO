@@ -1,5 +1,12 @@
 # Privacy
 
+> **Accuracy note:** a consent token is required for every hybrid request;
+> gateway validation is independent of n8n. Pre-egress denial reserves no
+> disclosure; post-egress provider failure/invalid proposal can fall back/reject
+> only after budget reservation and possible DTO transmission, and does not undo
+> disclosure. See [Financial Privacy Gateway](Financial-Privacy-Gateway) and
+> [Hybrid AI Data Flow](Hybrid-AI-Data-Flow).
+
 > Gateway boundaries, consent, budget and validation: [Financial Privacy Gateway](Financial-Privacy-Gateway) ·
 > [Hybrid AI Data Flow](Hybrid-AI-Data-Flow).
 

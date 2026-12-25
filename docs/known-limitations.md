@@ -34,6 +34,24 @@ unexecuted checks.
 * **OpenRouter:** v2 public-evidence hash-commitment sanitization deferred
   (owner re-sign not requested); binding identifiers remain in signed/verifier
   evidence; residual USD 0.01252510 accepted as documented unresolved.
+* **Pre-egress denial vs post-egress fallback:** a consent/policy/schema/risk/
+  destination/budget denial before approval makes no provider call, sends no
+  DTO and reserves no disclosure. Once approved, the gateway reserves disclosure
+  budget atomically before the provider call, so the approved DTO may already
+  have been sent; a provider timeout/unavailable/rate-limit/5xx/error or a
+  malformed/schema/semantic-invalid proposal then yields local fallback
+  (`DEGRADED_LOCAL`) or rejection/recalculation (`REJECTED_RESPONSE`) with
+  disclosure already reserved/audited. Local fallback does not undo disclosure.
+  A consent token is required for every hybrid request (n8n or direct); gateway
+  validation runs independently of n8n. See `docs/privacy-gateway.md` and
+  `docs/wiki/Hybrid-AI-Data-Flow`.
+* **Promotion/media refinement (post-v1.0.0, separate docs/media PR):** compact
+  n8n presentation crops are composed from the real captures (originals kept),
+  the LinkedIn architecture graphic is a mobile-first 4:5 variant (wide version
+  retained), and a YouTube thumbnail is prepared; the DEV article now separates
+  pre-egress denial from post-egress fallback and qualifies RAG false citations
+  to the unanswerable sets. The v1.0.0 tag/release and historical evidence are
+  unchanged; no external publication was performed.
 * **Promotion/media update (post-v1.0.0, separate docs/media PR):** the updated
   60-second video v2 adds a real n8n scene and new narration/captions, but its
   non-n8n UI footage remains the owner-accepted rc.4 visual baseline (not a full
@@ -60,11 +78,13 @@ unexecuted checks.
   set (177 answerable, 58 unanswerable) plus the separate 58-question
   unanswerable set yields Tx Recall@10 1.000000, Doc Recall@10 0.994350, Tx
   precision 0.988701, Doc precision 0.985876, unanswerable detection 1.000000,
-  false abstention 0.000000, false citations 0, cross-profile 0 and oracle
-  120/120. Residual limits: held-out questions were authored after observing
-  the v2 development set (authoring bias); three `FX Transfer` queries add
-  extra citations; one German query misses the validated document; the gate is a
-  citation-support gate, not a prose-answer generator. MiniLM/hashing make the
+  false abstention 0.000000, **false citations on unanswerable queries 0**,
+  cross-profile 0 and oracle 120/120. The false-citation figure applies to the
+  unanswerable sets, not to all answerable queries. Residual limits: held-out
+  questions were authored after observing the v2 development set (authoring
+  bias); three answerable `FX Transfer` queries add extra citations (per-query
+  precision 0.333); one German query misses the validated document; the gate is
+  a citation-support gate, not a prose-answer generator. MiniLM/hashing make the
   same final decisions on this set, so the gate rules dominate the decision.
   See [rag-hard-gate.md](rag-hard-gate.md).
 * **Arm E repeat matrix complete:** 3/3 repeats, 120/120 E and 120/120 F each,

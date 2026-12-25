@@ -7,11 +7,10 @@ and API/transport errors to explicit branches. n8n orchestrates only local API
 calls; it never calls a cloud provider.
 
 **Export:** [`workflows/n8n/pvcfo_workflow_a_ingestion.json`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/workflows/n8n/pvcfo_workflow_a_ingestion.json)
-· **Screenshots:** [overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview.png)
-· [detail](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-detail.png)
+· **Screenshots:** [compact overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview-compact.png) · [full overview 3840×2160](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview.png) · [compact detail](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-detail-compact.png) · [full detail](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-detail.png)
 · [capture notes](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/screenshots/n8n/README.md).
 
-![PVC_Workflow_A_Ingestion overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview.png)
+![PVC_Workflow_A_Ingestion overview](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview-compact.png)
 
 ## Trigger and input contract
 

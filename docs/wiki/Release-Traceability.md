@@ -28,6 +28,19 @@ n8n scene, expanded Wiki pages and promotion drafts (not published). It makes
 unchanged; budget $0. See [Demo & Deployment](Demo-and-Deployment),
 [System Architecture](System-Architecture), [n8n Workflows](n8n-Workflows).
 
+## Refinement update (post-v1.0.0)
+
+A further docs/media-only refinement PR refines public accuracy and presentation: pre-egress
+denial vs post-egress fallback in the hybrid diagram/Wiki/README/DEV article;
+consent-token requirement and gateway validation independence from n8n; RAG
+false-citation scope; compact n8n crops (originals kept); a mobile-first 4:5
+LinkedIn architecture graphic (wide version kept); a 1280×720 YouTube thumbnail;
+a 176-word first-person LinkedIn compact post. No runtime/tag/release/history
+changes; no external publication; budget $0. Tag `v1.0.0` and release assets are
+unchanged. See [Hybrid AI Data Flow](Hybrid-AI-Data-Flow),
+[Financial Privacy Gateway](Financial-Privacy-Gateway) and
+[Demo & Deployment](Demo-and-Deployment).
+
 ## AC mapping at a glance
 
 | AC | Status | Evidence focus |

@@ -9,6 +9,20 @@ instance was rebuilt/recreated at `1.0.0` for the release. The Social Preview
 endpoint (`/social_preview` → 404), so manual upload via Settings → Social
 preview remains optional. The agent did not promote the demo externally.
 
+**Promotion refinement (post-v1.0.0, separate docs/media PR):** public accuracy
+and presentation refinement — hybrid diagram/Wiki/README/DEV distinguish
+pre-egress denial (no provider call, no DTO, no budget reserved) from post-egress
+provider failure/invalid proposal (approved DTO may already be sent; budget
+reserved; local fallback/rejection does not undo disclosure); consent tokens are
+required for every hybrid request and gateway validation is independent of n8n;
+RAG false citations 0 is qualified to unanswerable sets with answerable extra
+citations preserved. Presentation: compact n8n presentation crops (full-size
+originals unchanged), a mobile-first 4:5 LinkedIn architecture graphic (wide
+version retained), a 1280×720 YouTube thumbnail, and a 176-word first-person
+LinkedIn compact post. DEV article editorially revised (1,450 words; detailed metadata replaced with accuracy notes and evidence links). No
+video re-render, runtime change, tag/release change, historical-evidence change
+or external publication. No new paid calls; budget $0.
+
 **Promotion update (post-v1.0.0, separate docs/media PR):** an updated 60-second
 video **v2** adds a real n8n consent-gated workflow scene at 17–23.2 s, new
 narration/captions and a poster — [`docs/video/privatevault-cfo-60s-v2.mp4`](video/privatevault-cfo-60s-v2.mp4);
