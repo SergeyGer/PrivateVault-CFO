@@ -20,7 +20,7 @@ fingerprints. The rc.3 evidence tree was preserved unchanged.
 | OpenRouter project-key privacy | **BLOCKED** (target effective ZDR observed false; owner checks unverified) | `openrouter_privacy.json` |
 | n8n owner password rotation | **PASS** | `n8n_owner_password_rotation.json` |
 | Obsolete masking-salt backup cleanup | **PASS** (backup removed; DB/Qdrant/audit validated; isolated restore passed) | `salt_backup_cleanup.json` |
-| Secret exposure scan | **PASS** (0 real/suspected; 160 classified findings) | `secret_scan.json` |
+| Secret exposure scan | **PASS** (0 real/suspected; 188 classified findings) | `secret_scan.json` |
 | Security tests | **PASS** (30 tests) | `/tmp` output; rerun command below |
 | Ruff on changed security files | **PASS** | rerun command below |
 
@@ -132,17 +132,21 @@ artifacts embedding pre-rotation tokens cannot be re-derived; the empty
 
 ## Secret exposure scan — PASS
 
-`scripts/scan_secrets.py` with gitleaks 8.24.2 scanned 7 commits, 1,968 tracked
-files, 42 untracked non-ignored files and 1,971 current files (plus evidence,
-logs and test fixtures). `.env` and `.git-token` are ignored, untracked and
+`scripts/scan_secrets.py` with gitleaks 8.24.2 scanned 10 commits, 2,289 tracked
+files, 1 untracked non-ignored file (the new scanner test, committed immediately
+after) and 2,262 current files (plus evidence, logs and test fixtures). `.env` and `.git-token` are ignored, untracked and
 absent from history; `.git-token` was not read. Results:
 
-* 160 findings, **0 real/suspected**: 57 placeholder, 66 synthetic corpus
-  value, 32 test fixture, 5 documentation example;
-* gitleaks produced 1,183 raw history matches (mostly synthetic corpus values);
+* 188 findings, **0 real/suspected**: 59 placeholder, 86 synthetic corpus
+  value, 34 test fixture, 5 documentation example, 4 integrity hash;
+* gitleaks produced 1,413 raw history matches (mostly synthetic corpus values);
 * classification now recognizes synthetic account keys (`P07-fx-gbp`) and
   acceptance run keys (`acceptance-…`) that gitleaks' generic-api-key rule
   matches on their JSON field names;
+* 4 SHA-256 integrity digests (`sha256`/`keys_sha256` of `.env.example` in
+  provenance/acceptance/manifest JSON) are classified `integrity_hash`; the
+  exemption is bound to the JSON field name and unit-tested, so the same value
+  under a non-hash field is not exempt;
 * the active `N8N_OWNER_PASSWORD` was rotated and the obsolete salt/env backup
   removed; no credential values were written to evidence.
 

@@ -22,6 +22,15 @@ authorize `v1.0.0`; that tag/release needs explicit owner approval. rc.4 made no
 new paid cloud calls and no GPU/hardware purchases; rc.3 live A–D/F evidence is
 retained as history.
 
+**Post-release maintenance on `main` (after tag `v1.0.0-rc.4`):** the
+secret-scan classifier now treats 64-hex values as `integrity_hash` only when
+the same JSON line is a `sha256`/`keys_sha256`/`digest`/`fingerprint` field
+(unit-tested; no exemption under other fields). The provenance-inclusive final
+scan is **PASS: 188 findings, 0 real/suspected** (59 placeholder, 86 synthetic
+corpus value, 34 test fixture, 5 documentation example, 4 SHA-256 integrity
+hashes). This is a scanner/evidence/docs update only; the release tag and tested
+runtime commit are unchanged.
+
 ### Added
 
 * **RAG-HARD-01 evidence grounding and abstention gate (PV-1303).** New frozen
@@ -47,7 +56,7 @@ retained as history.
   3B remains selected. Evidence: `evidence/v1.0.0-rc.4/arm-e/`.
 * **Security hardening (PV-1202).** ST-01–ST-16 16/16 PASS; `N8N_OWNER_PASSWORD`
   rotated (fingerprints only); obsolete old-salt `.env` backup validated and
-  removed; secret scan 160 findings with 0 real/suspected (`.env`/`.git-token`
+  removed; secret scan 188 findings with 0 real/suspected (`.env`/`.git-token`
   ignored); network enforcement PASS (egress 107/107, redirect 16/16, isolated
   netns 8/8) with no host firewall change. Evidence:
   `evidence/v1.0.0-rc.4/security/`.

@@ -176,8 +176,30 @@ def _placeholder(value: str) -> bool:
     return any(snippet in lowered for snippet in PLACEHOLDER_SNIPPETS)
 
 
-def _classify(path: str, value: str, active_baseline: dict[str, str]) -> tuple[str, str | None]:
+HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+SHA256_FIELD_RE = re.compile(r'"(?:[A-Za-z0-9_]*sha256|digest|fingerprint)"\s*:')
+
+
+def _integrity_hash_context(path: str, line: int | None, value: str) -> bool:
+    """Return True when a 64-hex value is a JSON SHA-256 integrity digest."""
+    if not line or not HEX64_RE.fullmatch(value):
+        return False
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as handle:
+            for number, text in enumerate(handle, start=1):
+                if number == line:
+                    return bool(SHA256_FIELD_RE.search(text))
+    except OSError:
+        return False
+    return False
+
+
+def _classify(
+    path: str, value: str, active_baseline: dict[str, str], *, line: int | None = None
+) -> tuple[str, str | None]:
     value_hash = _sha256(value)
+    if _integrity_hash_context(path, line, value):
+        return "integrity_hash", None
     if value_hash in active_baseline:
         return "real_active_secret_leak", active_baseline[value_hash]
     if path.startswith("datasets/synthetic/"):
@@ -236,7 +258,7 @@ def _safe_finding(
     active_baseline: dict[str, str],
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    classification, active_variable = _classify(path or "", value, active_baseline)
+    classification, active_variable = _classify(path or "", value, active_baseline, line=line)
     finding: dict[str, Any] = {
         "source": source,
         "rule": rule,

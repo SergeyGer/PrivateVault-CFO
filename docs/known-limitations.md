@@ -41,7 +41,7 @@ unexecuted checks.
 * **Security is stronger, but the host firewall and OpenRouter guardrail remain
   open:** ST-01–ST-16 16/16 PASS, active egress 107/107, redirect 16/16, isolated
   netns 8/8; N8N owner password rotated; obsolete salt backup removed; secret
-  scan 160 findings, 0 real/suspected. The host firewall is **not applied** and
+  scan 188 findings, 0 real/suspected. The host firewall is **not applied** and
   no host change was made. The app OpenRouter request config passes, but the
   target inference key's effective `data_policy.zdr_required` is **false for all
   model groups** (observed noncompliance); paid-model training is disabled.
@@ -218,7 +218,7 @@ unexecuted checks.
   and must be reseeded separately if that salt is rotated.
 * **Secret scan (rc.4).** `scripts/scan_secrets.py` scanned git history
   (`gitleaks` 8.24.2 plus custom rules), the tracked/untracked tree, logs,
-  evidence and tests: **160 findings, 0 real/suspected** (classifications:
+  evidence and tests: **188 findings, 0 real/suspected** (classifications:
   placeholders, tests, synthetic corpus values, documentation examples).
   `.env` and `.git-token` are ignored, untracked and absent from history;
   `.git-token` content is never read. The exposed `N8N_OWNER_PASSWORD` was

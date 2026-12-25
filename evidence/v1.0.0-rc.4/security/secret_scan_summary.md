@@ -3,16 +3,17 @@
 **Verdict: PASS** — 0 real/suspected findings. Evidence:
 `secret_scan.json` (metadata only; no values stored).
 
-Scope: 7 git commits, 1,968 tracked files, 42 untracked non-ignored files,
-1,971 current files, plus evidence/logs/test fixtures. gitleaks 8.24.2
-produced 1,183 raw history matches; custom rules supplement provider tokens,
-assignments, `MASKING_SALT` and bearer tokens.
+Scope: 10 git commits, 2,289 tracked files, 1 untracked non-ignored file (the
+new scanner test, committed immediately after), 2,262 current files, plus
+evidence/logs/test fixtures. gitleaks 8.24.2 produced 1,413 raw history
+matches; custom rules supplement provider tokens, assignments, `MASKING_SALT`
+and bearer tokens.
 
 * `.env` and `.git-token` are ignored, untracked and absent from git history.
   `.git-token` content was never read; `.env` values were used only as
   in-memory fingerprints.
-* 160 deduplicated findings, all non-secret: 57 placeholder, 66 synthetic
-  corpus value, 32 test fixture, 5 documentation example.
+* 188 deduplicated findings, all non-secret: 59 placeholder, 86 synthetic
+  corpus value, 34 test fixture, 5 documentation example, 4 integrity hash.
 * Classification now treats the synthetic account-key pattern
   (`P07-fx-gbp`-style) and acceptance run/document keys
   (`acceptance-<run>-<uuid>`-style) as non-secret identifiers. This removes

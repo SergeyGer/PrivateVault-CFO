@@ -7,7 +7,7 @@
       "PASS": 12,
       "total": 12
     },
-    "generated_at": "2026-12-25T07:39:33+00:00",
+    "generated_at": "2026-12-25T07:54:54+00:00",
     "path": "evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.json",
     "statuses": {
       "AC-01": "PASS",

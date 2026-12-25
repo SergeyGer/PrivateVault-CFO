@@ -32,7 +32,7 @@ pre-rotation tokens cannot be re-derived; do not reuse the old salt.
 
 `N8N_OWNER_PASSWORD` was rotated and validated in rc.4 (fingerprints only;
 `evidence/v1.0.0-rc.4/security/n8n_owner_password_rotation.json`). The rc.4
-secret scan classified **160 findings with 0 real/suspected** (placeholders,
+secret scan classified **188 findings with 0 real/suspected** (placeholders,
 tests, synthetic corpus values, documentation examples). `.env` and
 `.git-token` are ignored, untracked and absent from git history; `.git-token`
 content is not read. No history rewrite was performed.

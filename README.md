@@ -20,11 +20,16 @@ metadata reports `1.0.0rc4`). Public repository:
 tag `v1.0.0-rc.4` (final packaging commit on `main`; tested runtime and
 provenance commit `816a6e6`); rc.4 evidence is under
 [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/), and the rc.3 commit/tag and
-evidence remain preserved. The wiki is published at
+evidence remain preserved. **Post-release maintenance on `main`** (after the
+tag): the secret-scan classifier now recognises SHA-256 integrity digests as a
+field-bound `integrity_hash` class, and the provenance-inclusive final scan
+classifies **188 findings, 0 real/suspected** (59 placeholder, 86 synthetic
+corpus value, 34 test fixture, 5 documentation example, 4 integrity hash); the
+release tag and tested runtime are unchanged by this tooling/evidence update. The wiki is published at
 <https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.4 adds the RAG-HARD-01
 evidence-grounding/abstention gate, the completed Arm E repeat matrix (3/3
 repeats plus a 7B post-selection reference pilot), and security hardening
-(N8N owner-password rotation, obsolete salt-backup removal, 160-finding secret
+(N8N owner-password rotation, obsolete salt-backup removal, 188-finding secret
 scan with 0 real/suspected findings, network-enforcement PASS with no host
 firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
 through ephemeral Quick Tunnels.
@@ -172,7 +177,7 @@ Data model and accounting rules: [docs/data-model.md](docs/data-model.md).
 | Privacy & audit | Deterministic keyed masking tokens, encrypted 15-min token vault, exact outbound capture (24h TTL, redacted headers), hash-chained audit events with optional signed checkpoints and verification, tamper tests, 90-day audit metadata design, no raw payload persistence in n8n, CSP/no-third-party-assets UI. |
 | Synthetic corpus (FR-18) | 10 profiles, 36 months max, 8,636 labelled transactions (EUR/USD/GBP/CHF), 925 documents (816 text statements, 23 scanned image-only statements, 66 receipts PDF+PNG, 20 CSV+mappings), 42 holdings, 30 goals, 193 recurring series, 20 anomaly labels, 144 advisory tasks (120 held-out test), 168 retrieval questions, 218 adversarial cases, frozen manifest with 994 file hashes. Generator is byte-deterministic. |
 | UI | React 19 + TypeScript + Vite, no external fonts/scripts/analytics; seven screens (Overview, Documents, Advisor, Scenario Lab, Privacy Inspector, Benchmark & Security Lab, Audit Trail) + login; desktop and mobile; synthetic/demo badges; accessible SVG charts; fixture/mock preview mode. |
-| Ops & tooling | Docker Compose profiles/overrides (`local`, `hybrid`, `demo`, `test`), internal networks + localhost port relay, isolated gateway image, egress-proxy allowlist service (OpenRouter/DeepSeek/ECB destinations, source-restricted to gateway and API), capture-sink, market adapter through the proxy, n8n workflow exports (Workflow A ingestion, Workflow C advisory), bootstrap/smoke scripts, CI workflow, Makefile, evidence/release verification helpers. Active egress matrix: **107/107** checks pass from all six private services; redirect lab 16/16; isolated nftables netns 8/8; **host firewall remains optional and unapplied**. rc.3 rotated `MASKING_SALT` (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); rc.4 validated and removed the obsolete old-salt backup, rotated the exposed `N8N_OWNER_PASSWORD`, and recorded a 160-finding secret scan with **0 real/suspected** findings. CI now installs tesseract for the unit job and adds `security-controls` and `rag-gate` jobs. |
+| Ops & tooling | Docker Compose profiles/overrides (`local`, `hybrid`, `demo`, `test`), internal networks + localhost port relay, isolated gateway image, egress-proxy allowlist service (OpenRouter/DeepSeek/ECB destinations, source-restricted to gateway and API), capture-sink, market adapter through the proxy, n8n workflow exports (Workflow A ingestion, Workflow C advisory), bootstrap/smoke scripts, CI workflow, Makefile, evidence/release verification helpers. Active egress matrix: **107/107** checks pass from all six private services; redirect lab 16/16; isolated nftables netns 8/8; **host firewall remains optional and unapplied**. rc.3 rotated `MASKING_SALT` (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); rc.4 validated and removed the obsolete old-salt backup, rotated the exposed `N8N_OWNER_PASSWORD`, and recorded a 188-finding secret scan with **0 real/suspected** findings. CI now installs tesseract for the unit job and adds `security-controls` and `rag-gate` jobs. |
 | Benchmark & security lab | A–F privacy–utility arms over frozen test tasks; rc.4 mock/replay rerun (`benchmarks/results/20261225T062806Z`, A–F utility 1.0) with no new paid cloud calls; rc.3 **three complete live A–D/F repeats** retained (AC-09 PASS in all 3; documented spend $4.15282928 of $5; account residual $0.01252510); rc.4 **Arm E 3/3 repeats** complete (combined utility 0.867361; 7B post-selection reference) and **RAG-HARD-01 PASS**; canary/leakage accounting with as-run and current-detector rescan reported; OCR/classification/routing/forecast reports; ST-01..ST-16 control matrix (16/16 PASS, ST-09 active 107/107); risk gate. See [docs/benchmark.md](docs/benchmark.md), [docs/benchmark-live.md](docs/benchmark-live.md), [docs/benchmark-live-repeats.md](docs/benchmark-live-repeats.md), [docs/security-testing.md](docs/security-testing.md) and [docs/risk-evaluation.md](docs/risk-evaluation.md). |
 
 ## Quick start (Docker Compose, recommended)
@@ -338,7 +343,7 @@ made; enforcement on this host is Docker network isolation plus the proxy's
 allowlist and source restriction. The market adapter's ECB refresh uses the proxy
 in hybrid mode; fixture remains the default. rc.4 rotated the exposed
 `N8N_OWNER_PASSWORD` (fingerprints only), validated and removed the obsolete
-old-salt `.env` backup, and recorded a 160-finding secret scan with **0
+old-salt `.env` backup, and recorded a 188-finding secret scan with **0
 real/suspected** findings (`.env` and `.git-token` ignored and untracked). See
 [security-testing.md](docs/security-testing.md) and
 [`evidence/v1.0.0-rc.4/security/`](evidence/v1.0.0-rc.4/security/).
@@ -547,7 +552,7 @@ rc.3 live A–D/F repeats are retained as history.
     4907 MB. 3B remains selected. Evidence: `evidence/v1.0.0-rc.4/arm-e/`.
   * **Security (PV-1202):** ST-01–ST-16 **16/16 PASS**; N8N owner password
     rotated (fingerprints only); obsolete salt backup validated and removed;
-    secret scan **160 findings, 0 real/suspected** (`.env`/`.git-token` ignored);
+    secret scan **188 findings, 0 real/suspected** (`.env`/`.git-token` ignored);
     active egress **107/107**, redirect **16/16**, isolated netns **8/8**;
     **host firewall not applied, no host change**. Evidence:
     `evidence/v1.0.0-rc.4/security/`.
