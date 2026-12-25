@@ -12,11 +12,11 @@ Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
 commit adding only provenance/acceptance evidence and documentation on top (no
 runtime changes). The rc.4 evidence tree is `evidence/v1.0.0-rc.4/`, and the
 rc.3 commit/tag and evidence remain preserved. **`v1.0.0` is not authorized:**
-the final generated acceptance matrix (2026-12-25T08:53:01Z) records
+the final generated acceptance matrix (2026-12-25T09:49:33Z) records
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-11 passes on the rc.4 public demo
 and AC-12 on the rc.4 video/public-review evidence), and mandatory gates are
 separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE PASS** (clean-checkout
+**PV-1301-OPENROUTER-ZDR PASS**, **PV-1305-PROVENANCE PASS** (clean-checkout
 9/9, tested runtime == commit, 0 blockers). A 12/12 AC matrix would still not
 authorize `v1.0.0`; that tag/release needs explicit owner approval. rc.4 made no
 new paid cloud calls and no GPU/hardware purchases; rc.3 live A–D/F evidence is
@@ -26,7 +26,7 @@ retained as history.
 secret-scan classifier now treats 64-hex values as `integrity_hash` only when
 the same JSON line is a `sha256`/`keys_sha256`/`digest`/`fingerprint` field
 (unit-tested; no exemption under other fields). The provenance-inclusive final
-scan is **PASS: 188 findings, 0 real/suspected** (59 placeholder, 86 synthetic
+scan is **PASS: 190 findings, 0 real/suspected** (61 placeholder, 86 synthetic
 corpus value, 34 test fixture, 5 documentation example, 4 SHA-256 integrity
 hashes). This is a scanner/evidence/docs update only; the release tag and tested
 runtime commit are unchanged.
@@ -56,7 +56,7 @@ runtime commit are unchanged.
   3B remains selected. Evidence: `evidence/v1.0.0-rc.4/arm-e/`.
 * **Security hardening (PV-1202).** ST-01–ST-16 16/16 PASS; `N8N_OWNER_PASSWORD`
   rotated (fingerprints only); obsolete old-salt `.env` backup validated and
-  removed; secret scan 188 findings with 0 real/suspected (`.env`/`.git-token`
+  removed; secret scan 190 findings with 0 real/suspected (`.env`/`.git-token`
   ignored); network enforcement PASS (egress 107/107, redirect 16/16, isolated
   netns 8/8) with no host firewall change. Evidence:
   `evidence/v1.0.0-rc.4/security/`.
@@ -110,9 +110,7 @@ runtime commit are unchanged.
   disabled; `/api/v1/models/user` returns exactly `openai/gpt-4.1-mini` and
   `openai/gpt-4.1-nano` with canonical slugs matching the public catalog and
   Azure routes available; the gateway key hash matches the target/dashboard
-  label. PV-1301 remains **BLOCKED** only because the sanitized owner
-  attestation is **unsigned** (8 owner confirmations open) and the rc.3 usage
-  residual USD 0.01252510 remains unattributed. No account-wide ZDR claim is
+  label. PV-1301 is **PASS**: the signed owner attestation (2026-12-25T09:30:17.963Z; fingerprint `sha256:4e9022c98c4150c1`) was verified read-only; all 18 mandatory checks pass or are owner-attested; the rc.3 usage residual USD 0.01252510 is reviewed and accepted as documented unresolved. No account-wide ZDR claim is
   made. See `docs/pv-1301-owner-confirmation.md`,
   `docs/openrouter-usage-residual.md`, `openrouter_models.json` and
   `docs/release-readiness-report.md`.
@@ -121,20 +119,31 @@ runtime commit are unchanged.
   evidence lands. Host firewall remains optional and unapplied; no host change
   was performed.
 
-### Pending
+* **PV-1301 closed (2026-12-25).** The owner supplied the signed sanitized
+  attestation (`openrouter_privacy_owner_evidence.json`, `attested_by=SergeyGer`,
+  `attested_at=2026-12-25T09:30:17.963Z`, fingerprint
+  `sha256:4e9022c98c4150c1`). Final read-only verification:
+  `verdict=ready_for_closure`, `owner_attested_ready`, 18/18 mandatory checks
+  pass or owner-attested, 0 conflicts, exit 0; models/Azure PASS. Owner
+  decisions: account and key exclusive to PrivateVault CFO; residual
+  USD 0.01252510 accepted as documented unresolved; ZDR policy applies to the
+  dedicated project key; no Management Key. The gate flips to **PASS**; all five
+  mandatory gates are PASS and `release_ready_for_owner_approval=true`.
+  Issue #6 closed. See `docs/release-readiness-report.md`,
+  `docs/pv-1301-owner-confirmation.md`, `docs/openrouter-zdr-owner-actions.md`.
 
-* Owner visual/real-device review of the rc.4 video, and Social Preview upload;
-  the rc.4 AC-11 demo and AC-12 video passed but both public links are ephemeral
-  Quick Tunnels and are not durable video/demo platforms.
-* PV-1301 OpenRouter owner attestation: confirm the 8 remaining items, sign the
-  sanitized attestation and rerun the read-only verifier (API checks now pass;
-  target-key effective ZDR true for all five groups, models available via Azure,
-  key exclusivity owner-confirmed, residual documented and unresolved).
+### Pending (owner decision)
+
+* Owner visual/real-device acceptance of the rc.4 demo, screenshots and video,
+  and Social Preview approval/upload; links in `docs/visual-acceptance.md`. The
+  public demo and review links are ephemeral Quick Tunnels; durable artifacts are
+  GitHub-hosted.
 * Explicit owner approval for any `v1.0.0` tag/release, and owner approval for
   any optional host firewall change. A fresh provenance run on the final commit
   is required before a `v1.0.0` tag (the current PV-1305 report covers
-  `816a6e6`/tag `aa55b3a`; PV-1301 verification tooling/evidence and
-  `docs/release-readiness-report.md` are post-tag changes).
+  `816a6e6`/tag `aa55b3a`; PV-1301 verification tooling/evidence, the release
+  report and visual acceptance links are post-tag changes). `v1.0.0` is not
+  authorized.
 
 ## [v1.0.0-rc.3] — 2026-12-24 (release candidate, not final)
 

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "release": "v1.0.0-rc.4",
-  "generated_at": "2026-12-25T08:10:00+00:00",
+  "generated_at": "2026-12-25T09:40:00+00:00",
   "reviewed_by": "agent (read-only, no paid calls); owner confirmation required for interpretation",
-  "status": "UNRESOLVED_DOCUMENTED",
+  "status": "ACCEPTED_BY_OWNER_AS_DOCUMENTED_UNRESOLVED",
   "scope": "OpenRouter usage reconciliation for the PrivateVault CFO inference key; no inference or paid API calls were made for this review.",
   "current_observation": {
     "checked_at": "2026-12-25T08:47:26+00:00",
@@ -53,5 +53,12 @@
     "A scoped Management Key with read-only Activity/Billing access (not requested; not provided; not needed for closure if the owner accepts the documented residual).",
     "No paid inference or benchmark calls are needed or authorized for this investigation."
   ],
-  "conclusion": "The USD 0.01252510 residual remains unattributed. There is no evidence of any additional target-key spend after the rc.3 checkpoint (usage unchanged at USD 4.16545738; usage_daily=0). The owner's key-exclusivity confirmation does not by itself establish the origin of the residual, and this review does not attribute it to another consumer. Residual-risk acceptance/attribution requires an explicit owner decision and, if exact attribution is required, provider-side billing evidence."
+  "conclusion": "The USD 0.01252510 residual remains unattributed. There is no evidence of any additional target-key spend after the rc.3 checkpoint (usage unchanged at USD 4.16545738; usage_daily=0). The owner's key-exclusivity confirmation does not by itself establish the origin of the residual, and this review does not attribute it to another consumer. Residual-risk acceptance/attribution requires an explicit owner decision and, if exact attribution is required, provider-side billing evidence.",
+  "owner_decision": {
+    "date": "2026-12-25",
+    "decided_by": "SergeyGer (owner)",
+    "statement": "The USD 0.01252510 difference is reviewed and accepted as a documented unresolved residual. Further investigation is not required for the current release. The residual is not attributed to another consumer; the owner confirms the account and API key are used exclusively for PrivateVault CFO.",
+    "further_investigation_required": false,
+    "origin_established": false
+  }
 }

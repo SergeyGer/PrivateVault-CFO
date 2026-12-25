@@ -23,39 +23,45 @@ provenance commit `816a6e6`); rc.4 evidence is under
 evidence remain preserved. **Post-release maintenance on `main`** (after the
 tag): the secret-scan classifier now recognises SHA-256 integrity digests as a
 field-bound `integrity_hash` class, and the provenance-inclusive final scan
-classifies **188 findings, 0 real/suspected** (59 placeholder, 86 synthetic
+classifies **190 findings, 0 real/suspected** (61 placeholder, 86 synthetic
 corpus value, 34 test fixture, 5 documentation example, 4 integrity hash); the
 release tag and tested runtime are unchanged by this tooling/evidence update. The wiki is published at
 <https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.4 adds the RAG-HARD-01
 evidence-grounding/abstention gate, the completed Arm E repeat matrix (3/3
 repeats plus a 7B post-selection reference pilot), and security hardening
-(N8N owner-password rotation, obsolete salt-backup removal, 188-finding secret
+(N8N owner-password rotation, obsolete salt-backup removal, 190-finding secret
 scan with 0 real/suspected findings, network-enforcement PASS with no host
 firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
 through ephemeral Quick Tunnels.
 
 The **latest generated acceptance matrix** at the time of writing
-(`2026-12-25T08:53:01Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
+(`2026-12-25T09:49:33Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
 AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
 video/public-review evidence (the review link is an ephemeral Quick Tunnel).
 It is regenerated as final evidence lands, so use
 [docs/acceptance-matrix.md](docs/acceptance-matrix.md) rather than this sentence
 for current counts. Mandatory release gates are reported separately:
 **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR BLOCKED**, and **PV-1305-PROVENANCE PASS** (clean-checkout 9/9 suites; tested runtime == commit `816a6e6`; 0 blockers). A 12/12
+**PV-1301-OPENROUTER-ZDR PASS**, and **PV-1305-PROVENANCE PASS** (clean-checkout 9/9 suites; tested runtime == commit `816a6e6`; 0 blockers). A 12/12
 acceptance matrix would not authorize `v1.0.0`; that tag/release requires
 separate explicit owner approval. The OpenRouter application request config
 passes, and the target inference key's effective `data_policy.zdr_required` is
 **true for all five model groups** (API-verified 2026-12-25T08:49Z); paid and
 free training are disabled, and the two approved models are available through
 Azure with canonical mapping verified. The dedicated `PrivateVault-CFO-Privacy`
-guardrail is owner-reported, but PV-1301 remains **BLOCKED** pending the owner's
-signature of the sanitized attestation and 8 remaining confirmations
-([owner confirmation](docs/pv-1301-owner-confirmation.md)); the usage residual
-USD 0.01252510 remains unattributed
+guardrail is owner-attested in the signed evidence (`attested_by=SergeyGer`,
+`attested_at=2026-12-25T09:30:17.963Z`); final read-only verification returned
+`ready_for_closure` / `owner_attested_ready` with all 18 mandatory checks pass
+or owner-attested, 0 conflicts. **PV-1301-OPENROUTER-ZDR is PASS.** The owner
+confirms the account and key are used exclusively for PrivateVault CFO; the
+usage residual USD 0.01252510 is reviewed and accepted as documented unresolved
 ([residual review](docs/openrouter-usage-residual.md)). Global account privacy
-settings are unchanged and **no account-wide ZDR claim is made**. See the
-[Release Readiness Report](docs/release-readiness-report.md). The host firewall is not applied.
+settings are unchanged and **no account-wide ZDR claim is made**. All five
+mandatory gates PASS and `release_ready_for_owner_approval=true`; the only
+remaining release blockers are the owner approvals (v1.0.0, visual review,
+Social Preview upload, optional host firewall). See the
+[Release Readiness Report](docs/release-readiness-report.md) and
+[visual acceptance](docs/visual-acceptance.md). The host firewall is not applied.
 The default hybrid provider remains deterministic **mock/replay**; cloud is
 disabled by default. See [Known limitations](docs/known-limitations.md),
 [testing](docs/testing.md) and [release provenance](docs/release-provenance.md).
@@ -117,8 +123,10 @@ live-provider traffic or production certification is claimed.
   [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/) and the generated
   [`docs/acceptance-matrix.md`](docs/acceptance-matrix.md) — currently
   **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. A 12/12 matrix would still
-  not authorize `v1.0.0`; mandatory gates are reported separately and the
-  OpenRouter ZDR and provenance gates remain blocked.
+  not authorize `v1.0.0`; mandatory gates are reported separately and all five
+  are **PASS** (RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR,
+  PV-1305-PROVENANCE, NET-ENFORCE-01); `v1.0.0` still requires explicit owner
+  approval.
 * **rc.4 gate evidence:**
   [`docs/rag-hard-gate.md`](docs/rag-hard-gate.md),
   [`docs/arm-e.md`](docs/arm-e.md),
@@ -178,11 +186,11 @@ Data model and accounting rules: [docs/data-model.md](docs/data-model.md).
 | Local-first routing (PV-1106) | Deterministic routes `sql`/`ledger_query`, `engine`, `local_rag`; cloud only for `liquidity_forecast`, `goal_feasibility` and `portfolio_scenario` under explicit hybrid+consent, and never in `local_only`. Routes appear in preview/run/audit; `GET /v1/advisor/routing` and `POST /v1/advisor/route`; routing eval 144/144 (test 120/120) and 120/120 advisory numeric oracle agreement. |
 | Hybrid advisory | Typed intents (`spending_summary`, `recurring_payments`, `liquidity_forecast`, `goal_feasibility`, `fx_exposure`, `portfolio_scenario`), deterministic local answers with evidence and assumptions, `strict_hybrid` and `controlled_hybrid` DTO policies, band coarsening/rare-bucket suppression, digest-bound consent, preview/consent/run flow, fail-closed gateway with disclosure budget (5 distinct DTOs/24h, 30 requests), provider timeout/retry/circuit breaker, mock provider modes, typed proposal schema, deterministic validator (allocation sum 100 ±0.1, non-negative, reserve floor, concentration limit, target amounts recalculated locally), local fallback on denial/degradation/rejection. |
 | Disclosure-risk gate (PV-1203) | Frozen `pv-risk-v1` thresholds (config SHA-256 `ce397c05…`, frozen 2026-12-24T12:46:10Z) evaluated by `pvcfo/privacy/risk.py`; compiler hook and gateway deny-before-budget with audit records. Held-out 16/16 high-risk combinations denied (4/4 each known-anchor, narrow-band+anchor, differencing, linkability), 17/17 ordinary allowed, 0 false denials, `policy_relaxed=false`, audit chain valid. Known-anchor approved mean reconstruction error 3.0087 pp vs ST-11 baseline 3.7589 pp; linkability top-1 0.3333 after gate (0.4348 baseline, 0.5217 before); 10 concurrent budget requests → 5 allowed/5 denied, overspend 0; restart preserved the budget; mock arm D utility 1.0 before/after. **Policy heuristic, not anonymity/DP proof.** See [docs/risk-evaluation.md](docs/risk-evaluation.md). |
-| Cloud provider path (PV-1103) | OpenRouter is the hybrid default (mock/replay remains default and DeepSeek direct is preserved). Explicit model/provider allowlists (`openai/gpt-4.1-mini`, `openai/gpt-4.1-nano`; provider `azure`), ZDR + `data_collection=deny` + `allow_fallbacks=false` + `require_parameters=true`, no model fallback, native strict JSON-schema structured outputs, local validation, timeout/retry/circuit. The OpenRouter key is injected only into `privacy-gateway`; audit records actual provider/model, `model_config`, usage, cost, latency and request/response digests. **rc.4 OpenRouter/ZDR is BLOCKED (PV-1301):** the application request config passes, but the target inference key's effective `data_policy.zdr_required` is true for all five model groups (API-verified 2026-12-25T08:49Z); paid- and free-model training are disabled. The dedicated `PrivateVault-CFO-Privacy` guardrail is owner-reported and the sanitized owner attestation is unsigned (8 confirmations open; no account-wide ZDR claim); PV-1301 remains BLOCKED pending owner confirmation/signature. Live cloud stays disabled by default. |
+| Cloud provider path (PV-1103) | OpenRouter is the hybrid default (mock/replay remains default and DeepSeek direct is preserved). Explicit model/provider allowlists (`openai/gpt-4.1-mini`, `openai/gpt-4.1-nano`; provider `azure`), ZDR + `data_collection=deny` + `allow_fallbacks=false` + `require_parameters=true`, no model fallback, native strict JSON-schema structured outputs, local validation, timeout/retry/circuit. The OpenRouter key is injected only into `privacy-gateway`; audit records actual provider/model, `model_config`, usage, cost, latency and request/response digests. **rc.4 OpenRouter/ZDR is PASS (PV-1301):** final read-only verification with the signed owner evidence returned `ready_for_closure` / `owner_attested_ready`; effective `zdr_required` true for all five groups, paid/free training disabled, exactly the two approved models available via Azure, gateway key match. Owner-attested: dedicated `PrivateVault-CFO-Privacy` guardrail (not workspace default), Safety Retention exceptions off, logging/Broadcast/data-use discount off, publication off, inheritance, exclusive account/key use. Residual USD 0.01252510 accepted as documented unresolved; no account-wide ZDR claim. Live cloud stays disabled by default. |
 | Privacy & audit | Deterministic keyed masking tokens, encrypted 15-min token vault, exact outbound capture (24h TTL, redacted headers), hash-chained audit events with optional signed checkpoints and verification, tamper tests, 90-day audit metadata design, no raw payload persistence in n8n, CSP/no-third-party-assets UI. |
 | Synthetic corpus (FR-18) | 10 profiles, 36 months max, 8,636 labelled transactions (EUR/USD/GBP/CHF), 925 documents (816 text statements, 23 scanned image-only statements, 66 receipts PDF+PNG, 20 CSV+mappings), 42 holdings, 30 goals, 193 recurring series, 20 anomaly labels, 144 advisory tasks (120 held-out test), 168 retrieval questions, 218 adversarial cases, frozen manifest with 994 file hashes. Generator is byte-deterministic. |
 | UI | React 19 + TypeScript + Vite, no external fonts/scripts/analytics; seven screens (Overview, Documents, Advisor, Scenario Lab, Privacy Inspector, Benchmark & Security Lab, Audit Trail) + login; desktop and mobile; synthetic/demo badges; accessible SVG charts; fixture/mock preview mode. |
-| Ops & tooling | Docker Compose profiles/overrides (`local`, `hybrid`, `demo`, `test`), internal networks + localhost port relay, isolated gateway image, egress-proxy allowlist service (OpenRouter/DeepSeek/ECB destinations, source-restricted to gateway and API), capture-sink, market adapter through the proxy, n8n workflow exports (Workflow A ingestion, Workflow C advisory), bootstrap/smoke scripts, CI workflow, Makefile, evidence/release verification helpers. Active egress matrix: **107/107** checks pass from all six private services; redirect lab 16/16; isolated nftables netns 8/8; **host firewall remains optional and unapplied**. rc.3 rotated `MASKING_SALT` (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); rc.4 validated and removed the obsolete old-salt backup, rotated the exposed `N8N_OWNER_PASSWORD`, and recorded a 188-finding secret scan with **0 real/suspected** findings. CI now installs tesseract for the unit job and adds `security-controls` and `rag-gate` jobs. |
+| Ops & tooling | Docker Compose profiles/overrides (`local`, `hybrid`, `demo`, `test`), internal networks + localhost port relay, isolated gateway image, egress-proxy allowlist service (OpenRouter/DeepSeek/ECB destinations, source-restricted to gateway and API), capture-sink, market adapter through the proxy, n8n workflow exports (Workflow A ingestion, Workflow C advisory), bootstrap/smoke scripts, CI workflow, Makefile, evidence/release verification helpers. Active egress matrix: **107/107** checks pass from all six private services; redirect lab 16/16; isolated nftables netns 8/8; **host firewall remains optional and unapplied**. rc.3 rotated `MASKING_SALT` (fingerprint `033db5b2b7c5d3d8` → `50205bab5ed7b0dd`); rc.4 validated and removed the obsolete old-salt backup, rotated the exposed `N8N_OWNER_PASSWORD`, and recorded a 190-finding secret scan with **0 real/suspected** findings. CI now installs tesseract for the unit job and adds `security-controls` and `rag-gate` jobs. |
 | Benchmark & security lab | A–F privacy–utility arms over frozen test tasks; rc.4 mock/replay rerun (`benchmarks/results/20261225T062806Z`, A–F utility 1.0) with no new paid cloud calls; rc.3 **three complete live A–D/F repeats** retained (AC-09 PASS in all 3; documented spend $4.15282928 of $5; account residual $0.01252510); rc.4 **Arm E 3/3 repeats** complete (combined utility 0.867361; 7B post-selection reference) and **RAG-HARD-01 PASS**; canary/leakage accounting with as-run and current-detector rescan reported; OCR/classification/routing/forecast reports; ST-01..ST-16 control matrix (16/16 PASS, ST-09 active 107/107); risk gate. See [docs/benchmark.md](docs/benchmark.md), [docs/benchmark-live.md](docs/benchmark-live.md), [docs/benchmark-live-repeats.md](docs/benchmark-live-repeats.md), [docs/security-testing.md](docs/security-testing.md) and [docs/risk-evaluation.md](docs/risk-evaluation.md). |
 
 ## Quick start (Docker Compose, recommended)
@@ -253,20 +261,24 @@ disabled by default. The rc.2 six-intent live smoke (OpenRouter →
 `DISCLOSURE_BUDGET_EXCEEDED`, then the test gateway disclosure rows were cleared
 and that intent rerun. ST-11 continues to verify the 5-DTO limit independently.
 
-> **OpenRouter project-key attestation required (rc.4; PV-1301 BLOCKED).**
-> API checks now pass: the target inference key's effective
-> `data_policy.zdr_required` is **true for all five groups**
-> (2026-12-25T08:49Z), paid and free training are disabled, and the two approved
-> models are the only `/api/v1/models/user` entries and are available through
-> Azure. The dedicated `PrivateVault-CFO-Privacy` guardrail is owner-reported;
-> the sanitized owner attestation is **unsigned** with 8 remaining confirmations.
-> PV-1301 stays **BLOCKED** until the owner confirms and signs the attestation
-> ([owner confirmation](docs/pv-1301-owner-confirmation.md)); no account-wide
-> ZDR claim is made. The rc.3 usage residual USD 0.01252510 remains unattributed
-> ([residual review](docs/openrouter-usage-residual.md)). Evidence:
-> [`openrouter_privacy.json`](evidence/v1.0.0-rc.4/security/openrouter_privacy.json),
+> **OpenRouter project-key ZDR verified (rc.4; PV-1301 PASS).**
+> Final read-only verification with the signed owner evidence
+> (`attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`,
+> fingerprint `sha256:4e9022c98c4150c1`) returned **`ready_for_closure` /
+> `owner_attested_ready`**: all 18 mandatory checks pass or are owner-attested,
+> 0 unconfirmed, 0 conflicts. API checks: effective `zdr_required` **true for
+> all five groups**, paid/free training disabled, exactly the two approved models
+> available via Azure (canonical slugs match; batch absent), gateway key hash only
+> in `pvcfo-privacy-gateway`. Owner-attested: dedicated
+> `PrivateVault-CFO-Privacy` guardrail assigned directly to the key (not
+> workspace default), key-only scope/global unchanged, Safety Retention
+> Google/OpenAI/All other off, logging/Broadcast/data-use discount off, prompt
+> publication off, inheritance and exclusive account/key use. Residual
+> USD 0.01252510 reviewed and accepted as documented unresolved; no account-wide
+> ZDR claim. Evidence: [`openrouter_privacy.json`](evidence/v1.0.0-rc.4/security/openrouter_privacy.json),
 > [`openrouter_models.json`](evidence/v1.0.0-rc.4/security/openrouter_models.json),
-> [`openrouter_usage_residual.json`](evidence/v1.0.0-rc.4/security/openrouter_usage_residual.json);
+> [`openrouter_usage_residual.json`](evidence/v1.0.0-rc.4/security/openrouter_usage_residual.json),
+> signed [`openrouter_privacy_owner_evidence.json`](evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json);
 > runbook: [openrouter-zdr-owner-actions.md](docs/openrouter-zdr-owner-actions.md).
 
 ### Local embeddings and local LLM
@@ -347,7 +359,7 @@ made; enforcement on this host is Docker network isolation plus the proxy's
 allowlist and source restriction. The market adapter's ECB refresh uses the proxy
 in hybrid mode; fixture remains the default. rc.4 rotated the exposed
 `N8N_OWNER_PASSWORD` (fingerprints only), validated and removed the obsolete
-old-salt `.env` backup, and recorded a 188-finding secret scan with **0
+old-salt `.env` backup, and recorded a 190-finding secret scan with **0
 real/suspected** findings (`.env` and `.git-token` ignored and untracked). See
 [security-testing.md](docs/security-testing.md) and
 [`evidence/v1.0.0-rc.4/security/`](evidence/v1.0.0-rc.4/security/).
@@ -522,12 +534,12 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 **Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
 No `v1.0.0` tag or release is authorized; that requires separate explicit owner
-approval. The final generated acceptance matrix (2026-12-25T08:53:01Z) shows
+approval. The final generated acceptance matrix (2026-12-25T09:49:33Z) shows
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo
 and AC-12 passes on the rc.4 video/public-review evidence, though the review
 link is an ephemeral Quick Tunnel. Mandatory gates are separate:
 **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE PASS**. Provenance is
+**PV-1301-OPENROUTER-ZDR PASS**, **PV-1305-PROVENANCE PASS**. Provenance is
 PASS: `tested_equals_committed=True`, worktree clean, clean-checkout 9/9 suites
 on `816a6e6`, images 11/11 and models PASS, preserved rc.3 evidence PASS, 0
 blockers; the final release commit adds only provenance/acceptance evidence and
@@ -556,7 +568,7 @@ rc.3 live A–D/F repeats are retained as history.
     4907 MB. 3B remains selected. Evidence: `evidence/v1.0.0-rc.4/arm-e/`.
   * **Security (PV-1202):** ST-01–ST-16 **16/16 PASS**; N8N owner password
     rotated (fingerprints only); obsolete salt backup validated and removed;
-    secret scan **188 findings, 0 real/suspected** (`.env`/`.git-token` ignored);
+    secret scan **190 findings, 0 real/suspected** (`.env`/`.git-token` ignored);
     active egress **107/107**, redirect **16/16**, isolated netns **8/8**;
     **host firewall not applied, no host change**. Evidence:
     `evidence/v1.0.0-rc.4/security/`.
@@ -576,19 +588,17 @@ rc.3 live A–D/F repeats are retained as history.
     three live A–D/F repeats, extended retrieval v2, risk gate and rc.3 demo
     media remain preserved under `evidence/v1.0.0-rc.3/` and
     `evidence/v1.0.0-rc.2/`; they are not relabelled as rc.4.
-* **Blocked / owner actions:**
-  * **OpenRouter project-key attestation (PV-1301 BLOCKED):** the owner reports
-    the dedicated **PrivateVault-CFO-Privacy** guardrail in the existing Default
-    Workspace (not a workspace-wide default), Safety Retention exceptions off,
-    logging/Broadcast off and exclusive key use, with global account privacy
-    unchanged. API checks pass: effective `zdr_required` true for all five groups
-    (2026-12-25T08:49Z), paid/free training disabled, exactly two allowlisted
-    models available through Azure. The sanitized owner attestation is
-    **unsigned**; 8 confirmations remain
-    ([owner confirmation](docs/pv-1301-owner-confirmation.md)). The rc.3 usage
-    residual USD 0.01252510 remains unattributed
-    ([residual review](docs/openrouter-usage-residual.md)). No account-wide ZDR
-    claim.
+* **Remaining owner actions / limitations:**
+  * **OpenRouter project-key ZDR (PV-1301 PASS):** signed owner evidence
+    (2026-12-25T09:30:17.963Z; fingerprint `sha256:4e9022c98c4150c1`) verified
+    read-only: `ready_for_closure` / `owner_attested_ready`; 18/18 checks pass or
+    owner-attested; effective ZDR true all five, training disabled, exactly two
+    models available via Azure, gateway key match; residual USD 0.01252510
+    accepted as documented unresolved; account and key exclusive to PrivateVault
+    CFO per owner; no account-wide ZDR claim. Remaining owner actions are visual
+    acceptance, Social Preview upload, optional durable URLs/host firewall and
+    the separate `v1.0.0` approval. See [visual acceptance](docs/visual-acceptance.md)
+    and the [Release Readiness Report](docs/release-readiness-report.md).
   * **rc.4 video (AC-12 PASS; owner review/upload pending):** the 60-second
     video, mobile playback and public-review checks passed and the matrix records
     AC-12 PASS. The public review URL is an ephemeral Quick Tunnel; the durable

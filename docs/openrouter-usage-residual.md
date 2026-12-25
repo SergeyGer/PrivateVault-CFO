@@ -1,9 +1,13 @@
 # OpenRouter usage residual — USD 0.01252510 (rc.4 review)
 
-**Status:** unresolved but documented; no additional target-key spend since rc.3;
-owner confirmation required for how the residual is treated. This document does
-not attribute the residual to another consumer, and the owner's key-exclusivity
-confirmation is not treated as proof of its origin.
+**Status: ACCEPTED BY OWNER as a documented unresolved residual (2026-12-25).**
+No additional target-key spend since rc.3. The owner reviewed this document,
+accepted the residual as documented/unresolved for the current release and
+stated that further investigation is not required. The origin is **not**
+established; this document does not attribute the residual to another consumer.
+The owner separately confirms the account and API key are used exclusively for
+PrivateVault CFO and that the owner authorization covers the dedicated project
+key only (no account-wide ZDR claim).
 
 ## Facts
 

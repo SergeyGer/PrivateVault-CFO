@@ -71,14 +71,14 @@ OpenRouter is the hybrid default; DeepSeek direct is preserved. The key is
 injected only into `privacy-gateway`. The request carries explicit provider
 routing (`only=["azure"]`, `allow_fallbacks=false`, `require_parameters=true`,
 `zdr=true`, `data_collection="deny"`) and strict structured outputs. The rc.4
-owner decision is a **dedicated PrivateVault CFO project-key Guardrail Policy in
-the existing Default Workspace** (not a workspace-wide default; global account
-privacy unchanged). App request config passes, but the target inference key's effective
-`zdr_required` is **true for all five groups** (API-verified 2026-12-25T08:49Z); paid-model
-training is disabled. Effective ZDR-only is **BLOCKED (PV-1301)** pending the
-dedicated project-key guardrail assignment, key-exclusivity confirmation,
-Safety Retention exclusion, exact allowlist and prompt/observability logging
-attestation. No ZDR-only or account-wide claim is made.
+owner-attested signed evidence confirms the **dedicated PrivateVault CFO
+project-key Guardrail Policy in the existing Default Workspace** (not a
+workspace-wide default; global account privacy unchanged). App request config
+passes; target inference key's effective `zdr_required` is **true for all five
+groups** (API-verified 2026-12-25T08:49Z); paid/free training disabled; the two
+approved models are available through Azure. Final read-only verification is
+`ready_for_closure` / `owner_attested_ready`; PV-1301 is **PASS**; residual
+USD 0.01252510 accepted as documented unresolved. No account-wide claim is made.
 
 ## Network model
 

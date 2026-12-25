@@ -59,11 +59,14 @@ The application-side request config passes (allowlist
 returns exactly the two approved models and Azure routes are available. The
 owner reports the dedicated `PrivateVault-CFO-Privacy` guardrail in the Default
 Workspace, Safety Retention exceptions off, logging/Broadcast off and exclusive
-key use; key exclusivity is owner-confirmed. The sanitized owner attestation is
-**unsigned** (8 confirmations open), so PV-1301 remains **BLOCKED** pending
-owner confirmation/signature, and the rc.3 usage residual USD 0.01252510
-remains unattributed. No Management Key is required for this sanitized path and
-no account-wide ZDR claim is made.
+key use; key exclusivity is owner-confirmed. The signed owner evidence (2026-12-25T09:30:17.963Z; all 8 confirmations
+supplied) confirms the guardrail, Safety Retention exceptions off,
+logging/Broadcast/data-use discount off, prompt publication off, inheritance
+and exclusive account/key use; final read-only verification is
+`ready_for_closure` / `owner_attested_ready` and PV-1301 is **PASS**. The rc.3
+residual USD 0.01252510 is reviewed and accepted as documented unresolved. No
+Management Key was required for this sanitized path and no account-wide ZDR
+claim is made.
 
 ## References
 

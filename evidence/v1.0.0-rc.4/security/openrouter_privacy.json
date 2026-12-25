@@ -79,9 +79,26 @@
   },
   "checks": {
     "allowlist_matches_app_config": {
-      "owner_evidence_allowed": true,
-      "reason": "no relevant guardrail was selected",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "allowlist",
+        "evidence": "The key catalog listed only Mini and Nano, with no batch variant. The owner confirms the Azure-only saved allowlist. Catalog visibility does not establish a live call.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "allowed_models": [
+          "openai/gpt-4.1-mini",
+          "openai/gpt-4.1-nano"
+        ],
+        "allowed_providers": [
+          "azure"
+        ]
+      },
+      "reason": "owner-attested allowlists equal the approved app allowlists",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "app_request_config": {
       "approved_allowlists": true,
@@ -144,9 +161,48 @@
       "status": "pass"
     },
     "effective_policy_inheritance": {
-      "owner_evidence_allowed": true,
-      "reason": "account/workspace/key/guardrail inheritance reasoning requires owner evidence",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "inheritance",
+        "evidence": "Account Google setting \u2014 inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Account other setting \u2014 inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Key-level exceptions are separate.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "account_allow_safety_retention_google": true,
+        "account_allow_safety_retention_other": true,
+        "account_zdr_required": {
+          "anthropic": false,
+          "google": false,
+          "openai": false,
+          "other": false,
+          "xai": false
+        },
+        "effective_allow_safety_retention_google": false,
+        "effective_allow_safety_retention_other": false,
+        "effective_zdr_required": {
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
+        },
+        "guardrail_allow_safety_retention_google": false,
+        "guardrail_allow_safety_retention_other": false,
+        "guardrail_zdr_required": {
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
+        },
+        "reasoning": "The key guardrail mandates ZDR and excludes all three exceptions. Its prohibition determines the effective Safety Retention result. The key API confirms ZDR for all five groups. Account exception sources are recorded separately.",
+        "rule": "Applicable ZDR requirements combine by OR. Safety Retention permissions combine by AND. Provider and model lists intersect."
+      },
+      "reason": "owner-attested inheritance reasoning and strictest-wins result",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "free_model_training_disabled": {
       "observed": true,
@@ -155,27 +211,108 @@
       "status": "pass"
     },
     "guardrail_scope": {
-      "api_inventory_complete": false,
-      "owner_evidence_allowed": true,
-      "reason": "dedicated PrivateVault CFO key guardrail assignment is not confirmed",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "guardrail",
+        "evidence": "The owner confirms direct API-key assignment and no workspace default.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "assigned_to_target_key": true,
+        "assignment_method": "API key assignment",
+        "is_workspace_default": false,
+        "name": "PrivateVault-CFO-Privacy",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+      },
+      "reason": "owner-attested dedicated API-key guardrail assignment",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "guardrail_zdr_required": {
-      "owner_evidence_allowed": true,
-      "reason": "no relevant guardrail was selected to enforce key-specific ZDR",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "inheritance",
+        "evidence": "Account Google setting \u2014 inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Account other setting \u2014 inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Key-level exceptions are separate.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "account_allow_safety_retention_google": true,
+        "account_allow_safety_retention_other": true,
+        "account_zdr_required": {
+          "anthropic": false,
+          "google": false,
+          "openai": false,
+          "other": false,
+          "xai": false
+        },
+        "effective_allow_safety_retention_google": false,
+        "effective_allow_safety_retention_other": false,
+        "effective_zdr_required": {
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
+        },
+        "guardrail_allow_safety_retention_google": false,
+        "guardrail_allow_safety_retention_other": false,
+        "guardrail_zdr_required": {
+          "anthropic": true,
+          "google": true,
+          "openai": true,
+          "other": true,
+          "xai": true
+        },
+        "reasoning": "The key guardrail mandates ZDR and excludes all three exceptions. Its prohibition determines the effective Safety Retention result. The key API confirms ZDR for all five groups. Account exception sources are recorded separately.",
+        "rule": "Applicable ZDR requirements combine by OR. Safety Retention permissions combine by AND. Provider and model lists intersect."
+      },
+      "reason": "owner-attested inheritance reasoning and strictest-wins result",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "guardrails_assigned": {
-      "api_inventory_complete": false,
-      "owner_evidence_allowed": true,
-      "reason": "no PrivateVault CFO guardrail assignment could be confirmed from the API",
-      "selected": [],
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "guardrail",
+        "evidence": "The owner confirms direct API-key assignment and no workspace default.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "assigned_to_target_key": true,
+        "assignment_method": "API key assignment",
+        "is_workspace_default": false,
+        "name": "PrivateVault-CFO-Privacy",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+      },
+      "reason": "owner-attested dedicated API-key guardrail assignment",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "key_exclusivity": {
-      "owner_evidence_allowed": true,
-      "reason": "key exclusivity cannot be proven from GET /api/v1/key; owner attestation required",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "key_exclusivity",
+        "evidence": "The account serves only PrivateVault CFO. The owner requires separate keys for any other project. No other projects use this account, so no additional key is asserted. The owner previously confirmed exclusive project use and disclosure only to its developer. The owner reviewed the documented USD 0.01252510 difference. Its source is unresolved.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "account_shared_with_other_projects": false,
+        "exclusive_to_privatevault_cfo": true,
+        "other_consumers": [],
+        "other_projects_use_separate_keys": true,
+        "usage_residual_reviewed": true
+      },
+      "reason": "owner-attested key exclusivity and usage-residual review",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "management_credits": {
       "observed": {
@@ -244,28 +381,65 @@
       "status": "pass"
     },
     "prompt_logging_disabled": {
-      "owner_evidence_allowed": true,
-      "reason": "prompt/observability logging is not exposed by the target-key or guardrail-policy routes used here; workspace metadata is not read with the minimal management-key grants",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "prompt_logging",
+        "evidence": "The owner confirms logging, Broadcast and the data-use discount are disabled for this key.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "broadcast_forwarding_enabled": false,
+        "openrouter_use_of_inputs_outputs": false,
+        "private_input_output_logging": false
+      },
+      "reason": "owner-attested prompt/observability logging disabled",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "prompt_publication_disabled": {
-      "owner_evidence_allowed": true,
-      "reason": "no relevant guardrail was selected",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "prompt_publication",
+        "evidence": "The owner confirms free model prompt publication is disabled.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "enable_free_model_publication": false
+      },
+      "reason": "owner-attested prompt-publication disabled",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "prompt_response_retention_excluded": {
       "components": {
-        "prompt_logging_disabled": "blocked",
-        "safety_retention_disabled": "blocked",
+        "prompt_logging_disabled": "owner_attested",
+        "safety_retention_disabled": "owner_attested",
         "zdr_required_all_groups": "pass"
       },
       "reason": "ZDR required + Safety Retention excluded + prompt logging off",
-      "status": "blocked"
+      "status": "owner_attested"
     },
     "safety_retention_disabled": {
-      "owner_evidence_allowed": true,
-      "reason": "no relevant guardrail was selected",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "safety_retention",
+        "evidence": "By confirming this record, the owner verifies the saved key guardrail excludes all three Safety Retention exceptions.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "allow_safety_retention_google": false,
+        "allow_safety_retention_openai": false,
+        "allow_safety_retention_other": false
+      },
+      "reason": "owner-attested Safety Retention exclusion (ZDR only)",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "target_key_identity": {
       "expected": {
@@ -286,14 +460,39 @@
       "verification": "verified_non_management"
     },
     "training_disabled": {
-      "owner_evidence_allowed": true,
-      "reason": "no relevant guardrail was selected to disable training",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "training",
+        "evidence": "The rc.4 key response returned both training-disabled flags as true.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "enable_free_model_training": false,
+        "enable_paid_model_training": false
+      },
+      "reason": "owner-attested training disabled for paid and free models",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "workspace_scope": {
-      "owner_evidence_allowed": true,
-      "reason": "key-only workspace scope and unchanged global privacy settings require owner confirmation",
-      "status": "blocked"
+      "attestation": {
+        "attested_at": "2026-12-25T09:30:17.963000+00:00",
+        "attested_by": "SergeyGer",
+        "claim": "workspace",
+        "evidence": "The owner confirms the project used Default Workspace and did not change account-wide privacy settings.",
+        "fingerprint": "sha256:4e9022c98c4150c1",
+        "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr"
+      },
+      "observed": {
+        "account_global_privacy_changed": false,
+        "guardrail_scope": "api_key",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+      },
+      "reason": "owner-attested key-only workspace scope",
+      "status": "owner_attested",
+      "verification": "owner_attested"
     },
     "zdr_required_all_groups": {
       "observed": [
@@ -334,8 +533,7 @@
       "management_key"
     ],
     "observed_noncompliance": [],
-    "owner_attested": [],
-    "unverified": [
+    "owner_attested": [
       "allowlist_matches_app_config",
       "effective_policy_inheritance",
       "guardrail_scope",
@@ -349,6 +547,7 @@
       "training_disabled",
       "workspace_scope"
     ],
+    "unverified": [],
     "verified": [
       "app_request_config",
       "free_model_training_disabled",
@@ -360,9 +559,9 @@
       "zdr_required_all_groups"
     ]
   },
-  "generated_at": "2026-12-25T08:49:32.157500+00:00",
+  "generated_at": "2026-12-25T09:39:47.176212+00:00",
   "guarantee_scope": {
-    "account_privacy_settings_changed": null,
+    "account_privacy_settings_changed": false,
     "account_wide_zdr_claimed": false,
     "scope": "target_inference_api_key_only",
     "statement": "Any ZDR-only guarantee is limited to the PrivateVault CFO inference API key and its dedicated guardrail policy. No account-wide ZDR claim is made. Global account privacy settings are not in scope and are not changed by this verification."
@@ -379,8 +578,8 @@
     "target_key_assignment_known": false
   },
   "key_exclusivity": {
-    "assessment": "not_proven_owner_attestation_required",
-    "exclusive_to_privatevault_cfo": null,
+    "assessment": "owner_attested",
+    "exclusive_to_privatevault_cfo": true,
     "key_scope_exclusivity": {
       "api_can_prove_exclusivity": false,
       "is_management_key": false,
@@ -395,18 +594,28 @@
       "The rc.3 usage reconciliation left USD 0.0125251 unexplained; an owner/provider attestation is required to attribute it.",
       "The repository/container inspection is supporting evidence only; it cannot prove absence of use outside this host/repository."
     ],
-    "owner_claim": null,
-    "owner_evidence_claim_status": "blocked",
+    "owner_claim": {
+      "evidence": "The account serves only PrivateVault CFO. The owner requires separate keys for any other project. No other projects use this account, so no additional key is asserted. The owner previously confirmed exclusive project use and disclosure only to its developer. The owner reviewed the documented USD 0.01252510 difference. Its source is unresolved.",
+      "observed": {
+        "account_shared_with_other_projects": false,
+        "exclusive_to_privatevault_cfo": true,
+        "other_consumers": [],
+        "other_projects_use_separate_keys": true,
+        "usage_residual_reviewed": true
+      },
+      "status": "owner_attested"
+    },
+    "owner_evidence_claim_status": "owner_attested",
     "proof": [
       "The credential used for verification is a standard inference key (is_management_key=false) in GET /api/v1/key.",
       "Its observed usage is key-scoped; rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
       "Target-key usage has not increased since the rc.3 checkpoint (current USD 4.16545738 equals rc.3 recorded USD 4.16545738).",
       "Local container environment inspection found the target key hash only in: pvcfo-privacy-gateway.",
-      "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_clean_checkout.py, scripts/verify_openrouter_privacy.py."
+      "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_clean_checkout.py, scripts/verify_openrouter_models.py, scripts/verify_openrouter_privacy.py."
     ],
     "runtime_evidence": {
       "api_key_present": true,
-      "collected_at": "2026-12-25T08:49:30.823611+00:00",
+      "collected_at": "2026-12-25T09:39:44.806622+00:00",
       "container_key_exposure": {
         "available": true,
         "containers_scanned": 14,
@@ -466,6 +675,7 @@
             "scripts/run_arm_e.py",
             "scripts/run_fault_injection_acceptance.py",
             "scripts/verify_clean_checkout.py",
+            "scripts/verify_openrouter_models.py",
             "scripts/verify_openrouter_privacy.py"
           ],
           "services_or_workflows": [],
@@ -495,6 +705,7 @@
           "scripts/run_arm_e.py",
           "scripts/run_fault_injection_acceptance.py",
           "scripts/verify_clean_checkout.py",
+          "scripts/verify_openrouter_models.py",
           "scripts/verify_openrouter_privacy.py"
         ],
         "method": "git grep -l -E 'OPENROUTER_API_KEY|openrouter_api_key' (tracked runtime/config files; no .env or secret values)"
@@ -554,7 +765,8 @@
     "ZDR guarantee scope is key/guardrail-only; no account-wide ZDR is claimed.",
     "The management guardrail inventory uses list/detail endpoints only; the per-key assignment GET that requires Read & Write and may create missing assignments is not called.",
     "Key exclusivity is owner-attested; runtime/repository evidence cannot exclude external or other-project consumers.",
-    "OPENROUTER_MANAGEMENT_KEY is absent; guardrail assignment and guardrail settings remain unverified unless covered by owner evidence."
+    "OPENROUTER_MANAGEMENT_KEY is absent; guardrail assignment and guardrail settings remain unverified unless covered by owner evidence.",
+    "Owner attestation filled checks not independently verified via the OpenRouter API: guardrails_assigned, guardrail_scope, workspace_scope, safety_retention_disabled, prompt_logging_disabled, prompt_publication_disabled, allowlist_matches_app_config, training_disabled, key_exclusivity, effective_policy_inheritance, guardrail_zdr_required."
   ],
   "management_api": {
     "attempted": false
@@ -580,21 +792,8 @@
     "effective_policy_inheritance",
     "key_exclusivity"
   ],
-  "mandatory_confirmation": false,
-  "mandatory_unconfirmed": [
-    "guardrails_assigned",
-    "guardrail_scope",
-    "workspace_scope",
-    "guardrail_zdr_required",
-    "safety_retention_disabled",
-    "training_disabled",
-    "prompt_publication_disabled",
-    "prompt_logging_disabled",
-    "allowlist_matches_app_config",
-    "prompt_response_retention_excluded",
-    "effective_policy_inheritance",
-    "key_exclusivity"
-  ],
+  "mandatory_confirmation": true,
+  "mandatory_unconfirmed": [],
   "minimum_management_key_permissions": {
     "avoid": "Do not call GET /api/v1/guardrails/policies/assignments/api-keys/{hash}. OpenRouter documents that this individual assignment GET requires Guardrails Read & Write because reading can create missing assignments. This verifier does not call it.",
     "expiry": "Use the shortest practical expiry (for example 2-4 hours), create only for this verification run, and delete/revoke it immediately afterwards.",
@@ -700,7 +899,7 @@
       "limit_remaining": 25.83454262,
       "limit_reset": "weekly",
       "masked_label": "sk-or-v1-9eb...e54",
-      "observed_at": "2026-12-25T08:49:32.157500+00:00",
+      "observed_at": "2026-12-25T09:39:47.176212+00:00",
       "organization_id_fingerprint": null,
       "usage": 4.16545738,
       "usage_daily": 0,
@@ -716,24 +915,195 @@
     "In Default Workspace Observability, turn Input & output logging off; in Default Workspace Settings > Budgets & data, turn the 1% data discount off; confirm no Broadcast forwarding. These are workspace settings, not global account privacy changes.",
     "Fill and sign the sanitized owner evidence template evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json (target-key binding, guardrail/workspace scope, Safety Retention, logging, publication, training, allowlist, fallback, inheritance reasoning, key exclusivity/usage residual). Rerun with --owner-evidence after the target /api/v1/key ZDR flags flip to true.",
     "If independent verification is chosen, use a temporary workspace-scoped management key with only Guardrails Read Only + API keys Read Only (no Billing, no org scope, no writes), then revoke it immediately. Do not call the per-key assignment GET (requires Read & Write and may create missing assignments).",
-    "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: BLOCKED."
+    "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: READY_FOR_CLOSURE."
   ],
   "owner_evidence": {
-    "applied_checks": [],
+    "applied_checks": [
+      "guardrails_assigned",
+      "guardrail_scope",
+      "workspace_scope",
+      "safety_retention_disabled",
+      "prompt_logging_disabled",
+      "prompt_publication_disabled",
+      "allowlist_matches_app_config",
+      "training_disabled",
+      "key_exclusivity",
+      "effective_policy_inheritance",
+      "guardrail_zdr_required"
+    ],
+    "attachments": [],
+    "attestation_source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr",
+    "attested_at": "2026-12-25T09:30:17.963000+00:00",
+    "attested_by": "SergeyGer",
+    "claims": {
+      "allowlist": {
+        "evidence": "The key catalog listed only Mini and Nano, with no batch variant. The owner confirms the Azure-only saved allowlist. Catalog visibility does not establish a live call.",
+        "observed": {
+          "allowed_models": [
+            "openai/gpt-4.1-mini",
+            "openai/gpt-4.1-nano"
+          ],
+          "allowed_providers": [
+            "azure"
+          ]
+        },
+        "status": "owner_attested"
+      },
+      "effective_zdr": {
+        "evidence": "The target key returned true for all five groups on 25 December 2026 at 08:47:26 UTC. The developer must refresh this result.",
+        "observed": {
+          "zdr_required": {
+            "anthropic": true,
+            "google": true,
+            "openai": true,
+            "other": true,
+            "xai": true
+          }
+        },
+        "status": "pass"
+      },
+      "fallback": {
+        "evidence": "The rc.4 request configuration check recorded these values.",
+        "observed": {
+          "allow_fallbacks": false,
+          "data_collection": "deny",
+          "zdr": true
+        },
+        "status": "pass"
+      },
+      "guardrail": {
+        "evidence": "The owner confirms direct API-key assignment and no workspace default.",
+        "observed": {
+          "assigned_to_target_key": true,
+          "assignment_method": "API key assignment",
+          "is_workspace_default": false,
+          "name": "PrivateVault-CFO-Privacy",
+          "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+        },
+        "status": "owner_attested"
+      },
+      "inheritance": {
+        "evidence": "Account Google setting \u2014 inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Account other setting \u2014 inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Key-level exceptions are separate.",
+        "observed": {
+          "account_allow_safety_retention_google": true,
+          "account_allow_safety_retention_other": true,
+          "account_zdr_required": {
+            "anthropic": false,
+            "google": false,
+            "openai": false,
+            "other": false,
+            "xai": false
+          },
+          "effective_allow_safety_retention_google": false,
+          "effective_allow_safety_retention_other": false,
+          "effective_zdr_required": {
+            "anthropic": true,
+            "google": true,
+            "openai": true,
+            "other": true,
+            "xai": true
+          },
+          "guardrail_allow_safety_retention_google": false,
+          "guardrail_allow_safety_retention_other": false,
+          "guardrail_zdr_required": {
+            "anthropic": true,
+            "google": true,
+            "openai": true,
+            "other": true,
+            "xai": true
+          },
+          "reasoning": "The key guardrail mandates ZDR and excludes all three exceptions. Its prohibition determines the effective Safety Retention result. The key API confirms ZDR for all five groups. Account exception sources are recorded separately.",
+          "rule": "Applicable ZDR requirements combine by OR. Safety Retention permissions combine by AND. Provider and model lists intersect."
+        },
+        "status": "owner_attested"
+      },
+      "key_exclusivity": {
+        "evidence": "The account serves only PrivateVault CFO. The owner requires separate keys for any other project. No other projects use this account, so no additional key is asserted. The owner previously confirmed exclusive project use and disclosure only to its developer. The owner reviewed the documented USD 0.01252510 difference. Its source is unresolved.",
+        "observed": {
+          "account_shared_with_other_projects": false,
+          "exclusive_to_privatevault_cfo": true,
+          "other_consumers": [],
+          "other_projects_use_separate_keys": true,
+          "usage_residual_reviewed": true
+        },
+        "status": "owner_attested"
+      },
+      "prompt_logging": {
+        "evidence": "The owner confirms logging, Broadcast and the data-use discount are disabled for this key.",
+        "observed": {
+          "broadcast_forwarding_enabled": false,
+          "openrouter_use_of_inputs_outputs": false,
+          "private_input_output_logging": false
+        },
+        "status": "owner_attested"
+      },
+      "prompt_publication": {
+        "evidence": "The owner confirms free model prompt publication is disabled.",
+        "observed": {
+          "enable_free_model_publication": false
+        },
+        "status": "owner_attested"
+      },
+      "safety_retention": {
+        "evidence": "By confirming this record, the owner verifies the saved key guardrail excludes all three Safety Retention exceptions.",
+        "observed": {
+          "allow_safety_retention_google": false,
+          "allow_safety_retention_openai": false,
+          "allow_safety_retention_other": false
+        },
+        "status": "owner_attested"
+      },
+      "target_key": {
+        "evidence": "The rc.4 read-only key and gateway identity checks agree. Revalidate before closing PV-1301.",
+        "observed": {
+          "fingerprint": "sha256:33b83cae96d67710",
+          "is_management_key": false,
+          "masked_label": "sk-or-v1-9eb...e54",
+          "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+        },
+        "status": "pass"
+      },
+      "training": {
+        "evidence": "The rc.4 key response returned both training-disabled flags as true.",
+        "observed": {
+          "enable_free_model_training": false,
+          "enable_paid_model_training": false
+        },
+        "status": "pass"
+      },
+      "workspace": {
+        "evidence": "The owner confirms the project used Default Workspace and did not change account-wide privacy settings.",
+        "observed": {
+          "account_global_privacy_changed": false,
+          "guardrail_scope": "api_key",
+          "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
+        },
+        "status": "owner_attested"
+      }
+    },
     "conflicts": [],
-    "fingerprint": null,
+    "fingerprint": "sha256:4e9022c98c4150c1",
     "issues": [],
-    "provided": false,
-    "source": null,
-    "valid": false
+    "provided": true,
+    "source": "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json",
+    "valid": true
   },
   "policy_layers": {
     "account_privacy": {
-      "account_global_privacy_changed": null,
-      "allow_safety_retention": null,
+      "account_global_privacy_changed": false,
+      "allow_safety_retention": {
+        "google": true,
+        "other": true
+      },
       "notes": "Account privacy settings are shared and were not independently read via the API. No account-wide ZDR claim is made. Owner evidence may document the account layer, while the key-specific guardrail must still enforce the required controls.",
-      "source": "not_independently_available",
-      "zdr_required": null
+      "source": "owner_attestation",
+      "zdr_required": {
+        "anthropic": false,
+        "google": false,
+        "openai": false,
+        "other": false,
+        "xai": false
+      }
     },
     "effective": {
       "authoritative_source": "GET /api/v1/key (target inference API key effective policy)",
@@ -786,7 +1156,7 @@
       "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
     }
   },
-  "pv1202_status": "BLOCKED",
+  "pv1202_status": "READY_FOR_CLOSURE",
   "recommended_owner_actions": [],
   "release": "v1.0.0-rc.4",
   "schema_version": "2.0",
@@ -848,7 +1218,7 @@
     "limit_remaining": 25.83454262,
     "limit_reset": "weekly",
     "masked_label": "sk-or-v1-9eb...e54",
-    "observed_at": "2026-12-25T08:49:32.157500+00:00",
+    "observed_at": "2026-12-25T09:39:47.176212+00:00",
     "organization_id_fingerprint": null,
     "usage": 4.16545738,
     "usage_daily": 0,
@@ -856,34 +1226,8 @@
     "usage_weekly": 4.16545738,
     "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
   },
-  "unverified_checks": [
-    "guardrails_assigned",
-    "guardrail_scope",
-    "workspace_scope",
-    "guardrail_zdr_required",
-    "safety_retention_disabled",
-    "training_disabled",
-    "prompt_publication_disabled",
-    "prompt_logging_disabled",
-    "allowlist_matches_app_config",
-    "prompt_response_retention_excluded",
-    "effective_policy_inheritance",
-    "key_exclusivity"
-  ],
-  "verdict": "blocked",
-  "verdict_class": "unverified",
-  "verdict_reasons": [
-    "guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API",
-    "guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed",
-    "workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation",
-    "guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR",
-    "safety_retention_disabled: no relevant guardrail was selected",
-    "training_disabled: no relevant guardrail was selected to disable training",
-    "prompt_publication_disabled: no relevant guardrail was selected",
-    "prompt_logging_disabled: prompt/observability logging is not exposed by the target-key or guardrail-policy routes used here; workspace metadata is not read with the minimal management-key grants",
-    "allowlist_matches_app_config: no relevant guardrail was selected",
-    "prompt_response_retention_excluded: ZDR required + Safety Retention excluded + prompt logging off",
-    "effective_policy_inheritance: account/workspace/key/guardrail inheritance reasoning requires owner evidence",
-    "key_exclusivity: key exclusivity cannot be proven from GET /api/v1/key; owner attestation required"
-  ]
+  "unverified_checks": [],
+  "verdict": "ready_for_closure",
+  "verdict_class": "owner_attested_ready",
+  "verdict_reasons": []
 }

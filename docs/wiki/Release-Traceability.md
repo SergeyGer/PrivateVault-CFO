@@ -11,7 +11,7 @@
 * Latest generated acceptance matrix: **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
   RUN**. Regenerate with `scripts/acceptance_matrix.py`; do not
   hand-edit the matrix. Mandatory gates are separate: RAG-HARD-01 PASS,
-  PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED,
+  PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR PASS,
   PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize
   `v1.0.0`.
 

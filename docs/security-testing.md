@@ -47,7 +47,7 @@ and the release network allowlist is recorded in
 
 ## PV-1202 rc.4 security changes
 
-### OpenRouter project-key ZDR/guardrail verification — BLOCKED
+### OpenRouter project-key ZDR/guardrail verification — PASS
 
 `scripts/verify_openrouter_privacy.py` writes
 `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`. rc.4 evaluates the
@@ -91,33 +91,30 @@ Management Key; no paid calls):
 * request-side ZDR, data-collection denial, no fallbacks, allowlist and
   prompt-logging-off are independently checked by gateway tests.
 
-Still **BLOCKED (owner attestation unsigned; unverified owner-only checks)**:
+**PASS (owner attestation signed; owner-attested checks labelled; no
+account-wide ZDR claim).**
 
-* `OPENROUTER_MANAGEMENT_KEY` is absent and the sanitized owner attestation is
-  unsigned; guardrail assignment and "not workspace default" scope, workspace
-  scope/global-unchanged, Safety Retention exclusion (Google/OpenAI/Other),
-  OpenRouter use of inputs/outputs, prompt publication, logging/Broadcast,
-  inheritance and key exclusivity are owner-attested only;
-* the owner reports the dedicated `PrivateVault-CFO-Privacy` guardrail in the
-  existing Default Workspace, Safety Retention exceptions off, logging/Broadcast
-  off and exclusive key use; 8 confirmations remain in
-  `docs/pv-1301-owner-confirmation.md`, and the prepared
-  `openrouter_privacy_owner_evidence.DRAFT_03.json` is unsigned;
-* the target key's exclusivity is owner-confirmed, not independently proven;
-  the runtime/API evidence is consistent (only gateway, usage unchanged since
-  rc.3) but cannot prove absence of external use; the rc.3 residual
-  USD 0.01252510 remains unattributed (`docs/openrouter-usage-residual.md`).
-
-Owner actions: confirm the 8 remaining items and sign the sanitized attestation
-(`attested_by` + `attested_at`); the agent does not sign for the owner. Then
-rerun the read-only verifier with `--guardrail-name "PrivateVault-CFO-Privacy"
---owner-evidence <signed>`; expected `ready_for_closure` /
-`owner_attested_ready` with owner-attested labels preserved. If a temporary
-Management Key is used, it must be workspace-scoped Custom with **Guardrails
-Read Only + API keys Read Only**, no Billing/Workspaces/org/write grants, short
-expiry, ephemeral environment only and immediate revocation; do not call the
-per-key assignment GET. Owner evidence never overrides an observed API failure.
-No account-wide ZDR claim is made.
+* The owner supplied the signed sanitized attestation
+  (`openrouter_privacy_owner_evidence.json`, `attested_by=SergeyGer`,
+  `attested_at=2026-12-25T09:30:17.963Z`, fingerprint
+  `sha256:4e9022c98c4150c1`). Final read-only verification at
+  2026-12-25T09:39:47Z (`--guardrail-name "PrivateVault-CFO-Privacy"`, no
+  Management Key, no paid calls) returned `verdict=ready_for_closure`,
+  `verdict_class=owner_attested_ready`, `pv1202_status=READY_FOR_CLOSURE`,
+  18/18 mandatory checks pass or owner-attested, 0 unconfirmed, 0 conflicts,
+  exit 0.
+* API/gateway-verified: request config; target identity; effective ZDR true all
+  five groups; paid/free training disabled; no fallbacks; budget; gateway key
+  hash only in `pvcfo-privacy-gateway`; models exactly the two approved IDs,
+  canonical slugs and Azure routes (`openrouter_models.json` PASS).
+* Owner-attested: dedicated `PrivateVault-CFO-Privacy` policy assigned directly
+  to the key (not workspace default), key-only scope/global unchanged, Safety
+  Retention Google/OpenAI/All other off, logging/Broadcast/data-use discount
+  off, prompt publication off, inheritance, exclusive account/key use. The
+  owner confirms the account and key are used exclusively for PrivateVault CFO.
+* Residual USD 0.01252510: reviewed and accepted as documented unresolved; no
+  additional target-key spend since rc.3; origin not established. No account-wide
+  ZDR claim is made.
 
 ### n8n owner password rotation — PASS
 
@@ -185,7 +182,7 @@ untracked tree, logs, evidence and tests. Final evidence
   `.env` and `.git-token` are ignored, untracked and absent from git history;
   `.git-token` content was not read;
 * gitleaks produced 1,413 raw history matches; after deduplication, 188
-  findings remain, all non-secret: 59 placeholder, 86 synthetic corpus value,
+  findings remain, all non-secret: 61 placeholder, 86 synthetic corpus value,
   34 test fixture, 5 documentation example and 4 integrity hash; **0
   real/suspected**;
 * integrity-hash classification: a 64-hex value is exempt only when the same
@@ -398,7 +395,7 @@ and its limitations.
   committed. Compose images currently use pinned tags (no `:latest` found).
 * **PV-1202 secret scan**: the dedicated scanner is broader than ST-08 (git
   history via gitleaks and custom rules, ignored logs/evidence/tests). rc.4
-  reports 188 non-secret findings and 0 real/suspected; the exposed
+  reports 190 non-secret findings and 0 real/suspected; the exposed
   `N8N_OWNER_PASSWORD` was rotated, the obsolete salt/env backup removed, and
   no history rewrite was performed. The scanner now classifies synthetic
   account/acceptance identifiers that trigger gitleaks' generic-api-key rule.
@@ -410,12 +407,15 @@ and its limitations.
   check (API-verified 2026-12-25T08:49Z); paid/free training are disabled and
   the two approved models are available through Azure. The owner reports the
   dedicated `PrivateVault-CFO-Privacy` guardrail, Safety Retention exceptions
-  off and exclusive key use; the sanitized attestation is unsigned (8
-  confirmations open) and the rc.3 residual USD 0.01252510 remains
-  unattributed. PV-1202/PV-1301 remain **BLOCKED**; guarantee scope is
+  off and exclusive key use; the sanitized attestation is signed
+  (2026-12-25T09:30:17.963Z) and verified `ready_for_closure` /
+  `owner_attested_ready`; the rc.3 residual USD 0.01252510 is reviewed and
+  accepted as documented unresolved; no additional spend since rc.3.
+  PV-1202/PV-1301 are **READY_FOR_CLOSURE / PASS**; guarantee scope is
   project-key-only (no account-wide ZDR claim); global account privacy settings
   were not changed. See [pv-1301-owner-confirmation.md](pv-1301-owner-confirmation.md),
-  [openrouter-usage-residual.md](openrouter-usage-residual.md) and
+  [openrouter-usage-residual.md](openrouter-usage-residual.md),
+  [release-readiness-report.md](release-readiness-report.md) and
   [openrouter-zdr-owner-actions.md](openrouter-zdr-owner-actions.md).
 * **Masking salt**: the rc.3 rotation and workspace reindex succeeded and the
   rc.4 cleanup removed the obsolete old-salt backup after live validation and

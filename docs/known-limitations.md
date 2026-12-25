@@ -9,7 +9,7 @@ unexecuted checks.
 ## rc.4 changes
 
 * **Acceptance matrix current:** the latest generated matrix
-  (2026-12-25T08:53:01Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
+  (2026-12-25T09:49:33Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
   RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public
   review evidence (the review link is an ephemeral Quick Tunnel). A 12/12 AC
   matrix would still not authorize `v1.0.0`; use
@@ -41,15 +41,16 @@ unexecuted checks.
 * **Security is stronger, but the host firewall and OpenRouter guardrail remain
   open:** ST-01–ST-16 16/16 PASS, active egress 107/107, redirect 16/16, isolated
   netns 8/8; N8N owner password rotated; obsolete salt backup removed; secret
-  scan 188 findings, 0 real/suspected. The host firewall is **not applied** and
+  scan 190 findings, 0 real/suspected. The host firewall is **not applied** and
   no host change was made. The app OpenRouter request config passes, and the
   target inference key's effective `data_policy.zdr_required` is **true for all
   five model groups** (API-verified 2026-12-25T08:49Z); paid- and free-model
   training are disabled. The dedicated `PrivateVault-CFO-Privacy` guardrail is
-  owner-reported, but the sanitized owner attestation is **unsigned** (8
-  confirmations open; `docs/pv-1301-owner-confirmation.md`), so PV-1301 remains
-  **BLOCKED** pending owner confirmation/signature; global account privacy is
-  unchanged and no account-wide ZDR claim is made.
+  owner-attested in the signed evidence (2026-12-25T09:30:17.963Z); final
+  read-only verification is `ready_for_closure` / `owner_attested_ready`,
+  PV-1301 is **PASS**; the residual USD 0.01252510 is accepted as documented
+  unresolved. Global account privacy is unchanged and no account-wide ZDR claim
+  is made.
 * **rc.4 public demo and video pass (AC-11, AC-12):** local and public
   acceptance completed with 22 desktop/mobile screenshots and 22 public
   screenshots against an ephemeral Cloudflare quick tunnel
@@ -168,21 +169,23 @@ unexecuted checks.
   3B; raw invalid proposals are rejected rather than treated as truth. Mock
   results create a utility ceiling effect and are not evidence of live model
   quality. Cloud remains disabled by default.
-* **OpenRouter project-key caveat — BLOCKED (PV-1301, rc.4).** The gateway
+* **OpenRouter project-key caveat — PASS (PV-1301, rc.4; owner-attested checks labelled).** The gateway
   sends `zdr=true`, `data_collection=deny`, `allow_fallbacks=false`,
   `require_parameters=true` and restricts providers to the allowlist (`azure`).
   The application request config passes, and the target inference key's
   effective `data_policy.zdr_required` is **true for all five model groups**
   (API-verified 2026-12-25T08:49Z); paid- and free-model training are disabled.
   The allowed models are available through Azure with canonical mapping
-  verified. The owner reports the dedicated `PrivateVault-CFO-Privacy` policy in
-  the existing Default Workspace, Safety Retention exceptions off (Google,
-  OpenAI, All other), logging/Broadcast off and exclusive key use; the sanitized
-  attestation is **unsigned** with 8 confirmations open
-  (`docs/pv-1301-owner-confirmation.md`). The rc.3 usage residual
-  USD 0.01252510 remains unattributed (`docs/openrouter-usage-residual.md`).
-  Global account privacy settings are unchanged; no ZDR-only or account-wide
-  claim is made beyond the verified project-key effective fields. The
+  verified. The signed owner evidence confirms the dedicated
+  `PrivateVault-CFO-Privacy` policy in the existing Default Workspace, Safety
+  Retention exceptions off (Google, OpenAI, All other), logging/Broadcast/data-use
+  discount off, prompt publication off, exclusive account/key use and
+  inheritance; final read-only verification is `ready_for_closure` /
+  `owner_attested_ready`, PV-1301 is **PASS**. The rc.3 usage residual
+  USD 0.01252510 is reviewed and accepted as documented unresolved
+  (`docs/openrouter-usage-residual.md`). Global account privacy settings are
+  unchanged; no account-wide claim is made beyond the verified project-key
+  effective fields. The
   OpenRouter key is injected only into `privacy-gateway`. Evidence:
   `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`,
   `openrouter_models.json`, `openrouter_usage_residual.json`.
@@ -221,7 +224,7 @@ unexecuted checks.
   and must be reseeded separately if that salt is rotated.
 * **Secret scan (rc.4).** `scripts/scan_secrets.py` scanned git history
   (`gitleaks` 8.24.2 plus custom rules), the tracked/untracked tree, logs,
-  evidence and tests: **188 findings, 0 real/suspected** (classifications:
+  evidence and tests: **190 findings, 0 real/suspected** (classifications:
   placeholders, tests, synthetic corpus values, documentation examples).
   `.env` and `.git-token` are ignored, untracked and absent from history;
   `.git-token` content is never read. The exposed `N8N_OWNER_PASSWORD` was
@@ -338,8 +341,8 @@ unexecuted checks.
 
 The strongest residual risks at this snapshot are unauthorized local access or
 host compromise, a partly verified egress boundary (T09; active probes pass but
-the host firewall is not applied), the rc.4 OpenRouter project-key guardrail
-still blocked pending owner evidence, raw invalid local-LLM proposals and
+the host firewall is not applied), the rc.4 OpenRouter project-key ZDR guarantee remains
+key-scoped/owner-attested (no account-wide claim), raw invalid local-LLM proposals and
 limited CPU-only model quality, inference from repeated coarse disclosures
 despite the frozen risk gate, sensitive data in unencrypted local
 storage/backups/logs, remaining RAG-HARD authoring-bias/extra-citation limits,

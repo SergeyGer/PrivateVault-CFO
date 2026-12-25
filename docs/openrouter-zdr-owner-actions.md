@@ -1,122 +1,85 @@
 # OpenRouter project-key ZDR — owner actions and verification runbook (PV-1202/PV-1301)
 
-**Updated:** 2026-12-25 after the owner saved the dedicated guardrail and
-confirmed key exclusivity. **Status: BLOCKED (owner attestation unsigned; 8
-confirmations open).** No account-wide ZDR claim is made; global account privacy
-settings were not changed.
+**Status: COMPLETED (2026-12-25).** PV-1202/PV-1301 are **READY_FOR_CLOSURE / PASS**:
+signed owner evidence was verified read-only with no Management Key and no paid
+calls, and all 18 mandatory checks are `pass` or `owner_attested`. No account-wide
+ZDR claim is made; the guarantee is the dedicated PrivateVault CFO project key
+and its guardrail only.
 
-The owner's clarification: OpenRouter uses a **separate Guardrail Policy for the
-PrivateVault CFO API key inside the existing Default Workspace**; the account may
-be used by other projects and **global account privacy settings are not
-changed**. The guarantee is **project-key-only ZDR**.
+## Final verified state
 
-## What the owner reported vs what the API shows
-
-| Item | Owner report / current state | Independent verification |
+| Item | Value | Verification |
 | --- | --- | --- |
-| Target key | `sk-or-v1-9eb...e54`, fingerprint `sha256:33b83cae96d67710`, workspace `440802ba-bfcf-56c7-8d11-854f0a2704ee`, standard inference key | `GET /api/v1/key` 2026-12-25T08:47:26Z |
-| Effective ZDR | true for Anthropic, OpenAI, Google, xAI, Other | **true all five** (was false at 06:48Z/08:09Z) |
-| Training | paid and free training disabled | `paid_model_training_disabled=true`, `free_model_training_disabled=true` (free changed to disabled after the guardrail was saved) |
-| Guardrail | `PrivateVault-CFO-Privacy`; target key `PrivateVault-CFO`; dedicated policy (not workspace default) | owner-attested; no Management Key |
-| Safety Retention exceptions | Google, OpenAI, All other models: **off** | owner-attested; not exposed by `/api/v1/key` |
-| Logging / Broadcast | input/output logging off; no active Broadcast recipients | owner-attested; `openrouter_use_of_inputs_outputs` still to confirm |
-| Models / provider | GPT-4.1 Mini and Nano; Azure only; batch excluded | `/api/v1/models/user` returns exactly the two models, no batch; public catalog canonical slugs match; Azure routes available (`status=0`, `uptime=100`) |
-| Usage | USD 4.16545738; limit USD 30 weekly; daily 0 | no additional spend since rc.3; residual USD 0.01252510 unexplained |
-| Key exclusivity | owner confirms exclusive creation/use; no other consumers known | runtime hash only in `pvcfo-privacy-gateway`; API cannot prove absence of external use; residual review separate |
+| Target key | `sk-or-v1-9eb...e54`, `sha256:33b83cae96d67710`, workspace `440802ba-bfcf-56c7-8d11-854f0a2704ee`, standard inference key | `GET /api/v1/key` 2026-12-25T08:47:26Z |
+| Effective ZDR | true for Anthropic, OpenAI, Google, xAI, Other | `GET /api/v1/key` |
+| Training | paid and free training disabled | `GET /api/v1/key` |
+| Usage / limit | USD 4.16545738 / USD 30 weekly; daily 0; no spend since rc.3 | `GET /api/v1/key` |
+| Guardrail | `PrivateVault-CFO-Privacy`, assigned directly to target key, not workspace default | owner-attested (signed) |
+| Safety Retention | Google, OpenAI, All other models: off | owner-attested (signed) |
+| Logging / Broadcast / data-use discount | off / no active recipients / off | owner-attested (signed) |
+| Prompt publication | off | owner-attested (signed) |
+| Models / provider | GPT-4.1 Mini + Nano; Azure only; batch excluded | `/models/user`: exactly 2; canonical slugs match; Azure routes available; provider allowlist owner-attested + app config |
+| Inheritance | account ZDR false; guardrail ZDR true; effective true; account Safety Retention defaults true; guardrail false; effective false; ZDR OR / retention AND / allowlists intersect | owner-attested (signed) |
+| Key exclusivity | key and account exclusive to PrivateVault CFO; no other consumers | owner-confirmed; gateway hash only in `pvcfo-privacy-gateway`; API cannot prove external absence |
+| Residual | USD 0.01252510 reviewed and accepted as documented unresolved; origin not established; no extra spend since rc.3 | `docs/openrouter-usage-residual.md` |
+| Management Key | not provided and not needed for this path | verified absent |
 
-**No API-vs-dashboard contradiction** was found on exposed fields. Safety
-Retention, logging, publication, inheritance and the exact assigned policy are
-not exposed by the target-key API without a Management Key; they remain
-owner-attested and the gate stays BLOCKED until the owner signs the final
-attestation.
+Owner evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json`
+(`attested_by=SergeyGer`, `attested_at=2026-12-25T09:30:17.963Z`, fingerprint
+`sha256:4e9022c98c4150c1`). The agent did not sign it.
 
-## Remaining owner confirmations and signature
-
-See `docs/pv-1301-owner-confirmation.md` for the 8 items, the prepared
-`evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.DRAFT_03.json`
-(unsigned) and the read-only rerun command. The agent does not sign the
-attestation; the owner fills `attested_by` and `attested_at`, then the read-only
-verifier is run once with:
+## Final verification run (read-only; no inference, no paid calls)
 
 ```bash
 .venv/bin/python scripts/verify_openrouter_privacy.py \
   --guardrail-name "PrivateVault-CFO-Privacy" \
   --owner-evidence evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json \
   --output evidence/v1.0.0-rc.4/security/openrouter_privacy.json
-```
 
-Expected after a complete signed attestation: `verdict=ready_for_closure`,
-`verdict_class=owner_attested_ready`; every mandatory check is `pass` or
-`owner_attested`; no API conflict; **no account-wide ZDR claim**. Owner evidence
-can never override an API failure (e.g., if ZDR is false, the gate stays BLOCKED
-with `observed_noncompliance`).
-
-Also run the read-only model check:
-
-```bash
 .venv/bin/python scripts/verify_openrouter_models.py \
   --owner-evidence evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json \
   --output evidence/v1.0.0-rc.4/security/openrouter_models.json
 ```
 
-## Verification commands (read-only; no inference, no paid calls)
+Result: policy `verdict=ready_for_closure`, `verdict_class=owner_attested_ready`,
+`pv1202_status=READY_FOR_CLOSURE`, 18/18 mandatory checks pass or
+owner-attested, 0 unconfirmed, 0 conflicts, exit 0; models PASS. The verifier
+never calls `/credits`, the per-key assignment GET, or inference endpoints; no
+Management Key was used.
 
-* `GET /api/v1/key` — target-key identity, effective data policy, usage/limit.
-* `GET /api/v1/models/user` — key-scoped model allowlist.
-* Public `GET /api/v1/models` and `GET /api/v1/models/{id}/endpoints` — catalog,
-  canonical slugs, batch variants and Azure availability.
-* `GET /api/v1/guardrails...` — only with a temporary minimal Management Key;
-  not required for the sanitized-owner-evidence path and not currently provided.
-* Runtime hash inspection — `docker inspect` (hash comparison only); target key
-  hash found only in `pvcfo-privacy-gateway` (14 containers scanned).
-* Never call `GET /api/v1/guardrails/policies/assignments/api-keys/{hash}`
-  (requires Guardrails Read & Write and can create missing assignments).
+## Method and rules (retained for audit)
 
-## Minimal temporary Management Key (only if the owner chooses independent guardrail verification)
-
-* Workspace-scoped **Custom** key for the Default Workspace;
-* **Guardrails Read Only** + **API keys Read Only** only;
-* no Billing/credits, no Workspaces read/write, no organization/personal scope,
-  no write grants, no full admin;
-* shortest practical expiry (2–4 h), ephemeral environment variable only
-  (`OPENROUTER_MANAGEMENT_KEY`), never in `.env`/git/evidence; revoke immediately
-  and confirm a subsequent call returns 401;
-* the verifier never calls the per-key assignment GET route.
-
-## Inheritance rules
-
-1. Account privacy settings are shared and unchanged; account-wide ZDR is not
-   claimed or independently verified.
+1. Target-key scoped only; no account-wide ZDR claim; global account privacy
+   unchanged (owner-confirmed).
 2. Workspace defaults can only narrow; other-project guardrails are ignored and
    never used to prove the PrivateVault CFO policy.
-3. The dedicated target-key policy must itself require ZDR all five groups (not
-   merely inherit an account setting).
+3. The dedicated target-key policy itself must require ZDR all five groups.
 4. Effective ZDR = strictest applicable layer (account OR guardrail/request);
-   effective Safety Retention is allowed only if all applicable layers allow it
-   (account AND guardrail); allowlists intersect.
-5. Owner evidence is labelled `owner_attested` and can never override API
-   failures. `verdict=ready_for_closure` with `owner_attested_ready` means the
-   API-visible policy is compliant and the remaining facts are owner-attested.
+   Safety Retention allowed only if all layers allow it (account AND guardrail);
+   allowlists intersect.
+5. Owner evidence is labelled `owner_attested` and can never override an API
+   failure; API/gateway checks remain independently verified.
+6. Only the sanitized path was used; no Management Key was requested or
+   provided. If one is ever used: workspace-scoped Custom, Guardrails Read Only
+   + API keys Read Only, no Billing/Workspaces/org/write grants, short expiry,
+   ephemeral env only, revoke immediately; never call the per-key assignment
+   GET route.
 
-## Usage residual USD 0.01252510
+## Remaining limitations
 
-Reviewed and documented in `docs/openrouter-usage-residual.md` and
-`evidence/v1.0.0-rc.4/security/openrouter_usage_residual.json`. It remains
-unattributed; no additional target-key spend since rc.3. Key-exclusivity
-confirmation does not establish the residual's origin. Provider-side
-Activity/Billing export or support attribution would resolve it; no paid calls
-or extra Management Key permissions are needed for closure if the owner accepts
-the documented residual as reviewed.
+* No account-wide ZDR claim; global account settings were not verified
+  independently.
+* Safety Retention, logging, publication, inheritance and guardrail scope are
+  owner-attested, not independently API-verified (no Management Key).
+* Key exclusivity is owner-confirmed and consistent with gateway/usage evidence
+  but cannot be proven absent external use by the key-scoped API.
+* Residual USD 0.01252510 remains unattributed; owner accepted it as documented
+  unresolved for this release. Provider billing/Activity evidence would be
+  required to attribute it precisely.
+* The owner must separately approve `v1.0.0`; a fresh provenance run on the
+  final commit is required before a `v1.0.0` tag.
 
-## Current evidence files
-
-* `evidence/v1.0.0-rc.4/security/openrouter_privacy.json` — API-only run,
-  blocked/unverified (12 owner-attestable checks unconfirmed);
-* `openrouter_models.json` — PASS (2 models, canonical mapping, Azure routes,
-  owner target match);
-* `openrouter_usage_residual.json` / `docs/openrouter-usage-residual.md`;
-* `openrouter_privacy_owner_evidence.DRAFT_03.json` — unsigned final draft;
-* `openrouter_privacy_owner_evidence.json` — original fill-in template;
-* `openrouter_privacy.md` — human-readable report;
-* `docs/pv-1301-owner-confirmation.md` — 8 remaining confirmations;
-* `docs/release-readiness-report.md` — release gate summary.
+Evidence: `openrouter_privacy.json`, `openrouter_privacy.md`,
+`openrouter_models.json`, `openrouter_usage_residual.json`,
+`openrouter_privacy_owner_evidence.json` (signed), `.TEMPLATE.json`,
+`.DRAFT_03.json` (unsigned history); `docs/release-readiness-report.md`.

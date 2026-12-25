@@ -6,12 +6,12 @@ the rc.4 public demo and video have passed AC-11 and AC-12. Requirements are fro
 the technical specification v1.0
 (`FR-01`–`FR-21`, `SEC-01`–`SEC-09`, `NFR-01`–`NFR-03`, `AC-01`–`AC-12`,
 `T01`–`T16`, `ST-01`–`ST-16`). This matrix records what the repository contains
-**at this snapshot**; the latest generated acceptance matrix (2026-12-25T08:53:01Z)
+**at this snapshot**; the latest generated acceptance matrix (2026-12-25T09:49:33Z)
 records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** and may be regenerated
 again. Use that generated matrix for current AC status; this table records
 requirement-level evidence and gaps. Mandatory gates are reported separately:
 RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR
-BLOCKED, PV-1305-PROVENANCE PASS.
+PASS, PV-1305-PROVENANCE PASS.
 
 Status legend:
 
@@ -30,10 +30,10 @@ A mock/replay or in-process result is not evidence of live provider behaviour.
 
 | Path | What it records | Limit |
 | --- | --- | --- |
-| `evidence/v1.0.0-rc.4/acceptance/` | rc.4 generated matrix (12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN), ingestion/traceability/fault-injection reruns, integrity log. | Final matrix regenerated after provenance PASS (2026-12-25T08:53:01Z). |
+| `evidence/v1.0.0-rc.4/acceptance/` | rc.4 generated matrix (12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN), ingestion/traceability/fault-injection reruns, integrity log. | Final matrix regenerated after provenance PASS (2026-12-25T09:49:33Z). |
 | `evidence/v1.0.0-rc.4/rag-hard/` and `metrics/rag_hard_gate.json` | RAG-HARD-01 PASS: frozen 235 (177 answerable/58 unanswerable) + separate 58 unanswerable; BGE-M3 primary, metrics and provider baselines. | Held-out authoring bias; three FX Transfer extra citations; one German document-recall miss. |
 | `evidence/v1.0.0-rc.4/arm-e/` and `metrics/arm_e_summary.json` | Arm E 3/3 repeats, 120/120 E+F each, combined utility 0.867361, 7B post-selection reference; integrity/freeze. | CPU-only shared host; small local models; raw validity 0.469444 (all invalid rejected). |
-| `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 16/16; active egress 107/107; N8N password rotation; salt-backup cleanup; secret scan 188 findings/0 real; OpenRouter privacy blocked (API effective `zdr_required` true all five groups; models/Azure PASS; owner attestation unsigned; usage residual documented). | Host firewall not applied; OpenRouter owner confirmation/signature and residual attribution pending. |
+| `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 16/16; active egress 107/107; N8N password rotation; salt-backup cleanup; secret scan 190 findings/0 real; OpenRouter privacy PASS (API effective `zdr_required` true all five groups; models/Azure PASS; signed owner attestation verified `ready_for_closure`/`owner_attested_ready`; residual accepted as documented unresolved). | Host firewall not applied; residual USD 0.01252510 unattributed; no account-wide ZDR claim. |
 | `evidence/v1.0.0-rc.4/{lint,static,unit,integration,security,e2e,benchmark}/` and `manifest.json` | rc.4 suite runs passed; benchmark is mock/replay. | Suite success is not AC compliance. |
 | `evidence/v1.0.0-rc.4/{public-demo,screenshots}/` and `docs/screenshots/rc4/` | rc.4 local/public desktop+mobile acceptance, 22 screenshots each, public demo checks passed (**AC-11 PASS**). | Public tunnel is ephemeral; shared workspace; no per-visitor isolation. |
 | `evidence/v1.0.0-rc.4/video/` | 60.000 s 1920×1080 H.264/AAC media checks, public HTTP 200/206, mobile 390×844 playback, review evidence; **AC-12 PASS**. | Review URL ephemeral; no YouTube upload; owner visual review pending. |
@@ -85,7 +85,7 @@ social-preview artwork and demo acceptance exist as history only.
 | FR-09 | Local category enum/confidence, deterministic rules, unknown stays uncategorized, taxonomy/model tracking, no amount overwrite | `pvcfo/rag/classify.py`, `pvcfo/core/categories.py`, ingestion classification fields | `test_classify_rules.py`; rc.2 classification report: n=1,933, accuracy/macro-F1 1.0, coverage 1.0 (`evidence/v1.0.0-rc.2/metrics/classification.json`); optional Ollama **NOT RUN**. | Implemented |
 | FR-10 | Typed intent map for six intents; parameterized SQL/deterministic numbers; RAG evidence only; unsupported intents explain limitations | `pvcfo/advisor/intents.py`, `local.py`, `service.py`, `pvcfo/advisor/routing.py`, routes in `pvcfo/api/routes/advice.py`, `pvcfo/privacy/compiler.py` | Security controls exercise typed intent/parameter checks; rc.2 deterministic routing eval 144/144 exact (test 120/120), endpoints `GET /v1/advisor/routing` and `POST /v1/advisor/route`; no dedicated full advisor orchestration API suite. | Implemented |
 | FR-11 | Recurring candidates with cadence/confidence/evidence and confirm/dismiss; robust anomalies; distinguish suspected/confirmed | `pvcfo/engine/recurring.py`, `pvcfo/engine/anomalies.py`, `pvcfo/engine/overview.py` | `test_recurring.py`, `test_engine_anomalies.py`, `test_engine_overview.py`; corpus label files; precision/recall/FPR evaluation report is not included in benchmark output. | Partial |
-| FR-12 | Hybrid workflow B1–B9; local-only bypass; market separate | `pvcfo/advisor/service.py`, `pvcfo/privacy/compiler.py`, `pvcfo/gateway/*`, `pvcfo/api/routes/advice.py`; mock provider default; OpenRouter live optional | Gateway/compiler tests; rc.2 live smoke 6/6; rc.3 three live A–D/F repeats; app OpenRouter request config passes and the target-key effective `zdr_required` is true for all five groups (API-verified 2026-12-25T08:49Z); models are available via Azure; PV-1301 remains BLOCKED pending the unsigned owner attestation/8 confirmations and residual documentation (global account privacy unchanged; no account-wide claim). No dedicated full orchestration/API test; DeepSeek direct not run. | Implemented (partial live coverage) |
+| FR-12 | Hybrid workflow B1–B9; local-only bypass; market separate | `pvcfo/advisor/service.py`, `pvcfo/privacy/compiler.py`, `pvcfo/gateway/*`, `pvcfo/api/routes/advice.py`; mock provider default; OpenRouter live optional | Gateway/compiler tests; rc.2 live smoke 6/6; rc.3 three live A–D/F repeats; app OpenRouter request config passes, target-key effective `zdr_required` is true all five groups (API-verified 2026-12-25T08:49Z), models are available via Azure and the signed owner evidence yields `ready_for_closure`/`owner_attested_ready`; PV-1301 is PASS (global account privacy unchanged; no account-wide claim). No dedicated full orchestration/API test; DeepSeek direct not run. | Implemented (partial live coverage) |
 | FR-13 | Deterministic validator: known IDs/ranges, snapshot references, local recalculation, allocation sum/100, reserve, concentration; label assumptions | `pvcfo/advisor/validator.py`, `schemas/cloud_proposal.schema.json` | `test_advisor_validator.py` (9 tests), ST-12 PASS; mock provider invalid modes in `test_gateway_provider.py`/`test_gateway.py`. | Implemented |
 | FR-14 | Evidence-backed local comparison; accepted/rejected codes; locally generated alternatives identified; no external actions; unsupported plans explained | `pvcfo/advisor/service.py` (result rendering data), `apps/web/src/screens/AdvisorScreen.tsx`, local fallback paths | Unit validator/proposal tests; API and Playwright rendering passed in the 2026-12-22 E2E run (local + hybrid preview); no full browser acceptance of every rejected/fallback branch. | Partial |
 | FR-15 | 1/3/6/12-month forecast baseline, ETS/ARIMA only with sufficient history, rolling-origin, intervals/warnings | `pvcfo/engine/forecast.py`, `pvcfo/ledger/snapshot.py`, `apps/web/src/screens/ScenarioScreen.tsx` | `test_forecast.py`; rc.2 by-dimension report: baseline MAE 70,984 EUR cents, WAPE 0.3177, coverage 0.8011, ETS worse; non-EUR/statistical scenario `NOT_RUN` (`evidence/v1.0.0-rc.2/metrics/forecast_by_dimension.json`). | Implemented |
@@ -180,10 +180,10 @@ the rc.2 OpenRouter smoke and benchmark are separate evidence.
    validity 0.469444, outbound leakage 0, response leakage 192) and the 7B row is
    a post-selection reference (12 attempted, 9 complete, 3 parse errors). The
    selected model remains 3B. DeepSeek direct remains NOT RUN. OpenRouter
-   target-key effective `zdr_required` is true for all five groups (observed
-   noncompliance); effective ZDR-only is **BLOCKED** (PV-1301) pending the
-   owner's dedicated project-key guardrail attestation and key-exclusivity
-   confirmation; no account-wide claim.
+   target-key effective `zdr_required` is true for all five groups
+   (API-verified 2026-12-25T08:49Z); signed owner evidence yields
+   `ready_for_closure`/`owner_attested_ready`; PV-1301 is PASS; no account-wide
+   claim.
 2. **Egress:** ST-09 active passes 107/107, but AC-05 remains partial because the
    host firewall is not applied; source restriction uses Docker reverse DNS,
    gateway/API share a destination allowlist, and DNS/host channels remain

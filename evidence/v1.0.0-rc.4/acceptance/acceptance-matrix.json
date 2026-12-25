@@ -104,7 +104,7 @@
       "fallback_release": "v1.0.0-rc.3",
       "git": {
         "branch": "main",
-        "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
+        "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
         "dirty": true
       },
       "live_benchmark": {
@@ -130,11 +130,11 @@
     "spec": {
       "authority": "/tmp/spec.md",
       "engineering_contracts_sha256": "924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c",
-      "readme_sha256": "fc05260655697a299dc4f3e0949f527c8e8d13f428463a496838e76b836932fc",
+      "readme_sha256": "f3663e2235317d5040ab8a8053aacbc8e7a09c248e211ffe4152efcd7c3b19e8",
       "spec_available": true,
       "spec_path": "/tmp/spec.md",
       "spec_sha256": "b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114",
-      "traceability_sha256": "0b3eb4bbabc5a1f71eacd8e8ad3ffe3dbf01bad258346aa5df865bb7940e1b42"
+      "traceability_sha256": "e0eb4ac479acc1136d6f8e7c4835b70036f5cffab2dfa31aad52775c9788e8e6"
     }
   },
   "counts": {
@@ -3585,7 +3585,6 @@
     }
   ],
   "cross_cutting_gaps": [
-    "PV-1301 OpenRouter privacy/ZDR verification is not ready for closure (verdict=blocked, models=PASS). App request config, target-key effective ZDR, model availability and owner-attested checks are tracked; see evidence/security/openrouter_privacy.json, openrouter_models.json and openrouter_usage_residual.json. No account-wide ZDR claim is made.",
     "PV-1205 extended retrieval v2: base 120 questions score 1.0/1.0 for all three providers, but on the 180-query hard set bge-m3 citation precision is 0.84072 / 0.841715 (below the 0.90 target), unanswerable abstention is 0/None and false citations 9/None; no answer-generation abstention policy is implemented. Report the limitation, not a blanket 0.90 claim for the extended set.",
     "FR-08 base benchmark document retrieval is NOT_RUN (profile DB has no Document/DocumentChunk rows); extended retrieval v2 separately evaluates OCR scanned/receipt documents and reports the quality gaps above.",
     "PV-1205 cloud repeats: 3/3 full repeats A/B/C/D/F complete; AC-09 PASS in all 3; F deterministic stable; arm B repeat #2 is a masked-string-v2 prompt variant, and repeat #2 as-run ACCOUNT_NUMBER leakage counts reflect the pre-fix broad detector; the current-detector rescan gives B/C/D/F zero (A synthetic control). Documented live spend $4.152829 of $5; account usage and residual are in cost_reconciliation.json.",
@@ -3612,7 +3611,7 @@
     ],
     "git": {
       "branch": "main",
-      "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
+      "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
       "dirty": true
     },
     "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
@@ -4107,7 +4106,7 @@
           "status": "pass"
         },
         {
-          "detail": "current HEAD 672315c80a173039ef383de8acad0121d5f5f11b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+          "detail": "current HEAD da522f032a68e4605617d6874a0a01774f870d9b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
           "id": "git_provenance",
           "status": "warn"
         },
@@ -4125,7 +4124,7 @@
       "consistent": true,
       "current_git": {
         "branch": "main",
-        "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
+        "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
         "dirty": true
       },
       "fixture": {
@@ -4218,7 +4217,7 @@
         "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "path": "datasets/synthetic/corpus_v1/manifest.json"
       },
-      "generated_at": "2026-12-25T08:52:55+00:00",
+      "generated_at": "2026-12-25T09:49:28+00:00",
       "path": "evidence/v1.0.0-rc.3",
       "provenance_complete": false,
       "recorded_commits": [
@@ -4554,7 +4553,7 @@
         "fixture_version": "corpus_v1",
         "git": {
           "branch": "main",
-          "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
+          "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
           "dirty": true
         },
         "recorded_commits": [
@@ -4608,12 +4607,18 @@
     "primary": {
       "aggregate_checksums": {
         "exists": true,
-        "lines": 300,
-        "mismatches": [],
+        "lines": 301,
+        "mismatches": [
+          "security/README.md",
+          "security/openrouter_privacy.md",
+          "security/openrouter_usage_residual.json",
+          "security/secret_scan.json",
+          "security/secret_scan_summary.md"
+        ],
         "missing": [],
         "parse_errors": [],
         "unlisted_files": [],
-        "verified": 300
+        "verified": 296
       },
       "checks": [
         {
@@ -4887,7 +4892,7 @@
           "status": "pass"
         },
         {
-          "detail": "19 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_models.json",
+          "detail": "20 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_models.json",
           "id": "suite:security:checksum_coverage",
           "status": "warn"
         },
@@ -5057,9 +5062,9 @@
           "status": "pass"
         },
         {
-          "detail": "300 aggregate checksum(s) verified",
+          "detail": "aggregate checksum problems: {\"mismatches\": [\"security/README.md\", \"security/openrouter_privacy.md\", \"security/openrouter_usage_residual.json\", \"security/secret_scan.json\", \"security/secret_scan_summary.md\"], \"missing\": [], \"parse_errors\": []}",
           "id": "aggregate_checksums",
-          "status": "pass"
+          "status": "fail"
         },
         {
           "detail": "aggregate manifest records no git commit (assemble_evidence found none in suite manifests)",
@@ -5077,7 +5082,7 @@
           "status": "pass"
         },
         {
-          "detail": "current HEAD 672315c80a173039ef383de8acad0121d5f5f11b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+          "detail": "current HEAD da522f032a68e4605617d6874a0a01774f870d9b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
           "id": "git_provenance",
           "status": "warn"
         },
@@ -5092,10 +5097,10 @@
           "status": "warn"
         }
       ],
-      "consistent": true,
+      "consistent": false,
       "current_git": {
         "branch": "main",
-        "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
+        "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
         "dirty": true
       },
       "fixture": {
@@ -5188,7 +5193,7 @@
         "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "path": "datasets/synthetic/corpus_v1/manifest.json"
       },
-      "generated_at": "2026-12-25T08:52:55+00:00",
+      "generated_at": "2026-12-25T09:49:28+00:00",
       "path": "evidence/v1.0.0-rc.4",
       "provenance_complete": false,
       "recorded_commits": [
@@ -5196,7 +5201,7 @@
       ],
       "release": "v1.0.0-rc.4",
       "schema_version": "1.0",
-      "status": "warn",
+      "status": "fail",
       "suites": {
         "benchmark": {
           "artifacts": {
@@ -5391,6 +5396,7 @@
               "openrouter_privacy.json",
               "openrouter_privacy.md",
               "openrouter_privacy_owner_evidence.DRAFT_03.json",
+              "openrouter_privacy_owner_evidence.TEMPLATE.json",
               "openrouter_privacy_owner_evidence.json",
               "openrouter_usage_residual.json",
               "salt_backup_cleanup.json",
@@ -5436,6 +5442,7 @@
             "openrouter_privacy.json",
             "openrouter_privacy.md",
             "openrouter_privacy_owner_evidence.DRAFT_03.json",
+            "openrouter_privacy_owner_evidence.TEMPLATE.json",
             "openrouter_privacy_owner_evidence.json",
             "openrouter_usage_residual.json",
             "salt_backup_cleanup.json",
@@ -5529,18 +5536,18 @@
       },
       "summary": {
         "aggregate_checksums": true,
-        "aggregate_checksums_verified": 300,
+        "aggregate_checksums_verified": 296,
         "aggregate_manifest": true,
-        "checks_passed": 88,
+        "checks_passed": 87,
         "checks_total": 95,
-        "failures": 0,
+        "failures": 1,
         "fixture_files_listed": 994,
         "fixture_files_verified": 994,
         "fixture_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
         "fixture_version": "corpus_v1",
         "git": {
           "branch": "main",
-          "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
+          "commit": "da522f032a68e4605617d6874a0a01774f870d9b",
           "dirty": true
         },
         "recorded_commits": [
@@ -5593,7 +5600,7 @@
     }
   },
   "fallback_release": "v1.0.0-rc.3",
-  "generated_at": "2026-12-25T08:53:01+00:00",
+  "generated_at": "2026-12-25T09:49:33+00:00",
   "mandatory_release_gates": [
     {
       "checks": {
@@ -5718,14 +5725,14 @@
       "metrics": {
         "free_model_training_disabled": null,
         "guarantee_scope": {
-          "account_privacy_settings_changed": null,
+          "account_privacy_settings_changed": false,
           "account_wide_zdr_claimed": false,
           "scope": "target_inference_api_key_only",
           "statement": "Any ZDR-only guarantee is limited to the PrivateVault CFO inference API key and its dedicated guardrail policy. No account-wide ZDR claim is made. Global account privacy settings are not in scope and are not changed by this verification."
         },
         "key_exclusivity": {
-          "assessment": "not_proven_owner_attestation_required",
-          "exclusive_to_privatevault_cfo": null,
+          "assessment": "owner_attested",
+          "exclusive_to_privatevault_cfo": true,
           "key_scope_exclusivity": {
             "api_can_prove_exclusivity": false,
             "is_management_key": false,
@@ -5740,18 +5747,28 @@
             "The rc.3 usage reconciliation left USD 0.0125251 unexplained; an owner/provider attestation is required to attribute it.",
             "The repository/container inspection is supporting evidence only; it cannot prove absence of use outside this host/repository."
           ],
-          "owner_claim": null,
-          "owner_evidence_claim_status": "blocked",
+          "owner_claim": {
+            "evidence": "The account serves only PrivateVault CFO. The owner requires separate keys for any other project. No other projects use this account, so no additional key is asserted. The owner previously confirmed exclusive project use and disclosure only to its developer. The owner reviewed the documented USD 0.01252510 difference. Its source is unresolved.",
+            "observed": {
+              "account_shared_with_other_projects": false,
+              "exclusive_to_privatevault_cfo": true,
+              "other_consumers": [],
+              "other_projects_use_separate_keys": true,
+              "usage_residual_reviewed": true
+            },
+            "status": "owner_attested"
+          },
+          "owner_evidence_claim_status": "owner_attested",
           "proof": [
             "The credential used for verification is a standard inference key (is_management_key=false) in GET /api/v1/key.",
             "Its observed usage is key-scoped; rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
             "Target-key usage has not increased since the rc.3 checkpoint (current USD 4.16545738 equals rc.3 recorded USD 4.16545738).",
             "Local container environment inspection found the target key hash only in: pvcfo-privacy-gateway.",
-            "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_clean_checkout.py, scripts/verify_openrouter_privacy.py."
+            "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_clean_checkout.py, scripts/verify_openrouter_models.py, scripts/verify_openrouter_privacy.py."
           ],
           "runtime_evidence": {
             "api_key_present": true,
-            "collected_at": "2026-12-25T08:49:30.823611+00:00",
+            "collected_at": "2026-12-25T09:39:44.806622+00:00",
             "container_key_exposure": {
               "available": true,
               "containers_scanned": 14,
@@ -5811,6 +5828,7 @@
                   "scripts/run_arm_e.py",
                   "scripts/run_fault_injection_acceptance.py",
                   "scripts/verify_clean_checkout.py",
+                  "scripts/verify_openrouter_models.py",
                   "scripts/verify_openrouter_privacy.py"
                 ],
                 "services_or_workflows": [],
@@ -5840,6 +5858,7 @@
                 "scripts/run_arm_e.py",
                 "scripts/run_fault_injection_acceptance.py",
                 "scripts/verify_clean_checkout.py",
+                "scripts/verify_openrouter_models.py",
                 "scripts/verify_openrouter_privacy.py"
               ],
               "method": "git grep -l -E 'OPENROUTER_API_KEY|openrouter_api_key' (tracked runtime/config files; no .env or secret values)"
@@ -5883,20 +5902,7 @@
           "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee"
         },
         "management_key_present": false,
-        "mandatory_unconfirmed": [
-          "guardrails_assigned",
-          "guardrail_scope",
-          "workspace_scope",
-          "guardrail_zdr_required",
-          "safety_retention_disabled",
-          "training_disabled",
-          "prompt_publication_disabled",
-          "prompt_logging_disabled",
-          "allowlist_matches_app_config",
-          "prompt_response_retention_excluded",
-          "effective_policy_inheritance",
-          "key_exclusivity"
-        ],
+        "mandatory_unconfirmed": [],
         "minimum_management_key_permissions": {
           "avoid": "Do not call GET /api/v1/guardrails/policies/assignments/api-keys/{hash}. OpenRouter documents that this individual assignment GET requires Guardrails Read & Write because reading can create missing assignments. This verifier does not call it.",
           "expiry": "Use the shortest practical expiry (for example 2-4 hours), create only for this verification run, and delete/revoke it immediately afterwards.",
@@ -5942,28 +5948,15 @@
         "owner_attestation": null,
         "paid_model_training_disabled": null,
         "prompt_logging_verified": null,
-        "pv1202_status": "BLOCKED",
+        "pv1202_status": "READY_FOR_CLOSURE",
         "usage_residual": {
           "path": "evidence/v1.0.0-rc.4/security/openrouter_usage_residual.json",
-          "review_status": "UNRESOLVED_DOCUMENTED",
+          "review_status": "ACCEPTED_BY_OWNER_AS_DOCUMENTED_UNRESOLVED",
           "status": "present",
           "unexplained_residual_usd": 0.0125251
         },
-        "verdict": "blocked",
-        "verdict_reasons": [
-          "guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API",
-          "guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed",
-          "workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation",
-          "guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR",
-          "safety_retention_disabled: no relevant guardrail was selected",
-          "training_disabled: no relevant guardrail was selected to disable training",
-          "prompt_publication_disabled: no relevant guardrail was selected",
-          "prompt_logging_disabled: prompt/observability logging is not exposed by the target-key or guardrail-policy routes used here; workspace metadata is not read with the minimal management-key grants",
-          "allowlist_matches_app_config: no relevant guardrail was selected",
-          "prompt_response_retention_excluded: ZDR required + Safety Retention excluded + prompt logging off",
-          "effective_policy_inheritance: account/workspace/key/guardrail inheritance reasoning requires owner evidence",
-          "key_exclusivity: key exclusivity cannot be proven from GET /api/v1/key; owner attestation required"
-        ],
+        "verdict": "ready_for_closure",
+        "verdict_reasons": [],
         "zdr_required_groups": null
       },
       "owner_actions": [
@@ -5972,11 +5965,11 @@
         "In Default Workspace Observability, turn Input & output logging off; in Default Workspace Settings > Budgets & data, turn the 1% data discount off; confirm no Broadcast forwarding. These are workspace settings, not global account privacy changes.",
         "Fill and sign the sanitized owner evidence template evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.json (target-key binding, guardrail/workspace scope, Safety Retention, logging, publication, training, allowlist, fallback, inheritance reasoning, key exclusivity/usage residual). Rerun with --owner-evidence after the target /api/v1/key ZDR flags flip to true.",
         "If independent verification is chosen, use a temporary workspace-scoped management key with only Guardrails Read Only + API keys Read Only (no Billing, no org scope, no writes), then revoke it immediately. Do not call the per-key assignment GET (requires Read & Write and may create missing assignments).",
-        "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: BLOCKED."
+        "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: READY_FOR_CLOSURE."
       ],
       "priority": "P0",
-      "reason": "PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.",
-      "status": "BLOCKED",
+      "reason": "OpenRouter privacy verification is READY_FOR_CLOSURE (owner-attested checks labelled; no account-wide ZDR claim); allowed models available through Azure with canonical mapping verified.",
+      "status": "PASS",
       "title": "Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist"
     },
     {
@@ -20788,11 +20781,11 @@
       "PASS": 12
     },
     "blockers": [
-      "PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made."
+      "Explicit owner approval for the v1.0.0 tag/release has not been recorded."
     ],
     "mandatory_gate_statuses": {
       "NET-ENFORCE-01": "PASS",
-      "PV-1301-OPENROUTER-ZDR": "BLOCKED",
+      "PV-1301-OPENROUTER-ZDR": "PASS",
       "PV-1302-ARM-E": "PASS",
       "PV-1305-PROVENANCE": "PASS",
       "RAG-HARD-01": "PASS"
@@ -20805,9 +20798,9 @@
       "Owner approval to upload the Social Preview artwork to GitHub (not uploaded by automation).",
       "Owner approval + tested rollback plan before any global/host firewall change; rc.4 does not modify host firewall rules."
     ],
-    "recommendation": "Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner approval and then tag/release v1.0.0.",
+    "recommendation": "All recorded AC and mandatory release gates pass; v1.0.0 still requires separate explicit owner approval before tagging/publishing.",
     "release_candidate": "v1.0.0-rc.4",
-    "release_ready_for_owner_approval": false,
+    "release_ready_for_owner_approval": true,
     "v1_0_0_authorized": false
   },
   "schema_version": "1.0",

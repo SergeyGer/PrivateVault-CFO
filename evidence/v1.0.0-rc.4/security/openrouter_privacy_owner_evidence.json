@@ -1,15 +1,15 @@
 {
-  "template": true,
+  "template": false,
   "schema_version": "2.0",
   "release": "v1.0.0-rc.4",
-  "attested_by": "REPLACE_WITH_OWNER_ID",
-  "attested_at": "REPLACE_WITH_UTC_ISO8601_TIMESTAMP_WITH_TIMEZONE",
-  "source": "OpenRouter dashboard manual verification (sanitized owner evidence)",
+  "attested_by": "SergeyGer",
+  "attested_at": "2026-12-25T09:30:17.963Z",
+  "source": "PV-1301 owner review of project-key settings and DRAFT_03, commit da522f0. Read-only evidence dated 2026-12-25 and docs/openrouter-usage-residual.md. Any inferred self-serve defaults are identified in the inheritance claim. https://openrouter.ai/docs/guides/features/zdr",
   "sanitized": true,
   "claims": {
     "target_key": {
-      "status": "pending",
-      "evidence": "TODO: sanitized screenshot of the API key page showing the masked label, workspace and non-management status",
+      "status": "pass",
+      "evidence": "The rc.4 read-only key and gateway identity checks agree. Revalidate before closing PV-1301.",
       "observed": {
         "fingerprint": "sha256:33b83cae96d67710",
         "masked_label": "sk-or-v1-9eb...e54",
@@ -18,10 +18,10 @@
       }
     },
     "guardrail": {
-      "status": "pending",
-      "evidence": "TODO: sanitized screenshot of Workspace > Guardrails > Assignments showing the dedicated policy on this API key only",
+      "status": "owner_attested",
+      "evidence": "The owner confirms direct API-key assignment and no workspace default.",
       "observed": {
-        "name": "PrivateVault CFO",
+        "name": "PrivateVault-CFO-Privacy",
         "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
         "assigned_to_target_key": true,
         "is_workspace_default": false,
@@ -29,8 +29,8 @@
       }
     },
     "workspace": {
-      "status": "pending",
-      "evidence": "TODO: confirm the policy is in the existing Default Workspace and global account privacy settings were not changed",
+      "status": "owner_attested",
+      "evidence": "The owner confirms the project used Default Workspace and did not change account-wide privacy settings.",
       "observed": {
         "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
         "guardrail_scope": "api_key",
@@ -38,21 +38,21 @@
       }
     },
     "effective_zdr": {
-      "status": "pending",
-      "evidence": "TODO: rerun the verifier after assignment; GET /api/v1/key must report true for all five ZDR groups",
+      "status": "pass",
+      "evidence": "The target key returned true for all five groups on 25 December 2026 at 08:47:26 UTC. The developer must refresh this result.",
       "observed": {
         "zdr_required": {
           "anthropic": true,
-          "openai": true,
           "google": true,
-          "xai": true,
-          "other": true
+          "openai": true,
+          "other": true,
+          "xai": true
         }
       }
     },
     "safety_retention": {
-      "status": "pending",
-      "evidence": "TODO: sanitized screenshot of guardrail Safety Retention set to ZDR only for Google and all other models (and OpenAI where shown)",
+      "status": "owner_attested",
+      "evidence": "By confirming this record, the owner verifies the saved key guardrail excludes all three Safety Retention exceptions.",
       "observed": {
         "allow_safety_retention_google": false,
         "allow_safety_retention_other": false,
@@ -60,8 +60,8 @@
       }
     },
     "prompt_logging": {
-      "status": "pending",
-      "evidence": "TODO: Default Workspace Observability input/output logging off; 1% data discount off; no Broadcast forwarding",
+      "status": "owner_attested",
+      "evidence": "The owner confirms logging, Broadcast and the data-use discount are disabled for this key.",
       "observed": {
         "private_input_output_logging": false,
         "openrouter_use_of_inputs_outputs": false,
@@ -69,15 +69,15 @@
       }
     },
     "prompt_publication": {
-      "status": "pending",
-      "evidence": "TODO: guardrail/policy screenshot showing free-model prompt publication disabled",
+      "status": "owner_attested",
+      "evidence": "The owner confirms free model prompt publication is disabled.",
       "observed": {
         "enable_free_model_publication": false
       }
     },
     "allowlist": {
-      "status": "pending",
-      "evidence": "TODO: guardrail/policy screenshot showing the exact model and provider allowlists",
+      "status": "owner_attested",
+      "evidence": "The key catalog listed only Mini and Nano, with no batch variant. The owner confirms the Azure-only saved allowlist. Catalog visibility does not establish a live call.",
       "observed": {
         "allowed_models": [
           "openai/gpt-4.1-mini",
@@ -89,8 +89,8 @@
       }
     },
     "fallback": {
-      "status": "pending",
-      "evidence": "TODO: confirm application request config and guardrail keep no-fallback/ZDR/data_collection=deny",
+      "status": "pass",
+      "evidence": "The rc.4 request configuration check recorded these values.",
       "observed": {
         "allow_fallbacks": false,
         "zdr": true,
@@ -98,48 +98,48 @@
       }
     },
     "training": {
-      "status": "pending",
-      "evidence": "TODO: guardrail/policy screenshot showing paid and free model training disabled",
+      "status": "pass",
+      "evidence": "The rc.4 key response returned both training-disabled flags as true.",
       "observed": {
         "enable_paid_model_training": false,
         "enable_free_model_training": false
       }
     },
     "key_exclusivity": {
-      "status": "pending",
-      "evidence": "TODO: owner attestation that the target key is used only by PrivateVault CFO; account may be shared but other projects use separate keys; review the rc.3 USD 0.0125251 residual",
+      "status": "owner_attested",
+      "evidence": "The account serves only PrivateVault CFO. The owner requires separate keys for any other project. No other projects use this account, so no additional key is asserted. The owner previously confirmed exclusive project use and disclosure only to its developer. The owner reviewed the documented USD 0.01252510 difference. Its source is unresolved.",
       "observed": {
         "exclusive_to_privatevault_cfo": true,
         "other_consumers": [],
-        "account_shared_with_other_projects": true,
+        "account_shared_with_other_projects": false,
         "other_projects_use_separate_keys": true,
         "usage_residual_reviewed": true
       }
     },
     "inheritance": {
-      "status": "pending",
-      "evidence": "TODO: describe account/workspace/key/guardrail inheritance shown in the dashboard; strictest rule wins",
+      "status": "owner_attested",
+      "evidence": "Account Google setting — inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Account other setting — inferred from the owner-confirmed unchanged self-serve default (OpenRouter ZDR guide, Safety Retention section). Key-level exceptions are separate.",
       "observed": {
         "account_zdr_required": {
           "anthropic": false,
-          "openai": false,
           "google": false,
-          "xai": false,
-          "other": false
+          "openai": false,
+          "other": false,
+          "xai": false
         },
         "guardrail_zdr_required": {
           "anthropic": true,
-          "openai": true,
           "google": true,
-          "xai": true,
-          "other": true
+          "openai": true,
+          "other": true,
+          "xai": true
         },
         "effective_zdr_required": {
           "anthropic": true,
-          "openai": true,
           "google": true,
-          "xai": true,
-          "other": true
+          "openai": true,
+          "other": true,
+          "xai": true
         },
         "account_allow_safety_retention_google": true,
         "account_allow_safety_retention_other": true,
@@ -147,16 +147,10 @@
         "guardrail_allow_safety_retention_other": false,
         "effective_allow_safety_retention_google": false,
         "effective_allow_safety_retention_other": false,
-        "rule": "ZDR is OR across applicable layers; Safety Retention is strictest-wins; allowlists intersect",
-        "reasoning": "The account privacy settings are shared and unchanged. The dedicated PrivateVault CFO model-access guardrail is assigned to this API key only and enforces ZDR for all groups, excludes Safety Retention, disables training and prompt publication, and keeps the approved allowlists. The target-key GET /api/v1/key effective flags must all be true."
+        "rule": "Applicable ZDR requirements combine by OR. Safety Retention permissions combine by AND. Provider and model lists intersect.",
+        "reasoning": "The key guardrail mandates ZDR and excludes all three exceptions. Its prohibition determines the effective Safety Retention result. The key API confirms ZDR for all five groups. Account exception sources are recorded separately."
       }
     }
   },
-  "attachments": [
-    {
-      "path": "REPLACE_WITH_SANITIZED_SCREENSHOT_NAME.png",
-      "sha256": "sha256:REPLACE_WITH_SHA256_OF_SANITIZED_FILE",
-      "sanitized": true
-    }
-  ]
+  "attachments": []
 }
