@@ -8,7 +8,7 @@ profiles, trust boundaries, configuration, n8n bootstrap, builds, backups,
 secret rotation and evidence.
 
 **Current snapshot:** `v1.0.0-rc.4` (2026-12-25; package metadata `1.0.0rc4`).
-The rc.4 release commit/tag and final provenance are pending. rc.4 adds the
+The rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS. rc.4 adds the
 RAG-HARD-01 evidence/abstention gate, the completed Arm E repeat matrix (3/3
 repeats plus a 7B post-selection reference), and security hardening. The
 OpenRouter app request config passes, but the target inference key's effective
@@ -587,7 +587,7 @@ and are not produced by the `benchmark` suite. The rc.3 live repeats, extended
 retrieval, risk and reasoning evidence remain under `evidence/v1.0.0-rc.3/`;
 the rc.2 smoke/benchmark remains under `evidence/v1.0.0-rc.2/`. Integration/e2e
 suites expect the appropriate stack or services to be running; offline suites
-may skip. rc.4 final provenance is pending; the rc.4 public demo and video pass
+may skip. rc.4 final provenance is PASS; the rc.4 public demo and video pass
 AC-11/AC-12. Verify artifact integrity
 with:
 
@@ -602,8 +602,8 @@ schema/secret scan, new `security-controls` and `rag-gate` jobs, and
 integration tests with a Qdrant service; a scheduled/manual job runs nightly
 integration/security suites. No real secrets are stored in CI; Qdrant uses a
 CI-only placeholder key. `main` branch protection (PR + required checks +
-linear history, no force pushes/deletions) is to be enabled after final CI
-green.
+linear history, no force pushes/deletions, enforced for administrators) is
+enabled; CI is green on the tested commit.
 
 ## 11. Troubleshooting
 

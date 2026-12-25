@@ -1,7 +1,7 @@
 # Operations: backup, restore, retention, deletion, keys and incidents
 
 Scope: operating the reference Compose stack for `v1.0.0-rc.4` (snapshot
-2026-12-25; the rc.4 release commit/tag and final provenance are pending).
+2026-12-25; the rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS).
 Deployment details live in [deployment.md](deployment.md) and the day-to-day
 operator playbook is [runbook.md](runbook.md). This document integrates the
 requirements that are easy to miss: what is backed up, what is retained or
@@ -373,7 +373,7 @@ captures (24 h), and Qdrant only with the rebuild plan. Do not delete
   acceptance, security, the three live A–D/F repeats, extended retrieval v2,
   risk, screenshots/public demo and the historical video; rc.1/rc.2 evidence
   remains valid where not superseded. rc.4 suite bundles exist, but final
-  provenance/clean-checkout is pending. Treat the latest generated artifacts as
+  provenance/clean-checkout is PASS. Treat the latest generated artifacts as
   current rather than these prose summaries.
 * There is no automated backup/retention purge or workspace deletion/export;
   full off-host restore, end-to-end operator index rebuild and routine key

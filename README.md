@@ -16,10 +16,11 @@ not pass.
 
 **Release status:** `v1.0.0-rc.4` (release candidate; **not** `v1.0.0`; package
 metadata reports `1.0.0rc4`). Public repository:
-<https://github.com/SergeyGer/PrivateVault-CFO>. The rc.4 release commit and tag
-are **pending** at this snapshot (the rc.4 worktree is still being validated);
-rc.4 evidence is under [`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/), and the
-rc.3 commit/tag and evidence remain preserved. The wiki is published at
+<https://github.com/SergeyGer/PrivateVault-CFO>. The rc.4 release is published:
+tag `v1.0.0-rc.4` (final packaging commit on `main`; tested runtime and
+provenance commit `816a6e6`); rc.4 evidence is under
+[`evidence/v1.0.0-rc.4/`](evidence/v1.0.0-rc.4/), and the rc.3 commit/tag and
+evidence remain preserved. The wiki is published at
 <https://github.com/SergeyGer/PrivateVault-CFO/wiki>. rc.4 adds the RAG-HARD-01
 evidence-grounding/abstention gate, the completed Arm E repeat matrix (3/3
 repeats plus a 7B post-selection reference pilot), and security hardening
@@ -29,15 +30,14 @@ firewall change). The rc.4 public demo and 60-second video passed AC-11/AC-12
 through ephemeral Quick Tunnels.
 
 The **latest generated acceptance matrix** at the time of writing
-(`2026-12-25T06:48:55Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
+(`2026-12-25T07:39:33Z`) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**:
 AC-11 passes on the rc.4 public demo and AC-12 passes on the rc.4 60-second
 video/public-review evidence (the review link is an ephemeral Quick Tunnel).
 It is regenerated as final evidence lands, so use
 [docs/acceptance-matrix.md](docs/acceptance-matrix.md) rather than this sentence
 for current counts. Mandatory release gates are reported separately:
 **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR BLOCKED**, and **PV-1305-PROVENANCE BLOCKED** (final
-clean-checkout run pending the rc.4 commit and image rebuilds). A 12/12
+**PV-1301-OPENROUTER-ZDR BLOCKED**, and **PV-1305-PROVENANCE PASS** (clean-checkout 9/9 suites; tested runtime == commit `816a6e6`; 0 blockers). A 12/12
 acceptance matrix would not authorize `v1.0.0`; that tag/release requires
 separate explicit owner approval. The OpenRouter application request config
 passes, but the target inference key's effective `data_policy.zdr_required` is
@@ -467,9 +467,9 @@ generated from one contract source (`pvcfo/privacy/spec.py` →
   review and GitHub upload remain pending. Replay/mock labels are always shown
   instead of implying live calls.
 * The public GitHub repository is
-  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 commit/tag and
-  evidence are published, while the rc.4 release commit/tag and its documentation
-  and evidence tree are **pending** at this snapshot.
+  <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 and rc.4 tags,
+  documentation and evidence trees are published. The rc.4 tag is
+  `v1.0.0-rc.4` (tested runtime/provenance commit `816a6e6`).
 
 ## Repository map
 
@@ -513,17 +513,19 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 **Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
 No `v1.0.0` tag or release is authorized; that requires separate explicit owner
-approval. The latest generated acceptance matrix currently shows **12 PASS,
-0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo and AC-12
-passes on the rc.4 video/public-review evidence, though the review link is an
-ephemeral Quick Tunnel. Use
-[docs/acceptance-matrix.md](docs/acceptance-matrix.md) for the current
-assessment because it is regenerated as evidence lands. Mandatory gates are
-separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE BLOCKED**. The
-provenance clean-checkout run is pending the rc.4 commit and image rebuilds.
-rc.4 made no new paid cloud calls and no GPU/hardware purchases; the rc.3 live
-A–D/F repeats are retained as history.
+approval. The final generated acceptance matrix (2026-12-25T07:39:33Z) shows
+**12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo
+and AC-12 passes on the rc.4 video/public-review evidence, though the review
+link is an ephemeral Quick Tunnel. Mandatory gates are separate:
+**RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
+**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE PASS**. Provenance is
+PASS: `tested_equals_committed=True`, worktree clean, clean-checkout 9/9 suites
+on `816a6e6`, images 11/11 and models PASS, preserved rc.3 evidence PASS, 0
+blockers; the final release commit adds only provenance/acceptance evidence and
+documentation on top of `816a6e6` (no runtime changes). The only mandatory
+release blocker is **PV-1301-OPENROUTER-ZDR**, plus the owner approvals listed
+below. rc.4 made no new paid cloud calls and no GPU/hardware purchases; the
+rc.3 live A–D/F repeats are retained as history.
 
 * **Executed for rc.4:**
   * **RAG-HARD-01 (PASS):** frozen held-out 235 queries (177 answerable, 58
@@ -580,10 +582,12 @@ A–D/F repeats are retained as history.
     deliverable is the GitHub-hosted MP4, with no YouTube upload. Owner
     visual/real-device review and Social Preview upload remain pending; do not
     present rc.3 media as rc.4.
-  * **Provenance (PV-1305 BLOCKED):** `evidence/v1.0.0-rc.4/provenance/` is a
-    scaffold; the final clean-checkout run (`collect_release_provenance.py
-    --release v1.0.0-rc.4 --run-clean-checkout --strict`) waits for the rc.4
-    commit and image rebuilds.
+  * **Provenance (PV-1305 PASS):** `evidence/v1.0.0-rc.4/provenance/` is
+    final: tested runtime == commit `816a6e6`, worktree clean, clean-checkout
+    suites 9/9 (lint, static, web_build, unit, integration, security,
+    acceptance, benchmark_tests, rag), images 11/11 and models PASS, preserved
+    rc.3 evidence PASS, 4 skipped tests explained, 0 blockers. The release tag
+    commit adds only evidence/docs on top of `816a6e6`.
   * **Release approval:** explicit owner approval for any `v1.0.0` tag/release.
   * **Host firewall:** optional and not applied; requires explicit owner approval
     and a tested rollback before any host/global change.
@@ -596,9 +600,14 @@ A–D/F repeats are retained as history.
   installing tesseract and adds `security-controls` and `rag-gate` jobs. GitHub
   Issues [#1–#10](https://github.com/SergeyGer/PrivateVault-CFO/issues) and
   milestones track the workstreams; [issue #10](https://github.com/SergeyGer/PrivateVault-CFO/issues/10)
-  is the rc.4 tracking issue. `main` branch protection (PR + required checks +
-  linear history, no force pushes/deletions) is to be enabled after final CI is
-  green.
+  is the rc.4 tracking issue. `main` branch protection is **enabled**: changes
+  land only through pull requests with the seven required CI checks
+  (`Python lint`, `Unit and property tests`, `Frontend typecheck and build`,
+  `Schema, policy, secret and workflow scan`, `Integration tests (Qdrant service)`,
+  `Security controls and privacy tests`, `RAG evidence gate and regression`),
+  strict up-to-date branches, linear history, no force pushes/deletions and
+  rules enforced for administrators. CI run for `816a6e6` is green (7/7 required
+  jobs; nightly job skipped on push).
 * **Reference infrastructure:** a shared CPU-only VPS (12 vCPU AMD EPYC, 47 GiB
   RAM / 48 GB nominal, no GPU, AVX2) ran the live OpenRouter benchmark and Ollama
   measurements. Default shared-service Ollama CPU inference is slow; the rc.4

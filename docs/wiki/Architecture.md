@@ -48,8 +48,8 @@ Browser (127.0.0.1) -> API (ledger, engine, compiler, ingestion, RAG)
   leakage 0, response leakage 192; 7B post-selection reference (12 attempted,
   9 complete, 3 parse errors). Selected model remains 3B.
 * **Version metadata.** `pyproject.toml` and `pvcfo/__init__.py` report
-  `1.0.0rc4`; evidence labels use `v1.0.0-rc.4`. The rc.4 release commit/tag is
-  pending.
+  `1.0.0rc4`; evidence labels use `v1.0.0-rc.4`. The rc.4 release tag
+  `v1.0.0-rc.4` is published (tested runtime/provenance commit `816a6e6`).
 
 ## rc.3 additions (retained)
 

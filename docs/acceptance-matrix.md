@@ -4,10 +4,10 @@ Generated independently from the recorded evidence by `scripts/acceptance_matrix
 
 ## Snapshot and authority
 
-- Assessment generated: `2026-12-25T07:25:28+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
+- Assessment generated: `2026-12-25T07:39:33+00:00`; primary release `v1.0.0-rc.4`; fallback release `v1.0.0-rc.3`.
 - Suite evidence sources: `benchmark` ← `v1.0.0-rc.4`, `e2e` ← `v1.0.0-rc.4`, `integration` ← `v1.0.0-rc.4`, `lint` ← `v1.0.0-rc.4`, `security` ← `v1.0.0-rc.4`, `static` ← `v1.0.0-rc.4`, `unit` ← `v1.0.0-rc.4`
 - Spec authority `/tmp/spec.md` (sha256 `b44c8e7aa4c166e3d8c24731ed322d2456ae04ce1803737f4e4da70100274114`), traceability sha256 `e3eb06fcce0903683c305c81e733b7a166ee4e33ff87ef588260584d34af9149`, contracts sha256 `924ee2cbccd9b5fbb8f70bbebabcb11bb54db03d2fa53b19b5135edd9402591c`.
-- Code snapshot: commit `3501e4aac911c8338d37d2146372ad36ee5e5627` on `main` (dirty=True).
+- Code snapshot: commit `816a6e61dddc05814c1c0db5a558875589673592` on `main` (dirty=True).
 - Frozen corpus `corpus_v1`, manifest sha256 `b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2`, 994/994 fixture files verified.
 - Benchmark report (mock/replay baseline): release `v1.0.0-rc.4`, generated `2026-12-25T06:28:06Z`, label `mock/replay`, live `BLOCKED`.
 - Live benchmark report: release `v1.0.0-rc.2`, label `live`, live `RAN`, report `benchmarks/results/live-20261224T121508Z/report.json`.
@@ -31,7 +31,6 @@ Status policy:
 **Release decision:** candidate `v1.0.0-rc.4`; `v1.0.0` authorized: **False**. Do not create v1.0.0; resolve the listed mandatory release blockers, regenerate the matrix, obtain owner approval and then tag/release v1.0.0.
 
 - blocker: PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.
-- blocker: PV-1305-PROVENANCE: Provenance evidence is missing; clean-checkout verification is NOT RUN.
 
 ## Mandatory release gates (separate from AC-01..AC-12)
 
@@ -42,7 +41,7 @@ These gates are additional mandatory release requirements. They are reported sep
 | RAG-HARD-01 | **PASS** | Evidence grounding and abstention | All mandatory RAG-HARD-01 thresholds satisfied simultaneously on the frozen held-out set. |
 | PV-1302-ARM-E | **PASS** | Arm E full 3 repeats and 7B dev pilot | Arm E has 3/3 complete repeats and the 12-task 7B dev pilot is complete. |
 | PV-1301-OPENROUTER-ZDR | **BLOCKED** | Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist | PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made. |
-| PV-1305-PROVENANCE | **BLOCKED** | Tested runtime == released commit; clean-checkout release-gate tests; image/model/config hashes | Provenance evidence is missing; clean-checkout verification is NOT RUN. |
+| PV-1305-PROVENANCE | **PASS** | Tested runtime == released commit; clean-checkout release-gate tests; image/model/config hashes | Tested runtime hashes equal the rc.4 commit; clean-checkout release-gate suites PASS; image/model/config hashes recorded; rc.3 cloud evidence preserved with equivalence; skipped tests explained. |
 | NET-ENFORCE-01 | **PASS** | Deployment-specific network enforcement (egress allowlist, gateway source restriction, isolated networks); no unapproved host firewall change | Deployment-specific network enforcement verified: backend containers are internal-only, only egress-proxy reaches the non-internal egress network, port-relay exposes loopback-only ports through a non-masqueraded edge network, proxy destination/source allowlists and gateway OpenRouter restrictions match the release, and the active/isolated egress suites pass. The optional host firewall is intentionally not applied and no host firewall change was made. |
 
 **Owner approvals / decisions required before v1.0.0:**
@@ -538,23 +537,26 @@ Skipped tests:
 
 ### Primary: `v1.0.0-rc.4` — warn (consistent=True, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=221; checks passed 89/95 (failures=0, warnings=6).
-- Fixture files 994/994; current git `3501e4aac911c8338d37d2146372ad36ee5e5627`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- Suites 7/7 (missing=[]), tests=601, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=221; checks passed 88/96 (failures=0, warnings=8).
+- Fixture files 994/994; current git `816a6e61dddc05814c1c0db5a558875589673592`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 16 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_privacy.json
+- [warn] `aggregate_checksum_coverage`: 76 file(s) not listed in aggregate checksums: provenance/clean-checkout-invocation.log, provenance/clean-checkout.json, provenance/clean-checkout.md, provenance/clean-checkout/suites/acceptance/junit.xml, provenance/clean-checkout/suites/acceptance/logs/combined.log, provenance/clean-checkout/suites/acceptance/logs/stderr.0.log, provenance/clean-checkout/suites/acceptance/logs/stderr.log, provenance/clean-checkout/suites/acceptance/logs/stdout.0.log, provenance/clean-checkout/suites/acceptance/logs/stdout.log, provenance/clean-checkout/suites/acceptance/metrics.json
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
+- [warn] `git_provenance`: current HEAD 816a6e61dddc05814c1c0db5a558875589673592 is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
 ### Fallback: `v1.0.0-rc.3` — warn (consistent=True, provenance_complete=False)
 
-- Suites 7/7 (missing=[]), tests=574, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=281; checks passed 89/95 (failures=0, warnings=6).
-- Fixture files 994/994; current git `3501e4aac911c8338d37d2146372ad36ee5e5627`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
+- Suites 7/7 (missing=[]), tests=574, skipped_tests=4, aggregate_manifest=True, aggregate_checksums_verified=281; checks passed 88/95 (failures=0, warnings=7).
+- Fixture files 994/994; current git `816a6e61dddc05814c1c0db5a558875589673592`; recorded commits `['3501e4aac911c8338d37d2146372ad36ee5e5627']`.
 - [warn] `suite:unit:skipped_tests`: 1 skipped test(s) recorded
 - [warn] `suite:integration:skipped_tests`: 3 skipped test(s) recorded
 - [warn] `suite:security:checksum_coverage`: 11 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, openrouter_privacy.json, salt_rotation.json, secret_scan.json
 - [warn] `aggregate_git`: aggregate manifest records no git commit (assemble_evidence found none in suite manifests)
+- [warn] `git_provenance`: current HEAD 816a6e61dddc05814c1c0db5a558875589673592 is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']
 - [warn] `config_metadata`: release manifests do not record configuration; benchmark report records: {"as_of": "2026-12-22", "cloud_provider": "mock", "embedding_dim": 384, "embedding_provider": "hashing", "live_cloud_enabled": false, "local_llm_provider": "none", "rag_top_k": 10}
 - [warn] `deployment_metadata`: no deployment/image digests or host hardware metadata are recorded (NFR-03)
 
@@ -569,7 +571,6 @@ Skipped tests:
 - PV-1205 cloud repeats: 3/3 full repeats A/B/C/D/F complete; AC-09 PASS in all 3; F deterministic stable; arm B repeat #2 is a masked-string-v2 prompt variant, and repeat #2 as-run ACCOUNT_NUMBER leakage counts reflect the pre-fix broad detector; the current-detector rescan gives B/C/D/F zero (A synthetic control). Documented live spend $4.152829 of $5; account usage and residual are in cost_reconciliation.json.
 - PV-1206 P1 reasoning research benchmark (separate, not a release gate): deterministic baseline 1.0, local LLM 0.398868 on 21/40 completed, hybrid 0.940726; status PARTIAL; local LLM incremental delta -0.601132. The local 3B model adds no analytical value over the deterministic engine in this diagnostic; no full-set or production claim is made.
 - RAG-HARD-01 PASS on the frozen held-out set; the older rc.3 hard-set metrics (precision 0.842, 9/9 false citations) remain preserved as regression history and are not rewritten.
-- PV-1305 provenance/clean-checkout evidence is missing; tested runtime == released commit is not yet proven.
 - Host firewall remains unapplied on the shared VPS (isolated nftables netns only); no global firewall change was made because tested rollback + explicit owner approval are required. Owner decision/residual risk.
 - PV-1207 public demo uses an ephemeral Cloudflare quick-tunnel URL and a shared synthetic demo workspace; it is not a durable deployment and does not provide per-visitor isolation/reset.
 - PV-1207 60-second video is produced and verified (60.000 s, H.264/AAC, 1080p, English TTS voiceover, soft captions, final GitHub URL); the public review page was an ephemeral Cloudflare quick tunnel and no YouTube upload exists. It was recorded from the rc.3 worktree while the isolated demo image still reported 1.0.0rc2.

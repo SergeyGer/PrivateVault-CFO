@@ -2,7 +2,7 @@
 
 Implementation snapshot: `v1.0.0-rc.4` (release label; package metadata reports
 `1.0.0rc4`), 2026-12-25. The test tree and evidence are still changing; the rc.4
-release commit/tag and final provenance are pending; the rc.4 public demo and
+release tag `v1.0.0-rc.4` is published and final provenance is PASS; the rc.4 public demo and
 60-second video have passed AC-11 and AC-12. This document
 records the suites, commands, evidence layout and what was **actually run**. A
 mock/replay or in-process check is not evidence of live provider behaviour, and
@@ -47,7 +47,7 @@ the contracts in [engineering-contracts.md](engineering-contracts.md).
 | RAG-HARD-01 gate | `pvcfo/rag/gate.py`, `pvcfo/benchmark/rag_hard.py`; `scripts/run_rag_hard_gate.py` | Frozen `datasets/synthetic/rag_hard_v1/`; local embedding providers (BGE-M3 via Ollama, MiniLM, hashing); no cloud | Held-out 235 (177 answerable/58 unanswerable) plus separate expanded 58 unanswerable; primary BGE-M3. Writes `evidence/v1.0.0-rc.4/rag-hard/` and `metrics/rag_hard_gate.json`. `tests/unit/test_rag_gate.py` and `test_rag_hard_regression.py` run in CI. See [rag-hard-gate.md](rag-hard-gate.md). |
 | Acceptance matrix | `scripts/acceptance_matrix.py` | Reads evidence and suite artifacts; no model calls | Generates `docs/acceptance-matrix.md` and `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` after final suites. Do not hand-edit the generated file. |
 | E2E | `tests/e2e/` | Playwright 1.66; needs a running stack (real backend) | `specs/cockpit.spec.ts` has 10 tests across seven screens/auth/mobile. rc.1 passed 10/10. rc.4 local and public demo acceptance passed (22 screenshots each, desktop + mobile), the rc.4 `e2e` suite passed, and the rc.4 video/public-review checks passed; **AC-11 and AC-12 PASS**. |
-| Evidence/release | `scripts/verify_release.py`; `Makefile`; `scripts/collect_release_provenance.py` | Runs selected suites and writes manifests/JUnit/logs/checksums; provenance tooling exists | Suites with missing prerequisites are SKIPPED; `--strict` turns skips into failure. rc.4 final clean-checkout provenance run is pending. |
+| Evidence/release | `scripts/verify_release.py`; `Makefile`; `scripts/collect_release_provenance.py` | Runs selected suites and writes manifests/JUnit/logs/checksums; provenance tooling exists | Suites with missing prerequisites are SKIPPED; `--strict` turns skips into failure. rc.4 final clean-checkout provenance run PASS (9/9 suites on commit `816a6e6`). |
 | Static checks | `scripts/dev_static_checks.py` | Python + PyYAML | Schema/policy parsing, secret-pattern scan, workflow validation, egress allowlist alignment. Not a full SCA/SBOM/image scan. |
 | CI | `.github/workflows/ci.yml` | GitHub Actions | Lint/compile, unit (with tesseract installed), frontend typecheck/build, static checks, new `security-controls` and `rag-gate` jobs, Qdrant integration; manual/nightly integration+security. No live provider, browser E2E, host-firewall matrix, image scan or SCA job. |
 
@@ -145,14 +145,14 @@ document. They are snapshots and may be superseded by a later run.
 
 | Artifact | Result summary |
 | --- | --- |
-| `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` and `docs/acceptance-matrix.md` | rc.4 generated matrix (2026-12-25T06:48:55Z): **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review evidence. Mandatory gates are separate: RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED, PV-1305-PROVENANCE BLOCKED. Final regeneration follows provenance. |
+| `evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.{md,json}` and `docs/acceptance-matrix.md` | rc.4 generated matrix (2026-12-25T07:39:33Z): **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review evidence. Mandatory gates are separate: RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED, PV-1305-PROVENANCE PASS. Final regeneration follows provenance. |
 | `evidence/v1.0.0-rc.4/rag-hard/` and `metrics/rag_hard_gate.json` | **RAG-HARD-01 PASS** on frozen 235 held-out (177 answerable/58 unanswerable) plus separate 58 unanswerable; BGE-M3 primary: Tx R@10 1.000000, Doc R@10 0.994350, Tx precision 0.988701, Doc precision 0.985876, detection 1.000000, false abstention 0.000000, false citations 0, cross-profile 0, oracle 120/120; old nine 9/9, expanded 58/58; MiniLM/hashing identical decisions. |
 | `evidence/v1.0.0-rc.4/arm-e/` and `metrics/arm_e_summary.json` | **Arm E 3/3 repeats**, 120/120 E + 120/120 F each; repeat 1 0.89375, repeats 2/3 0.854167, combined 0.867361 (CI 0.854167–0.879861), validity 0.469444, failures 0, outbound leakage 0, response leakage 192, p50/p95 50.99/109.38 s, 2.4332 tok/s pooled. 7B post-selection reference: 12 attempted, 9 complete, 3 parse errors, utility 0.666667. |
 | `evidence/v1.0.0-rc.4/security/` | ST-01–ST-16 **16/16 PASS**, active egress **107/107**, redirect 16/16, firewall netns 8/8; N8N owner-password rotation, obsolete salt-backup removal, secret scan 160 findings/0 real; OpenRouter project-key guardrail **BLOCKED**; host firewall not applied. |
 | `evidence/v1.0.0-rc.4/{lint,static,unit,integration,security,e2e,benchmark}/` and `manifest.json` | rc.4 suite runs passed on 2026-12-25; `benchmark` is the mock/replay rerun. Suite bundles do not equal AC compliance. |
 | `evidence/v1.0.0-rc.4/{public-demo,screenshots,e2e}/` | rc.4 local and public demo acceptance passed (22 screenshots each, desktop + mobile), e2e suite passed; **AC-11 PASS**. Public URL is an ephemeral Cloudflare quick tunnel. |
 | `evidence/v1.0.0-rc.4/video/` | 60.000 s 1920×1080 H.264/AAC media checks, public HTTP 200/206, mobile 390×844 playback and review evidence; **AC-12 PASS**. Review URL is an ephemeral Quick Tunnel; no YouTube upload. |
-| `evidence/v1.0.0-rc.4/provenance/` | Scaffold only; PV-1305 final clean-checkout run pending rc.4 commit and image rebuilds. |
+| `evidence/v1.0.0-rc.4/provenance/` | Final provenance PASS: clean-checkout 9/9 suites on commit `816a6e6`; 0 blockers. |
 | Historical rc.3 `evidence/v1.0.0-rc.3/acceptance/{acceptance-matrix.json,ingestion,traceability,fault-injection}/` | rc.3 matrix at generation: **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (including rc.3 AC-12); superseded for rc.4. Ingestion 859/859 accepted and 100% reconciled, 23/23 scans via OCR, 0 duplicate postings, 8,636/8,636 ledger matches; traceability 60 displayed (30 valid, 100% traced), 43 invalid/0 accepted; fault injection 10/10 cases, 126/126 checks, no policy relaxation. |
 | Historical rc.3 `evidence/v1.0.0-rc.3/security/` | ST-01–ST-16 **16/16 PASS**, ST-09 active **107/107**, redirect 16/16, firewall netns 8/8; salt rotation, secret scan (0 real/suspected) and OpenRouter privacy check (account FAIL/BLOCKED). Host firewall not applied. |
 | Historical rc.3 `evidence/v1.0.0-rc.3/benchmark-repeats/` and `metrics/benchmark_repeats.json` | Three complete A–D/F repeats; AC-09 PASS in all three; documented spend $4.15282928 of $5.00; account residual $0.01252510; as-run and current-detector leakage reported. Arm E not included. |
@@ -236,7 +236,8 @@ Not in CI: browser E2E, full benchmark regression, live provider/local model
 runs, egress-matrix Docker-stack test, host firewall, image/SBOM/SCA scan,
 coverage threshold, backup/restore, demo deployment. There is no published PR
 job for the Makefile `verify-release` strict gate; branch protection for `main`
-is to be enabled after final CI green.
+is enabled (PR-only, required CI checks, linear history, no force pushes or
+deletions, enforced for administrators).
 
 ## 9. NOT RUN / BLOCKED / skipped at this snapshot
 
@@ -269,7 +270,7 @@ is to be enabled after final CI green.
   (NOT RUN); separate from release gates.
 * **rc.4 release evidence:** suite bundles exist for lint/static/unit/
   integration/security/e2e/benchmark and the acceptance matrix is 12/12, but
-  strict rc.4 provenance remains pending. The rc.4 demo/video evidence reports
+  strict rc.4 provenance PASS (clean-checkout 9/9, 0 blockers). The rc.4 demo/video evidence reports
   `1.0.0rc4`; the local API image may still report `1.0.0rc3` and final
   local/demo images still need a rebuild from the rc.4 commit.
 * **Release quality gates:** NFR-02 performance, NFR-03 coverage (no coverage

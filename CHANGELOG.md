@@ -5,17 +5,19 @@ production release. Dates are UTC unless noted. Version labels use the
 specification's release naming; the Python package reports `1.0.0rc4` for
 `v1.0.0-rc.4` (rc.1–rc.3 history remains below).
 
-## [v1.0.0-rc.4] — 2026-12-25 (release candidate, not final; commit/tag pending)
+## [v1.0.0-rc.4] — 2026-12-25 (release candidate, not final; tag `v1.0.0-rc.4`)
 
-Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`). The rc.4 release
-commit and tag are pending at this snapshot; the rc.4 evidence tree is
-`evidence/v1.0.0-rc.4/`, and the rc.3 commit/tag and evidence remain preserved.
-**`v1.0.0` is not authorized:** the latest generated acceptance matrix
-(2026-12-25T06:48:55Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**
-(AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public-review
-evidence), and mandatory gates are separate: **RAG-HARD-01 PASS**,
-**PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**, **PV-1301-OPENROUTER-ZDR
-BLOCKED**, **PV-1305-PROVENANCE BLOCKED**. A 12/12 AC matrix would still not
+Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
+`v1.0.0-rc.4`; tested runtime and provenance commit `816a6e6`, with the tag
+commit adding only provenance/acceptance evidence and documentation on top (no
+runtime changes). The rc.4 evidence tree is `evidence/v1.0.0-rc.4/`, and the
+rc.3 commit/tag and evidence remain preserved. **`v1.0.0` is not authorized:**
+the final generated acceptance matrix (2026-12-25T07:39:33Z) records
+**12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-11 passes on the rc.4 public demo
+and AC-12 on the rc.4 video/public-review evidence), and mandatory gates are
+separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
+**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE PASS** (clean-checkout
+9/9, tested runtime == commit, 0 blockers). A 12/12 AC matrix would still not
 authorize `v1.0.0`; that tag/release needs explicit owner approval. rc.4 made no
 new paid cloud calls and no GPU/hardware purchases; rc.3 live A–D/F evidence is
 retained as history.

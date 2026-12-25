@@ -471,9 +471,9 @@
         "status": "pass"
       },
       {
-        "detail": "current HEAD 3501e4aac911c8338d37d2146372ad36ee5e5627 is recorded in evidence",
+        "detail": "current HEAD 816a6e61dddc05814c1c0db5a558875589673592 is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
         "id": "git_provenance",
-        "status": "pass"
+        "status": "warn"
       },
       {
         "detail": "release manifests do not record configuration; benchmark report records: {\"as_of\": \"2026-12-22\", \"cloud_provider\": \"mock\", \"embedding_dim\": 384, \"embedding_provider\": \"hashing\", \"live_cloud_enabled\": false, \"local_llm_provider\": \"none\", \"rag_top_k\": 10}",
@@ -489,7 +489,7 @@
     "consistent": true,
     "current_git": {
       "branch": "main",
-      "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+      "commit": "816a6e61dddc05814c1c0db5a558875589673592",
       "dirty": true
     },
     "fixture": {
@@ -582,7 +582,7 @@
       "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
       "path": "datasets/synthetic/corpus_v1/manifest.json"
     },
-    "generated_at": "2026-12-25T07:25:23+00:00",
+    "generated_at": "2026-12-25T07:39:27+00:00",
     "path": "evidence/v1.0.0-rc.3",
     "provenance_complete": false,
     "recorded_commits": [
@@ -909,7 +909,7 @@
       "aggregate_checksums": true,
       "aggregate_checksums_verified": 281,
       "aggregate_manifest": true,
-      "checks_passed": 89,
+      "checks_passed": 88,
       "checks_total": 95,
       "failures": 0,
       "fixture_files_listed": 994,
@@ -918,7 +918,7 @@
       "fixture_version": "corpus_v1",
       "git": {
         "branch": "main",
-        "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+        "commit": "816a6e61dddc05814c1c0db5a558875589673592",
         "dirty": true
       },
       "recorded_commits": [
@@ -966,10 +966,10 @@
       "suites_skipped": 0,
       "tests_skipped": 4,
       "tests_total": 574,
-      "warnings": 6
+      "warnings": 7
     }
   },
-  "generated_at": "2026-12-25T07:25:28+00:00",
+  "generated_at": "2026-12-25T07:39:33+00:00",
   "primary": {
     "aggregate_checksums": {
       "exists": true,
@@ -977,7 +977,84 @@
       "mismatches": [],
       "missing": [],
       "parse_errors": [],
-      "unlisted_files": [],
+      "unlisted_files": [
+        "provenance/clean-checkout-invocation.log",
+        "provenance/clean-checkout.json",
+        "provenance/clean-checkout.md",
+        "provenance/clean-checkout/suites/acceptance/junit.xml",
+        "provenance/clean-checkout/suites/acceptance/logs/combined.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stderr.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/acceptance/logs/stdout.log",
+        "provenance/clean-checkout/suites/acceptance/metrics.json",
+        "provenance/clean-checkout/suites/benchmark_tests/junit.xml",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/combined.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stderr.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/benchmark_tests/logs/stdout.log",
+        "provenance/clean-checkout/suites/benchmark_tests/metrics.json",
+        "provenance/clean-checkout/suites/integration/junit.xml",
+        "provenance/clean-checkout/suites/integration/logs/combined.log",
+        "provenance/clean-checkout/suites/integration/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/integration/logs/stderr.log",
+        "provenance/clean-checkout/suites/integration/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/integration/logs/stdout.log",
+        "provenance/clean-checkout/suites/integration/metrics.json",
+        "provenance/clean-checkout/suites/lint/logs/combined.log",
+        "provenance/clean-checkout/suites/lint/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/lint/logs/stderr.1.log",
+        "provenance/clean-checkout/suites/lint/logs/stderr.log",
+        "provenance/clean-checkout/suites/lint/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/lint/logs/stdout.1.log",
+        "provenance/clean-checkout/suites/lint/logs/stdout.log",
+        "provenance/clean-checkout/suites/lint/metrics.json",
+        "provenance/clean-checkout/suites/rag/junit.xml",
+        "provenance/clean-checkout/suites/rag/logs/combined.log",
+        "provenance/clean-checkout/suites/rag/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/rag/logs/stderr.1.log",
+        "provenance/clean-checkout/suites/rag/logs/stderr.log",
+        "provenance/clean-checkout/suites/rag/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/rag/logs/stdout.1.log",
+        "provenance/clean-checkout/suites/rag/logs/stdout.log",
+        "provenance/clean-checkout/suites/rag/metrics.json",
+        "provenance/clean-checkout/suites/security/junit.xml",
+        "provenance/clean-checkout/suites/security/logs/combined.log",
+        "provenance/clean-checkout/suites/security/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/security/logs/stderr.log",
+        "provenance/clean-checkout/suites/security/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/security/logs/stdout.log",
+        "provenance/clean-checkout/suites/security/metrics.json",
+        "provenance/clean-checkout/suites/static/logs/combined.log",
+        "provenance/clean-checkout/suites/static/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/static/logs/stderr.log",
+        "provenance/clean-checkout/suites/static/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/static/logs/stdout.log",
+        "provenance/clean-checkout/suites/static/metrics.json",
+        "provenance/clean-checkout/suites/unit/junit.xml",
+        "provenance/clean-checkout/suites/unit/logs/combined.log",
+        "provenance/clean-checkout/suites/unit/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/unit/logs/stderr.log",
+        "provenance/clean-checkout/suites/unit/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/unit/logs/stdout.log",
+        "provenance/clean-checkout/suites/unit/metrics.json",
+        "provenance/clean-checkout/suites/web_build/logs/combined.log",
+        "provenance/clean-checkout/suites/web_build/logs/stderr.0.log",
+        "provenance/clean-checkout/suites/web_build/logs/stderr.log",
+        "provenance/clean-checkout/suites/web_build/logs/stdout.0.log",
+        "provenance/clean-checkout/suites/web_build/logs/stdout.log",
+        "provenance/clean-checkout/suites/web_build/metrics.json",
+        "provenance/config-hashes.json",
+        "provenance/docker-images.json",
+        "provenance/manifest.json",
+        "provenance/models.json",
+        "provenance/preserved-rc3-evidence.json",
+        "provenance/provenance-report.md",
+        "provenance/release_provenance.json",
+        "provenance/skipped-tests.json",
+        "provenance/tested-files.json"
+      ],
       "verified": 221
     },
     "checks": [
@@ -1427,6 +1504,11 @@
         "status": "pass"
       },
       {
+        "detail": "76 file(s) not listed in aggregate checksums: provenance/clean-checkout-invocation.log, provenance/clean-checkout.json, provenance/clean-checkout.md, provenance/clean-checkout/suites/acceptance/junit.xml, provenance/clean-checkout/suites/acceptance/logs/combined.log, provenance/clean-checkout/suites/acceptance/logs/stderr.0.log, provenance/clean-checkout/suites/acceptance/logs/stderr.log, provenance/clean-checkout/suites/acceptance/logs/stdout.0.log, provenance/clean-checkout/suites/acceptance/logs/stdout.log, provenance/clean-checkout/suites/acceptance/metrics.json",
+        "id": "aggregate_checksum_coverage",
+        "status": "warn"
+      },
+      {
         "detail": "aggregate manifest records no git commit (assemble_evidence found none in suite manifests)",
         "id": "aggregate_git",
         "status": "warn"
@@ -1442,9 +1524,9 @@
         "status": "pass"
       },
       {
-        "detail": "current HEAD 3501e4aac911c8338d37d2146372ad36ee5e5627 is recorded in evidence",
+        "detail": "current HEAD 816a6e61dddc05814c1c0db5a558875589673592 is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
         "id": "git_provenance",
-        "status": "pass"
+        "status": "warn"
       },
       {
         "detail": "release manifests do not record configuration; benchmark report records: {\"as_of\": \"2026-12-22\", \"cloud_provider\": \"mock\", \"embedding_dim\": 384, \"embedding_provider\": \"hashing\", \"live_cloud_enabled\": false, \"local_llm_provider\": \"none\", \"rag_top_k\": 10}",
@@ -1460,7 +1542,7 @@
     "consistent": true,
     "current_git": {
       "branch": "main",
-      "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+      "commit": "816a6e61dddc05814c1c0db5a558875589673592",
       "dirty": true
     },
     "fixture": {
@@ -1553,7 +1635,7 @@
       "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
       "path": "datasets/synthetic/corpus_v1/manifest.json"
     },
-    "generated_at": "2026-12-25T07:25:23+00:00",
+    "generated_at": "2026-12-25T07:39:27+00:00",
     "path": "evidence/v1.0.0-rc.4",
     "provenance_complete": false,
     "recorded_commits": [
@@ -1890,8 +1972,8 @@
       "aggregate_checksums": true,
       "aggregate_checksums_verified": 221,
       "aggregate_manifest": true,
-      "checks_passed": 89,
-      "checks_total": 95,
+      "checks_passed": 88,
+      "checks_total": 96,
       "failures": 0,
       "fixture_files_listed": 994,
       "fixture_files_verified": 994,
@@ -1899,7 +1981,7 @@
       "fixture_version": "corpus_v1",
       "git": {
         "branch": "main",
-        "commit": "3501e4aac911c8338d37d2146372ad36ee5e5627",
+        "commit": "816a6e61dddc05814c1c0db5a558875589673592",
         "dirty": true
       },
       "recorded_commits": [
@@ -1947,7 +2029,7 @@
       "suites_skipped": 0,
       "tests_skipped": 4,
       "tests_total": 601,
-      "warnings": 6
+      "warnings": 8
     }
   }
 }

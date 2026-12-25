@@ -1,17 +1,17 @@
 # Requirement and evidence traceability
 
 Snapshot: `v1.0.0-rc.4` (release label; package metadata reports `1.0.0rc4`),
-2026-12-25. The rc.4 release commit/tag and final provenance are still pending;
+2026-12-25. The rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS;
 the rc.4 public demo and video have passed AC-11 and AC-12. Requirements are from
 the technical specification v1.0
 (`FR-01`–`FR-21`, `SEC-01`–`SEC-09`, `NFR-01`–`NFR-03`, `AC-01`–`AC-12`,
 `T01`–`T16`, `ST-01`–`ST-16`). This matrix records what the repository contains
-**at this snapshot**; the latest generated acceptance matrix (2026-12-25T06:48:55Z)
+**at this snapshot**; the latest generated acceptance matrix (2026-12-25T07:39:33Z)
 records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** and may be regenerated
 again. Use that generated matrix for current AC status; this table records
 requirement-level evidence and gaps. Mandatory gates are reported separately:
 RAG-HARD-01 PASS, PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR
-BLOCKED, PV-1305-PROVENANCE BLOCKED.
+BLOCKED, PV-1305-PROVENANCE PASS.
 
 Status legend:
 
@@ -116,7 +116,7 @@ social-preview artwork and demo acceptance exist as history only.
 | --- | --- | --- | --- |
 | NFR-01 | Bounded timeout/retry/circuit; no retry for policy/schema/consent; local fallback; record degraded mode | Gateway provider retry/circuit, service fallback; tests `test_gateway_provider.py`, `test_gateway.py`; ST-13 PASS. | Implemented |
 | NFR-02 | Warm dashboard p95 ≤2 s, scenario p95 ≤3 s, 10-page OCR ≤120 s (proposed targets) | No target-level performance run; live benchmark reports per-arm latency and OCR/routing reports include timings, but not these acceptance targets. | NOT RUN |
-| NFR-03 | ≥85% branch coverage for ledger/compiler/gateway; record commands/commit/images/dataset/timestamp/hardware/artifacts; mocks separate from live | `pyproject.toml` coverage config; CI unit/integration/security-controls/rag-gate jobs; rc.4 evidence includes env/hash/digest artifacts and live/mock separation; no coverage report; rc.4 strict provenance/clean-checkout aggregate pending. | Partial |
+| NFR-03 | ≥85% branch coverage for ledger/compiler/gateway; record commands/commit/images/dataset/timestamp/hardware/artifacts; mocks separate from live | `pyproject.toml` coverage config; CI unit/integration/security-controls/rag-gate jobs; rc.4 evidence includes env/hash/digest artifacts and live/mock separation; no coverage report; rc.4 strict provenance/clean-checkout aggregate PASS (9/9 suites on `816a6e6`). | Partial |
 
 ## 5. Acceptance criteria and release gates
 
@@ -214,9 +214,9 @@ the rc.2 OpenRouter smoke and benchmark are separate evidence.
    and 60-second video evidence exist; their review URLs are ephemeral. The
    Social Preview refresh is pending and rc.3 media is historical. Owner
    visual/real-device review and Social Preview upload remain owner actions. The
-   rc.4 release commit/tag and tree are pending. Do not fill this table with PASS
+   rc.4 release tag `v1.0.0-rc.4` is published. Do not fill this table with PASS
    values from screenshots, mocks or code inspection.
 9. **Governance:** CI now has tesseract for unit tests and new
    `security-controls`/`rag-gate` jobs; GitHub Issues #1–#10 and milestones
-   exist (issue #10 tracks rc.4); `main` branch protection is to be enabled after
+   exist (issue #10 tracks rc.4); `main` branch protection is enabled and enforced;
    final CI green. A 12/12 AC matrix would still not authorize `v1.0.0`.

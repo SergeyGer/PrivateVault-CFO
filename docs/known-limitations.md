@@ -1,6 +1,6 @@
 # Known limitations
 
-Snapshot: `v1.0.0-rc.4` (2026-12-25; the rc.4 release commit/tag is pending).
+Snapshot: `v1.0.0-rc.4` (2026-12-25; release tag `v1.0.0-rc.4` published; tested runtime/provenance commit `816a6e6`).
 This file lists limits of the implementation and of the evidence. Absence from
 this list is not proof of completeness. See [traceability.md](traceability.md)
 for requirement-level status and [testing.md](testing.md) for executed vs
@@ -9,7 +9,7 @@ unexecuted checks.
 ## rc.4 changes
 
 * **Acceptance matrix current:** the latest generated matrix
-  (2026-12-25T06:48:55Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
+  (2026-12-25T07:39:33Z) records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT
   RUN**. AC-11 passes on the rc.4 public demo and AC-12 on the rc.4 video/public
   review evidence (the review link is an ephemeral Quick Tunnel). A 12/12 AC
   matrix would still not authorize `v1.0.0`; use
@@ -61,11 +61,11 @@ unexecuted checks.
   YouTube upload was made and the durable deliverable is the GitHub-hosted MP4.
   The rc.3 media is historical and must not be presented as rc.4; owner
   visual/real-device review and Social Preview upload remain pending.
-* **Provenance is pending:** `evidence/v1.0.0-rc.4/provenance/` is a scaffold;
-  PV-1305 is BLOCKED until the rc.4 commit and image rebuilds are followed by
-  the final clean-checkout run. The rc.4 demo/video evidence reports
-  `1.0.0rc4`; the local API image may still report `1.0.0rc3` and the final
-  local/demo images still need a rebuild from the rc.4 commit.
+* **Provenance is PASS (PV-1305):** `evidence/v1.0.0-rc.4/provenance/` is final
+  (tested runtime == commit `816a6e6`, worktree clean, clean-checkout 9/9
+  suites, images/models/rc.3-preservation PASS, 0 blockers). The rc.4
+  local/demo images are rebuilt and verified at `1.0.0rc4`; provenance records
+  11/11 images and 0 container version mismatches.
 * **Retrieval history retained:** extended v2's 0/9 unanswerable abstention and
   0.84 citation precision remain documented for rc.3 only; RAG-HARD-01 is the
   rc.4 release gate. Reasoning benchmark has config but no results (NOT RUN).
@@ -307,7 +307,7 @@ unexecuted checks.
   Social-preview artwork exists under `docs/social-preview/`; owner approval and
   GitHub upload remain pending. The public GitHub repository is
   <https://github.com/SergeyGer/PrivateVault-CFO>; the rc.3 commit/tag and
-  evidence are public, while the rc.4 release commit/tag and tree are pending.
+  evidence are public, while the rc.4 release tag `v1.0.0-rc.4` is published.
 * Benchmark and security lab are implemented. rc.4 reruns the mock/replay suite
   (A–F utility 1.0; no new paid cloud calls) and completes Arm E (3/3 repeats);
   rc.3 retains three live A–D/F repeats (AC-09 PASS). RAG-HARD-01 passes. The
@@ -320,13 +320,12 @@ unexecuted checks.
   not run browser E2E, full benchmark regression, live/local model runs, the
   host-firewall egress matrix, image/SCA/SBOM scans, coverage thresholds,
   backups or demo deployment.
-* Performance targets (NFR-02), coverage target (NFR-03 ≥85% branch for ledger/
-  compiler/gateway), and a strict rc.4 `verify-release`/provenance aggregate
-  were not measured/recorded. rc.1–rc.3 evidence remains valid where not
-  superseded; the latest generated acceptance matrix is the current AC
-  assessment, and no `v1.0.0` authorization exists. The rc.4 demo/video evidence
-  reports `1.0.0rc4`; the local API image may still report `1.0.0rc3`
-  and the final local/demo images still need a rebuild from the rc.4 commit.
+* Performance targets (NFR-02) and the coverage target (NFR-03 ≥85% branch for
+  ledger/compiler/gateway) were not measured/recorded; rc.4 strict provenance
+  PASS and the latest generated acceptance matrix is the current AC assessment.
+  No `v1.0.0` authorization exists. The rc.4 local/demo images are rebuilt and
+  verified at `1.0.0rc4` (provenance: 11/11 images, 0 container version
+  mismatches).
 * Optional dependencies (Presidio, fastembed, statsmodels) are not all
   installed in the default environment; the rc.2 retrieval evaluation used the
   optional fastembed extra, but it is not a default dependency. Model
@@ -342,7 +341,7 @@ limited CPU-only model quality, inference from repeated coarse disclosures
 despite the frozen risk gate, sensitive data in unencrypted local
 storage/backups/logs, remaining RAG-HARD authoring-bias/extra-citation limits,
 and supply-chain/licence exposure. rc.4's public demo and video pass AC-11 and
-AC-12 through ephemeral tunnels, but provenance is pending; the rc.3 video
+AC-12 through ephemeral tunnels, and provenance is PASS; the rc.3 video
 remains only historical, and no `v1.0.0` release is authorized. The system is a
 demonstrator of controls with synthetic data, not a guarantee of privacy or
 security. See [threat-model.md](threat-model.md).

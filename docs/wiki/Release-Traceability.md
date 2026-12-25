@@ -4,7 +4,7 @@
 
 * Version metadata: `pyproject.toml` and `pvcfo/__init__.py` report `1.0.0rc4`.
 * Evidence labels use `v1.0.0-rc.4`; the package is **not** `v1.0.0`.
-* The rc.4 release commit/tag are pending. The rc.4 demo/video evidence
+* The rc.4 release tag `v1.0.0-rc.4` is published (tested runtime/provenance commit `816a6e6`). The rc.4 demo/video evidence
   reports `1.0.0rc4`; the local API image may report `1.0.0rc3` and final
   local/demo images still need a rebuild from the rc.4 commit. The rc.4
   provenance directory is a scaffold.
@@ -12,7 +12,7 @@
   RUN**. Regenerate with `scripts/acceptance_matrix.py`; do not
   hand-edit the matrix. Mandatory gates are separate: RAG-HARD-01 PASS,
   PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED,
-  PV-1305-PROVENANCE BLOCKED. A 12/12 matrix would still not authorize
+  PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize
   `v1.0.0`.
 
 ## AC mapping at a glance

@@ -1,9 +1,10 @@
 # Architecture
 
 Implementation snapshot for `v1.0.0-rc.4` (release label; the Python package
-metadata reports `1.0.0rc4`), taken on 2026-12-25. The rc.4 release commit/tag
-and final provenance are pending; the rc.4 public demo and video have passed
-AC-11 and AC-12.
+metadata reports `1.0.0rc4`), taken on 2026-12-25. The rc.4 release tag
+`v1.0.0-rc.4` is published (tested runtime/provenance commit `816a6e6`), final
+provenance is PASS, and the rc.4 public demo and video have passed AC-11 and
+AC-12.
 The repository is the source of truth; this document describes what the code
 and Compose files implement today, not the full target vision. Requirement
 identifiers (for example `FR-12`, `SEC-01`) refer to

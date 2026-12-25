@@ -7,20 +7,20 @@ Gateway permits only typed, coarse features. All data in the repository is
 synthetic.
 
 **Current release candidate:** `v1.0.0-rc.4` (package `1.0.0rc4`), **not**
-`v1.0.0`. The rc.4 release commit/tag and final provenance are pending; the
+`v1.0.0`. The rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS; the
 rc.4 public demo and video have passed AC-11 and AC-12. The latest generated
 acceptance matrix records **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**.
 Mandatory gates are separate:
 **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
-**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE BLOCKED**. A 12/12
+**PV-1301-OPENROUTER-ZDR BLOCKED**, **PV-1305-PROVENANCE PASS**. A 12/12
 matrix would still not authorize `v1.0.0`; that tag/release needs explicit owner
 approval. Re-run
 [`scripts/acceptance_matrix.py`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/scripts/acceptance_matrix.py)
 for current counts.
 
 > Repository: <https://github.com/SergeyGer/PrivateVault-CFO>. The rc.3 commit/tag
-> and evidence are public; the rc.4 release commit/tag and its documentation and
-> evidence tree are pending at this snapshot.
+> and evidence are public; the rc.4 release tag `v1.0.0-rc.4` is published with
+> its documentation and evidence tree.
 
 ## Status at a glance
 
@@ -34,9 +34,9 @@ for current counts.
 | Public demo | rc.4 AC-11 PASS via ephemeral quick tunnel (22 desktop/mobile screenshots); not durable |
 | Video / social preview | rc.4 AC-12 PASS via ephemeral review tunnel; rc.3 video historical; owner visual review/Social Preview upload pending |
 | OpenRouter ZDR | App request config passes; target-key effective `zdr_required` is false for all groups; dedicated project-key guardrail/attestation BLOCKED; no account-wide claim |
-| Provenance | PV-1305 BLOCKED; final clean-checkout run pending rc.4 commit/image rebuilds |
+| Provenance | PV-1305 PASS; final clean-checkout PASS on `816a6e6` (9/9 suites) |
 | Host firewall | Not applied; optional owner approval only |
-| CI / governance | tesseract for unit job; security-controls and rag-gate jobs; Issues #1–#10 (rc.4 tracking #10); branch protection pending final CI green |
+| CI / governance | tesseract for unit job; security-controls and rag-gate jobs; Issues #1–#10 (rc.4 tracking #10); branch protection enabled and enforced |
 
 ## Start here
 
@@ -55,7 +55,7 @@ links resolve there, while repo paths resolve from the public repository.
 
 No anonymity, differential-privacy, GDPR-certification, air-gap or “zero
 leakage” claim is made. rc.4's public demo and video pass AC-11 and AC-12 via
-ephemeral quick tunnels, but final provenance is pending; the rc.3 quick-tunnel
+ephemeral quick tunnels, but final provenance is PASS; the rc.3 quick-tunnel
 evidence is historical, not rc.4, and any tunnel is ephemeral with no durable
 deployment or per-visitor workspace isolation. The OpenRouter dedicated
 project-key guardrail/attestation, a final provenance run, and explicit owner

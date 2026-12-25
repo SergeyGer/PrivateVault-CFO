@@ -8,9 +8,9 @@ not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGe
 `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**. No `v1.0.0` tag or
 release is authorized. The latest generated acceptance matrix records **12 PASS,
 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 and AC-12 pass on the rc.4 public demo
-and video, while final provenance is pending. Mandatory gates are separate: RAG-HARD-01 PASS,
+and video, while final provenance is PASS. Mandatory gates are separate: RAG-HARD-01 PASS,
 PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR BLOCKED,
-PV-1305-PROVENANCE BLOCKED. A 12/12 matrix would still not authorize `v1.0.0`.
+PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
 
 ## Still open / blocked
 
@@ -25,7 +25,7 @@ PV-1305-PROVENANCE BLOCKED. A 12/12 matrix would still not authorize `v1.0.0`.
   (`https://taken-root-teenage-schools.trycloudflare.com/`), no YouTube upload
   was made and the durable deliverable is the GitHub-hosted MP4. rc.3 media is
   historical. Owner visual review and Social Preview upload remain pending.
-* **Provenance (PV-1305):** final clean-checkout run pending the rc.4 commit and
+* **Provenance (PV-1305 PASS):** final clean-checkout run PASS on `816a6e6` (9/9 suites), 0 blockers; the tag commit adds only evidence/docs;
   image rebuilds; the rc.4 provenance directory is a scaffold.
 * **OpenRouter project-key guardrail (PV-1301):** app request config passes, but
   the target inference key's effective `zdr_required` is false for all groups

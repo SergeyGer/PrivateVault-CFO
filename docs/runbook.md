@@ -300,5 +300,6 @@ wrong.
 * The rc.4 e2e/public-demo, benchmark and security evidence must be verified
   again after the final image rebuild and commit; the evidence runner records
   SKIPPED suites rather than pretending they ran. CI now covers the security
-  suite and RAG gate tests; `main` branch protection is to be enabled after
-  final CI green.
+  suite and RAG gate tests; `main` branch protection is enabled (PR-only,
+  required checks, linear history, no force pushes/deletions, enforced for
+  administrators) and CI is green on the tested commit.
