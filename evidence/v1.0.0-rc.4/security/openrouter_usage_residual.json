@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "release": "v1.0.0-rc.4",
+  "generated_at": "2026-12-25T08:10:00+00:00",
+  "reviewed_by": "agent (read-only, no paid calls); owner confirmation required for interpretation",
+  "status": "UNRESOLVED_DOCUMENTED",
+  "scope": "OpenRouter usage reconciliation for the PrivateVault CFO inference key; no inference or paid API calls were made for this review.",
+  "current_observation": {
+    "checked_at": "2026-12-25T08:47:26+00:00",
+    "masked_label": "sk-or-v1-9eb...e54",
+    "fingerprint": "sha256:33b83cae96d67710",
+    "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+    "usage_usd": 4.16545738,
+    "usage_daily_usd": 0,
+    "limit_usd": 30,
+    "limit_reset": "weekly",
+    "paid_model_training_disabled": true,
+    "free_model_training_disabled": true,
+    "no_additional_target_key_spend_since_rc3": true
+  },
+  "rc3_reconciliation": {
+    "source": "evidence/v1.0.0-rc.3/benchmark-repeats/cost_reconciliation.json",
+    "generated_at": "2026-12-24T13:21:31+00:00",
+    "account_key_usage_usd": 4.16545738,
+    "account_credits_total_usage_usd": 4.16545738,
+    "visible_live_ledgers_usd": 4.15272168,
+    "documented_absent_rc2_probes_usd": 0.0001076,
+    "documented_live_ledgers_usd": 4.15282928,
+    "documented_direct_probe_usd": 0.000103,
+    "unexplained_residual_usd": 0.0125251,
+    "account_minus_visible_ledger_usd": 0.0127357,
+    "account_minus_documented_live_ledger_usd": 0.0126281,
+    "baseline_checked_at": "2026-12-24T12:12:41+00:00",
+    "baseline_key_usage_usd": 1.40247962,
+    "account_usage_delta_since_baseline_usd": 2.76297776,
+    "approved_repeat_ledgers_since_baseline_usd": 2.75230128,
+    "account_delta_minus_approved_repeats_usd": 0.01067648,
+    "smoke_documented_usd": 0.0216804,
+    "smoke_reflected_in_account_usage": false,
+    "explanation": "Visible live ledgers total $4.15272168; adding the documented absent rc.2 probe ledgers ($0.00010760) gives $4.15282928. The OpenRouter key usage at the check was $4.16545738; the difference against documented live ledgers is $0.0126281. A direct strict-schema connectivity probe of $0.00010300 is documented in docs/benchmark-live.md section 7. The rc.2 live smoke recorded $0.02168040 using openai/gpt-4.1-mini and appears to be on a different key/account (account usage is not high enough to include it). Unexplained account-minus-documented residual: $0.0125251 (other callers on the shared key and/or undocumented probes are possible). Post-checkpoint delta: account +$2.76297776 vs approved repeat ledgers +$2.75230128."
+  },
+  "calculation": "USD 4.15282928 documented live ledgers + USD 0.00010300 direct probe = USD 4.15293228; observed key/account usage USD 4.16545738; unexplained residual USD 0.01252510.",
+  "possible_causes": [
+    "Untracked or pre-baseline calls on the target key by the owner/developer (usage not present in the documented ledgers).",
+    "Requests that incurred provider billing without a ledger cost entry (transport errors/timeouts or retries).",
+    "OpenRouter accounting granularity, delayed usage posting, or billing adjustments not represented in per-call ledgers.",
+    "Other callers or earlier deployments of the same key (owner reports none known; API cannot prove absence).",
+    "The rc.2 live smoke (USD 0.02168040) appears to belong to a different key/account; it is not included and not counted as the residual."
+  ],
+  "what_would_resolve": [
+    "OpenRouter dashboard Activity/Billing export or invoice line items for the key/account covering 2026-12-23 to 2026-12-24.",
+    "An OpenRouter support statement attributing the USD 0.01252510 difference.",
+    "A scoped Management Key with read-only Activity/Billing access (not requested; not provided; not needed for closure if the owner accepts the documented residual).",
+    "No paid inference or benchmark calls are needed or authorized for this investigation."
+  ],
+  "conclusion": "The USD 0.01252510 residual remains unattributed. There is no evidence of any additional target-key spend after the rc.3 checkpoint (usage unchanged at USD 4.16545738; usage_daily=0). The owner's key-exclusivity confirmation does not by itself establish the origin of the residual, and this review does not attribute it to another consumer. Residual-risk acceptance/attribution requires an explicit owner decision and, if exact attribution is required, provider-side billing evidence."
+}

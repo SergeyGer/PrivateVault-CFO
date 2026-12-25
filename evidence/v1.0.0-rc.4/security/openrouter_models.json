@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T08:49:33.041684+00:00",
+  "release": "v1.0.0-rc.4",
+  "target_key": {
+    "fingerprint": "sha256:33b83cae96d67710",
+    "masked_label": "sk-or-v1-9eb...e54",
+    "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+    "usage": 4.16545738,
+    "limit": 30,
+    "limit_reset": "weekly",
+    "is_management_key": false
+  },
+  "checks": {
+    "target_key": {
+      "status": "pass",
+      "http_status": 200,
+      "target": {
+        "fingerprint": "sha256:33b83cae96d67710",
+        "masked_label": "sk-or-v1-9eb...e54",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+        "usage": 4.16545738,
+        "limit": 30,
+        "limit_reset": "weekly",
+        "is_management_key": false
+      }
+    },
+    "models_user": {
+      "status": "pass",
+      "http_status": 200,
+      "returned": [
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4.1-nano"
+      ],
+      "expected": [
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4.1-nano"
+      ],
+      "exact_allowlist_match": true,
+      "batch_or_alias_variants": [],
+      "canonical_slugs": {
+        "openai/gpt-4.1-mini": "openai/gpt-4.1-mini-2025-04-14",
+        "openai/gpt-4.1-nano": "openai/gpt-4.1-nano-2025-04-14"
+      }
+    },
+    "canonical_mapping": {
+      "status": "pass",
+      "mapping": {
+        "openai/gpt-4.1-mini": {
+          "in_public_catalog": true,
+          "canonical_slug": "openai/gpt-4.1-mini-2025-04-14",
+          "public_canonical_slug": "openai/gpt-4.1-mini-2025-04-14",
+          "canonical_matches_catalog": true
+        },
+        "openai/gpt-4.1-nano": {
+          "in_public_catalog": true,
+          "canonical_slug": "openai/gpt-4.1-nano-2025-04-14",
+          "public_canonical_slug": "openai/gpt-4.1-nano-2025-04-14",
+          "canonical_matches_catalog": true
+        }
+      },
+      "public_batch_variants_not_allowed": [
+        "openai/gpt-4.1-mini:batch"
+      ],
+      "batch_variants_in_key_allowlist": []
+    },
+    "azure_provider_routes": {
+      "status": "pass",
+      "app_provider_allowlist": [
+        "azure"
+      ],
+      "provider_allowlist_matches_approved": true,
+      "models": {
+        "openai/gpt-4.1-mini": {
+          "http_status": 200,
+          "azure_available": true,
+          "azure": {
+            "provider_name": "Azure",
+            "tag": "azure",
+            "status": 0,
+            "uptime_last_30m": 100,
+            "context_length": 1047576
+          },
+          "providers_observed": [
+            {
+              "provider_name": "Azure",
+              "tag": "azure",
+              "status": 0,
+              "uptime_last_30m": 100,
+              "context_length": 1047576
+            },
+            {
+              "provider_name": "OpenAI",
+              "tag": "openai",
+              "status": 0,
+              "uptime_last_30m": 100,
+              "context_length": 1047576
+            }
+          ]
+        },
+        "openai/gpt-4.1-nano": {
+          "http_status": 200,
+          "azure_available": true,
+          "azure": {
+            "provider_name": "Azure",
+            "tag": "azure",
+            "status": 0,
+            "uptime_last_30m": 100,
+            "context_length": 1047576
+          },
+          "providers_observed": [
+            {
+              "provider_name": "Azure",
+              "tag": "azure",
+              "status": 0,
+              "uptime_last_30m": 100,
+              "context_length": 1047576
+            }
+          ]
+        }
+      },
+      "note": "Public endpoint metadata shows available providers; the effective guardrail provider allowlist is owner-attested without a Management Key."
+    },
+    "owner_target_match": {
+      "status": "pass",
+      "owner_evidence_path": "evidence/v1.0.0-rc.4/security/openrouter_privacy_owner_evidence.DRAFT_03.json",
+      "owner_target_key": {
+        "fingerprint": "sha256:33b83cae96d67710",
+        "masked_label": "sk-or-v1-9eb...e54",
+        "workspace_id": "440802ba-bfcf-56c7-8d11-854f0a2704ee",
+        "is_management_key": false
+      },
+      "gateway_fingerprint": "sha256:33b83cae96d67710"
+    }
+  },
+  "verdict": "PASS",
+  "verdict_reasons": [],
+  "scope": "Read-only model availability for the PrivateVault CFO inference key; no inference requests, no Management Key, no paid calls.",
+  "caveats": [
+    "GET /api/v1/key and GET /api/v1/models/user are key-scoped; they cannot prove the guardrail provider allowlist.",
+    "Provider availability is observed from the public catalog; provider allowlist enforcement is owner-attested.",
+    "GET /api/v1/models/user lists only the two allowlisted models; batch variants exist in the public catalog but are absent from the key allowlist."
+  ]
+}

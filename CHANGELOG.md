@@ -12,7 +12,7 @@ Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
 commit adding only provenance/acceptance evidence and documentation on top (no
 runtime changes). The rc.4 evidence tree is `evidence/v1.0.0-rc.4/`, and the
 rc.3 commit/tag and evidence remain preserved. **`v1.0.0` is not authorized:**
-the final generated acceptance matrix (2026-12-25T07:54:54Z) records
+the final generated acceptance matrix (2026-12-25T08:53:01Z) records
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-11 passes on the rc.4 public demo
 and AC-12 on the rc.4 video/public-review evidence), and mandatory gates are
 separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,
@@ -101,15 +101,21 @@ runtime commit are unchanged.
   [docs/runbook.md](docs/runbook.md), the wiki pages, ADR status notes, and new
   ADR-010 (RAG-HARD-01 gate) and ADR-011 (OpenRouter project-key guardrail
   scope).
-* **OpenRouter scope clarified.** The owner decision is a dedicated
-  **PrivateVault CFO** project-key Guardrail Policy in the existing Default
-  Workspace (not a workspace-wide default), with global account privacy
-  unchanged. The app request config passes, but the target inference key's
-  effective `data_policy.zdr_required` is false for all groups (observed
-  noncompliance); paid-model training is disabled. Effective ZDR-only remains
-  BLOCKED (PV-1301) pending guardrail assignment, key exclusivity, sanitized
-  attestation, Safety Retention and logging confirmation; no ZDR-only or
-  account-wide claim is made.
+* **OpenRouter scope clarified and re-verified (2026-12-25).** The owner reports
+  a dedicated **PrivateVault-CFO-Privacy** Guardrail Policy in the existing
+  Default Workspace (not a workspace-wide default) with global account privacy
+  unchanged and exclusive key use. The app request config passes; the target
+  inference key's effective `data_policy.zdr_required` is **true for all five
+  groups** (API-verified 2026-12-25T08:49Z); paid and free training are
+  disabled; `/api/v1/models/user` returns exactly `openai/gpt-4.1-mini` and
+  `openai/gpt-4.1-nano` with canonical slugs matching the public catalog and
+  Azure routes available; the gateway key hash matches the target/dashboard
+  label. PV-1301 remains **BLOCKED** only because the sanitized owner
+  attestation is **unsigned** (8 owner confirmations open) and the rc.3 usage
+  residual USD 0.01252510 remains unattributed. No account-wide ZDR claim is
+  made. See `docs/pv-1301-owner-confirmation.md`,
+  `docs/openrouter-usage-residual.md`, `openrouter_models.json` and
+  `docs/release-readiness-report.md`.
 * **Evidence/status separation.** rc.4 evidence is stored separately from
   preserved rc.3; the latest acceptance matrix is regenerated as final
   evidence lands. Host firewall remains optional and unapplied; no host change
@@ -120,12 +126,15 @@ runtime commit are unchanged.
 * Owner visual/real-device review of the rc.4 video, and Social Preview upload;
   the rc.4 AC-11 demo and AC-12 video passed but both public links are ephemeral
   Quick Tunnels and are not durable video/demo platforms.
-* PV-1305 provenance final clean-checkout run after the rc.4 commit and image
-  rebuilds.
-* PV-1301 OpenRouter dedicated project-key guardrail/attestation and key
-  exclusivity (target-key ZDR currently false).
+* PV-1301 OpenRouter owner attestation: confirm the 8 remaining items, sign the
+  sanitized attestation and rerun the read-only verifier (API checks now pass;
+  target-key effective ZDR true for all five groups, models available via Azure,
+  key exclusivity owner-confirmed, residual documented and unresolved).
 * Explicit owner approval for any `v1.0.0` tag/release, and owner approval for
-  any optional host firewall change.
+  any optional host firewall change. A fresh provenance run on the final commit
+  is required before a `v1.0.0` tag (the current PV-1305 report covers
+  `816a6e6`/tag `aa55b3a`; PV-1301 verification tooling/evidence and
+  `docs/release-readiness-report.md` are post-tag changes).
 
 ## [v1.0.0-rc.3] — 2026-12-24 (release candidate, not final)
 

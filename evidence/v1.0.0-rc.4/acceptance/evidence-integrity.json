@@ -471,7 +471,7 @@
         "status": "pass"
       },
       {
-        "detail": "current HEAD aa55b3a7050d34ec63dd15de096bdb05ffeedd5e is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+        "detail": "current HEAD 672315c80a173039ef383de8acad0121d5f5f11b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
         "id": "git_provenance",
         "status": "warn"
       },
@@ -488,8 +488,8 @@
     ],
     "consistent": true,
     "current_git": {
-      "branch": "post-rc4/scan-integrity-hash",
-      "commit": "aa55b3a7050d34ec63dd15de096bdb05ffeedd5e",
+      "branch": "main",
+      "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
       "dirty": true
     },
     "fixture": {
@@ -582,7 +582,7 @@
       "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
       "path": "datasets/synthetic/corpus_v1/manifest.json"
     },
-    "generated_at": "2026-12-25T07:54:49+00:00",
+    "generated_at": "2026-12-25T08:52:55+00:00",
     "path": "evidence/v1.0.0-rc.3",
     "provenance_complete": false,
     "recorded_commits": [
@@ -917,8 +917,8 @@
       "fixture_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
       "fixture_version": "corpus_v1",
       "git": {
-        "branch": "post-rc4/scan-integrity-hash",
-        "commit": "aa55b3a7050d34ec63dd15de096bdb05ffeedd5e",
+        "branch": "main",
+        "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
         "dirty": true
       },
       "recorded_commits": [
@@ -969,16 +969,16 @@
       "warnings": 7
     }
   },
-  "generated_at": "2026-12-25T07:54:54+00:00",
+  "generated_at": "2026-12-25T08:53:01+00:00",
   "primary": {
     "aggregate_checksums": {
       "exists": true,
-      "lines": 297,
+      "lines": 300,
       "mismatches": [],
       "missing": [],
       "parse_errors": [],
       "unlisted_files": [],
-      "verified": 297
+      "verified": 300
     },
     "checks": [
       {
@@ -1252,7 +1252,7 @@
         "status": "pass"
       },
       {
-        "detail": "16 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_privacy.json",
+        "detail": "19 file(s) not listed in suite checksums: README.md, controls.json, controls.junit.xml, deployment_config.json, egress/active-verifier.json, egress/firewall-isolated.json, egress/redirect-lab.json, n8n_owner_password_rotation.json, network_enforcement.json, openrouter_models.json",
         "id": "suite:security:checksum_coverage",
         "status": "warn"
       },
@@ -1422,7 +1422,7 @@
         "status": "pass"
       },
       {
-        "detail": "297 aggregate checksum(s) verified",
+        "detail": "300 aggregate checksum(s) verified",
         "id": "aggregate_checksums",
         "status": "pass"
       },
@@ -1442,7 +1442,7 @@
         "status": "pass"
       },
       {
-        "detail": "current HEAD aa55b3a7050d34ec63dd15de096bdb05ffeedd5e is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
+        "detail": "current HEAD 672315c80a173039ef383de8acad0121d5f5f11b is not among recorded commits ['3501e4aac911c8338d37d2146372ad36ee5e5627']",
         "id": "git_provenance",
         "status": "warn"
       },
@@ -1459,8 +1459,8 @@
     ],
     "consistent": true,
     "current_git": {
-      "branch": "post-rc4/scan-integrity-hash",
-      "commit": "aa55b3a7050d34ec63dd15de096bdb05ffeedd5e",
+      "branch": "main",
+      "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
       "dirty": true
     },
     "fixture": {
@@ -1553,7 +1553,7 @@
       "manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
       "path": "datasets/synthetic/corpus_v1/manifest.json"
     },
-    "generated_at": "2026-12-25T07:54:49+00:00",
+    "generated_at": "2026-12-25T08:52:55+00:00",
     "path": "evidence/v1.0.0-rc.4",
     "provenance_complete": false,
     "recorded_commits": [
@@ -1752,9 +1752,12 @@
             "egress/redirect-lab.json",
             "n8n_owner_password_rotation.json",
             "network_enforcement.json",
+            "openrouter_models.json",
             "openrouter_privacy.json",
             "openrouter_privacy.md",
+            "openrouter_privacy_owner_evidence.DRAFT_03.json",
             "openrouter_privacy_owner_evidence.json",
+            "openrouter_usage_residual.json",
             "salt_backup_cleanup.json",
             "secret_scan.json",
             "secret_scan_summary.md",
@@ -1794,9 +1797,12 @@
           "egress/redirect-lab.json",
           "n8n_owner_password_rotation.json",
           "network_enforcement.json",
+          "openrouter_models.json",
           "openrouter_privacy.json",
           "openrouter_privacy.md",
+          "openrouter_privacy_owner_evidence.DRAFT_03.json",
           "openrouter_privacy_owner_evidence.json",
+          "openrouter_usage_residual.json",
           "salt_backup_cleanup.json",
           "secret_scan.json",
           "secret_scan_summary.md",
@@ -1888,7 +1894,7 @@
     },
     "summary": {
       "aggregate_checksums": true,
-      "aggregate_checksums_verified": 297,
+      "aggregate_checksums_verified": 300,
       "aggregate_manifest": true,
       "checks_passed": 88,
       "checks_total": 95,
@@ -1898,8 +1904,8 @@
       "fixture_manifest_sha256": "b1f11809d16803e552412172046dd547d2d419cedf798148c74c92999cca61f2",
       "fixture_version": "corpus_v1",
       "git": {
-        "branch": "post-rc4/scan-integrity-hash",
-        "commit": "aa55b3a7050d34ec63dd15de096bdb05ffeedd5e",
+        "branch": "main",
+        "commit": "672315c80a173039ef383de8acad0121d5f5f11b",
         "dirty": true
       },
       "recorded_commits": [

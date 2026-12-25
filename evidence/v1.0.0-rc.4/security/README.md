@@ -37,11 +37,14 @@ The 2026-12-25 target-key `GET /api/v1/key` re-fetch (no management key; no
 inference/paid call) shows masked label `sk-or-v1-9eb...e54`, fingerprint
 `sha256:33b83cae96d67710`, workspace
 `440802ba-bfcf-56c7-8d11-854f0a2704ee`, limit USD 30 weekly, usage USD
-4.16545738 and daily usage 0. `data_policy.zdr_required` is **false for all five
-groups**, so the target key's current effective policy is **not ZDR-only**.
-This is observed noncompliance. The script keeps
-`verdict=blocked`, `verdict_class=observed_noncompliance` and
-`pv1202_status=BLOCKED`; owner evidence cannot override the false ZDR flags.
+4.16545738 and daily usage 0. `data_policy.zdr_required` is **true for all five
+groups** (API-verified 2026-12-25T08:49Z); paid- and free-model training are
+disabled. The API-only run keeps `verdict=blocked`, `verdict_class=unverified`
+and `pv1202_status=BLOCKED` only because the owner attestation is unsigned and
+the owner-attested checks are not yet confirmed; owner evidence cannot override
+any API failure. See `openrouter_models.json` (models PASS),
+`openrouter_usage_residual.json` (residual documented) and
+`docs/pv-1301-owner-confirmation.md` (8 remaining confirmations).
 
 Independently verified in `openrouter_privacy.json`:
 
@@ -50,20 +53,30 @@ Independently verified in `openrouter_privacy.json`:
   `openai/gpt-4.1-mini,openai/gpt-4.1-nano`, prompt logging false;
 * target-key identity, standard inference key scope, workspace, masked label
   and key-scoped budget/usage;
-* `paid_model_training_disabled=true`; `free_model_training_disabled=false` is
-  `not_applicable` only because the approved allowlist contains paid models
-  only (the dedicated guardrail still must disable training for the key-only
-  guarantee).
+* `paid_model_training_disabled=true`; `free_model_training_disabled=true`
+  (both paid and free training disabled after the dedicated guardrail was
+  saved); target effective ZDR true all five groups;
+* allowed-model verification: `/api/v1/models/user` returns exactly the two
+  approved models, canonical slugs match the public catalog, batch variant
+  absent, Azure routes available (`openrouter_models.json` PASS);
+* runtime key hash found only in `pvcfo-privacy-gateway` (14 containers
+  scanned); target fingerprint/label/workspace match `/api/v1/key`.
 
-Blocked/unverified until the owner acts:
+Blocked/unverified until the owner confirms and signs:
 
 * target-key guardrail assignment and dedicated (not workspace-default) scope;
-* guardrail ZDR for all five groups, Safety Retention exclusion, training and
-  prompt-publication disabling, and exact allowlists;
-* workspace Observability input/output logging off, 1% data discount off and no
-  Broadcast forwarding;
-* inheritance reasoning, key exclusivity and the sanitized owner evidence
-  (`openrouter_privacy_owner_evidence.json`).
+* workspace scope and global-account-unchanged confirmation;
+* Safety Retention exclusion (owner reports Google/OpenAI/All other off),
+  OpenRouter use of inputs/outputs, prompt-publication disabling and logging /
+  Broadcast / 1% discount off;
+* inheritance reasoning (account/guardrail/effective values) and key
+  exclusivity (owner-confirmed; other projects' separate keys and residual
+  review to confirm);
+* the signed sanitized owner evidence: DRAFT_03 at
+  `openrouter_privacy_owner_evidence.DRAFT_03.json` is unsigned; the original
+  template is `openrouter_privacy_owner_evidence.json`. The rc.3 residual
+  USD 0.01252510 remains unattributed (`openrouter_usage_residual.json`,
+  `docs/openrouter-usage-residual.md`).
 
 Guardrail selection includes only guardrails assigned to the target key or
 PrivateVault CFO-named workspace defaults; unrelated other-project guardrails

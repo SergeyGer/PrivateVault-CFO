@@ -54,10 +54,16 @@ The application-side request config passes (allowlist
 `data_collection=deny`, `allow_fallbacks=false`, `prompt_logging=false`,
 `safety_retention=false`). But account verification is **FAIL/BLOCKED**:
 `OPENROUTER_MANAGEMENT_KEY` is absent and the account key info reports
-`zdr_required=false` and `free_model_training_disabled=false`. The owner must add
-the management key, enable ZDR for all account groups, confirm Safety Retention
-flags are false, confirm the allowlist/provider, disable prompt training and
-attest prompt logging is off. Do not claim ZDR-only until then.
+`zdr_required=true` for all five groups and `free_model_training_disabled=true`
+(API-verified 2026-12-25T08:49Z); paid training is disabled; `/models/user`
+returns exactly the two approved models and Azure routes are available. The
+owner reports the dedicated `PrivateVault-CFO-Privacy` guardrail in the Default
+Workspace, Safety Retention exceptions off, logging/Broadcast off and exclusive
+key use; key exclusivity is owner-confirmed. The sanitized owner attestation is
+**unsigned** (8 confirmations open), so PV-1301 remains **BLOCKED** pending
+owner confirmation/signature, and the rc.3 usage residual USD 0.01252510
+remains unattributed. No Management Key is required for this sanitized path and
+no account-wide ZDR claim is made.
 
 ## References
 

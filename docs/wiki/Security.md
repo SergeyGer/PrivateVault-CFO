@@ -45,20 +45,29 @@ bare/labelled recall 45/45, masking 45/45, 41 adversarial fixtures exact, non-PI
 false positives 0/21. This explains the as-run repeat-2 `ACCOUNT_NUMBER` false
 positives that the current-detector rescan reports as zero.
 
-## OpenRouter project-key guardrail — BLOCKED (PV-1301)
+## OpenRouter project-key guardrail — BLOCKED only on owner attestation (PV-1301)
 
 Application request config passes (allowlist, provider `azure`, `zdr=true`,
 `data_collection=deny`, `allow_fallbacks=false`, prompt logging false, safety
-retention false). The target inference key's effective `zdr_required` is **false
-for all five groups** (observed noncompliance); `paid_model_training_disabled=true`;
-`free_model_training_disabled=false` is reported `not_applicable` because the app
-allowlist is paid-only. The owner decision is a **dedicated PrivateVault CFO
-project-key Guardrail Policy in the existing Default Workspace** (not a
-workspace-wide default; global account privacy unchanged).
-Effective ZDR-only remains **BLOCKED** pending guardrail assignment,
-key-exclusivity confirmation, Safety Retention ZDR-only, exact allowlist and
-prompt/observability logging attestation. No ZDR-only or account-wide claim.
-Evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`.
+retention false). The target inference key's effective `zdr_required` is **true
+for all five groups** (API-verified 2026-12-25T08:49Z); paid and free training
+are disabled; `/api/v1/models/user` returns exactly the two approved models,
+canonical slugs match the public catalog, batch is absent and Azure routes are
+available; the gateway key hash matches the target key/dashboard label.
+
+The owner reports the dedicated `PrivateVault-CFO-Privacy` guardrail in the
+existing Default Workspace (not workspace-wide default), Safety Retention
+exceptions off (Google/OpenAI/All other), logging/Broadcast off and exclusive
+key use. The sanitized owner attestation is **unsigned** (8 confirmations open:
+`docs/pv-1301-owner-confirmation.md`), so PV-1301 remains **BLOCKED** pending
+owner signature. The rc.3 usage residual USD 0.01252510 remains unattributed
+(`docs/openrouter-usage-residual.md`). Global account privacy settings are
+unchanged; **no account-wide ZDR claim** is made.
+
+Evidence: `evidence/v1.0.0-rc.4/security/openrouter_privacy.json`,
+`openrouter_models.json`, `openrouter_usage_residual.json`,
+`openrouter_privacy_owner_evidence.DRAFT_03.json`; release gate:
+[`docs/release-readiness-report.md`](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-readiness-report.md).
 
 ## References
 

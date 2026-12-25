@@ -66,7 +66,8 @@ privacy settings are not changed (other projects may use the account). The
 guarantee scope is therefore **project-key-only**; no account-wide ZDR claim is
 made.
 
-Verified in rc.4:
+Verified in rc.4 (API-only read-only run at 2026-12-25T08:49:32Z; no
+Management Key; no paid calls):
 
 * application request config **passes**: `cloud_model=openai/gpt-4.1-mini`,
   model allowlist `openai/gpt-4.1-mini,openai/gpt-4.1-nano`, provider allowlist
@@ -75,40 +76,48 @@ Verified in rc.4:
   `prompt_logging=false`, `safety_retention=false`;
 * target inference key: workspace `Default`
   (`440802ba-bfcf-56c7-8d11-854f0a2704ee`), fingerprint
-  `sha256:33b83cae96d67710`, usage `4.16545738`, limit `30` weekly, remaining
-  `25.83454262`; `paid_model_training_disabled=true`;
-  `free_model_training_disabled=false` is `not_applicable` because the approved
-  allowlist is paid-only;
+  `sha256:33b83cae96d67710`, usage `4.16545738`, limit `30` weekly; standard
+  inference key; `paid_model_training_disabled=true` and
+  `free_model_training_disabled=true`;
+* effective `data_policy.zdr_required` = **true for Anthropic, OpenAI, Google,
+  xAI and Other** (previous 06:48Z/08:09Z checks were false for all five);
+* `/api/v1/models/user` returns exactly `openai/gpt-4.1-mini` and
+  `openai/gpt-4.1-nano`; canonical slugs match the public catalog; batch variant
+  `openai/gpt-4.1-mini:batch` exists publicly but is absent from the key
+  allowlist; Azure endpoints are available for both (`status=0`, `uptime=100`)
+  — `openrouter_models.json` **PASS**;
+* runtime key hash appears only in `pvcfo-privacy-gateway` (14 containers
+  scanned); fingerprint/label/workspace match `/api/v1/key`;
 * request-side ZDR, data-collection denial, no fallbacks, allowlist and
   prompt-logging-off are independently checked by gateway tests.
 
-Still **BLOCKED (observed noncompliance + unverified owner-only checks)**:
+Still **BLOCKED (owner attestation unsigned; unverified owner-only checks)**:
 
-* the target inference key's effective `data_policy.zdr_required` is **false
-  for all five groups** (Anthropic, OpenAI, Google, xAI, Other) at the
-  2026-12-25 check — the dedicated `PrivateVault CFO` guardrail is not yet
-  effective/assigned for this key;
-* `OPENROUTER_MANAGEMENT_KEY` is intentionally absent and no valid owner
-  evidence has been supplied; guardrail assignment, workspace/key scope,
-  Safety Retention exclusion, training/publication controls,
-  prompt/completion logging/retention, allowlist/fallback and inheritance remain
-  unconfirmed;
-* the target key's exclusivity to PrivateVault CFO is **not proven**: the
-  runtime hash appears only in `pvcfo-privacy-gateway` and usage is unchanged
-  since rc.3, but the API cannot prove no other consumer; owner/provider
-  attestation is required.
+* `OPENROUTER_MANAGEMENT_KEY` is absent and the sanitized owner attestation is
+  unsigned; guardrail assignment and "not workspace default" scope, workspace
+  scope/global-unchanged, Safety Retention exclusion (Google/OpenAI/Other),
+  OpenRouter use of inputs/outputs, prompt publication, logging/Broadcast,
+  inheritance and key exclusivity are owner-attested only;
+* the owner reports the dedicated `PrivateVault-CFO-Privacy` guardrail in the
+  existing Default Workspace, Safety Retention exceptions off, logging/Broadcast
+  off and exclusive key use; 8 confirmations remain in
+  `docs/pv-1301-owner-confirmation.md`, and the prepared
+  `openrouter_privacy_owner_evidence.DRAFT_03.json` is unsigned;
+* the target key's exclusivity is owner-confirmed, not independently proven;
+  the runtime/API evidence is consistent (only gateway, usage unchanged since
+  rc.3) but cannot prove absence of external use; the rc.3 residual
+  USD 0.01252510 remains unattributed (`docs/openrouter-usage-residual.md`).
 
-Owner actions: create/assign the dedicated guardrail in the Default Workspace,
-set ZDR required for all five groups, Safety Retention ZDR-only, training and
-prompt publication disabled, logging/observability and Broadcast off, exact
-model/provider allowlist, and supply a fresh sanitized attestation. If a
-temporary Management Key is used, it must be workspace-scoped Custom with
-**Guardrails Read Only + API keys Read Only**, no Billing/Workspaces/org/write
-grants, short expiry, ephemeral environment only and immediate revocation; do
-not call the per-key assignment GET. Valid owner evidence yields
-`pass_with_limitations` with owner-attested checks and never overrides observed
-API failures. No account-wide ZDR claim is made.
-
+Owner actions: confirm the 8 remaining items and sign the sanitized attestation
+(`attested_by` + `attested_at`); the agent does not sign for the owner. Then
+rerun the read-only verifier with `--guardrail-name "PrivateVault-CFO-Privacy"
+--owner-evidence <signed>`; expected `ready_for_closure` /
+`owner_attested_ready` with owner-attested labels preserved. If a temporary
+Management Key is used, it must be workspace-scoped Custom with **Guardrails
+Read Only + API keys Read Only**, no Billing/Workspaces/org/write grants, short
+expiry, ephemeral environment only and immediate revocation; do not call the
+per-key assignment GET. Owner evidence never overrides an observed API failure.
+No account-wide ZDR claim is made.
 
 ### n8n owner password rotation — PASS
 
@@ -397,14 +406,16 @@ and its limitations.
   secrets outside its rules.
 * **OpenRouter project-key privacy**: app request config and paid-training
   disabling are verified, but the target inference key's effective
-  `data_policy.zdr_required` is **false for all five groups** at the 2026-12-25
-  check (observed noncompliance); the dedicated `PrivateVault CFO` guardrail in
-  the existing Default Workspace is not yet effective/assigned, and guardrail
-  assignment, Safety Retention exclusion, prompt/completion logging, allowlist
-  and key exclusivity are unconfirmed. PV-1202/PV-1301 remain **BLOCKED** and
-  the guarantee scope is project-key-only (no account-wide ZDR claim); global
-  account privacy settings were not changed. The owner actions and minimal
-  temporary Management Key permissions are in
+  `data_policy.zdr_required` is **true for all five groups** at the 2026-12-25
+  check (API-verified 2026-12-25T08:49Z); paid/free training are disabled and
+  the two approved models are available through Azure. The owner reports the
+  dedicated `PrivateVault-CFO-Privacy` guardrail, Safety Retention exceptions
+  off and exclusive key use; the sanitized attestation is unsigned (8
+  confirmations open) and the rc.3 residual USD 0.01252510 remains
+  unattributed. PV-1202/PV-1301 remain **BLOCKED**; guarantee scope is
+  project-key-only (no account-wide ZDR claim); global account privacy settings
+  were not changed. See [pv-1301-owner-confirmation.md](pv-1301-owner-confirmation.md),
+  [openrouter-usage-residual.md](openrouter-usage-residual.md) and
   [openrouter-zdr-owner-actions.md](openrouter-zdr-owner-actions.md).
 * **Masking salt**: the rc.3 rotation and workspace reindex succeeded and the
   rc.4 cleanup removed the obsolete old-salt backup after live validation and

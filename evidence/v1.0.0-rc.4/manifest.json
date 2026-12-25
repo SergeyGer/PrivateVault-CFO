@@ -7,7 +7,7 @@
       "PASS": 12,
       "total": 12
     },
-    "generated_at": "2026-12-25T07:54:54+00:00",
+    "generated_at": "2026-12-25T08:53:01+00:00",
     "path": "evidence/v1.0.0-rc.4/acceptance/acceptance-matrix.json",
     "statuses": {
       "AC-01": "PASS",
@@ -180,11 +180,11 @@
             "Its observed usage is key-scoped; rc.3 recorded key usage and account credits total usage as equal at USD 4.16545738.",
             "Target-key usage has not increased since the rc.3 checkpoint (current USD 4.16545738 equals rc.3 recorded USD 4.16545738).",
             "Local container environment inspection found the target key hash only in: pvcfo-privacy-gateway.",
-            "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_openrouter_privacy.py."
+            "Tracked gateway/script/config references: .env.example, docker-compose.demo.yml, docker-compose.yml, pvcfo/benchmark/arm_e.py, pvcfo/benchmark/live.py, pvcfo/config.py, pvcfo/gateway/provider.py, pvcfo/gateway/service.py, scripts/live_smoke.py, scripts/reconcile_openrouter_usage.py, scripts/run_acceptance_ingestion.py, scripts/run_acceptance_trace.py, scripts/run_arm_e.py, scripts/run_fault_injection_acceptance.py, scripts/verify_clean_checkout.py, scripts/verify_openrouter_privacy.py."
           ],
           "runtime_evidence": {
             "api_key_present": true,
-            "collected_at": "2026-12-25T06:48:00.524815+00:00",
+            "collected_at": "2026-12-25T08:49:30.823611+00:00",
             "container_key_exposure": {
               "available": true,
               "containers_scanned": 14,
@@ -243,6 +243,7 @@
                   "scripts/run_acceptance_trace.py",
                   "scripts/run_arm_e.py",
                   "scripts/run_fault_injection_acceptance.py",
+                  "scripts/verify_clean_checkout.py",
                   "scripts/verify_openrouter_privacy.py"
                 ],
                 "services_or_workflows": [],
@@ -271,6 +272,7 @@
                 "scripts/run_acceptance_trace.py",
                 "scripts/run_arm_e.py",
                 "scripts/run_fault_injection_acceptance.py",
+                "scripts/verify_clean_checkout.py",
                 "scripts/verify_openrouter_privacy.py"
               ],
               "method": "git grep -l -E 'OPENROUTER_API_KEY|openrouter_api_key' (tracked runtime/config files; no .env or secret values)"
@@ -318,7 +320,6 @@
           "guardrails_assigned",
           "guardrail_scope",
           "workspace_scope",
-          "zdr_required_all_groups",
           "guardrail_zdr_required",
           "safety_retention_disabled",
           "training_disabled",
@@ -361,16 +362,31 @@
           "scope_target": "Default Workspace that owns the PrivateVault CFO inference key",
           "storage": "Pass it only through an ephemeral process environment variable named OPENROUTER_MANAGEMENT_KEY. Never add it to .env, commit it or write it into evidence."
         },
+        "models": {
+          "azure": "pass",
+          "path": "evidence/v1.0.0-rc.4/security/openrouter_models.json",
+          "returned_models": [
+            "openai/gpt-4.1-mini",
+            "openai/gpt-4.1-nano"
+          ],
+          "status": "present",
+          "verdict": "PASS"
+        },
         "owner_attestation": null,
         "paid_model_training_disabled": null,
         "prompt_logging_verified": null,
         "pv1202_status": "BLOCKED",
+        "usage_residual": {
+          "path": "evidence/v1.0.0-rc.4/security/openrouter_usage_residual.json",
+          "review_status": "UNRESOLVED_DOCUMENTED",
+          "status": "present",
+          "unexplained_residual_usd": 0.0125251
+        },
         "verdict": "blocked",
         "verdict_reasons": [
           "guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API",
           "guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed",
           "workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation",
-          "zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other",
           "guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR",
           "safety_retention_disabled: no relevant guardrail was selected",
           "training_disabled: no relevant guardrail was selected to disable training",
@@ -384,7 +400,6 @@
         "zdr_required_groups": null
       },
       "owner_actions": [
-        "Do NOT change account-wide Settings > Privacy (global settings are shared and out of scope). In the Default Workspace Guardrails page, create/edit the separate 'PrivateVault CFO' model & provider access policy and set ZDR required for Anthropic, OpenAI, Google, SpaceXSI/xAI and Other; the target key effective data_policy.zdr_required is currently false for: anthropic, openai, google, xai, other.",
         "Assign the dedicated 'PrivateVault CFO' Guardrail Policy directly to the target inference key (masked label sk-or-v1-9eb...e54); do not make it a workspace-wide default and do not modify unrelated guardrails.",
         "On that policy set Safety Retention to ZDR only for Google/other (and OpenAI where shown), disable paid and free model training, disable free-model prompt publication, keep models openai/gpt-4.1-mini, openai/gpt-4.1-nano and provider azure. Keep per-request allow_fallbacks=false.",
         "In Default Workspace Observability, turn Input & output logging off; in Default Workspace Settings > Budgets & data, turn the 1% data discount off; confirm no Broadcast forwarding. These are workspace settings, not global account privacy changes.",
@@ -393,7 +408,7 @@
         "Keep PV-1202 BLOCKED until ALL mandatory requirements are confirmed; current status: BLOCKED."
       ],
       "priority": "P0",
-      "reason": "PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.",
+      "reason": "PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made.",
       "status": "BLOCKED",
       "title": "Effective ZDR-only routing, no Safety Retention/training fallback, logging off, allowlist"
     },
@@ -2291,7 +2306,7 @@
       "PASS": 12
     },
     "blockers": [
-      "PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; zdr_required_all_groups: target key effective data_policy.zdr_required is false for: anthropic, openai, google, xai, other. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made."
+      "PV-1301-OPENROUTER-ZDR: PV-1301 OpenRouter effective project-key policy is BLOCKED: guardrails_assigned: no PrivateVault CFO guardrail assignment could be confirmed from the API; guardrail_scope: dedicated PrivateVault CFO key guardrail assignment is not confirmed; workspace_scope: key-only workspace scope and unchanged global privacy settings require owner confirmation; guardrail_zdr_required: no relevant guardrail was selected to enforce key-specific ZDR. Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made."
     ],
     "mandatory_gate_statuses": {
       "NET-ENFORCE-01": "PASS",

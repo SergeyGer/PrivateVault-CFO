@@ -838,7 +838,8 @@ def _mandatory_release_gates(
         }
     )
     verdict = str(openrouter.get("verdict") or "").lower()
-    openrouter_ok = verdict == "pass"
+    models_verdict = str((openrouter.get("models") or {}).get("verdict") or "").upper()
+    openrouter_ok = verdict in {"pass", "ready_for_closure"} and models_verdict == "PASS"
     gates.append(
         {
             "id": "PV-1301-OPENROUTER-ZDR",
@@ -846,12 +847,15 @@ def _mandatory_release_gates(
             "priority": "P0",
             "status": "PASS" if openrouter_ok else ("BLOCKED" if verdict in {"fail", "blocked", "missing", ""} else "FAIL"),
             "reason": (
-                "OpenRouter privacy verification verdict is PASS."
+                "OpenRouter privacy verification is "
+                + str(openrouter.get("pv1202_status") or "READY_FOR_CLOSURE")
+                + " (owner-attested checks labelled; no account-wide ZDR claim); allowed models available through Azure with canonical mapping verified."
                 if openrouter_ok
                 else (
                     "PV-1301 OpenRouter effective project-key policy is "
                     + str(openrouter.get("pv1202_status") or openrouter.get("verdict") or "BLOCKED").upper()
                     + (": " + "; ".join((openrouter.get("verdict_reasons") or [])[:4]) if openrouter.get("verdict_reasons") else "")
+                    + ("" if models_verdict == "PASS" else f"; model/Azure availability verdict is {models_verdict or 'MISSING'}")
                     + ". Project-key guardrail/owner evidence is required; no account-wide ZDR claim is made."
                 )
             ),
@@ -865,6 +869,8 @@ def _mandatory_release_gates(
                 "free_model_training_disabled": openrouter.get("free_model_training_disabled"),
                 "prompt_logging_verified": openrouter.get("prompt_logging_verified"),
                 "owner_attestation": openrouter.get("owner_attestation"),
+                "models": openrouter.get("models"),
+                "usage_residual": openrouter.get("usage_residual"),
                 "pv1202_status": openrouter.get("pv1202_status"),
                 "mandatory_unconfirmed": openrouter.get("mandatory_unconfirmed"),
                 "verdict_reasons": openrouter.get("verdict_reasons"),
@@ -1092,6 +1098,10 @@ def _openrouter_verdict(primary: Path) -> dict[str, Any]:
     if not path.is_file():
         return {"status": "missing", "verdict": None, "path": None}
     payload = _read_json(path) or {}
+    models_path = primary / "security" / "openrouter_models.json"
+    models = _read_json(models_path) if models_path.is_file() else None
+    residual_path = primary / "security" / "openrouter_usage_residual.json"
+    residual = _read_json(residual_path) if residual_path.is_file() else None
     keys = payload.get("keys") if isinstance(payload.get("keys"), dict) else {}
     observed = payload.get("observed_api_fields") if isinstance(payload.get("observed_api_fields"), dict) else {}
     data_policy = observed.get("data_policy") if isinstance(observed.get("data_policy"), dict) else payload.get("data_policy")
@@ -1125,6 +1135,19 @@ def _openrouter_verdict(primary: Path) -> dict[str, Any]:
         "prompt_logging_verified": payload.get("prompt_logging_verified")
         or ((payload.get("checks") or {}).get("prompt_logging") if isinstance(payload.get("checks"), dict) else None),
         "owner_attestation": payload.get("owner_attestation") or payload.get("owner_attestations"),
+        "models": {
+            "status": "present" if models else "missing",
+            "verdict": (models or {}).get("verdict"),
+            "path": _rel(models_path) if models_path.is_file() else None,
+            "returned_models": ((models or {}).get("checks") or {}).get("models_user", {}).get("returned"),
+            "azure": ((models or {}).get("checks") or {}).get("azure_provider_routes", {}).get("status"),
+        },
+        "usage_residual": {
+            "status": "present" if residual else "missing",
+            "review_status": (residual or {}).get("status"),
+            "unexplained_residual_usd": ((residual or {}).get("rc3_reconciliation") or {}).get("unexplained_residual_usd"),
+            "path": _rel(residual_path) if residual_path.is_file() else None,
+        },
     }
 
 
@@ -1152,14 +1175,16 @@ def _cross_cutting_gaps(
 ) -> list[str]:
     gaps: list[str] = []
     verdict = str(openrouter.get("verdict") or "").lower()
-    if verdict != "pass":
+    models_verdict = str((openrouter.get("models") or {}).get("verdict") or "").upper()
+    if verdict not in {"pass", "ready_for_closure"} or models_verdict != "PASS":
         gaps.append(
-            "PV-1301 OpenRouter privacy/ZDR verification is not PASS (verdict="
+            "PV-1301 OpenRouter privacy/ZDR verification is not ready for closure (verdict="
             + str(openrouter.get("verdict") or "missing")
-            + "). App request config is checked; owner-side account verification/attestation for effective ZDR-only "
-            "routing, Safety Retention exclusion, prompt/completion logging and guardrails must be completed without "
-            "granting a persistent Management Key to the app. See the owner checklist and evidence; no blanket ZDR-only "
-            "claim is made beyond verified subchecks."
+            + ", models="
+            + (models_verdict or "missing")
+            + "). App request config, target-key effective ZDR, model availability and owner-attested checks are tracked; "
+            "see evidence/security/openrouter_privacy.json, openrouter_models.json and openrouter_usage_residual.json. "
+            "No account-wide ZDR claim is made."
         )
     e_7b_ok, e_7b_note = _arm_e_7b_state(arm_e)
     if not (e_local_complete and e_repeats >= 3 and e_7b_ok):
