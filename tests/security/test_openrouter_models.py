@@ -5,7 +5,7 @@ from __future__ import annotations
 from scripts import verify_openrouter_models as v
 
 ENV = {
-    "OPENROUTER_API_KEY": "sk-or-v1-test-model-verification-key",
+    "OPENROUTER_API_KEY": "test-inference-key-for-model-verification",
     "PVC_FO_OPENROUTER_MODEL_ALLOWLIST": "openai/gpt-4.1-mini,openai/gpt-4.1-nano",
     "PVC_FO_OPENROUTER_PROVIDER_ALLOWLIST": "azure",
     "PVC_FO_OPENROUTER_BASE_URL": "https://openrouter.ai/api/v1",
