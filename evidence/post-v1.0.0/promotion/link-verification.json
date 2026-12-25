@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T14:40:00Z",
+  "promotion_pr": {
+    "number": 23,
+    "head": "02efa7d2",
+    "merge_commit": "cd5a552ce0054134f29ecfb046c579fc26c31f26",
+    "url": "https://github.com/SergeyGer/PrivateVault-CFO/pull/23",
+    "ci": "7/7 success on PR; main CI 7/7 + CodeQL success on cd5a552"
+  },
+  "wiki": {
+    "commit": "d748469",
+    "pages_verified": [
+      "Home",
+      "System-Architecture",
+      "n8n-Workflows",
+      "Ingestion-Workflow",
+      "Advisory-Workflow",
+      "Financial-Privacy-Gateway",
+      "Hybrid-AI-Data-Flow",
+      "Evaluation-and-Benchmarks",
+      "Security-and-Threat-Model",
+      "Demo-and-Deployment"
+    ],
+    "base_url": "https://github.com/SergeyGer/PrivateVault-CFO/wiki"
+  },
+  "preservation": {
+    "tag": "v1.0.0",
+    "tag_object": "b5c0eb05758ff5e7abd72d45505807ccd4d183f2",
+    "tag_commit": "86060dc3daac0c8a21111a28905e242bbbdbafe8",
+    "release_assets": 10,
+    "release_prerelease": false,
+    "rc3_tag_commit": "f85f943ee48aabe104e41589f6677966e32a8378",
+    "rc4_tag_commit": "aa55b3a7050d34ec63dd15de096bdb05ffeedd5e",
+    "baseline_video_sha256": "1765e78d412650bfbc55ef7729af8033a7a57ef0a14fa036c204b441ad1171f2",
+    "baseline_unchanged": true,
+    "updated_video_sha256": "a314f59aac95ec95ad057fb254c73e59348a5e5c1756aa3b77c904a8416fb659"
+  },
+  "links_http_200": {
+    "README": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/README.md",
+    "system_architecture_png": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/system-architecture.png",
+    "system_architecture_svg": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/system-architecture.svg",
+    "hybrid_ai_data_flow_png": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/hybrid-ai-data-flow.png",
+    "hybrid_ai_data_flow_svg": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/architecture/hybrid-ai-data-flow.svg",
+    "n8n_A_overview": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-overview.png",
+    "n8n_A_detail": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-a-ingestion-detail.png",
+    "n8n_C_overview": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-overview.png",
+    "n8n_C_detail": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/screenshots/n8n/workflow-c-advice-detail.png",
+    "video_v2_mp4": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/video/privatevault-cfo-60s-v2.mp4",
+    "video_v2_srt": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/video/privatevault-cfo-60s-v2.srt",
+    "video_v2_vtt": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/video/privatevault-cfo-60s-v2.vtt",
+    "video_v2_poster": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/video/privatevault-cfo-60s-v2-poster.png",
+    "video_package_readme": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/promotion/video/README.md",
+    "dev_article": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/promotion/dev/privatevault-cfo-article.md",
+    "dev_cover": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/promotion/dev/article-cover.png",
+    "linkedin_video_post": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/promotion/linkedin/linkedin-post-video.md",
+    "linkedin_architecture_post": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/promotion/linkedin/linkedin-post-architecture.md",
+    "linkedin_architecture_png": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/promotion/linkedin/linkedin-architecture.png",
+    "n8n_json_A": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/workflows/n8n/pvcfo_workflow_a_ingestion.json",
+    "n8n_json_C": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/workflows/n8n/pvcfo_workflow_c_advice.json",
+    "public_material_scan": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/evidence/post-v1.0.0/promotion/public-material-security-scan.json",
+    "banner": "https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/assets/privatevault-cfo-banner.png"
+  },
+  "external_publication": false,
+  "budget_usd": 0,
+  "note": "All repository raw links and Wiki pages verified HTTP 200 after merge. DEV/LinkedIn drafts remain unpublished pending owner review. No new tag/release; historical evidence untouched."
+}

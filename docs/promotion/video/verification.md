@@ -7,7 +7,7 @@
 
 * **Duration:** 60.000 s (target ~60 s).
 * **Video:** H.264, 1920×1080, 30 fps, 16:9, 1800 frames.
-* **Audio:** AAC stereo, 48 kHz, loudness-normalised to ≈ −16 LUFS (TP −1.5).
+* **Audio:** AAC stereo, 48 kHz; integrated loudness −16.2 LUFS (≈ −16 LUFS target), true peak −4.4 dBFS (measured with ffmpeg ebur128).
 * **Subtitles:** separate SRT + WebVTT (17 cues) and embedded English
   `mov_text`; **no burned-in subtitles**.
 * **Poster:** `docs/video/privatevault-cfo-60s-v2-poster.png` (1920×1080 frame
