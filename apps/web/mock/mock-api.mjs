@@ -2781,9 +2781,9 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`[mock] PrivateVault CFO DEV-ONLY mock API on http://${HOST}:${PORT}`);
-  console.log(`[mock] login username: ${USERNAME} (password configured via MOCK_PASSWORD; synthetic fixtures only, not evidence)`);
-  console.log(`[mock] hybrid=${HYBRID} demo=${DEMO} live_label=${LIVE} run_state=${RUN_STATE} gateway_down=${GATEWAY_DOWN}`);
+  console.log('[mock] PrivateVault CFO DEV-ONLY mock API listening on loopback (127.0.0.1; see README for port)');
+  console.log('[mock] login configured via MOCK_USERNAME/MOCK_PASSWORD (synthetic fixtures only, not evidence)');
+  console.log('[mock] synthetic mode switches: MOCK_HYBRID, MOCK_DEMO, MOCK_LIVE, MOCK_RUN_STATE, MOCK_GATEWAY_DOWN');
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) console.log('[mock] apps/web/dist not found — run "npm run build" to serve the UI from this server');
 });
 

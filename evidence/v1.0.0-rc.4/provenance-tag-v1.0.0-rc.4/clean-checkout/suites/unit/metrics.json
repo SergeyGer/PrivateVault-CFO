@@ -1,0 +1,35 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/unit",
+      "-q",
+      "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0-rc.4/provenance/clean-checkout/suites/unit/junit.xml"
+    ]
+  ],
+  "description": "pytest tests/unit",
+  "duration_seconds": 249.566,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T07:34:50+00:00",
+  "notes": [],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [
+    {
+      "classname": "tests.unit.test_rag_embeddings",
+      "message": "fastembed is installed; optional live model loading is covered manually",
+      "name": "test_fastembed_without_dependency_is_a_typed_config_error"
+    }
+  ],
+  "started_at": "2026-12-25T07:30:41+00:00",
+  "status": "passed",
+  "suite": "unit",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1,
+    "tests": 529
+  }
+}

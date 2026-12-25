@@ -51,8 +51,9 @@ def test_range_server_allowlist_rejects_traversal() -> None:
 def test_mock_api_does_not_log_login_password() -> None:
     source = (ROOT / "apps/web/mock/mock-api.mjs").read_text(encoding="utf-8")
     log_lines = [line for line in source.splitlines() if "console.log(" in line]
-    assert any("[mock] login username:" in line for line in log_lines)
-    assert not any("${PASSWORD}" in line or " / ${USERNAME}" in line for line in log_lines)
+    assert any("[mock] login configured" in line for line in log_lines)
+    # No process-environment-derived value is interpolated into startup logs.
+    assert not any("${" in line for line in log_lines)
     # The mock is DEV-ONLY and not part of the production web bundle/server.
     assert "DEV-ONLY MOCK API" in source
     assert "never shipped in the build" in source

@@ -22,8 +22,18 @@ never stored.
 | **detector ReDoS** (15, 16) | Warning | `pvcfo/masking/detectors.py` — production masking path; untrusted statement/PDF text reaches it. | A crafted long input could cause regex backtracking and CPU consumption (availability/DoS); no confidentiality impact, no masking bypass. Canary regex was unbounded; account negative-label regex ran on a 48-char slice. | **FIXED:** bounded unambiguous canary regex (`CANARY-PII-` + 1..64 chars) and manual bounded `_account_negative_label` suffix helper replacing the polynomial regex. Regression: `test_detector_canary_and_account_checks_are_linear` (behavior + timing); masking/synthetic tests pass. |
 | **dev-static logging** (14) | High (error) | `scripts/dev_static_checks.py` — CI/dev static secret scan; not deployed. | Failure output prints file/line/rule label, not secret values; CodeQL over-approximated possible taint. No known credential-printing path. | **FIXED (defence in depth):** `fail()` runs every message through `redact_secret_values()` (provider-token-shaped values → `[REDACTED]`). Regression: `test_dev_static_failure_output_redacts_tokens`; `dev_static_checks.py` still 6/6 PASS. |
 
-**Residual CodeQL status:** after the fixes are pushed, CodeQL rescans the
-default branch; the rc.4 alerts in these four categories are expected to close.
+**CodeQL rescan results (after finalization commit `d9d4922`):** rc.4
+range-server alerts **18–21 closed**; detector alerts **15–16 closed**. Two
+follow-up alerts were opened on the new lines: **24** (mock API: the log still
+interpolated the env-derived username) and **23** (dev-static: CodeQL still
+reads the `fail()` parameter as secret-tainted). Alert 24 was fixed by making
+all mock startup logs fully static (no env values interpolated) and by
+extending the regression test; the next rescan should close it. Alert 23 was
+dismissed as a reviewed false positive: `fail()` receives only rule labels, file
+paths/lines and exception text — never a credential value — and all output is
+additionally passed through `redact_secret_values()` with a regression test.
+These were not dismissed merely because they were pre-existing.
+
 The rc.3 historical `range-server.py` copy keeps alerts 3–6 because it is
 immutable historical evidence and is not running; do not run it. Other
 pre-existing alerts outside the requested four categories were **not** reviewed

@@ -24,10 +24,13 @@ purchase was made for this verification or closure.
 | Tested runtime/provenance commit | `816a6e6` — clean-checkout 9/9, 0 blockers |
 | Tag commit | `aa55b3a` — adds only provenance/acceptance/docs (0 runtime-file changes vs `816a6e6`) |
 | Main before PV-1301 closure | `da522f0` (verification/model/residual/release-readiness report, PR #13) |
-| PV-1301 closure commit | final merge of PR #14 (signed owner evidence, final acceptance, README/CHANGELOG/wiki/report/visual links) |
+| PV-1301 closure commit | `7477af3` (PR #14: signed owner evidence, final acceptance, README/CHANGELOG/wiki/report/visual links) |
+| Release-finalization commit | `d9d4922` (PR #15: security review fixes/tests, network exposure review, public-evidence minimization, Release Notes draft, visual/caption update, topics) |
+| Final provenance/evidence commit | follows `d9d4922` (provenance + final report/evidence only; no application runtime changes) |
 | Versions | Python `1.0.0rc4`, API `1.0.0rc4`, web `1.0.0-rc.4`, UI `v1.0.0-rc.4` |
 | CI | 7/7 required checks green on `816a6e6`, `aa55b3a`, `672315c`, `da522f0` and the closure commit; `main` protected |
 | `v1.0.0` | **not created / not authorized**; GitHub releases list is empty |
+| GitHub About topics | 20 topics set (fintech, personal-finance, financial-analytics, privacy-preserving, privacy-by-design, data-masking, data-governance, ai-governance, artificial-intelligence, llm, rag, local-llm, ollama, qdrant, n8n, ocr, openrouter, financial-forecasting, cybersecurity, self-hosted) |
 
 ## Acceptance matrix
 
@@ -127,10 +130,11 @@ no paid calls; exit 0):
   in `docs/visual-acceptance.md`; video re-muxed with improved caption timing
   and re-accepted publicly at 2026-12-25T12:02:13Z (`public-acceptance.json`
   PASS); Social Preview 1280×640 provided but not uploaded.
-* **Final provenance:** a fresh clean-checkout/provenance run on the final
-  finalization commit is recorded in `evidence/v1.0.0-rc.4/provenance/` and
-  summarized below once the finalization commit is merged (the rc.4 tag's
-  provenance remains archived separately; see provenance README).
+* **Final provenance:** a fresh clean-checkout/provenance run on release-
+  finalization commit `d9d4922` is recorded in
+  `evidence/v1.0.0-rc.4/provenance/` (the previous rc.4 tag provenance is
+  archived under `provenance-tag-v1.0.0-rc.4/`); results are added in the final
+  evidence commit. The rc.4 tag remains `aa55b3a`.
 
 ## Remaining limitations (for the owner's release decision)
 
@@ -176,8 +180,12 @@ no paid calls; exit 0):
    pre-existing alerts outside the four categories remain (bootstrap-n8n/synthetic
    clear-text storage/logging, egress-proxy probe TLS). Two SHA-256 fingerprint
    alerts were dismissed as false positives (non-secret equality fingerprint,
-   not password storage). CodeQL rescan status after push is recorded in the
-   final report/Issue #8; no claim is made that the entire backlog is closed.
+   not password storage). After the PR #15 rescan, rc.4 range-server (18–21) and
+   detector (15–16) alerts closed; follow-up mock/env-log alert 24 was fixed by
+   static startup logs, and dev-static alert 23 was dismissed as a reviewed
+   false positive (no secret value is passed; output redacted; regression test).
+   Final rescan status is in the final report/Issue #8; no claim is made that
+   the entire backlog is closed.
 10. **No paid calls / GPU / hardware:** no additional paid LLM calls or
     repeated benchmarks were performed for closure; no GPU/hardware spend.
 
@@ -196,7 +204,7 @@ no paid calls; exit 0):
   immediately after; `.env` and `.git-token` ignored/untracked; the static
   secret check passes on the closure branch; no key values in evidence.
 * Issues: #1–#5, #7, #10 closed; **#6 closed on PV-1301 closure**; #8 (v1.0.0
-  owner gate) and #9 (roadmap) open. PRs #11–#14 merged.
+  owner gate) and #9 (roadmap) open. PRs #11–#15 merged.
 * GitHub About topics set (20): fintech, personal-finance, financial-analytics,
   privacy-preserving, privacy-by-design, data-masking, data-governance,
   ai-governance, artificial-intelligence, llm, rag, local-llm, ollama, qdrant,

@@ -1,0 +1,36 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/ruff",
+      "check",
+      "."
+    ],
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "compileall",
+      "-q",
+      "pvcfo",
+      "services",
+      "scripts",
+      "tests"
+    ]
+  ],
+  "description": "ruff check . + python -m compileall",
+  "duration_seconds": 2.287,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T07:29:51+00:00",
+  "notes": [],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [],
+  "started_at": "2026-12-25T07:29:49+00:00",
+  "status": "passed",
+  "suite": "lint",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 0
+  }
+}
