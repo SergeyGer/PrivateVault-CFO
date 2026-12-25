@@ -4,7 +4,20 @@ PrivateVault CFO treats privacy and security as testable controls, not claims.
 The security lab (ST-01–ST-16) runs real components in temporary databases and
 uses active egress probes for ST-09.
 
-## Controls (rc.4)
+## Controls (v1.0.0; rc.4 baseline evidence)
+
+* **CodeQL final triage (v1.0.0):** 8 open alerts, all synthetic/test (9–12) or
+  immutable rc.3 historical (3–6); **no open alert on release runtime code**;
+  alerts 1/7/8/13 fixed/closed (egress-probe TLS, bootstrap-n8n logging/storage);
+  2/22/23 reviewed false positives; 24 closed. See
+  `docs/security-triage-v1.0.0.md`, Issue #18.
+* **Network (read-only review, no changes):** UFW active, only SSH 22 public;
+  app/DB/demo/LLM/UI loopback; Docker published ports loopback; internal
+  networks; external-IP probes closed; demo no key/mock/demo mode; public
+  demo/video tunnels ephemeral.
+* **OpenRouter:** PV-1301 PASS (6 API/gateway-verified + 12 owner-attested);
+  key-scoped only, no account-wide ZDR; residual USD 0.01252510 accepted;
+  v2 sanitization deferred; no Management Key.
 
 * **ST-01–ST-16: 16/16 PASS**, 0 FAIL/NOT_RUN/BLOCKED.
 * **ST-09 active egress: 107/107** checks (17 read-only + 90 active) from all six

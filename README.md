@@ -14,31 +14,41 @@ not pass.
 > demonstrator of controls, not a certified banking system, a regulated advisor, or
 > a guarantee of anonymity.
 
-**Release status:** **`v1.0.0` — stable release; owner GO granted 2026-12-25.**
-Runtime/package/API/web/UI metadata are `1.0.0`; fresh provenance/clean-checkout
-and final acceptance are recorded for the release. Public repository:
+**Release status:** **`v1.0.0` — stable release published 2026-12-25**
+([GitHub Release](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0);
+owner GO recorded in `evidence/v1.0.0/owner-approval.json`). Tag `v1.0.0`
+points to the final evidence commit; the tested runtime commit is
+`a7d2327c332b74cafd9e8b493129b05cc5c31d35` (fresh provenance **PASS**:
+clean-checkout 9/9, 0 skipped, 0 blockers, images/models/rc.3 PASS; final
+evidence/tag commit adds provenance/acceptance/docs only). Runtime/package/API/
+web/UI metadata are `1.0.0`; release images and the isolated demo were rebuilt
+at `1.0.0`. Public repository:
 <https://github.com/SergeyGer/PrivateVault-CFO>. Release scope: RAG-HARD-01
 evidence gate, Arm E repeat matrix + 7B pilot, **PV-1301 OpenRouter project-key
 ZDR PASS** (key-scoped; 6 API/gateway-verified + 12 owner-attested controls;
 no account-wide ZDR claim; residual USD 0.01252510 accepted as documented
-unresolved), final security review + triage of all remaining CodeQL alerts,
-architecture visualization (end-to-end trust-boundary diagram + real n8n
-workflow screenshots), synthetic public demo and 60-second video, and fresh
+unresolved), final security review + triage of all remaining CodeQL alerts
+(**8 open, all synthetic/test or immutable rc.3 historical; no open alert on
+release runtime code**; roadmap #18), architecture visualization (end-to-end
+trust-boundary diagram + real n8n workflow screenshots), synthetic public demo
+and 60-second video (accepted rc.4 visual baseline; no re-recording), and fresh
 provenance. The historical rc.3/rc.4 tags and evidence remain unchanged:
 `v1.0.0-rc.4` → `aa55b3a` (tested runtime `816a6e6`), `v1.0.0-rc.3` →
 `f85f943`.
 
-The latest generated acceptance matrix records **12 PASS, 0 FAIL, 0 BLOCKED,
-0 NOT RUN** (AC-01..AC-12); mandatory gates are separately **5/5 PASS**
-(RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR, PV-1305-PROVENANCE,
-NET-ENFORCE-01). The stable release provenance, clean-checkout result and CI
-status are in the [Release Readiness Report](docs/release-readiness-report.md)
-and `evidence/v1.0.0/`; see
+The latest generated acceptance matrix (2026-12-25T13:52:29Z) records
+**12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-01..AC-12), mandatory gates
+**5/5 PASS** (RAG-HARD-01, PV-1302-ARM-E, PV-1301-OPENROUTER-ZDR,
+PV-1305-PROVENANCE, NET-ENFORCE-01), and `v1_0_0_authorized=true` with owner GO
+recorded. The stable release provenance, clean-checkout result and CI status
+are in the [Release Readiness Report](docs/release-readiness-report.md) and
+`evidence/v1.0.0/`; see
 [docs/acceptance-matrix.md](docs/acceptance-matrix.md) for current counts.
 Owner decisions: **PV-1301 remains PASS**; no Management Key; OpenRouter
 guardrails unchanged; residual accepted as documented unresolved; public-
 evidence v2 hash-commitment sanitization deferred to the roadmap (no re-sign
-now); Social Preview approved; host firewall unchanged; **budget $0**.
+now); Social Preview approved (GitHub REST has no upload endpoint; manual
+upload via Settings remains optional); host firewall unchanged; **budget $0**.
 The OpenRouter request configuration is API/gateway-verified and the target
 key's effective `data_policy.zdr_required` is **true for all five groups**
 (2026-12-25); paid/free training is disabled; the two approved models resolve
@@ -52,7 +62,8 @@ the default hybrid provider remains deterministic **mock/replay** and live
 cloud is disabled by default.
 
 See the [Release Readiness Report](docs/release-readiness-report.md),
-[Release Notes](docs/release-notes-v1.0.0.md), [architecture](docs/architecture.md)
+[Release Notes](docs/release-notes-v1.0.0.md),
+[GitHub Release v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0), [architecture](docs/architecture.md)
 and [architecture visuals](docs/architecture/README.md), [visual
 acceptance](docs/visual-acceptance.md), [security final
 review](docs/security-final-review.md), [final security
@@ -546,7 +557,7 @@ docs/                  architecture, ADRs, threat model, privacy/DPIA, runbook, 
 
 **Release decision:** `v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**.
 No `v1.0.0` tag or release is authorized; that requires separate explicit owner
-approval. The final generated acceptance matrix (2026-12-25T12:35:30Z) shows
+approval. The final generated acceptance matrix (2026-12-25T13:52:29Z) shows
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 passes on the rc.4 public demo
 and AC-12 passes on the rc.4 video/public-review evidence, though the review
 link is an ephemeral Quick Tunnel. Mandatory gates are separate:

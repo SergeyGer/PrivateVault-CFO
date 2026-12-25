@@ -5,21 +5,31 @@ project is a synthetic-data-first privacy/control demonstrator, not a certified
 production-ready financial product; historical release candidates remain below.
 The stable release reports `1.0.0` across Python package, API, frontend and UI.
 
-## [v1.0.0] — 2026-12-25 (stable release)
+## [v1.0.0] — 2026-12-25 (stable release; tag `v1.0.0`)
 
-Stable `v1.0.0`: Python package/API/web/UI `1.0.0`; fresh provenance PASS
-(clean-checkout 9/9; 0 blockers), 12/12 AC, 5/5 mandatory gates, 7/7 required
-CI checks, owner GO granted 2026-12-25. **PV-1301 remains PASS**; no account-wide
-ZDR claim, no Management Key, guardrails unchanged; residual USD 0.01252510
-accepted as documented unresolved; public-evidence v2 sanitization deferred to
-roadmap; host firewall unchanged; budget $0. Final security triage of the 12
-remaining CodeQL alerts classifies/fixes actionable items and tracks the
-synthetic/historical/ops-only remainder in the roadmap (no artificial zero
-target). Architecture visualization added: end-to-end trust-boundary diagram
-(SVG/PNG) and real local n8n workflow editor screenshots. Release Notes:
-`docs/release-notes-v1.0.0.md`; provenance: `evidence/v1.0.0/provenance/`;
-acceptance: `docs/acceptance-matrix.md`; rc.3/rc.4 tags and evidence preserved
-unchanged.
+Stable `v1.0.0` published:
+[GitHub Release](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
+(not pre-release). Python package/API/web/UI `1.0.0`; release images and demo
+rebuilt at `1.0.0`. Fresh provenance **PASS** on runtime tested commit
+`a7d2327` (clean-checkout 9/9, 0 skipped, 0 blockers; 1,363 tested files
+matched; 12 images / 14 containers; models PASS; rc.3 A–D/F PASS with reviewed
+ReDoS + benchmark-pin changes); final evidence/tag commit adds provenance/
+acceptance/docs only. **12/12 AC PASS**, **5/5 mandatory gates PASS**,
+`v1_0_0_authorized=true` (owner GO 2026-12-25 recorded); 7/7 required CI
+checks. **PV-1301 remains PASS**; no account-wide ZDR claim, no Management Key,
+guardrails unchanged; residual USD 0.01252510 accepted as documented
+unresolved; v2 sanitization deferred to roadmap; host firewall unchanged;
+budget $0. Final security triage fixed egress-probe TLS and bootstrap-n8n
+logging/secret-write issues (alerts 1/7/8/13 closed); **8 open CodeQL alerts
+remain, all synthetic/test (9–12) or rc.3 historical (3–6); none on release
+runtime code** (roadmap #18). Architecture visualization added: end-to-end
+trust-boundary SVG/PNG and real local n8n workflow screenshots. Visual baseline:
+owner-accepted rc.4 demo/video/screenshots (not re-recorded); Social Preview
+1280×640 approved; GitHub REST has no social-preview upload endpoint (manual
+upload optional). Release Notes: `docs/release-notes-v1.0.0.md`; provenance:
+`evidence/v1.0.0/provenance/`; acceptance: `docs/acceptance-matrix.md`;
+release commit/tag and evidence: `v1.0.0`; rc.3/rc.4 tags and evidence preserved
+unchanged; Issues #8 closed, #9/#18 roadmap.
 
 ## [v1.0.0-rc.4] — 2026-12-25 (release candidate; tag `v1.0.0-rc.4`)
 
@@ -28,7 +38,7 @@ Release candidate `v1.0.0-rc.4` (package metadata `1.0.0rc4`), tagged
 commit adding only provenance/acceptance evidence and documentation on top (no
 runtime changes). The rc.4 evidence tree is `evidence/v1.0.0-rc.4/`, and the
 rc.3 commit/tag and evidence remain preserved. **`v1.0.0` is not authorized:**
-the final generated acceptance matrix (2026-12-25T12:35:30Z) records
+the final generated acceptance matrix (2026-12-25T13:52:29Z) records
 **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** (AC-11 passes on the rc.4 public demo
 and AC-12 on the rc.4 video/public-review evidence), and mandatory gates are
 separate: **RAG-HARD-01 PASS**, **PV-1302-ARM-E PASS**, **NET-ENFORCE-01 PASS**,

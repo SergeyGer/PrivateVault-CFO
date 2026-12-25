@@ -1,0 +1,216 @@
+{
+  "all_models": [
+    {
+      "details": {
+        "context_length": 8192,
+        "embedding_length": 1024,
+        "families": [
+          "bert"
+        ],
+        "family": "bert",
+        "format": "gguf",
+        "parameter_size": "566.70M",
+        "parent_model": "",
+        "quantization_level": "F16",
+        "runner": "ggml"
+      },
+      "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "model": "bge-m3:latest",
+      "modified_at": "2026-12-23T08:35:17.435198291+01:00",
+      "name": "bge-m3:latest",
+      "size": 1157672605
+    },
+    {
+      "details": {
+        "context_length": 131072,
+        "embedding_length": 2560,
+        "families": [
+          "gemma3"
+        ],
+        "family": "gemma3",
+        "format": "gguf",
+        "parameter_size": "3.88B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "e5a625c803c6a844731d6ab90e29abee6ead89405491900dbaae64ebd1dbbcf6",
+      "model": "gemma3:4b",
+      "modified_at": "2026-12-23T09:43:24.524532215+01:00",
+      "name": "gemma3:4b",
+      "size": 3341010115
+    },
+    {
+      "details": {
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "families": [
+          "qwen2"
+        ],
+        "family": "qwen2",
+        "format": "gguf",
+        "parameter_size": "7.62B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+      "model": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+      "modified_at": "2026-12-23T09:23:20.471658392+01:00",
+      "name": "hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+      "size": 4683076291
+    },
+    {
+      "details": {
+        "context_length": 131072,
+        "embedding_length": 2560,
+        "families": [
+          "gemma3"
+        ],
+        "family": "gemma3",
+        "format": "gguf",
+        "parameter_size": "3.88B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "e5a625c803c6a844731d6ab90e29abee6ead89405491900dbaae64ebd1dbbcf6",
+      "model": "hf.co/ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+      "modified_at": "2026-12-23T09:42:01.651688876+01:00",
+      "name": "hf.co/ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+      "size": 3341010115
+    },
+    {
+      "details": {
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "families": [
+          "qwen3"
+        ],
+        "family": "qwen3",
+        "format": "gguf",
+        "parameter_size": "4.02B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+      "model": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+      "modified_at": "2026-12-23T09:44:09.858896737+01:00",
+      "name": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+      "size": 2497283341
+    },
+    {
+      "details": {
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "families": [
+          "qwen2"
+        ],
+        "family": "qwen2",
+        "format": "gguf",
+        "parameter_size": "3.1B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "modified_at": "2026-12-24T13:36:29.454764674+01:00",
+      "name": "qwen2.5:3b-instruct-q4_K_M",
+      "size": 1929912432
+    },
+    {
+      "details": {
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "families": [
+          "qwen2"
+        ],
+        "family": "qwen2",
+        "format": "gguf",
+        "parameter_size": "7.62B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "modified_at": "2026-12-23T09:24:04.632229151+01:00",
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "size": 4683076291
+    },
+    {
+      "details": {
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "families": [
+          "qwen3"
+        ],
+        "family": "qwen3",
+        "format": "gguf",
+        "parameter_size": "4.02B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M",
+        "runner": "ggml"
+      },
+      "digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+      "model": "qwen3:4b-instruct-2507",
+      "modified_at": "2026-12-23T09:46:34.21186241+01:00",
+      "name": "qwen3:4b-instruct-2507",
+      "size": 2497283341
+    }
+  ],
+  "digest_mismatches": [],
+  "missing": [],
+  "ollama_available": true,
+  "ollama_version": "0.40.25",
+  "reason": "all required Ollama models are present with the expected digests",
+  "required": [
+    {
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "digest_matches_expected": true,
+      "expected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "matched_via_alias": null,
+      "modified_at": "2026-12-24T13:36:29.454764674+01:00",
+      "name": "qwen2.5:3b-instruct-q4_K_M",
+      "present": true,
+      "role": "Arm E dev-selected/held-out model and rc.3 reasoning run",
+      "size": 1929912432
+    },
+    {
+      "digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+      "digest_matches_expected": true,
+      "expected_digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+      "matched_via_alias": null,
+      "modified_at": "2026-12-23T09:46:34.21186241+01:00",
+      "name": "qwen3:4b-instruct-2507",
+      "present": true,
+      "role": "Arm E dev-pilot candidate",
+      "size": 2497283341
+    },
+    {
+      "digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+      "digest_matches_expected": true,
+      "expected_digest": "eb180556ed65346a0245c93a23fccc0e772d0631ad1e252cae6cb06196ca8538",
+      "matched_via_alias": null,
+      "modified_at": "2026-12-23T09:24:04.632229151+01:00",
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "present": true,
+      "role": "Arm E 7B dev pilot",
+      "size": 4683076291
+    },
+    {
+      "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "digest_matches_expected": true,
+      "expected_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "matched_via_alias": null,
+      "modified_at": "2026-12-23T08:35:17.435198291+01:00",
+      "name": "bge-m3:latest",
+      "present": true,
+      "role": "RAG extended retrieval embeddings",
+      "size": 1157672605
+    }
+  ],
+  "status": "PASS"
+}

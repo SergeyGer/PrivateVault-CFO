@@ -1,0 +1,39 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/unit/test_rag_gate.py",
+      "tests/unit/test_rag_hard_regression.py",
+      "-q",
+      "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0/provenance/clean-checkout/suites/rag/junit.xml"
+    ],
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-c",
+      "\nimport importlib.util\nimport json\nimport sys\nfrom pathlib import Path\n\nrelease = sys.argv[1]\npath = Path(\"evidence\") / release / \"metrics\" / \"rag_hard_gate.json\"\nspec = importlib.util.spec_from_file_location(\"pvcfo_acceptance_matrix\", \"scripts/acceptance_matrix.py\")\nif spec is None or spec.loader is None:\n    raise SystemExit(\"could not load scripts/acceptance_matrix.py\")\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\npayload = json.loads(path.read_text(encoding=\"utf-8\"))\nresult = module._rag_hard_evaluate(payload)\nprint(json.dumps(result, indent=2, sort_keys=True))\nraise SystemExit(0 if result.get(\"status\") == \"PASS\" else 1)\n",
+      "v1.0.0"
+    ]
+  ],
+  "description": "RAG gate pytest tests and/or evidence/<release>/metrics/rag_hard_gate.json",
+  "duration_seconds": 6.19,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T13:51:59+00:00",
+  "notes": [
+    "RAG gate pytest files: tests/unit/test_rag_gate.py, tests/unit/test_rag_hard_regression.py",
+    "RAG-HARD gate evidence present: evidence/v1.0.0/metrics/rag_hard_gate.json"
+  ],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [],
+  "started_at": "2026-12-25T13:51:53+00:00",
+  "status": "passed",
+  "suite": "rag",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 19
+  }
+}

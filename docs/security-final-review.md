@@ -94,12 +94,25 @@ is published in this document.
 `scripts/dev_static_checks.py` 6/6, `ruff check .` (Python scope), `node --check`
 on the mock API. Full CI runs on the finalization commit.
 
+## 3b. v1.0.0 stable release triage
+
+The 12 alerts remaining at Release Finalization were classified per alert
+(severity, reachability, impact, decision) in
+[security-triage-v1.0.0.md](security-triage-v1.0.0.md). Egress-probe TLS
+(alert 1) and bootstrap-n8n logging/secret-write handling (alerts 13, 7, 8)
+were fixed with regression tests and **closed on the v1.0.0 rescan**; alerts
+2/22/23 are reviewed false positives and 24 closed earlier. **8 open alerts
+remain, all synthetic/test (9–12) or immutable rc.3 historical (3–6); no open
+alert on release runtime code.** Deferred items are tracked in
+[Issue #18](https://github.com/SergeyGer/PrivateVault-CFO/issues/18).
+
 ## 4. Residual risks / limitations
 
 * Review server is unauthenticated by design for public review assets; stop it
   after acceptance.
-* rc.3 historical range-server copy and other pre-existing CodeQL alerts remain;
-  do not run the rc.3 helper.
+* rc.3 historical range-server copy and synthetic/test corpus alerts remain
+  (8 total at v1.0.0; see triage); do not run the rc.3 helper. No open alert
+  remains on release runtime code.
 * Public demo is a shared synthetic workspace without per-visitor isolation or
   session reset (documented limitation); it never has the paid key.
 * Quick-tunnel URLs are ephemeral; SSH remains the only public service under

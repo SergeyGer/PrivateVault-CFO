@@ -1,0 +1,29 @@
+{
+  "commands": [
+    [
+      "/root/projects/PrivateVault-CFO/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/security",
+      "-q",
+      "--junitxml=/root/projects/PrivateVault-CFO/evidence/v1.0.0/provenance/clean-checkout/suites/security/junit.xml"
+    ]
+  ],
+  "description": "pytest tests/security",
+  "duration_seconds": 32.557,
+  "exit_code": 0,
+  "finished_at": "2026-12-25T13:50:03+00:00",
+  "notes": [],
+  "required": true,
+  "skip_reason": null,
+  "skipped_tests": [],
+  "started_at": "2026-12-25T13:49:31+00:00",
+  "status": "passed",
+  "suite": "security",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 42
+  }
+}

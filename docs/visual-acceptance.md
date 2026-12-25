@@ -1,12 +1,19 @@
-# Visual acceptance — final rc.4 demo, video and Social Preview
+# Visual acceptance — v1.0.0 (accepted rc.4 visual baseline)
 
-**Prepared for the owner's visual review (2026-12-25, final).** The owner's
-visual / real-device approval and Social Preview upload are still **pending**;
-the agent did not upload the Social Preview or promote the demo externally.
+**Owner visual acceptance recorded 2026-12-25.** The owner accepted the rc.4
+demo, 60-second video and screenshots as the **v1.0.0 visual baseline** as part
+of the GO for stable v1.0.0; the video was **not re-recorded** for v1.0.0 (the
+recorded UI shows the `v1.0.0-rc.4` topbar label), and the isolated demo
+instance was rebuilt/recreated at `1.0.0` for the release. The Social Preview
+1280×640 was **approved**; GitHub's REST API exposes no social-preview upload
+endpoint (`/social_preview` → 404), so manual upload via Settings → Social
+preview remains optional. The agent did not promote the demo externally.
+
 Final video re-muxed with improved caption timing; public review re-checked
 2026-12-25T12:02:13Z (`public-acceptance.json` PASS); hardened review server
 (allowlisted assets only) is running on 127.0.0.1:28100 behind the same
-ephemeral tunnel.
+ephemeral tunnel. Release:
+<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>.
 
 **Demo isolation:** public demo has **no OpenRouter key** (blank), provider
 `mock`, `demo_mode=true`, `live_cloud_enabled=false`, synthetic P10 data only;
@@ -31,7 +38,7 @@ artifacts are the GitHub-hosted MP4/poster/captions and the evidence tree.
 
 | Artifact | Link |
 | --- | --- |
-| 60-second MP4 (tag) | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/v1.0.0-rc.4/docs/video/privatevault-cfo-60s.mp4> |
+| 60-second MP4 (v1.0.0 tag / release asset) | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/v1.0.0/docs/video/privatevault-cfo-60s.mp4> (also attached to the GitHub Release; formerly rc.4 tag) |
 | Video review page source | <https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/index.html> |
 | Poster | <https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/video/privatevault-cfo-60s-poster.png> |
 | SRT / VTT captions | <https://github.com/SergeyGer/PrivateVault-CFO/tree/main/docs/video> |
@@ -44,10 +51,12 @@ artifacts are the GitHub-hosted MP4/poster/captions and the evidence tree.
 | Public repo | <https://github.com/SergeyGer/PrivateVault-CFO> |
 | Wiki | <https://github.com/SergeyGer/PrivateVault-CFO/wiki> |
 
-The Social Preview artwork is staged in `docs/social-preview/` and
-`evidence/v1.0.0-rc.4/social-preview/` to be uploaded manually in GitHub
-**Settings → Social preview** after the owner's approval (the API/agent did not
-upload it). Artwork contains no version label and is reused for rc.4.
+The Social Preview artwork is in `docs/social-preview/` (and attached to the
+v1.0.0 release) for manual upload in GitHub **Settings → Social preview**; the
+owner approved it on 2026-12-25, but GitHub REST has no upload endpoint
+(verified `/social_preview` → 404), so the agent could not upload it. Artwork
+contains no version label and is reused for v1.0.0. Manual upload remains a
+non-blocking owner action.
 
 ## Owner visual checklist
 
@@ -76,4 +85,8 @@ upload it). Artwork contains no version label and is reused for rc.4.
    desired, choose a custom domain/named tunnel or video platform; it is not
    implemented in rc.4.
 
-Acceptance is recorded by the owner; rc.4 media must not be presented as rc.3.
+**Acceptance record:** owner accepted the rc.4 demo/video/screenshots as the
+v1.0.0 visual baseline on 2026-12-25 (GO for v1.0.0; see
+`evidence/v1.0.0/owner-approval.json`). rc.4 media must not be presented as
+rc.3. Social Preview upload is the only remaining visual action and is
+non-blocking.
