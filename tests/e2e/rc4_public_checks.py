@@ -30,7 +30,7 @@ OUT = pathlib.Path(
 HEADERS_OUT = pathlib.Path(os.environ.get("RC4_HEADERS_OUT") or (OUT.parent / ("public-response-headers.txt" if MODE == "public" else "local-response-headers.txt")))
 USERNAME = os.environ.get("RC4_USERNAME") or "demo"
 PASSWORD = os.environ.get("RC4_PASSWORD") or "synthetic-demo-2026"
-CHECKED_AT = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+CHECKED_AT = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def request(method: str, path: str, body=None, headers=None, opener=None):

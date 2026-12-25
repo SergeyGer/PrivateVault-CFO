@@ -11,6 +11,7 @@ same scene timing / freeze-frame bridge approach as rc.3. It never adds
 burned-in subtitles. Outputs the final 60 s H.264/AAC MP4 with an embedded
 mov_text caption track and a machine-readable final timeline.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -63,9 +64,21 @@ def detect_marker_removal(raw: pathlib.Path, scan_s: float = 20.0) -> tuple[floa
     """Return the first raw-video time after the magenta pre-roll marker."""
     out = subprocess.check_output(
         [
-            "ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(raw),
-            "-t", str(scan_s), "-vf", "fps=10,crop=40:40:10:10,scale=1:1",
-            "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            str(raw),
+            "-t",
+            str(scan_s),
+            "-vf",
+            "fps=10,crop=40:40:10:10,scale=1:1",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-",
         ]
     )
     frames = np.frombuffer(out, dtype=np.uint8).reshape(-1, 3)
@@ -79,41 +92,97 @@ def detect_marker_removal(raw: pathlib.Path, scan_s: float = 20.0) -> tuple[floa
 
 
 def still_clip(image: pathlib.Path, duration: float, out: pathlib.Path, zoom: bool = True) -> None:
-    vf = (
-        "scale=1920:1080:force_original_aspect_ratio=decrease,"
-        "pad=1920:1080:(ow-iw)/2:(oh-ih)/2,"
-    )
+    vf = "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,"
     if zoom:
         vf += (
             "zoompan=z='min(zoom+0.00022,1.035)':"
             "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,"
         )
     vf += "format=yuv420p"
-    run([
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-loop", "1", "-framerate", str(FPS), "-i", str(image),
-        "-t", f"{duration:.3f}", "-vf", vf,
-        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-        "-r", str(FPS), "-pix_fmt", "yuv420p", "-an", str(out),
-    ])
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-loop",
+            "1",
+            "-framerate",
+            str(FPS),
+            "-i",
+            str(image),
+            "-t",
+            f"{duration:.3f}",
+            "-vf",
+            vf,
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "18",
+            "-r",
+            str(FPS),
+            "-pix_fmt",
+            "yuv420p",
+            "-an",
+            str(out),
+        ]
+    )
 
 
 def motion_clip(raw: pathlib.Path, start: float, duration: float, out: pathlib.Path) -> None:
-    run([
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", f"{start:.3f}", "-t", f"{duration:.3f}", "-i", str(raw),
-        "-vf", f"fps={FPS},scale=1920:1080,format=yuv420p",
-        "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-        "-r", str(FPS), "-frames:v", str(int(round(duration * FPS))),
-        "-pix_fmt", "yuv420p", str(out),
-    ])
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-ss",
+            f"{start:.3f}",
+            "-t",
+            f"{duration:.3f}",
+            "-i",
+            str(raw),
+            "-vf",
+            f"fps={FPS},scale=1920:1080,format=yuv420p",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "18",
+            "-r",
+            str(FPS),
+            "-frames:v",
+            str(int(round(duration * FPS))),
+            "-pix_fmt",
+            "yuv420p",
+            str(out),
+        ]
+    )
 
 
 def extract_frame(raw: pathlib.Path, at: float, out: pathlib.Path) -> None:
-    run([
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", f"{at:.3f}", "-i", str(raw), "-frames:v", "1", str(out),
-    ])
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-ss",
+            f"{at:.3f}",
+            "-i",
+            str(raw),
+            "-frames:v",
+            "1",
+            str(out),
+        ]
+    )
 
 
 def main() -> int:
@@ -148,16 +217,33 @@ def main() -> int:
     segments: list[dict] = []
     files: list[pathlib.Path] = []
 
-    def add(name: str, duration: float, file_path: pathlib.Path, kind: str, source: str, note: str = "") -> None:
-        segments.append({"order": len(segments) + 1, "name": name, "duration_s": round(duration, 3),
-                         "kind": kind, "source": source, "note": note})
+    def add(
+        name: str, duration: float, file_path: pathlib.Path, kind: str, source: str, note: str = ""
+    ) -> None:
+        segments.append(
+            {
+                "order": len(segments) + 1,
+                "name": name,
+                "duration_s": round(duration, 3),
+                "kind": kind,
+                "source": source,
+                "note": note,
+            }
+        )
         files.append(file_path)
 
     # 0:00-0:05 problem opener
     opener = video_dir / "opener-1920x1080.png"
-    f = clips / "00-opener.mp4"; still_clip(opener, 5.0, f)
-    add("opener", 5.0, f, "generated card", "docs/video/opener-1920x1080.png",
-        "five-second problem statement, generated from the repository SVG")
+    f = clips / "00-opener.mp4"
+    still_clip(opener, 5.0, f)
+    add(
+        "opener",
+        5.0,
+        f,
+        "generated card",
+        "docs/video/opener-1920x1080.png",
+        "five-second problem statement, generated from the repository SVG",
+    )
 
     # UI scenes
     def scene_window(start_key: str, end_key: str) -> tuple[float, float]:
@@ -165,58 +251,136 @@ def main() -> int:
 
     # overview: continuous motion
     s, d = scene_window("overview", "documents")
-    f = clips / "01-overview.mp4"; motion_clip(raw, t0 + s, d, f)
+    f = clips / "01-overview.mp4"
+    motion_clip(raw, t0 + s, d, f)
     add("overview", d, f, "motion", f"raw WebM {t0 + s:.2f}-{t0 + s + d:.2f}s", "overview, real demo UI")
 
     # documents: freeze bridge + motion
     s, d = scene_window("documents", "privacyAllowed")
     bridge = BRIDGES["documents"]
-    still = frames / "documents.png"; extract_frame(raw, t0 + s + bridge, still)
-    f = clips / "02-documents-still.mp4"; still_clip(still, bridge, f, zoom=False)
-    add("documents still", bridge, f, "freeze-frame", f"raw frame at {t0 + s + bridge:.2f}s", "loaded documents frame bridging the route transition")
-    f = clips / "03-documents-motion.mp4"; motion_clip(raw, t0 + s + bridge, d - bridge, f)
-    add("documents motion", d - bridge, f, "motion", f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s", "statement detail, reconciliation and extracted rows")
+    still = frames / "documents.png"
+    extract_frame(raw, t0 + s + bridge, still)
+    f = clips / "02-documents-still.mp4"
+    still_clip(still, bridge, f, zoom=False)
+    add(
+        "documents still",
+        bridge,
+        f,
+        "freeze-frame",
+        f"raw frame at {t0 + s + bridge:.2f}s",
+        "loaded documents frame bridging the route transition",
+    )
+    f = clips / "03-documents-motion.mp4"
+    motion_clip(raw, t0 + s + bridge, d - bridge, f)
+    add(
+        "documents motion",
+        d - bridge,
+        f,
+        "motion",
+        f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s",
+        "statement detail, reconciliation and extracted rows",
+    )
 
     # privacy allowed: freeze bridge + motion
     s, d = scene_window("privacyAllowed", "privacyBlocked")
     bridge = BRIDGES["privacyAllowed"]
-    still = frames / "privacy-allowed.png"; extract_frame(raw, t0 + s + bridge, still)
-    f = clips / "04-privacy-allowed-still.mp4"; still_clip(still, bridge, f, zoom=False)
-    add("privacy allowed still", bridge, f, "freeze-frame", f"raw frame at {t0 + s + bridge:.2f}s", "loaded privacy capture frame bridging the route transition")
-    f = clips / "05-privacy-allowed-motion.mp4"; motion_clip(raw, t0 + s + bridge, d - bridge, f)
-    add("privacy allowed motion", d - bridge, f, "motion", f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s", "allowed mock/replay decision and typed outbound body")
+    still = frames / "privacy-allowed.png"
+    extract_frame(raw, t0 + s + bridge, still)
+    f = clips / "04-privacy-allowed-still.mp4"
+    still_clip(still, bridge, f, zoom=False)
+    add(
+        "privacy allowed still",
+        bridge,
+        f,
+        "freeze-frame",
+        f"raw frame at {t0 + s + bridge:.2f}s",
+        "loaded privacy capture frame bridging the route transition",
+    )
+    f = clips / "05-privacy-allowed-motion.mp4"
+    motion_clip(raw, t0 + s + bridge, d - bridge, f)
+    add(
+        "privacy allowed motion",
+        d - bridge,
+        f,
+        "motion",
+        f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s",
+        "allowed mock/replay decision and typed outbound body",
+    )
 
     # privacy blocked: freeze bridge + motion
     s, d = scene_window("privacyBlocked", "audit")
     bridge = BRIDGES["privacyBlocked"]
-    still = frames / "privacy-blocked.png"; extract_frame(raw, t0 + s + bridge, still)
-    f = clips / "06-blocked-still.mp4"; still_clip(still, bridge, f, zoom=False)
+    still = frames / "privacy-blocked.png"
+    extract_frame(raw, t0 + s + bridge, still)
+    f = clips / "06-blocked-still.mp4"
+    still_clip(still, bridge, f, zoom=False)
     add("blocked still", bridge, f, "freeze-frame", f"raw frame at {t0 + s + bridge:.2f}s", "")
-    f = clips / "07-blocked-motion.mp4"; motion_clip(raw, t0 + s + bridge, d - bridge, f)
-    add("blocked motion", d - bridge, f, "motion", f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s", "FORBIDDEN_FIELD blocked decision")
+    f = clips / "07-blocked-motion.mp4"
+    motion_clip(raw, t0 + s + bridge, d - bridge, f)
+    add(
+        "blocked motion",
+        d - bridge,
+        f,
+        "motion",
+        f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s",
+        "FORBIDDEN_FIELD blocked decision",
+    )
 
     # audit still + audit/scenario motion
     s, d = scene_window("audit", "benchmarks")
     bridge = BRIDGES["audit"]
-    still = frames / "audit.png"; extract_frame(raw, t0 + s + bridge, still)
-    f = clips / "08-audit-still.mp4"; still_clip(still, bridge, f, zoom=False)
+    still = frames / "audit.png"
+    extract_frame(raw, t0 + s + bridge, still)
+    f = clips / "08-audit-still.mp4"
+    still_clip(still, bridge, f, zoom=False)
     add("audit still", bridge, f, "freeze-frame", f"raw frame at {t0 + s + bridge:.2f}s", "")
-    f = clips / "09-audit-scenario-motion.mp4"; motion_clip(raw, t0 + s + bridge, d - bridge, f)
-    add("audit + scenario motion", d - bridge, f, "motion", f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s", "audit correlation trace then local Scenario Lab stress run")
+    f = clips / "09-audit-scenario-motion.mp4"
+    motion_clip(raw, t0 + s + bridge, d - bridge, f)
+    add(
+        "audit + scenario motion",
+        d - bridge,
+        f,
+        "motion",
+        f"raw WebM {t0 + s + bridge:.2f}-{t0 + s + d:.2f}s",
+        "audit correlation trace then local Scenario Lab stress run",
+    )
 
     # benchmark and controls real-UI stills (slow zoom)
     bench = video_dir / "benchmark-report-1920x1080.png"
     ctrl = video_dir / "security-controls-1920x1080.png"
-    f = clips / "10-benchmark-still.mp4"; still_clip(bench, 4.5, f)
-    add("benchmark report still", 4.5, f, "real-UI still", "docs/video/benchmark-report-1920x1080.png", "mock/replay labels and LIVE: BLOCKED")
-    f = clips / "11-controls-still.mp4"; still_clip(ctrl, 4.5, f)
-    add("negative controls still", 4.5, f, "real-UI still", "docs/video/security-controls-1920x1080.png", "ST-01–ST-16 stored controls")
+    f = clips / "10-benchmark-still.mp4"
+    still_clip(bench, 4.5, f)
+    add(
+        "benchmark report still",
+        4.5,
+        f,
+        "real-UI still",
+        "docs/video/benchmark-report-1920x1080.png",
+        "mock/replay labels and LIVE: BLOCKED",
+    )
+    f = clips / "11-controls-still.mp4"
+    still_clip(ctrl, 4.5, f)
+    add(
+        "negative controls still",
+        4.5,
+        f,
+        "real-UI still",
+        "docs/video/security-controls-1920x1080.png",
+        "ST-01–ST-16 stored controls",
+    )
 
     # end card
     end = video_dir / "end-card-1920x1080.png"
-    f = clips / "12-end-card.mp4"; still_clip(end, 5.5, f)
-    add("end card", 5.5, f, "generated card", "docs/video/end-card-1920x1080.png",
-        "final five seconds show the verified repository URL")
+    f = clips / "12-end-card.mp4"
+    still_clip(end, 5.5, f)
+    add(
+        "end card",
+        5.5,
+        f,
+        "generated card",
+        "docs/video/end-card-1920x1080.png",
+        "final five seconds show the verified repository URL",
+    )
 
     total = sum(s["duration_s"] for s in segments)
     if abs(total - 60.0) > 0.01:
@@ -225,8 +389,24 @@ def main() -> int:
     concat_txt = work / "concat.txt"
     concat_txt.write_text("".join(f"file '{p}'\n" for p in files), encoding="utf-8")
     silent = work / "silent.mp4"
-    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
-         "-i", str(concat_txt), "-c", "copy", str(silent)])
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_txt),
+            "-c",
+            "copy",
+            str(silent),
+        ]
+    )
 
     srt = pathlib.Path(args.srt)
     vtt = video_dir / "privatevault-cfo-60s.vtt"
@@ -234,24 +414,60 @@ def main() -> int:
     srt_target = video_dir / "privatevault-cfo-60s.srt"
     srt_target.write_text(srt.read_text(encoding="utf-8"), encoding="utf-8")
 
-    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    now = dt.datetime.now(dt.UTC).isoformat()
     comment = args.comment or (
         "Recorded from the v1.0.0-rc.4 release-candidate synthetic mock/replay demo build "
         "(API 1.0.0rc4); see docs/video-script.md."
     )
-    run([
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(silent), "-i", args.audio, "-i", str(srt_target),
-        "-map", "0:v:0", "-map", "1:a:0", "-map", "2:0",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-ar", "48000",
-        "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
-        "-metadata", "title=PrivateVault CFO — 60-second product demo",
-        "-metadata", f"comment={comment}",
-        "-t", "60", "-movflags", "+faststart", str(out),
-    ])
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            str(silent),
+            "-i",
+            args.audio,
+            "-i",
+            str(srt_target),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-map",
+            "2:0",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-ac",
+            "2",
+            "-ar",
+            "48000",
+            "-c:s",
+            "mov_text",
+            "-metadata:s:s:0",
+            "language=eng",
+            "-metadata",
+            "title=PrivateVault CFO — 60-second product demo",
+            "-metadata",
+            f"comment={comment}",
+            "-t",
+            "60",
+            "-movflags",
+            "+faststart",
+            str(out),
+        ]
+    )
 
     duration = float(ffprobe(out, "duration")["format"]["duration"])
-    streams = ffprobe(out, "index,codec_type,codec_name,width,height,r_frame_rate,channels,sample_rate", stream=True)["streams"]
+    streams = ffprobe(
+        out, "index,codec_type,codec_name,width,height,r_frame_rate,channels,sample_rate", stream=True
+    )["streams"]
     final = {
         "generated_at": now,
         "target_release": "v1.0.0-rc.4",
@@ -264,8 +480,12 @@ def main() -> int:
             "size_bytes": out.stat().st_size,
             "streams": streams,
         },
-        "voiceover": {"master": args.audio, "captions_srt": "docs/video/privatevault-cfo-60s.srt",
-                      "captions_vtt": "docs/video/privatevault-cfo-60s.vtt", "embedded_subtitle_codec": "mov_text"},
+        "voiceover": {
+            "master": args.audio,
+            "captions_srt": "docs/video/privatevault-cfo-60s.srt",
+            "captions_vtt": "docs/video/privatevault-cfo-60s.vtt",
+            "embedded_subtitle_codec": "mov_text",
+        },
         "notes": [
             "The raw WebM remains outside the repository; this timeline and recording-timeline.json are retained.",
             "First 5 s: problem opener. Final 5 s: end card with the repository URL.",
@@ -275,7 +495,12 @@ def main() -> int:
     }
     timeline_out = pathlib.Path(args.timeline_out) if args.timeline_out else work / "final-timeline.json"
     timeline_out.write_text(json.dumps(final, indent=2), encoding="utf-8")
-    print(json.dumps({"out": str(out), "duration": duration, "segments": len(segments), "timeline": str(timeline_out)}, indent=2))
+    print(
+        json.dumps(
+            {"out": str(out), "duration": duration, "segments": len(segments), "timeline": str(timeline_out)},
+            indent=2,
+        )
+    )
     return 0
 
 
