@@ -530,8 +530,9 @@ belong to a generated statement whose opening/closing balances are consistent.
 Receipts cover a sample of expense transactions. Scanned PDFs are image-only
 versions of selected text statements (OCR-friendly, ~200 dpi). CSV documents
 are selected checking months with mapping JSON. The generator must be
-deterministic (`python -m pvcfo.synthetic.generate --out datasets/synthetic/corpus_v1`)
-and include tests for counts, hashes and labels.
+deterministic (`python -m pvcfo.synthetic.generate --out datasets/synthetic/corpus_v1 --force`
+for verified in-place regeneration; new/empty targets do not need `--force`)
+and include tests for counts, hashes, labels and safe output replacement.
 
 ## 6. Privacy DTO, policies and gateway (owner: privacy/advisor/API + gateway)
 

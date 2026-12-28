@@ -7,15 +7,22 @@ Usage::
         --seed 20261212 --as-of 2026-12-22
 
 The generator does not import ledger, engine, advisor or database code.  It
-clears the target directory, regenerates every artifact and writes a manifest
-with SHA-256 hashes for all files except ``manifest.json`` itself.
+validates all inputs before writing, stages a complete corpus in a temporary
+directory, verifies the staged manifest/composition/checksums, then installs it
+atomically.  A new or empty target is allowed by default; replacing an existing
+non-empty corpus requires ``--force``/``force=True`` and succeeds only when the
+target is a complete, unmodified corpus produced by this generator.  On any
+failure the previous corpus is preserved unchanged.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
+import tempfile
+import uuid
 from collections import Counter
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
@@ -78,17 +85,248 @@ CSV_MAPPING_COLUMNS = {
 CSV_HEADER = ";".join(CSV_MAPPING_COLUMNS.values())
 
 
-def _reset_output(out: Path) -> None:
-    if out.exists():
-        if not out.is_dir():
-            raise ValueError(f"Output path is not a directory: {out}")
-        for child in out.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
+class CorpusOutputError(ValueError):
+    """Raised when an output target cannot be safely used for generation."""
+
+
+def _normalise_target(out: Path | str) -> Path:
+    """Return an absolute target path without resolving symlinks."""
+    return Path(os.path.abspath(os.fspath(out)))
+
+
+def _check_target_safety(target: Path) -> None:
+    """Reject dangerous destinations and any existing symlink path component."""
+    repo_root = Path(__file__).resolve().parents[2]
+    resolved = target.resolve(strict=False)
+    protected = {
+        Path(resolved.anchor),
+        Path.home().resolve(),
+        Path.cwd().resolve(),
+        repo_root,
+        (repo_root / ".git").resolve(),
+    }
+    if resolved in protected or ".git" in resolved.parts:
+        raise CorpusOutputError(
+            f"Refusing unsafe output target: {target} (root, home, cwd, repository root or .git path)"
+        )
+    for component in [target, *target.parents]:
+        if component == Path(component.anchor):
+            break
+        if component.is_symlink():
+            raise CorpusOutputError(f"Refusing output target with symlink in path: {component}")
+    if target.is_symlink():
+        raise CorpusOutputError(f"Output target must not be a symlink: {target}")
+    if target.exists() and not target.is_dir():
+        raise CorpusOutputError(f"Output path is not a directory: {target}")
+
+
+def _validate_generation_inputs(
+    seed: int,
+    as_of: date,
+    profile_ids: list[str] | None,
+) -> list[str]:
+    """Validate every input before any filesystem mutation."""
+    if not isinstance(seed, int) or isinstance(seed, bool):
+        raise ValueError("seed must be an integer")
+    if not isinstance(as_of, date):
+        raise ValueError("as_of must be a date")
+    if as_of != AS_OF:
+        raise ValueError(f"corpus_v1 is frozen at as-of {AS_OF.isoformat()}; got {as_of.isoformat()}")
+    if profile_ids is None:
+        selected_ids = list(PROFILE_IDS)
     else:
-        out.mkdir(parents=True, exist_ok=True)
+        if isinstance(profile_ids, (str, bytes)) or not isinstance(profile_ids, (list, tuple)):
+            raise ValueError("profile_ids must be a list of profile ids or None")
+        selected_ids = [str(profile_id) for profile_id in profile_ids]
+        if not selected_ids:
+            raise ValueError("profile_ids must not be empty; omit it for all profiles")
+        if len(set(selected_ids)) != len(selected_ids):
+            raise ValueError("profile_ids must not contain duplicates")
+        unknown = [pid for pid in selected_ids if pid not in PROFILE_BY_ID]
+        if unknown:
+            raise ValueError(f"Unknown profile: {unknown[0]}")
+    return selected_ids
+
+
+def _relative_manifest_path(raw: object) -> str:
+    if not isinstance(raw, str) or not raw or "\\" in raw:
+        raise CorpusOutputError("manifest contains an invalid file path")
+    path = Path(raw)
+    if path.is_absolute() or path.as_posix() != raw or ".." in path.parts:
+        raise CorpusOutputError(f"manifest contains unsafe file path: {raw!r}")
+    if raw == "manifest.json":
+        raise CorpusOutputError("manifest must not list itself")
+    return raw
+
+
+def _verify_manifest_tree(
+    root: Path,
+    *,
+    seed: int,
+    as_of: date,
+    selected_ids: list[str],
+) -> None:
+    """Verify generator ownership: manifest, exact composition and checksums."""
+    if root.is_symlink() or not root.is_dir():
+        raise CorpusOutputError(f"Corpus root is not a regular directory: {root}")
+    manifest_path = root / "manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise CorpusOutputError("Existing directory has no generator manifest; refusing to replace it")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise CorpusOutputError(f"Cannot read existing corpus manifest: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise CorpusOutputError("Existing corpus manifest is not a JSON object")
+    generator = manifest.get("generator")
+    synthetic_version = __import__("pvcfo.synthetic", fromlist=["__version__"]).__version__
+    if (
+        not isinstance(generator, dict)
+        or generator.get("name") != "pvcfo.synthetic.generate"
+        or generator.get("version") != synthetic_version
+        or manifest.get("generator_version") != synthetic_version
+        or manifest.get("corpus_version") != CORPUS_VERSION
+    ):
+        raise CorpusOutputError("Existing directory is not a corpus generated by this generator version")
+    if manifest.get("seed") != seed or manifest.get("as_of") != as_of.isoformat():
+        raise CorpusOutputError(
+            "Existing corpus was generated with different seed/as-of inputs; refusing to replace it"
+        )
+    files = manifest.get("files")
+    if not isinstance(files, list) or not files:
+        raise CorpusOutputError("Existing corpus manifest has no file list")
+    expected: dict[str, tuple[str, int]] = {}
+    for item in files:
+        if not isinstance(item, dict):
+            raise CorpusOutputError("Existing corpus manifest has an invalid file entry")
+        rel = _relative_manifest_path(item.get("path"))
+        sha = item.get("sha256")
+        size = item.get("bytes")
+        if not isinstance(sha, str) or len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha):
+            raise CorpusOutputError(f"Invalid manifest checksum for {rel}")
+        if not isinstance(size, int) or isinstance(size, bool) or size < 0:
+            raise CorpusOutputError(f"Invalid manifest size for {rel}")
+        if rel in expected:
+            raise CorpusOutputError(f"Duplicate manifest entry: {rel}")
+        expected[rel] = (sha, size)
+
+    actual_files: set[str] = set()
+    actual_dirs: set[str] = set()
+    for path in root.rglob("*"):
+        if path == manifest_path:
+            continue
+        if path.is_symlink():
+            raise CorpusOutputError(f"Symlink inside existing corpus: {path}")
+        if path.is_dir():
+            actual_dirs.add(path.relative_to(root).as_posix())
+        elif path.is_file():
+            actual_files.add(path.relative_to(root).as_posix())
+        else:
+            raise CorpusOutputError(f"Unsupported entry inside existing corpus: {path}")
+    expected_dirs = {
+        parent.as_posix() for rel in expected for parent in Path(rel).parents if parent.as_posix() != "."
+    }
+    extra = sorted(actual_files - set(expected))
+    missing = sorted(set(expected) - actual_files)
+    extra_dirs = sorted(actual_dirs - expected_dirs)
+    missing_dirs = sorted(expected_dirs - actual_dirs)
+    if extra or missing or extra_dirs or missing_dirs:
+        raise CorpusOutputError(
+            "Existing corpus composition does not match its manifest "
+            f"(extra={len(extra)}, missing={len(missing)}, "
+            f"extra_dirs={len(extra_dirs)}, missing_dirs={len(missing_dirs)})"
+        )
+    for rel, (sha, size) in expected.items():
+        path = root / rel
+        if path.stat().st_size != size:
+            raise CorpusOutputError(f"Existing corpus file size mismatch: {rel}")
+        if sha256_file(path) != sha:
+            raise CorpusOutputError(f"Existing corpus checksum mismatch: {rel}")
+
+    profiles_path = root / "profiles.json"
+    if profiles_path.is_symlink() or not profiles_path.is_file():
+        raise CorpusOutputError("Existing corpus is missing profiles.json")
+    try:
+        profiles_payload = json.loads(profiles_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise CorpusOutputError(f"Cannot read existing profiles.json: {exc}") from exc
+    existing_ids = {
+        str(item.get("profile_id"))
+        for item in (profiles_payload.get("profiles") or [])
+        if isinstance(item, dict)
+    }
+    if existing_ids != set(selected_ids):
+        raise CorpusOutputError(
+            "Existing corpus profile scope differs from the requested profile_ids; refusing to replace it"
+        )
+
+
+def _install_staged_corpus(target: Path, staged: Path) -> None:
+    """Swap a verified staged tree into place, preserving the old tree on failure."""
+    backup: Path | None = None
+    if target.exists():
+        backup = target.parent / f".{target.name}.old-{uuid.uuid4().hex}"
+        os.replace(target, backup)
+    try:
+        os.replace(staged, target)
+    except BaseException:
+        if backup is not None and backup.exists() and not target.exists():
+            os.replace(backup, target)
+        raise
+    else:
+        if backup is not None:
+            if backup.is_dir() and not backup.is_symlink():
+                shutil.rmtree(backup)
+            else:
+                backup.unlink()
+    target.chmod(0o755)
+
+
+def generate_corpus(
+    out: Path | str,
+    *,
+    seed: int = DEFAULT_SEED,
+    as_of: date = AS_OF,
+    profile_ids: list[str] | None = None,
+    force: bool = False,
+) -> dict[str, Any]:
+    """Generate corpus_v1 safely and return its manifest.
+
+    A new or empty target is created.  Replacing an existing non-empty
+    directory requires ``force=True`` (CLI: ``--force``) and is permitted only
+    when the directory is a complete, unmodified corpus produced by this
+    generator version with the same seed/as-of/profile scope.  Generation is
+    staged and verified before the old corpus is swapped out; failures leave
+    the previous target untouched.
+    """
+    target = _normalise_target(out)
+    selected_ids = _validate_generation_inputs(seed, as_of, profile_ids)
+    _check_target_safety(target)
+    exists = target.exists()
+    empty = exists and not any(target.iterdir())
+    if exists and not empty:
+        if not force:
+            raise CorpusOutputError(
+                "Output directory is not empty; refusing to overwrite it. "
+                "Use --force/force=True only for a verified generator-owned corpus."
+            )
+        _verify_manifest_tree(target, seed=seed, as_of=as_of, selected_ids=selected_ids)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    _check_target_safety(target)
+    staged = Path(tempfile.mkdtemp(prefix=f".{target.name}.tmp-", dir=target.parent))
+    try:
+        manifest = _generate_into(
+            staged,
+            seed=seed,
+            as_of=as_of,
+            profile_ids=selected_ids,
+        )
+        _verify_manifest_tree(staged, seed=seed, as_of=as_of, selected_ids=selected_ids)
+        _install_staged_corpus(target, staged)
+        return manifest
+    finally:
+        if staged.exists():
+            shutil.rmtree(staged, ignore_errors=True)
 
 
 def _doc_record(
@@ -177,9 +415,7 @@ def _write_csv_for_statement(
     mapping_filename = f"{stem}.mapping.json"
     mapping_path = csv_dir / mapping_filename
     write_json(mapping_path, mapping)
-    mapping_rel = (
-        f"documents/{profile.profile_id}/csv/{mapping_filename}"
-    )
+    mapping_rel = f"documents/{profile.profile_id}/csv/{mapping_filename}"
     csv_rel = f"documents/{profile.profile_id}/csv/{csv_filename}"
     doc_key = f"csv-{stem}"
     source_tx_keys = [row.tx_key for row in statement.rows]
@@ -208,9 +444,7 @@ def _write_csv_for_statement(
     return record, aggregate_entry
 
 
-def _select_receipts(
-    result: ProfileResult, seed: int
-) -> list[tuple[Any, int, str]]:
+def _select_receipts(result: ProfileResult, seed: int) -> list[tuple[Any, int, str]]:
     """Select deterministic receipts (row, ordinal, pdf|png) for a profile."""
     from pvcfo.core.categories import MERCHANT_BY_NAME
 
@@ -255,21 +489,16 @@ def _select_receipts(
     return selected
 
 
-def generate_corpus(
-    out: Path | str,
+def _generate_into(
+    out: Path,
     *,
-    seed: int = DEFAULT_SEED,
-    as_of: date = AS_OF,
-    profile_ids: list[str] | None = None,
+    seed: int,
+    as_of: date,
+    profile_ids: list[str],
 ) -> dict[str, Any]:
-    out = Path(out)
     if as_of != AS_OF:
-        raise ValueError(
-            "corpus_v1 is frozen at as-of "
-            f"{AS_OF.isoformat()}; got {as_of.isoformat()}"
-        )
-    _reset_output(out)
-    selected_ids = list(profile_ids) if profile_ids else list(PROFILE_IDS)
+        raise ValueError(f"corpus_v1 is frozen at as-of {AS_OF.isoformat()}; got {as_of.isoformat()}")
+    selected_ids = list(profile_ids)
     for profile_id in selected_ids:
         if profile_id not in PROFILE_BY_ID:
             raise ValueError(f"Unknown profile: {profile_id}")
@@ -281,13 +510,13 @@ def generate_corpus(
     # ------------------------------------------------------------------
     fx_rows = generate_fx_rows(seed)
     fx_table = FxTable.from_rows(fx_rows)
-    fx_csv_text = "\n".join(
-        ["date,base,quote,rate,source"]
-        + [
-            f"{row['date']},{row['base']},{row['quote']},{row['rate']},{row['source']}"
-            for row in fx_rows
-        ]
-    ) + "\n"
+    fx_csv_text = (
+        "\n".join(
+            ["date,base,quote,rate,source"]
+            + [f"{row['date']},{row['base']},{row['quote']},{row['rate']},{row['source']}" for row in fx_rows]
+        )
+        + "\n"
+    )
     market_dir = out / "market"
     market_dir.mkdir(parents=True, exist_ok=True)
     (market_dir / "fx_rates.csv").write_text(fx_csv_text, encoding="utf-8")
@@ -303,9 +532,7 @@ def generate_corpus(
                 "base": "EUR",
                 "quote": quote,
                 "rate": float(rate),
-                "rate_micros": int(
-                    (rate * Decimal(100_000_000)).to_integral_value(rounding=ROUND_HALF_UP)
-                ),
+                "rate_micros": int((rate * Decimal(100_000_000)).to_integral_value(rounding=ROUND_HALF_UP)),
                 "as_of_date": as_of.isoformat(),
                 "source": "synthetic_fixture",
             }
@@ -434,13 +661,8 @@ def generate_corpus(
         "schema_version": "1.0",
         "corpus_version": CORPUS_VERSION,
         "policy": "profile_disjoint",
-        "splits": {
-            split: [pid for pid in ids if pid in selected_ids]
-            for split, ids in SPLITS.items()
-        },
-        "by_profile": {
-            profile.profile_id: profile.split for profile in selected_profiles
-        },
+        "splits": {split: [pid for pid in ids if pid in selected_ids] for split, ids in SPLITS.items()},
+        "by_profile": {profile.profile_id: profile.split for profile in selected_profiles},
         "train": [pid for pid in SPLITS["train"] if pid in selected_ids],
         "dev": [pid for pid in SPLITS["dev"] if pid in selected_ids],
         "test": [pid for pid in SPLITS["test"] if pid in selected_ids],
@@ -504,14 +726,10 @@ def generate_corpus(
         ]
         checking_by_month = {month_key(statement.period_start): statement for statement in checking}
         for month in ("2025-03", "2026-10"):
-            if month in checking_by_month and (
-                month == "2026-10" or pid in {"P01", "P04", "P07", "P09"}
-            ):
+            if month in checking_by_month and (month == "2026-10" or pid in {"P01", "P04", "P07", "P09"}):
                 scan_targets.append((pid, checking_by_month[month].doc_key))
         credit = [
-            statement
-            for statement in results[pid].statements
-            if statement.account_key == f"{pid}-eur-credit"
+            statement for statement in results[pid].statements if statement.account_key == f"{pid}-eur-credit"
         ]
         for statement in credit:
             if month_key(statement.period_start) == "2026-06":
@@ -520,9 +738,7 @@ def generate_corpus(
     for profile_id, source_doc_key in scan_targets:
         statement = statements_by_key[source_doc_key]
         scan_doc_key = f"{statement.doc_key}-scan"
-        scan_filename = (
-            f"documents/{profile_id}/scanned/{scan_doc_key}.pdf"
-        )
+        scan_filename = f"documents/{profile_id}/scanned/{scan_doc_key}.pdf"
         scan_path = out / scan_filename
         write_scanned_pdf(out / statement.filename, scan_path, dpi=220)
         documents.append(
@@ -808,7 +1024,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out",
         default="datasets/synthetic/corpus_v1",
-        help="output directory (cleared before generation)",
+        help="new or empty output directory; an existing generated corpus requires --force",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help=(
+            "replace an existing non-empty corpus only after verifying its "
+            "manifest, exact composition and checksums (explicit regeneration intent)"
+        ),
     )
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--as-of", dest="as_of", default=AS_OF.isoformat())
@@ -819,16 +1043,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     profile_ids = (
-        [part.strip() for part in args.profiles.split(",") if part.strip()]
-        if args.profiles
-        else None
+        [part.strip() for part in args.profiles.split(",") if part.strip()] if args.profiles else None
     )
-    manifest = generate_corpus(
-        Path(args.out),
-        seed=args.seed,
-        as_of=date.fromisoformat(args.as_of),
-        profile_ids=profile_ids,
-    )
+    try:
+        manifest = generate_corpus(
+            Path(args.out),
+            seed=args.seed,
+            as_of=date.fromisoformat(args.as_of),
+            profile_ids=profile_ids,
+            force=args.force,
+        )
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
     print(
         json.dumps(
             {
