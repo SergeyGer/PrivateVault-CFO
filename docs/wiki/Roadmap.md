@@ -2,7 +2,7 @@
 
 **Status source:** [GitHub Issues](https://github.com/SergeyGer/PrivateVault-CFO/issues).
 **Published versions:** [GitHub Releases](https://github.com/SergeyGer/PrivateVault-CFO/releases).
-**Last checked:** 2026-12-28 (after PR #26/#27; main `b445385`). This page is a
+**Last checked:** 2026-12-28 (after PR #26/#27/#35; main `5252c61`; final main CI 7/7, CodeQL 0 open). This page is a
 navigation summary; the linked issues are authoritative for status and detail.
 
 ## Current release state
