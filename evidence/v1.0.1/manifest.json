@@ -1,0 +1,44 @@
+{
+  "release": "v1.0.1-candidate",
+  "candidate_commit": "b7684898be920f8bea078ddc79927442b8a8a9f4",
+  "runtime_tested_commit": "5252c610b6531e8196b972a40dce3edbc05a9450",
+  "generated_at": "2026-12-28T10:35:16.137747+00:00",
+  "kind": "candidate verification evidence (not full PV-1305 provenance)",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5be4120cce657e21e2dffe85f1d00f7797b502c0ddb30c8531ccb1d4865618cd",
+      "size": 3583
+    },
+    {
+      "path": "checks/public-materials-check.txt",
+      "sha256": "de7dbfe3cad25503b46878c97992bfa473f3c89739accc1c57070c8cb9df95e7",
+      "size": 65
+    },
+    {
+      "path": "checks/tests-summary.txt",
+      "sha256": "3f54b9d8d035f736f0bb325af6d6b36bbe4d0c5fe01cea78f2b9860be15d0115",
+      "size": 403
+    },
+    {
+      "path": "clean-demo/clean-demo-summary.json",
+      "sha256": "46da8e85a8f9336b40a41c5217f8e5e0922e1b5f90ab2bbbf15776165c5e1196",
+      "size": 3107
+    },
+    {
+      "path": "clean-demo/env-example-health-ready.json",
+      "sha256": "c9afc776bf9f437d59249d0093ee4fa23da669b26f201b4109b1593c4bfefcc3",
+      "size": 400
+    },
+    {
+      "path": "clean-demo/overview-1440x900.png",
+      "sha256": "6e30e03ed22d50446b0a5b4dfd5b7f39d8b7136178c2a3966e4fddd54f0b0d21",
+      "size": 564248
+    },
+    {
+      "path": "restore-check.md",
+      "sha256": "be04f9e9316d70c2d2c8b64411a620ca3d7009d8497f9d6361aeecabfc6b5486",
+      "size": 1272
+    }
+  ]
+}

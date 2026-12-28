@@ -1,0 +1,4 @@
+........................................................................ [ 82%]
+...............                                                          [100%]
+
+87 tests collected; all passed (pytest -qq; no failures). Suites: generator safety + frozen corpus/tasks/determinism, rc.3 retirement, supported rc.4 security allowlist, gateway negative controls incl. CONSENT_MISSING, public-material check.
