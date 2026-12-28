@@ -17,9 +17,12 @@ release evidence are recorded in the owner report and release notes.
 | [`restore-check.md`](restore-check.md) | fresh | DB dump restore 0 errors; n8n archive opens with 2 active workflows; limits stated. |
 | [`manifest.json`](manifest.json), [`checksums.sha256`](checksums.sha256) | fresh | This candidate evidence tree only. |
 
-**Verified candidate:** `b7684898be920f8bea078ddc79927442b8a8a9f4` (final main
-for this candidate); runtime-equivalent parent tested end-to-end:
-`5252c610b6531e8196b972a40dce3edbc05a9450` (only docs/wiki source differs).
+**Runtime-tested candidate:** `b7684898be920f8bea078ddc79927442b8a8a9f4`
+(runtime-equivalent parent tested end-to-end: `5252c610b6531e8196b972a40dce3edbc05a9450`;
+only docs/wiki source differs). This evidence directory is added by PR #37
+(evidence/docs-only), so the final tag candidate SHA is recorded in the owner
+report/tag and differs only in docs/evidence files. The public check and CI are
+rerun on that final commit.
 Final CI 7/7; PR #35/#36 CI 7/7; CodeQL open 0; Dependabot 0; secret scanning 0
 (push protection); private vulnerability reporting enabled. See
 [`docs/security-triage-v1.0.1.md`](../../docs/security-triage-v1.0.1.md).

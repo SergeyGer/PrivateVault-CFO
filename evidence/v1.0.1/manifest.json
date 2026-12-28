@@ -1,14 +1,14 @@
 {
   "release": "v1.0.1-candidate",
-  "candidate_commit": "b7684898be920f8bea078ddc79927442b8a8a9f4",
-  "runtime_tested_commit": "5252c610b6531e8196b972a40dce3edbc05a9450",
-  "generated_at": "2026-12-28T10:35:16.137747+00:00",
-  "kind": "candidate verification evidence (not full PV-1305 provenance)",
+  "runtime_tested_commit": "b7684898be920f8bea078ddc79927442b8a8a9f4",
+  "candidate_base_commit": "b7684898be920f8bea078ddc79927442b8a8a9f4",
+  "generated_at": "2026-12-28T10:35:39.130913+00:00",
+  "kind": "candidate verification evidence (not full PV-1305 provenance); added by PR #37; final SHA in owner report/tag",
   "files": [
     {
       "path": "README.md",
-      "sha256": "5be4120cce657e21e2dffe85f1d00f7797b502c0ddb30c8531ccb1d4865618cd",
-      "size": 3583
+      "sha256": "48dea221e208646263c586717c8f280749ded51cec88805681cd3daa5a29891b",
+      "size": 3786
     },
     {
       "path": "checks/public-materials-check.txt",
