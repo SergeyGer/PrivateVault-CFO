@@ -35,6 +35,8 @@ are untouched.
 
 ## Verification evidence (candidate)
 
+Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md). This is candidate verification evidence, not a recomputed PV-1305 provenance/acceptance matrix.
+
 | Check | Result |
 | --- | --- |
 | PR #35 required CI | **7/7** (Python lint, unit/property, frontend typecheck/build, static/policy/secret/workflow, security controls, RAG gate/regression, Qdrant integration) |

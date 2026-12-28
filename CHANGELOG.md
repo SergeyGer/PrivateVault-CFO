@@ -51,7 +51,7 @@ retirement documented below).
 * **Version/release preparation.** Application version synchronised to `1.0.1`
   in Python/API/masking/gateway/web metadata and Docker build args; frozen
   policy/DTO/schema/parser/taxonomy/corpus versions unchanged. v1.0.1 release
-  notes, readiness report, verification evidence and owner pre-tag report added.
+  notes, readiness report, sanitized candidate evidence under `evidence/v1.0.1/` and owner pre-tag report added.
   NFR-02 is NOT RUN; NFR-03 branch coverage is not verified at ≥85%; no old
   metrics are carried forward. YouTube caption-track verification was blocked by
   YouTube's bot check; link/title and downloadable captions verified.

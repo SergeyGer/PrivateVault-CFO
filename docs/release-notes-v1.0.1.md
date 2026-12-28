@@ -57,7 +57,8 @@ commit. Until then, the latest published stable release remains
 ## Verification (candidate)
 
 _Final exact SHA and rerun results are recorded in the owner pre-tag report; no
-v1.0.0 or rc.4 metrics are carried forward as fresh v1.0.1 results._
+v1.0.0 or rc.4 metrics are carried forward as fresh v1.0.1 results. Fresh
+candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md)._
 
 * **Required CI on PR #35:** 7/7 (Python lint, unit/property, frontend
   typecheck/build, schema/policy/secret/workflow scan, security controls,

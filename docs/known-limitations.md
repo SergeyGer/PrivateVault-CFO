@@ -1,7 +1,7 @@
 # Known limitations
 
 Snapshot: **`v1.0.1` release candidate** (2026-12-28; tag/release only after owner GO) on top of **`v1.0.0` stable** (2026-12-25; tag `v1.0.0`; runtime tested commit `a7d2327`). Historical rc.4 (`816a6e6` / `aa55b3a`) and rc.3 evidence remain preserved; current-branch rc.3 video composition is documented in `evidence/v1.0.0-rc.3/video/RETIRED.md`.
-v1.0.1 adds synthetic-generator data-loss protection, security triage (CodeQL 8 open → 0; helper retired; synthetic-fixture alerts dismissed individually as false positives), public-materials/docs/Youtube refresh, and fresh verification; see [release notes v1.0.1](release-notes-v1.0.1.md), [security triage v1.0.1](security-triage-v1.0.1.md) and [public materials index](public-artifacts.md). No old-release metrics are carried forward as v1.0.1 results.
+v1.0.1 adds synthetic-generator data-loss protection, security triage (CodeQL 8 open → 0; helper retired; synthetic-fixture alerts dismissed individually as false positives), public-materials/docs/Youtube refresh, and fresh verification; see [release notes v1.0.1](release-notes-v1.0.1.md), [security triage v1.0.1](security-triage-v1.0.1.md) and [public materials index](public-artifacts.md). No old-release metrics are carried forward as v1.0.1 results. Fresh candidate checks are under [`evidence/v1.0.1/`](../evidence/v1.0.1/README.md) (not a full recomputed PV-1305 provenance/acceptance matrix).
 This file lists limits of the implementation and of the evidence. Absence from
 this list is not proof of completeness. See [traceability.md](traceability.md)
 for requirement-level status and [testing.md](testing.md) for executed vs

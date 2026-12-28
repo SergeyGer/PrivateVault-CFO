@@ -7,7 +7,7 @@
 * **v1.0.1 corrective release candidate:** generator data-loss fix (PR #26),
   security triage (PR #27; CodeQL 8 → 0), README/YouTube/public-materials
   refresh, and fresh verification. Application metadata is synchronized to
-  `1.0.1` (PR #35 merged as `5252c61`; final main CI 7/7, CodeQL 0 open);
+  `1.0.1` (PR #35 merged as `5252c61`; docs/wiki PR #36; candidate `b768489`; final main CI 7/7, CodeQL 0 open); fresh candidate checks in `evidence/v1.0.1/`;
   tag/release only after owner GO. See
   [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md),
   [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md)

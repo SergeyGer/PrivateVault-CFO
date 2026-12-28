@@ -159,7 +159,7 @@ Do not open a public issue with exploit details, credentials or real data.
   index](docs/public-artifacts.md)
 * **Run and operate:** [clean-checkout demo](docs/demo.md) · [deployment](docs/deployment.md) ·
   [runbook](docs/runbook.md) · [testing](docs/testing.md)
-* **Design and evidence:** [architecture](docs/architecture.md) ·
+* **Design and evidence:** [v1.0.1 candidate evidence](evidence/v1.0.1/README.md) · [architecture](docs/architecture.md) ·
   [privacy gateway](docs/privacy-gateway.md) · [data model](docs/data-model.md) ·
   [RAG-HARD](docs/rag-hard-gate.md) · [Arm E](docs/arm-e.md) · [security testing](docs/security-testing.md) ·
   [known limitations](docs/known-limitations.md) · [v1.0.0 evidence index](evidence/v1.0.0/README.md)
