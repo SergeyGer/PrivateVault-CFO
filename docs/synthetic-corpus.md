@@ -28,12 +28,32 @@ cases. The corpus total is about 17 MB. Exact counts are in
 .venv/bin/python -m pvcfo.synthetic.generate \
   --out datasets/synthetic/corpus_v1 \
   --seed 20261212 \
-  --as-of 2026-12-22
+  --as-of 2026-12-22 \
+  --force
 ```
 
-The output directory is cleared and regenerated. Every artifact is
-byte-deterministic: the same seed, as-of date and profile subset produce the
-same bytes. For a fast deterministic smoke test:
+**Safe replacement semantics (v1.0.1):**
+
+* All inputs (seed, as-of, profile ids, target path) are validated before any
+  filesystem change. The target must be a new or empty directory; a
+  non-empty directory is refused unless `--force` (API: `force=True`) is
+  supplied as explicit regeneration intent.
+* With `--force`, the existing directory is replaced only if it is a complete,
+  unmodified corpus produced by this generator version with the same seed,
+  as-of and profile scope. Ownership is verified from `manifest.json`, the
+  exact file/directory composition, every SHA-256/size, and `profiles.json`.
+  Foreign, modified, partial or symlinked trees are refused and left untouched.
+* Generation is staged in a sibling temporary directory (mode `0700`), verified
+  (manifest, composition, checksums, profile scope), then swapped in atomically.
+  If anything fails mid-write or during verification, the previous corpus stays
+  in place and the staging directory is removed. Dangerous targets (root, home,
+  cwd, repository root, `.git` paths) and symlinked path components are refused.
+* The frozen in-corpus `README.md` is byte-frozen (`corpus_v1`); its sample
+  regeneration command predates the `--force` safety flag. Use the command in
+  this document for in-place regeneration. Keep `--force` off when testing
+  subsets in a new directory.
+* Every artifact is byte-deterministic: the same seed, as-of date and profile
+  subset produce the same bytes. For a fast deterministic smoke test:
 
 ```bash
 .venv/bin/python -m pvcfo.synthetic.generate --out /tmp/pvcfo_p09 --profiles P09
@@ -53,6 +73,11 @@ Tests:
 The checked-in corpus is validated by `tests/unit/test_synthetic_corpus.py`
 and `tests/unit/test_synthetic_tasks.py`; determinism is covered by
 `tests/unit/test_synthetic_determinism.py` using a single-profile subset.
+Generator output safety (unknown profile, foreign non-empty target, modified
+corpus, symlink target/parent/member, mid-write failure, new/empty target,
+verified regeneration, dangerous destinations) is covered by
+`tests/unit/test_synthetic_generator_safety.py`; all negative cases assert the
+original tree hashes are unchanged.
 
 ## Directory layout
 
