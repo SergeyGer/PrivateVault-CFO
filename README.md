@@ -132,7 +132,7 @@ responds. The gateway remains a separate service, not an n8n node.
 | RAG-HARD-01 (deterministic local) | Frozen 235-query set + 58 expanded unanswerables: Tx Recall@10 1.000000, Doc Recall@10 0.994350, unanswerable detection 1.000000; **false citations 0 on unanswerable sets**. Limits: 3 answerable `FX Transfer` extra-citation queries, 1 document miss, authoring bias. |
 | Arm E local 3B (CPU-only, mock/replay) | 3/3 repeats; utility 0.867361 (CI 0.854167–0.879861); validity 0.469444; 191/360 invalid proposals rejected, none accepted; 7B pilot worse. |
 | Security controls | ST-01–ST-16 16/16; egress 107/107; redirect 16/16; netns 8/8; secret scan 190 findings / 0 real or suspected (v1.0.0 evidence). Current CodeQL/Dependabot/secret-scanning state: [security triage](docs/security-triage-v1.0.1.md). |
-| v1.0.1 checks | _Filled in the pre-tag report and [release notes](docs/release-notes-v1.0.1.md); no old-release metrics are silently carried forward._ |
+| v1.0.1 checks | PR #35 CI 7/7; CodeQL 0 open; Dependabot 0; secret scanning 0; generator 35 tests + byte-identical 995-file regeneration; clean-checkout demo: v1.0.1 health, 100 synthetic imports/28 accounts/955 transactions seeded, login, supported RAG answer with 4 citations, no-data abstention, demo upload/hybrid 403 guards; gateway no-consent negative tests pass. NFR-02 NOT RUN; NFR-03 not verified at ≥85%. Details: [release notes](docs/release-notes-v1.0.1.md). |
 
 **Not established:** live accuracy for arbitrary real statements, formal
 anonymity/differential privacy, account-wide ZDR, independent audit or
@@ -163,7 +163,7 @@ Do not open a public issue with exploit details, credentials or real data.
   [privacy gateway](docs/privacy-gateway.md) · [data model](docs/data-model.md) ·
   [RAG-HARD](docs/rag-hard-gate.md) · [Arm E](docs/arm-e.md) · [security testing](docs/security-testing.md) ·
   [known limitations](docs/known-limitations.md) · [v1.0.0 evidence index](evidence/v1.0.0/README.md)
-* **Releases:** [v1.0.1 release notes](docs/release-notes-v1.0.1.md) ·
+* **Releases:** [v1.0.1 release notes](docs/release-notes-v1.0.1.md) · [v1.0.1 readiness report](docs/release-readiness-report-v1.0.1.md) ·
   [v1.0.0 release notes](docs/release-notes-v1.0.0.md) ·
   [CHANGELOG](CHANGELOG.md) · [roadmap/wiki](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Roadmap) ·
   [Issue #18](https://github.com/SergeyGer/PrivateVault-CFO/issues/18)

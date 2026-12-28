@@ -56,20 +56,42 @@ commit. Until then, the latest published stable release remains
 
 ## Verification (candidate)
 
-_Filled by the pre-tag owner report on the final candidate commit; no v1.0.0 or
-rc.4 metrics are carried forward as fresh v1.0.1 results._
+_Final exact SHA and rerun results are recorded in the owner pre-tag report; no
+v1.0.0 or rc.4 metrics are carried forward as fresh v1.0.1 results._
 
-* Required CI: 7/7 on the candidate commit (lint, unit, frontend, static/secret/
-  workflow, security, RAG gate, Qdrant integration) plus CodeQL.
-* Generator: 35 tests passed (13 safety + frozen corpus/tasks/determinism); full
-  regeneration byte-identical; no temp/backup leftovers.
-* Security: CodeQL 0 open; Dependabot 0; secret scanning 0; rc.3 integrity
-  281/281 and retirement tests pass.
-* Demo: clean-checkout `make demo-up` → `make demo-seed` → demo login → one
-  import/reconcile/query/refusal checks → `make demo-down` — see owner report.
-* NFR-02: **NOT RUN** (no fresh latency measurement). NFR-03: **partial/not
-  verified at ≥85%**; no old metrics carried forward. No independent audit,
-  formal pen test, SBOM or host-firewall application.
+* **Required CI on PR #35:** 7/7 (Python lint, unit/property, frontend
+  typecheck/build, schema/policy/secret/workflow scan, security controls,
+  RAG gate/regression, Qdrant integration). CodeQL 0 open; Dependabot 0; secret
+  scanning 0 with push protection.
+* **Generator:** 35 tests passed (13 safety + frozen corpus/tasks/determinism);
+  full regeneration byte-identical (995 files, manifest equal); CLI refuses an
+  existing corpus without `--force` (exit 2) and succeeds with verified
+  `--force`; no temp/backup leftovers.
+* **Security:** CodeQL open **8 → 0** (rc.3 helper retired; 9–12 dismissed
+  individually as synthetic-data false positives); Dependabot 0; secret scanning
+  0; private vulnerability reporting enabled; rc.3 checksum integrity 281/281;
+  retirement tests 7 passed with the supported rc.4 allowlist test.
+* **Clean-checkout demo:** fresh `git clone` of the PR branch → generated local
+  `.env` (no real secrets) → `make demo-up` (Docker build from clean clone) →
+  `make demo-seed` → login with the public synthetic demo credentials. Results:
+  health `version=1.0.1`, `mode=local_only`, `provider=mock`, `demo_mode=true`,
+  database/Qdrant/gateway/masking/policies OK; seed imported **100** synthetic
+  documents, **28** accounts, **955** transactions, 5 holdings, 3 goals; Overview
+  net worth **159,467.38 EUR**; RAG question "List my payments to Rheinmarkt in
+  December 2025" → `SUPPORTED` with 4 citations; out-of-domain crypto question →
+  `INSUFFICIENT_EVIDENCE`, 0 citations; new upload and hybrid preview →
+  HTTP 403 `DEMO_RESTRICTED`; no browser/page errors. Demo stopped with
+  `make demo-down`. (The demo is forced local-only and blocks uploads/hybrid by
+  design; gateway no-consent refusal is covered by the gateway negative-control
+  tests, 48 passed.)
+* **Other:** `ruff` clean; static checks 6/6; public-material check 0 findings
+  (135 public text files); `tests/unit/test_gateway.py` 48 passed including
+  `CONSENT_MISSING`; no paid calls/GPU/procurement; budget $0.
+* **Not run / not established:** NFR-02 latency targets **NOT RUN**; NFR-03
+  branch coverage **partial / not verified at ≥85%**; no independent audit,
+  formal penetration test, SBOM or host-firewall application; YouTube playback/
+  caption inspection blocked by YouTube bot check (oEmbed link/title/author
+  verified; downloadable captions verified).
 
 ## Known limitations and residuals
 
@@ -94,7 +116,7 @@ rc.4 metrics are carried forward as fresh v1.0.1 results._
   [v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0) ·
   [Wiki](https://github.com/SergeyGer/PrivateVault-CFO/wiki) ·
   [Roadmap](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Roadmap)
-* [README](../README.md) · [CHANGELOG](../CHANGELOG.md) ·
+* [README](../README.md) · [readiness report](release-readiness-report-v1.0.1.md) · [CHANGELOG](../CHANGELOG.md) ·
   [SECURITY.md](../SECURITY.md) · [security triage](security-triage-v1.0.1.md) ·
   [known limitations](known-limitations.md) · [video archive](video/README.md) ·
   [synthetic corpus guide](synthetic-corpus.md) · [demo](demo.md) ·
