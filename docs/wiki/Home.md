@@ -12,8 +12,10 @@ synthetic.
 
 **Current state (2026-12-28):** latest published stable release is **`v1.0.0`**
 (2026-12-25); **`v1.0.1`** is the current corrective release candidate
-(generator safety, security triage, README/YouTube refresh, fresh verification)
-— tag/release only after owner GO. See [Roadmap](Roadmap),
+(generator safety, security triage, README/YouTube refresh, fresh verification,
+Nightly CI fix PR #38). Owner issued NO-GO on `4b6b2ba` for the Nightly failure;
+manual full `workflow_dispatch` run `52287979960` passed all jobs (ST-07 PASS);
+tag/release only after owner GO on the new final SHA in the owner report/tag. See [Roadmap](Roadmap),
 [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md)
 and [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
 
@@ -95,7 +97,11 @@ positives), Dependabot **0**, secret scanning **0** (push protection enabled);
 see [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
 v1.0.1 P0 fixes: generator safety PR #26; security retirement PR #27.
 Remaining owner-gated roadmap: Issues **#28–#34** (umbrella #18); Social Preview
-manual upload remains optional; YouTube caption track owner-confirm pending.
+manual upload remains optional. YouTube publication is owner-confirmed; the
+Studio caption check stays owner-side (not a blocker; no caption PASS claim).
+Owner accepted CodeQL #9–12 dismissals, historical residual (#34, stays open),
+NFR-02/03 limits (#32, stays open) and Windows N/A (project not deployed per
+owner rule; not independently verified).
 GitHub About topics set (20). See [Limitations](Limitations) and the
 [Release Readiness Report](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-readiness-report.md).
 

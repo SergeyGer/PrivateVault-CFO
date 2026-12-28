@@ -6,9 +6,13 @@
   `86060dc`; runtime tested `a7d2327`; 12/12 AC, 5/5 gates; release assets 10).
 * **v1.0.1 corrective release candidate:** generator data-loss fix (PR #26),
   security triage (PR #27; CodeQL 8 → 0), README/YouTube/public-materials
-  refresh, and fresh verification. Application metadata is synchronized to
-  `1.0.1` (PR #35 merged as `5252c61`; docs/wiki PR #36; candidate `b768489`; final main CI 7/7, CodeQL 0 open); fresh candidate checks in `evidence/v1.0.1/`;
-  tag/release only after owner GO. See
+  refresh, fresh verification, and Nightly CI fix PR #38 (web build for ST-07,
+  Qdrant readiness, mandatory security tests). Owner issued NO-GO on `4b6b2ba`
+  for the Nightly failure; PR #38 manual full `workflow_dispatch` run
+  `52287979960` passed all jobs (Nightly integration 46/0 failed/3 skipped;
+  security 45/0/0; ST-07 PASS); final SHA and final-main manual rerun are in the
+  owner report/tag. Application metadata is `1.0.1`; fresh candidate checks in
+  `evidence/v1.0.1/`; tag/release only after owner GO. See
   [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md),
   [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md)
   and [Roadmap](Roadmap).
@@ -90,9 +94,13 @@ tracked in active issues and the [Roadmap](Roadmap):
   firewall apply/rollback; #31 OpenRouter evidence v2/re-sign; #32 NFR-02/NFR-03
   measurement; #33 retrieval/local-model follow-ups; #34 historical
   evidence/tag/branch residual decision.
-* Owner actions: confirm YouTube caption track in YouTube Studio; optional manual
-  Social Preview upload; approve/publish DEV/LinkedIn drafts; review v1.0.1
-  security triage and private historical-residual plan.
+* Owner decisions (2026-12-28): CodeQL #9–12 dismissals accepted; historical
+  residual (#34) accepted for v1.0.1 with no history/tag/signed-evidence changes
+  and #34 kept open; NFR-02/03 limits accepted and #32 kept open; YouTube
+  publication confirmed with Studio caption check owner-side (not a blocker; no
+  PASS claim); Windows N/A per owner rule (not independently verified); no
+  repeat of paid benchmarks/PV-1305. Owner actions: optional manual Social
+  Preview upload; approve/publish DEV/LinkedIn drafts.
 * v1.0.1 release gate: 7/7 CI + CodeQL, clean-checkout verification, release
   notes, exact SHA in owner pre-tag report, explicit GO, then tag/release and
   demo redeploy/stop. Only afterwards prune verified-merged branches and perform

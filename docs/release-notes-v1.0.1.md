@@ -24,6 +24,17 @@ commit. Until then, the latest published stable release remains
   comments. No scanner disabled, no directory excluded. Dependabot **0**; secret
   scanning **0** (push protection enabled); private vulnerability reporting
   enabled. No real secret was found.
+* **Nightly CI fixed (PR #38; owner NO-GO on `4b6b2ba`).** The 2026-12-28
+  scheduled Nightly run (`52281166042`) failed ST-07 `NOT_RUN` because the
+  nightly job did not build the web bundle. The nightly job now installs Node 22
+  and runs `npm ci`/`npm run build` before security tests, waits for Qdrant
+  `/readyz` before integration tests, runs integration and security as separate
+  mandatory steps, and no longer accepts exit code 5 (zero collected tests).
+  No tests were disabled and no criteria were weakened. A full manual
+  `workflow_dispatch` (run [`52287979960`](https://github.com/SergeyGer/PrivateVault-CFO/actions/runs/52287979960))
+  passed all seven required jobs and Nightly: integration 46 (0 failed,
+  3 skipped), security 45 (0 failed, 0 skipped), **ST-07 PASS** (16/16 local
+  controls). The final-main manual rerun is recorded in the owner report.
 * **Public materials refreshed.** Compact README with the published
   [YouTube demo](https://youtu.be/G3Ae4k0_Zo0), the AI-role paragraph,
   clean-checkout demo instructions, architecture, current security/results and
@@ -58,20 +69,26 @@ commit. Until then, the latest published stable release remains
 
 _Final exact SHA and rerun results are recorded in the owner pre-tag report; no
 v1.0.0 or rc.4 metrics are carried forward as fresh v1.0.1 results. Fresh
-candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md)._
+candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md).
+The owner issued NO-GO on `4b6b2ba` for the Nightly failure and requested this
+fix; the new final SHA is recorded in the updated owner report and tag._
 
-* **Required CI on PR #35:** 7/7 (Python lint, unit/property, frontend
-  typecheck/build, schema/policy/secret/workflow scan, security controls,
-  RAG gate/regression, Qdrant integration). CodeQL 0 open; Dependabot 0; secret
-  scanning 0 with push protection.
+* **Required CI:** 7/7 on PR #35, #36, #37 and #38; final-main CI 7/7. CodeQL
+  0 open; Dependabot 0; secret scanning 0 with push protection.
+* **Full manual workflow (`workflow_dispatch`):** run `52287979960` **success** —
+  all seven required jobs plus Nightly: integration 46 (0 failed, 3 skipped),
+  security 45 (0 failed, 0 skipped), ST-07 PASS; local confirmation: security
+  suite 45 passed, ST-07 16/16 PASS with the built bundle, integration 46
+  passed. Final-main manual rerun in the owner report.
 * **Generator:** 35 tests passed (13 safety + frozen corpus/tasks/determinism);
   full regeneration byte-identical (995 files, manifest equal); CLI refuses an
   existing corpus without `--force` (exit 2) and succeeds with verified
   `--force`; no temp/backup leftovers.
 * **Security:** CodeQL open **8 → 0** (rc.3 helper retired; 9–12 dismissed
-  individually as synthetic-data false positives); Dependabot 0; secret scanning
-  0; private vulnerability reporting enabled; rc.3 checksum integrity 281/281;
-  retirement tests 7 passed with the supported rc.4 allowlist test.
+  individually as synthetic-data false positives; **owner accepted these
+  dismissals on 2026-12-28**); Dependabot 0; secret scanning 0; private
+  vulnerability reporting enabled; rc.3 checksum integrity 281/281; retirement
+  tests 7 passed with the supported rc.4 allowlist test.
 * **Clean-checkout demo:** fresh `git clone` of the PR branch → generated local
   `.env` (no real secrets) → `make demo-up` (Docker build from clean clone) →
   `make demo-seed` → login with the public synthetic demo credentials. Results:
@@ -92,7 +109,35 @@ candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md)
   branch coverage **partial / not verified at ≥85%**; no independent audit,
   formal penetration test, SBOM or host-firewall application; YouTube playback/
   caption inspection blocked by YouTube bot check (oEmbed link/title/author
-  verified; downloadable captions verified).
+  verified; downloadable captions verified; no caption-track PASS claimed).
+
+## Owner decisions (2026-12-28)
+
+* **CodeQL #9–12:** owner confirmed and accepted the individual false-positive
+  dismissals for the documented synthetic-data writers; no further change
+  requested while open alerts remain 0 and scanners stay enabled.
+* **Historical materials (#34):** owner accepted the documented residual risk
+  for this release, subject to no active secrets or current confidential
+  addresses. Git history is not rewritten; existing release tags are not
+  changed; signed evidence is preserved; #34 stays open for deferred cleanup;
+  no new infrastructure identifiers in current public materials.
+* **NFR-02/NFR-03 (#32):** owner accepted NFR-02 NOT RUN and NFR-03 target not
+  confirmed; #32 stays open in the Roadmap; no additional measurements ordered.
+  Not release blockers. No repeat of paid AI benchmarks or full PV-1305 was
+  requested.
+* **YouTube:** owner confirmed publication; YouTube Studio caption check remains
+  with the owner and is not a release blocker; no caption PASS is claimed.
+* **Windows hosts:** per owner rule, if a host was not used for project
+  development/deployment/testing and has no project resources, its cleanup is
+  N/A — project not deployed. Available records show no project deployment on
+  Windows; this was not independently verified and no access was required.
+  This does not affect the release.
+* **Post-GO order:** tagged release → verify all 14 assets/checksums → demo from
+  the published tag → public release-status updates → delete 15 merged branches
+  and 4 stale local refs → Linux VPS cleanup. Delete the n8n volume only after a
+  full container + both-workflows restore is verified; otherwise keep it. Do not
+  delete the internal repository, briefs, backups, secrets, unique data or other
+  projects' resources.
 
 ## Known limitations and residuals
 
@@ -106,7 +151,8 @@ candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md)
   or old-release change was performed.
 * YouTube link/title/author verified via oEmbed; YouTube's bot check prevented
   independent playback/caption inspection here. Downloadable SRT/VTT are
-  verified; owner to confirm the YouTube caption track.
+  verified. The owner confirmed publication and retains the Studio caption
+  check; it is not a release blocker and no caption-track PASS is claimed.
 * The DEV article and LinkedIn drafts remain unpublished; no external
   publication was performed by the agent. Owner publication is separate.
 
@@ -126,9 +172,11 @@ candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md)
 ## Release assets (after GO)
 
 The GitHub Release (normal, not pre-release) will include source archives plus
-the documented media/evidence assets selected at publication (MP4, posters,
-diagram/screenshots, release notes, manifest/checksums). Checksums and tag/SHA
-are recorded in the owner report and release publishing checklist.
+the **14 prepared assets** (release notes, v2 MP4/SRT/VTT/poster, YouTube
+thumbnail, architecture diagrams, n8n workflow captures, candidate-evidence
+README/summary/archive and `SHA256SUMS`). Checksums and tag/SHA are recorded in
+the owner report and release publishing checklist. Asset contents are updated
+after the Nightly fix and re-checksummed before upload.
 
 **Not yet released:** `v1.0.1` tag and GitHub Release are pending explicit owner
 GO on the verified commit.

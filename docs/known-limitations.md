@@ -66,9 +66,16 @@ unexecuted checks.
   and n8n screenshots are documentation, not new evidence runs; n8n screenshots
   include the generic "Personal" workspace label and avatar initials. The DEV
   article and LinkedIn posts are drafts and were **not published**; the video is
-  published on YouTube (link/title verified via oEmbed; YouTube caption track
-  not independently verified from this environment — owner to confirm in
-  Studio). The v1.0.0 tag/release and historical evidence are unchanged.
+  published on YouTube (link/title verified via oEmbed). The owner confirmed
+  publication and retains the YouTube Studio caption check; it is not a release
+  blocker and no caption-track PASS is claimed. The v1.0.0 tag/release and
+  historical evidence are unchanged.
+* **v1.0.1 Nightly CI fix:** the 2026-12-28 scheduled Nightly run failed ST-07
+  (`NOT_RUN`: web bundle not built). Fixed in PR #38: nightly installs Node 22,
+  runs `npm ci`/`npm run build` before security tests, waits for Qdrant readiness
+  before integration, runs suites separately and no longer allows exit code 5.
+  Full manual dispatch run 52287979960 passed all jobs including Nightly
+  (integration 46/0 failed/3 skipped; security 45/0/0; ST-07 PASS).
 * **v1.0.1 verification limits:** NFR-02 latency targets are **NOT RUN** (no
   current measurements) and NFR-03 branch coverage is **partial/not verified at
   ≥85%**; no historical metrics are carried forward. Full formal pen test,
@@ -83,9 +90,12 @@ unexecuted checks.
   ephemeral tunnel URLs, one VPS hostname and the non-running rc.3 helper.
   Current `main` removes the runnable helper and retires live tunnel links;
   no history rewrite, old-release edit or secret rotation was performed.
-  A private inventory/plan is with the owner; old evidence remains verifiable
-  at its immutable tags. No real customer data, bank credentials, real public
-  IPs or active secrets were found.
+  Issue #34 stays open for deferred cleanup. The owner accepted the documented
+  residual risk for this release: no history rewrite, no changes to existing
+  release tags, signed evidence preserved, and no new infrastructure identifiers
+  in current public materials. Old evidence remains verifiable at its immutable
+  tags. No real customer data, bank credentials, real public IPs or active
+  secrets were found.
 * **Budget:** $0 additional; no paid calls, GPU, purchases, Management Key or
   OpenRouter guardrail changes.
 

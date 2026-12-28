@@ -141,7 +141,9 @@ unresolved in the historical evidence.
   bank credentials, public IPs or secrets were found in the audit.
 * **Video/YouTube:** link/title verified; YouTube playback/caption inspection was
   blocked by YouTube's bot check in this environment; downloadable SRT/WebVTT
-  are verified and archived. Owner to confirm the YouTube caption track.
+  are verified and archived. The owner confirmed publication and retains the
+  YouTube Studio caption check; it is not a release blocker and no caption PASS
+  is claimed.
 
 These gaps are part of the security posture, not exceptions to it. No claim of
 anonymity, differential privacy, GDPR certification, air-gap, bank-grade

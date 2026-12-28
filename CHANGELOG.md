@@ -25,6 +25,23 @@ retirement documented below).
   Synthetic-fixture clear-text alerts 9–12 dismissed individually as false
   positives with per-alert data-flow comments; no scanner disabled and no path
   excluded. New retirement tests; `docs/security-triage-v1.0.1.md`.
+* **Nightly CI fix (PR #38; owner NO-GO on `4b6b2ba`).** The 2026-12-28
+  scheduled Nightly run (`52281166042`) failed ST-07 `NOT_RUN` because the
+  nightly job did not build the web bundle. The job now installs Node 22, runs
+  `npm ci`/`npm run build` before security tests, waits for Qdrant readiness
+  before integration, runs integration and security as separate mandatory steps
+  and no longer accepts exit code 5 (zero collected tests). No tests disabled or
+  weakened. Manual full `workflow_dispatch` run `52287979960` passed all jobs:
+  integration 46 (0 failed, 3 skipped), security 45 (0 failed, 0 skipped),
+  ST-07 PASS (16/16 local controls). Final-main manual rerun in the owner report.
+* **Owner decisions (2026-12-28):** CodeQL #9–12 dismissals accepted; historical
+  residual accepted with no history/tag/signed-evidence changes (#34 stays open,
+  no new infrastructure identifiers in current public materials); NFR-02 NOT
+  RUN / NFR-03 target unconfirmed accepted (#32 stays open); YouTube publication
+  confirmed (Studio caption check owner-side, not a blocker, no PASS claim);
+  Windows hosts N/A — project not deployed per owner rule (not independently
+  verified); no repeat of paid benchmarks/PV-1305; v1.0.0/v1.0.1 results remain
+  distinct.
 * **README and public materials.** Compact README entry point: purpose,
   non-claims, prominent [YouTube demo](https://youtu.be/G3Ae4k0_Zo0)/AI-role
   paragraph, clean-checkout demo (demo-up → demo-seed → demo-down), demo limits,
