@@ -1,4 +1,16 @@
-## [v1.0.1] — 2026-12-28 (corrective release candidate; tag/release only after owner GO)
+## [v1.0.1] — 2026-12-28 — **released** (tag `v1.0.1` → `3fbb526`; maintenance mode)
+
+**Published:** normal **Latest** GitHub Release
+<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1> with **14
+assets** (release notes, v2 MP4/SRT/VTT/poster, YouTube thumbnail, architecture
+diagrams, n8n captures, evidence README/summary/archive, `SHA256SUMS`); all
+assets downloaded and checksum-verified. Demo deployed and verified from the
+published tag, then stopped. Owner GO given on
+`3fbb526e29d7d16bf3b1da3cb8eba2472d6e0b86` after the Nightly CI fix (PR #38).
+Project moves to **Maintenance Mode**; repository remains public and not
+archived.
+
+
 
 Corrective release on top of stable v1.0.0. **No new financial features,
 connectors, models, trading functions or durable public service.** Budget $0; no
@@ -68,7 +80,7 @@ retirement documented below).
 * **Version/release preparation.** Application version synchronised to `1.0.1`
   in Python/API/masking/gateway/web metadata and Docker build args; frozen
   policy/DTO/schema/parser/taxonomy/corpus versions unchanged. v1.0.1 release
-  notes, readiness report, sanitized candidate evidence under `evidence/v1.0.1/` and owner pre-tag report added.
+  notes, readiness report, sanitized candidate evidence under `evidence/v1.0.1/` and owner pre-tag report added; release published 2026-12-28 with 14 verified assets.
   NFR-02 is NOT RUN; NFR-03 branch coverage is not verified at ≥85%; no old
   metrics are carried forward. YouTube caption-track verification was blocked by
   YouTube's bot check; link/title and downloadable captions verified.

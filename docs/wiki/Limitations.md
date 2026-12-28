@@ -8,13 +8,12 @@ not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGe
 
 ## Release status
 
-**Latest published stable release:** `v1.0.0` (2026-12-25; 12/12 AC, 5/5 gates,
-provenance PASS; tag `v1.0.0`). **v1.0.1** is the current corrective release
-candidate (generator safety, security triage, docs/YouTube refresh, fresh
-verification, Nightly CI fix PR #38; owner NO-GO on `4b6b2ba` for the Nightly
-failure; manual full workflow dispatch run `52287979960` passed all jobs
-including ST-07); tag/release only after owner GO on the new final SHA in the
-owner report/tag. See [Roadmap](Roadmap),
+**Latest published stable release:** **`v1.0.1`** (2026-12-28; tag `v1.0.1` →
+`3fbb526`; 14 checksum-verified assets); v1.0.0 (12/12 AC, 5/5 gates,
+provenance PASS) remains available. The Nightly CI failure that caused the owner
+NO-GO on `4b6b2ba` was fixed in PR #38; final full manual `workflow_dispatch`
+run `52289059655` passed all jobs including ST-07. Project is in maintenance
+mode (public, not archived; security/critical fixes only). See [Roadmap](Roadmap),
 [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md)
 and
 [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).

@@ -1,13 +1,17 @@
-# Release readiness report — v1.0.1 candidate
+# Release readiness report — v1.0.1 (released)
 
-**Status:** candidate prepared 2026-12-28; owner issued **NO-GO on `4b6b2ba`**
-for the failed 2026-12-28 Nightly run; the Nightly CI fix is in **PR #38** and
-the new final SHA/full rerun are in the updated owner pre-tag report. **Tag/release
-only after explicit owner GO** on the verified final commit. Latest published stable release remains
-`v1.0.0`. Budget $0; no paid calls, GPU, procurement, new models/connectors/
-trading functions or durable public service. No OpenRouter guardrail, secret,
-host-firewall or branch-protection changes; historical tags and signed evidence
-are untouched.
+**Status: released** — 2026-12-28; tag
+[`v1.0.1`](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1) →
+`3fbb526e29d7d16bf3b1da3cb8eba2472d6e0b86`; normal **Latest** GitHub Release with
+14 checksum-verified assets; demo deployed/verified from the tag and stopped.
+Owner gave final GO on the verified SHA after the Nightly CI fix (PR #38); the
+owner NO-GO on `4b6b2ba` and the fix history are documented in the release
+notes/evidence. Latest published stable release is now `v1.0.1`; `v1.0.0`
+remains available. Project enters **Maintenance Mode** (public, not archived;
+security/critical fixes only). Budget $0; no paid calls, GPU, procurement, new
+models/connectors/trading functions or durable public service. No OpenRouter
+guardrail, secret, host-firewall or branch-protection changes; historical tags
+and signed evidence are untouched.
 
 ## Scope delivered
 
@@ -41,9 +45,9 @@ are untouched.
   build args; frozen policy/DTO/schema/parser/taxonomy/corpus versions unchanged.
   Release notes/CHANGELOG.
 
-## Verification evidence (candidate)
+## Verification evidence
 
-Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md). This is candidate verification evidence, not a recomputed PV-1305 provenance/acceptance matrix.
+Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md), plus the published Latest release and its 14 checksum-verified assets. This is candidate verification evidence, not a recomputed PV-1305 provenance/acceptance matrix.
 
 | Check | Result |
 | --- | --- |
@@ -90,14 +94,15 @@ Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/
   publication is separate. Social Preview manual upload optional. No external
   publication was performed by the agent.
 
-## GO / NO-GO recommendation
+## Release decision and closure
 
-**GO for owner review** of the new final candidate commit (PR #38 Nightly fix
-merged, full manual dispatch green) for tagging as `v1.0.1`, subject to owner
-confirmation of the new exact SHA in the updated pre-tag report. The owner has
-already accepted the CodeQL dismissals, historical residual, NFR limits and
-YouTube/Windows positions. **NO-GO for claiming NFR-02/NFR-03 targets or an
-independent audit/certification** — they remain not established.
-**Not yet released:** tag/release pending explicit owner GO. After GO: tag,
-normal GitHub Release, verify assets/checksums, redeploy+stop synthetic demo from
-the tag, then (separately) branch and machine cleanup with verified backups.
+**Released.** Owner final GO was given on
+`3fbb526e29d7d16bf3b1da3cb8eba2472d6e0b86`; annotated tag `v1.0.1`, normal
+**Latest** GitHub Release and all 14 assets were published and checksum-verified;
+the demo was deployed from the published tag and stopped. The owner accepted the
+CodeQL dismissals, historical residual, NFR limits, YouTube and Windows
+positions. No NFR-02/NFR-03 target, independent audit or certification is
+claimed; those remain not established. The project is in **Maintenance Mode**;
+the repository remains public and is not archived. Post-GO branch/VPS cleanup
+and restore verification are recorded in the Final Release & Project Closure
+Report (owner-private).

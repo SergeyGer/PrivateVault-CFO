@@ -53,6 +53,15 @@ with real data (it must not be).
 * `check_evidence_integrity.py --release v1.0.0-rc.3 --json` → checksum verification **281/281**, no mismatches/missing; rc.3 manifest/checksum delta is exactly `range-server.py → RETIRED.md`; historical provenance warnings remain documented.
 * Security scans: see final section for post-merge CodeQL state and alert inventory. No real secret was found; if one had been found, publication would have stopped and the owner notified privately.
 
+## Release state
+
+v1.0.1 is **published** (2026-12-28; tag `v1.0.1` → `3fbb526`); CodeQL open **0**,
+Dependabot **0**, secret scanning **0** (push protection), private vulnerability
+reporting enabled; owner accepted the #9–12 dismissals and the historical
+residual (#34 open). Nightly CI fix PR #38 is merged; final manual full
+`workflow_dispatch` run `52289059655` passed all jobs incl. ST-07. Project is in
+maintenance mode (public, not archived).
+
 ## Post-merge state
 
 Post-merge rescan on **`main` `b4453855`** (PR #27; CodeQL default setup, GitHub Actions "Push on main" completed **success**):

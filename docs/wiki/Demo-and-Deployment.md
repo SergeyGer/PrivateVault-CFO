@@ -55,9 +55,10 @@ make demo-down              # stop the demo (volumes preserved)
 * Persistent state: PostgreSQL + n8n/Qdrant volumes; Qdrant is a rebuildable
   masked index; backups/rollback/secret-rotation are in
   [docs/runbook.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/runbook.md).
-* **Releases:** latest published stable [v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
-  (tag `86060dc`; tested runtime `a7d2327`; 12/12 AC, 5/5 gates, fresh provenance
-  PASS); **v1.0.1 corrective candidate** — tag/release only after owner GO. See
+* **Releases:** latest published stable [v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1)
+  (2026-12-28; tag `v1.0.1` → `3fbb526`; 14 checksum-verified assets; demo from
+  tag verified and stopped); v1.0.0 remains available. Project is in maintenance
+  mode (public, not archived). See
   [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md),
   [v1.0.0 release notes](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.0.md)
   and [Roadmap](Roadmap).

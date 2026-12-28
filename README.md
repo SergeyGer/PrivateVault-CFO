@@ -34,15 +34,21 @@ claimed. The MP4 and poster are archived in [`docs/video/`](docs/video/).
 
 ## Release status
 
-**Latest published stable release:** [`v1.0.0`](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
-(2026-12-25). This tree contains the **v1.0.1 corrective release candidate** —
-synthetic-generator data-loss protection, security/triage cleanup, public
-documentation and YouTube/video materials, and fresh verification. The
-`v1.0.1` tag and GitHub Release are published **only after owner GO** on the
-verified commit; see [release notes](docs/release-notes-v1.0.1.md),
+**Latest published stable release:** [`v1.0.1`](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1)
+(2026-12-28; tag `v1.0.1` → `3fbb526`; normal **Latest** release with 14
+checksum-verified assets). v1.0.0 and its 10 assets remain available and
+unchanged. v1.0.1 adds synthetic-generator data-loss protection, security/triage
+cleanup, the Nightly CI fix (PR #38), public documentation and YouTube/video
+materials, and fresh verification; see [release notes](docs/release-notes-v1.0.1.md),
 [CHANGELOG](CHANGELOG.md), [security triage](docs/security-triage-v1.0.1.md) and
 [known limitations](docs/known-limitations.md). Historical `v1.0.0`, rc.3 and
 rc.4 tags/evidence are not moved or rewritten.
+
+**Maintenance mode.** v1.0.1 closes the current development stage. The
+repository remains **public** and **not archived**; no new feature development is
+planned. Security/critical maintenance fixes may be prepared as a future patch
+with explicit owner approval. Roadmap items remain in Issues #28–#34 (#18
+umbrella); #32 (NFR-02/03) and #34 (historical residual) stay open.
 
 ## Try the isolated synthetic demo
 
@@ -132,7 +138,7 @@ responds. The gateway remains a separate service, not an n8n node.
 | RAG-HARD-01 (deterministic local) | Frozen 235-query set + 58 expanded unanswerables: Tx Recall@10 1.000000, Doc Recall@10 0.994350, unanswerable detection 1.000000; **false citations 0 on unanswerable sets**. Limits: 3 answerable `FX Transfer` extra-citation queries, 1 document miss, authoring bias. |
 | Arm E local 3B (CPU-only, mock/replay) | 3/3 repeats; utility 0.867361 (CI 0.854167–0.879861); validity 0.469444; 191/360 invalid proposals rejected, none accepted; 7B pilot worse. |
 | Security controls | ST-01–ST-16 16/16; egress 107/107; redirect 16/16; netns 8/8; secret scan 190 findings / 0 real or suspected (v1.0.0 evidence). Current CodeQL/Dependabot/secret-scanning state: [security triage](docs/security-triage-v1.0.1.md). |
-| v1.0.1 checks | PR #35/#36/#37/#38 CI 7/7; **manual full workflow dispatch run [52287979960](https://github.com/SergeyGer/PrivateVault-CFO/actions/runs/52287979960) success** including fixed Nightly: integration 46 (0 failed, 3 skipped), security 45 (0 failed, 0 skipped), ST-07 PASS; CodeQL 0 open; Dependabot 0; secret scanning 0; generator 35 tests + byte-identical 995-file regeneration; clean-checkout demo: v1.0.1 health, 100 synthetic imports/28 accounts/955 transactions seeded, login, supported RAG answer with 4 citations, no-data abstention, demo upload/hybrid 403 guards; gateway no-consent negative tests pass. NFR-02 NOT RUN; NFR-03 not verified at ≥85% (owner-accepted limits). Details: [release notes](docs/release-notes-v1.0.1.md). |
+| v1.0.1 (released) | PR #35/#36/#37/#38 CI 7/7; **final manual full workflow dispatch run [52289059655](https://github.com/SergeyGer/PrivateVault-CFO/actions/runs/52289059655) success** — all 7 required jobs + Nightly: integration 46 (0 failed, 3 skipped), security 45 (0 failed, 0 skipped), ST-07 PASS; CodeQL 0 open; Dependabot 0; secret scanning 0; generator 35 tests + byte-identical 995-file regeneration; clean-checkout demo and demo-from-published-tag: health 1.0.1, 100 synthetic imports/28 accounts/955 transactions, login, RAG answer with 4 citations, no-data abstention, upload 403 guard; gateway no-consent negative tests pass. 14 release assets downloaded and checksum-verified. NFR-02 NOT RUN; NFR-03 not verified at ≥85% (owner-accepted limits). Details: [release notes](docs/release-notes-v1.0.1.md). |
 
 **Not established:** live accuracy for arbitrary real statements, formal
 anonymity/differential privacy, account-wide ZDR, independent audit or
@@ -159,7 +165,7 @@ Do not open a public issue with exploit details, credentials or real data.
   index](docs/public-artifacts.md)
 * **Run and operate:** [clean-checkout demo](docs/demo.md) · [deployment](docs/deployment.md) ·
   [runbook](docs/runbook.md) · [testing](docs/testing.md)
-* **Design and evidence:** [v1.0.1 candidate evidence](evidence/v1.0.1/README.md) · [architecture](docs/architecture.md) ·
+* **Design and evidence:** [v1.0.1 evidence](evidence/v1.0.1/README.md) · [architecture](docs/architecture.md) ·
   [privacy gateway](docs/privacy-gateway.md) · [data model](docs/data-model.md) ·
   [RAG-HARD](docs/rag-hard-gate.md) · [Arm E](docs/arm-e.md) · [security testing](docs/security-testing.md) ·
   [known limitations](docs/known-limitations.md) · [v1.0.0 evidence index](evidence/v1.0.0/README.md)
