@@ -6,7 +6,18 @@ RAG, and a consent-gated hybrid AI path where a separate Financial Privacy
 Gateway permits only typed, coarse features. All data in the repository is
 synthetic.
 
-**Current stable release: `v1.0.0`** (published 2026-12-25;
+[![Watch the 60-second PrivateVault CFO demo](https://raw.githubusercontent.com/SergeyGer/PrivateVault-CFO/main/docs/video/privatevault-cfo-youtube-thumbnail.png)](https://youtu.be/G3Ae4k0_Zo0)
+
+[Watch the demo on YouTube](https://youtu.be/G3Ae4k0_Zo0) · [Video materials and archive](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/README.md)
+
+**Current state (2026-12-28):** latest published stable release is **`v1.0.0`**
+(2026-12-25); **`v1.0.1`** is the current corrective release candidate
+(generator safety, security triage, README/YouTube refresh, fresh verification)
+— tag/release only after owner GO. See [Roadmap](Roadmap),
+[release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md)
+and [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
+
+**v1.0.0 baseline:** `v1.0.0` (published 2026-12-25;
 [GitHub Release](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0);
 tag `v1.0.0`; Python/API/web/UI `1.0.0`). Runtime tested commit:
 `a7d2327` (fresh provenance PASS: clean-checkout 9/9, 0 skipped, 0 blockers;
@@ -50,6 +61,7 @@ for current counts.
 
 | Page | Focus |
 | --- | --- |
+| [Roadmap](Roadmap) | Active issues, owner actions, release gate (source of truth: GitHub Issues/Releases) |
 | [System Architecture](System-Architecture) | Components, deployment topology and trust boundaries |
 | [n8n Workflows](n8n-Workflows) | Real screenshots and orchestration logic |
 | [Ingestion Workflow](Ingestion-Workflow) | Workflow A: validation, bounded polling, error handling |
@@ -77,10 +89,14 @@ approved DTO was sent and budget reserved, with local fallback/rejection not
 undoing disclosure. Quick-tunnel links are ephemeral and not permanent. OpenRouter
 ZDR is key-scoped: request config is API/gateway-verified, guardrail scope is
 owner-attested (no Management Key); no account-wide ZDR, independent-audit or
-absolute-confidentiality claim. Non-blocking owner actions: manual Social
-Preview upload (GitHub REST has no endpoint), optional v2 public-evidence
-sanitization, optional host firewall/durable URLs. Post-v1.0.0 backlog: Issues
-#9 and #18. GitHub About topics set (20). See [Limitations](Limitations) and the
+absolute-confidentiality claim. Security triage v1.0.1: CodeQL **0 open** (8 → 0; rc.3 helper retired from
+current branch, synthetic fixture alerts dismissed individually as false
+positives), Dependabot **0**, secret scanning **0** (push protection enabled);
+see [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
+v1.0.1 P0 fixes: generator safety PR #26; security retirement PR #27.
+Remaining owner-gated roadmap: Issues **#28–#34** (umbrella #18); Social Preview
+manual upload remains optional; YouTube caption track owner-confirm pending.
+GitHub About topics set (20). See [Limitations](Limitations) and the
 [Release Readiness Report](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-readiness-report.md).
 
 * [README](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/README.md)

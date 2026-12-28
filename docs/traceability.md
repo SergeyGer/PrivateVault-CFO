@@ -1,5 +1,12 @@
 # Requirement and evidence traceability
 
+> **Historical v1.0.0-rc.4 traceability snapshot (2026-12-25).** Current
+> v1.0.1 status and owner actions: [release notes](release-notes-v1.0.1.md),
+> [security triage](security-triage-v1.0.1.md) and
+> [Roadmap wiki](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Roadmap).
+> rc.4 evidence/tag and the v1.0.0 baseline remain preserved; retired review
+> tunnel URLs are not durable links.
+
 Snapshot: `v1.0.0-rc.4` (release label; package metadata reports `1.0.0rc4`),
 2026-12-25. The rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS;
 the rc.4 public demo and video have passed AC-11 and AC-12. Requirements are from
@@ -136,8 +143,8 @@ the frozen corpus/splits.
 | AC-08 | 100% scripted outages → local/degraded result, no policy relaxation, errors visible | rc.3 fault-injection acceptance: 10/10 cases (cloud timeout/429/503/circuit, local-model outage, gateway DB/DB/Qdrant outages, no-cloud local-only/denial), 126/126 policy-relaxation checks, `policy_relaxed=false`; ST-13 still covers the unit path. | PASS (synthetic evidence) |
 | AC-09 | Strict arm utility ≥90% of full-context; report CI and incremental value; if missed block hybrid | rc.3 three complete live repeats: D 1.0 vs A 0.9896/0.9917/0.9896; ratios 1.010527/1.008403/1.010527 (mean 1.009819); 120 paired tasks each. **PASS** in all three (`evidence/v1.0.0-rc.3/benchmark-repeats/`). | PASS (live repeats) |
 | AC-10 | Report reconstruction/linkability vs baseline; freeze high-risk thresholds on dev; deny flagged held-out combinations; no anonymity claim | rc.3 frozen gate denies 16/16 held-out high-risk combinations, allows 17/17 ordinary (0 false denials), known-anchor mean 3.0087 pp, linkability 0.3333 after gate; budget concurrency/restart and mock regression pass. Current rc.4 matrix records **PASS** on this retained evidence, independent of the now-complete Arm E 3/3 run (utility 0.867361). | PASS (risk gate) |
-| AC-11 | Public demo acceptance: desktop/mobile, allowed/blocked payload inspection, decision trace, benchmark evidence, access/session isolation, replay labels | rc.4 local and public quick-tunnel acceptance passed: 22 screenshots each, desktop + mobile, anonymous denial, session/CSRF isolation, demo guards, allowed/blocked payload inspection, decision trace and benchmark/evidence checks, replay labels. The tunnel is ephemeral (`https://contests-namespace-indoor-timely.trycloudflare.com`). | PASS (ephemeral public tunnel) |
-| AC-12 | 60 ± 2 s video: first 5 s problem, final 5 s repo URL, English VO, captions, no secrets, MP4, streaming link, claim review | rc.4 60.000 s 1920×1080 H.264/AAC 30 fps video with embedded `mov_text` + SRT/VTT, English TTS voiceover, public HTTP 200/206 and mobile 390×844 playback; verified repository URL in the final 5 s. Public review page is an ephemeral quick tunnel (`https://taken-root-teenage-schools.trycloudflare.com/`); no YouTube upload; durable deliverable is the GitHub-hosted MP4. | PASS (ephemeral review page; owner visual review pending) |
+| AC-11 | Public demo acceptance: desktop/mobile, allowed/blocked payload inspection, decision trace, benchmark evidence, access/session isolation, replay labels | rc.4 local and public quick-tunnel acceptance passed: 22 screenshots each, desktop + mobile, anonymous denial, session/CSRF isolation, demo guards, allowed/blocked payload inspection, decision trace and benchmark/evidence checks, replay labels. The acceptance tunnel was ephemeral and is retired; its URL is not retained in current docs. | PASS (ephemeral public tunnel) |
+| AC-12 | 60 ± 2 s video: first 5 s problem, final 5 s repo URL, English VO, captions, no secrets, MP4, streaming link, claim review | rc.4 60.000 s 1920×1080 H.264/AAC 30 fps video with embedded `mov_text` + SRT/VTT, English TTS voiceover, public HTTP 200/206 and mobile 390×844 playback; verified repository URL in the final 5 s. The review page used an ephemeral Quick Tunnel (retired; URL not retained); the video was later published on YouTube (<https://youtu.be/G3Ae4k0_Zo0>); downloadable SRT/VTT and the GitHub-hosted MP4 are the durable archive. | PASS (ephemeral review page; owner visual review pending) |
 
 ## 6. Threat/security-test mapping
 

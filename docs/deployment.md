@@ -7,31 +7,30 @@ hybrid profile adds a single allowlisted egress proxy. This document covers
 profiles, trust boundaries, configuration, n8n bootstrap, builds, backups,
 secret rotation and evidence.
 
-**Current snapshot:** `v1.0.0-rc.4` (2026-12-25; package metadata `1.0.0rc4`).
-The rc.4 release tag `v1.0.0-rc.4` is published and final provenance is PASS. rc.4 adds the
-RAG-HARD-01 evidence/abstention gate, the completed Arm E repeat matrix (3/3
-repeats plus a 7B post-selection reference), and security hardening. The
-OpenRouter app request config passes and the target inference key's effective
-`data_policy.zdr_required` is **true for all five model groups** (API-verified
-2026-12-25T08:49Z); paid- and free-model training are disabled; the two
-approved models are available via Azure. The signed owner evidence confirms the
-dedicated **PrivateVault-CFO-Privacy** guardrail in the existing Default
-Workspace (not a workspace-wide default), Safety Retention exceptions off,
-logging/Broadcast/data-use discount off, exclusive account/key use and the
-reviewed residual USD 0.01252510. Final read-only verification is
-`ready_for_closure` / `owner_attested_ready`; PV-1301 is **PASS**; global account
-privacy is unchanged and no account-wide claim is made.
-`OPENROUTER_MANAGEMENT_KEY` stays intentionally absent. The exposed n8n owner password was rotated and validated,
-and the obsolete old-salt `.env` backup was validated and removed. The host
-firewall is **not applied** and no host change was made. The rc.4 demo/video
-evidence reports `1.0.0rc4`; the local API image may still report
-`1.0.0rc3` and the final local/demo images still need a rebuild from the rc.4
-commit. The latest acceptance
-matrix records 12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN; the rc.4 public demo and
-video pass AC-11/AC-12 via ephemeral quick tunnels. `v1.0.0` is not authorized.
-See
-[security-testing.md](security-testing.md) and
-[release-provenance.md](release-provenance.md).
+**Current status (2026-12-28):** **v1.0.0** stable is published
+(2026-12-25); **v1.0.1** is the current corrective release candidate, tagged and
+published only after owner GO. v1.0.1 adds synthetic-generator data-loss
+protection, security triage (CodeQL 8 open → 0), the public docs/video refresh
+and fresh verification. See [release notes v1.0.1](release-notes-v1.0.1.md),
+[security triage v1.0.1](security-triage-v1.0.1.md) and
+[known limitations](known-limitations.md).
+
+OpenRouter: PV-1301 is **PASS** — request-level ZDR/data-collection/training/
+allowlist/key-match controls are API/gateway-verified and guardrail scope,
+Safety Retention/logging, inheritance and key exclusivity are owner-attested
+(dedicated **PrivateVault-CFO-Privacy** guardrail in the existing Default
+Workspace, not workspace-wide; no Management Key; no account-wide ZDR claim;
+reviewed residual USD 0.01252510). The n8n owner password was rotated and
+validated; the obsolete old-salt `.env` backup was validated and removed. The
+project nftables host template is **not applied**; pre-existing UFW allows SSH
+only. Do not expose n8n or any service beyond loopback without a new review.
+
+The v1.0.0 baseline evidence is historical and preserved; current v1.0.1
+verification is recorded in the release notes/owner report. `v1.0.0` release
+tags and `evidence/v1.0.0*` are not rewritten. See
+[security-testing.md](security-testing.md),
+[release-provenance.md](release-provenance.md) and
+[evidence index](../evidence/v1.0.0/README.md).
 
 Related documents: [n8n workflows](n8n-workflows.md),
 [operator runbook](runbook.md), [firewall/egress notes](../infra/firewall/README.md),
@@ -325,22 +324,22 @@ invalid provider/model allowlists or Safety Retention providers before egress.
 Effective ZDR-only requires the owner's **separate project-key Guardrail
 Policy in the existing Default Workspace** (owner decision; global account
 privacy unchanged), because request-level `zdr` follows that guardrail/account
-setting. **rc.4 status is PASS (PV-1301)**
-(`evidence/v1.0.0-rc.4/security/openrouter_privacy.json`): with the signed
-owner evidence the final read-only verification is `ready_for_closure` /
-`owner_attested_ready`; the target inference key's effective `zdr_required` is
-**true for all five groups** (API-verified 2026-12-25T08:49Z);
-`paid_model_training_disabled=true` and `free_model_training_disabled=true`;
-the two approved models are available via Azure.
-`OPENROUTER_MANAGEMENT_KEY` is intentionally absent, so guardrail assignment,
-key exclusivity, Safety Retention exclusion, the exact allowlist and
+setting. **Status is PASS (PV-1301, key-scoped)**
+(`evidence/v1.0.0-rc.4/security/openrouter_privacy.json`, rechecked for
+v1.0.1): with the signed owner evidence the final read-only verification is
+`ready_for_closure` / `owner_attested_ready`; the target inference key's
+effective `zdr_required` is **true for all five groups** (API-verified
+2026-12-25T08:49Z); `paid_model_training_disabled=true` and
+`free_model_training_disabled=true`; the two approved models are available via
+Azure. The dedicated **PrivateVault-CFO-Privacy** guardrail is assigned directly
+to the target key in the existing Default Workspace (not a workspace-wide
+default). `OPENROUTER_MANAGEMENT_KEY` is intentionally absent, so guardrail
+assignment, key exclusivity, Safety Retention exclusion, the exact allowlist and
 prompt/observability logging remain owner-attested, not independently verified.
-The owner must create/assign a dedicated **PrivateVault CFO** Guardrail Policy
-to the target key and not make it a workspace-wide default. Complete the
-sanitized owner attestation steps in
-[openrouter-zdr-owner-actions.md](openrouter-zdr-owner-actions.md) before
-claiming any ZDR-only or account-wide outcome, and rerun after the target-key
-flags flip true.
+Global account privacy is unchanged; no account-wide ZDR claim is made. Keep the
+sanitized owner evidence current and re-run
+[openrouter-zdr-owner-actions.md](openrouter-zdr-owner-actions.md) checks before
+claiming any new scope; never widen the claim beyond the dedicated project key.
 
 ### Local model runtime (reference VPS)
 
@@ -574,8 +573,8 @@ Suites are `lint`, `static`, `unit`, `integration`, `security`, `e2e`,
 
 ```bash
 make evidence                          # all suites, skips allowed; RELEASE defaults to package version
-make evidence RELEASE=v1.0.0-rc.4 SUITE=unit
-make verify-release RELEASE=v1.0.0-rc.4   # strict release gate
+make evidence RELEASE=v1.0.1 SUITE=unit
+make verify-release RELEASE=v1.0.1   # strict release gate
 ```
 
 `lint` runs `ruff check .` plus `compileall`; `static` runs
@@ -631,7 +630,8 @@ enabled; CI is green on the tested commit.
   selected provider key (`OPENROUTER_API_KEY` or `DEEPSEEK_API_KEY`) must be a
   real key, and the hybrid override must be in use. For OpenRouter, also confirm
   the model/provider allowlists and the owner's project-key ZDR-only guardrail
-  (PV-1301 remains blocked without its attestation/key-exclusivity evidence).
+  (PV-1301 is PASS key-scoped, with owner-attested guardrail scope and key
+  exclusivity; no account-wide claim).
 * **OpenRouter preflight failure**: check `/health/ready`, gateway logs for
   `PROVIDER_CONFIG_INVALID`/`DESTINATION_NOT_CONFIGURED`, the model allowlist,
   provider slug `azure`, and the gateway-only key; do not bypass the privacy

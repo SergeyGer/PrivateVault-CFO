@@ -53,7 +53,25 @@ Useful targets (see `make help`):
 | `make benchmark-run` | POST `/v1/benchmarks/run` on a running API (quick) |
 | `make evidence` / `make verify-release` | write/verify `evidence/<release>/<suite>/` |
 | `make up` / `make hybrid-up` / `make demo-up` / `make test-up` | Compose profiles |
-| `make seed-demo` | seed synthetic demo data |
+| `make seed-demo` / `make demo-seed` | seed synthetic demo data (local DB or the isolated demo stack) |
+| `make demo-down` | stop the isolated demo project (volumes preserved) |
+
+For the isolated synthetic demo from a clean checkout:
+
+```bash
+git clone https://github.com/SergeyGer/PrivateVault-CFO.git
+cd PrivateVault-CFO
+cp .env.example .env     # replace change_me_* for any private/hybrid use; demo creds are public
+make demo-up
+make demo-seed
+# http://127.0.0.1:28000 — login demo / synthetic-demo-2026 (docs/demo.md)
+make demo-down
+```
+
+If you regenerate the synthetic corpus in place, use the safe path documented in
+`docs/synthetic-corpus.md` (`--force` verifies manifest/composition/checksums and
+stages before atomic replacement). Never delete the frozen corpus or bypass it
+manually.
 
 CI (`.github/workflows/ci.yml`) runs lint/compile, unit tests, frontend
 typecheck/build, static schema/policy/secret/workflow checks, and integration

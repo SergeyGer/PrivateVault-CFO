@@ -8,26 +8,26 @@ not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGe
 
 ## Release status
 
-`v1.0.0-rc.4` is a release candidate, **not `v1.0.0`**. No `v1.0.0` tag or
-release is authorized. The latest generated acceptance matrix records **12 PASS,
-0 FAIL, 0 BLOCKED, 0 NOT RUN**; AC-11 and AC-12 pass on the rc.4 public demo
-and video, while final provenance is PASS. Mandatory gates are separate: RAG-HARD-01 PASS,
-PV-1302-ARM-E PASS, NET-ENFORCE-01 PASS, PV-1301-OPENROUTER-ZDR PASS,
-PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
+**Latest published stable release:** `v1.0.0` (2026-12-25; 12/12 AC, 5/5 gates,
+provenance PASS; tag `v1.0.0`). **v1.0.1** is the current corrective release
+candidate (generator safety, security triage, docs/YouTube refresh, fresh
+verification); tag/release only after owner GO. See [Roadmap](Roadmap),
+[release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md)
+and
+[security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
+PV-1301 is PASS key-scoped; no account-wide ZDR claim.
 
 ## Still open / blocked
 
-* **rc.4 public demo and video pass (AC-11, AC-12).** Local and public
-  acceptance passed (22 screenshots each, desktop + mobile) against an
-  ephemeral Cloudflare quick tunnel (URL not retained as a permanent link; the
-  tunnel is not durable and there is no per-visitor workspace isolation or
-  per-session reset). The 60-second English video (60.000 s, 1920×1080 H.264/AAC,
-  embedded + SRT/VTT captions) passed media, HTTP 200/206 and mobile playback
-  checks; its review page used another ephemeral tunnel (URL not retained), no
-  YouTube upload was made and the durable deliverable is the GitHub-hosted MP4.
-  rc.3 media is historical. Owner visual baseline acceptance is recorded; the
-  Social Preview is approved with manual upload remaining optional (GitHub REST
-  has no upload endpoint).
+* **rc.4 public demo/video (historical) and current video.** rc.4 local/public
+  acceptance passed (22 screenshots each, desktop + mobile) via ephemeral
+  tunnels that are retired and not durable; no per-visitor isolation/reset. The
+  v2 60-second video (real n8n scene; 60.000 s, 1920×1080, H.264/AAC, embedded
+  + SRT/VTT) is published on YouTube (<https://youtu.be/G3Ae4k0_Zo0>); link,
+  title and author verified via oEmbed. YouTube's bot check blocked independent
+  caption/playback inspection here; downloadable captions are verified; owner to
+  confirm the YouTube caption track. rc.3 media is historical. Social Preview is
+  approved; manual upload remains optional (GitHub REST has no endpoint).
 * **Post-egress fallback is not a no-disclosure guarantee:** pre-egress denial
   makes no provider call and reserves no disclosure, but once approved the
   budget is reserved before the provider call and the approved DTO may already
@@ -64,9 +64,13 @@ PV-1305-PROVENANCE PASS. A 12/12 matrix would still not authorize `v1.0.0`.
   loopback-only; external-IP probes closed; only ephemeral Quick Tunnels expose
   the synthetic demo and public video review assets. Active egress 107/107,
   redirect 16/16 and isolated netns 8/8 pass, but this remains a residual layer.
-* **CodeQL/public evidence:** **8 open alerts remain** (synthetic corpus 9–12;
-  rc.3 historical range-server 3–6); **none on release runtime code**; alerts
-  1/7/8/13 fixed/closed; 2/22/23 reviewed false positives. Public evidence
+* **CodeQL/public evidence (v1.0.1):** **0 open** — non-running rc.3 helper
+  retired from current branch (original in immutable tag), synthetic corpus
+  alerts 9–12 dismissed individually as false positives; Dependabot 0; secret
+  scanning 0 (push protection); private vulnerability reporting enabled. No
+  scanner disabled or path excluded. Historical git/tags/branches retain legacy
+  path strings, dead tunnel URLs, one VPS hostname and the retired helper
+  (owner decision #34; no rewrite). Public evidence
   retains masked label/workspace UUID as binding identifiers; optional v2
   hash-commitment sanitization deferred (owner re-sign).
 * **RAG-HARD-01 limits:** the gate passes, but held-out questions were authored

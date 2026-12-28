@@ -53,12 +53,19 @@ with real data (it must not be).
 * `check_evidence_integrity.py --release v1.0.0-rc.3 --json` → checksum verification **281/281**, no mismatches/missing; rc.3 manifest/checksum delta is exactly `range-server.py → RETIRED.md`; historical provenance warnings remain documented.
 * Security scans: see final section for post-merge CodeQL state and alert inventory. No real secret was found; if one had been found, publication would have stopped and the owner notified privately.
 
-## Post-merge state (filled after CodeQL rescan of the merged commit)
+## Post-merge state
 
-* **CodeQL open:** _pending post-merge rescan_.
-* **Dependabot open:** 0.
-* **Secret scanning open:** 0; push protection enabled.
-* **Open PRs:** 0 after merge (plus this document's PR while pending).
+Post-merge rescan on **`main` `b4453855`** (PR #27; CodeQL default setup, GitHub Actions "Push on main" completed **success**):
+
+| Category | Before (snapshot) | After (#26 + #27 merged) |
+| --- | --- | --- |
+| Open PRs | 0 | **0** |
+| CodeQL code scanning | **8 open** (3–6 rc.3 helper; 9–12 synthetic fixtures) | **0 open** — 3–6 closed by retirement; 9–12 dismissed false positive with per-alert comments |
+| Dependabot alerts | 0 (endpoint enabled, 204) | **0** |
+| Secret scanning alerts | 0 (enabled; push protection enabled) | **0** |
+| Private vulnerability reporting | enabled | **enabled** |
+
+No scanner was disabled, no path was excluded, and no alert was closed without an individual reason. CI results for the merged security PR are recorded in the owner report; the GitHub checks are the authoritative source.
 
 ## Residual risk / owner decisions
 

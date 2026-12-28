@@ -2256,9 +2256,9 @@ def main(argv: list[str] | None = None) -> int:
         "environment": {
             "platform": platform.platform(),
             "python": platform.python_version(),
-            "python_executable": sys.executable,
+            "python_executable": "omitted (local interpreter path)",
             "cpu_count": os.cpu_count(),
-            "hostname": platform.node(),
+            "hostname": "omitted (local host)",
             "generated_at": _now(),
         },
         "artifacts": {

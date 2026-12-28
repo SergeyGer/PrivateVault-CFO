@@ -1,76 +1,81 @@
-# Public artifacts — draft for README / release notes
+# Public materials index
 
-**Merged draft.** The section below has been integrated into the root
-`README.md` (`## Public artifacts`); this file remains as a working draft and
-link checklist for the final push. Links use repository-root paths (`/docs/...`, `/evidence/...`) so they work
-both in the root README and when this draft is viewed in `docs/`. All paths
-resolve after the rc.4 tree is pushed; the public demo and review URLs are
-**ephemeral Cloudflare Quick Tunnels** and must be re-checked before any external
-announcement.
-
-## Suggested README section
-
-### Public artifacts
-
-PrivateVault CFO is a local-first synthetic demonstrator. Everything below is
+PrivateVault CFO is a local-first synthetic demonstrator. Everything here is
 synthetic data or mock/replay evidence; no real banking data, live provider
-traffic or production certification is claimed.
+traffic or production certification is claimed. This page indexes durable
+public materials; it replaces the earlier rc.4 working draft and its ephemeral
+review-tunnel links.
 
-* **Public synthetic demo (AC-11, ephemeral):**
-  <https://contests-namespace-indoor-timely.trycloudflare.com> — isolated
-  `pvcfo-demo` Compose project, local-only, mock/replay, demo-mode guarded. The
-  public synthetic-demo login is documented in
-  [`docs/demo.md`](/docs/demo.md). Do not reuse that credential for real data.
-* **Screenshots (AC-11):** 22 real-application images at 1440×900 desktop and
-  390×844 mobile, captured from the isolated demo. Start at
-  [`docs/screenshots/rc4/README.md`](/docs/screenshots/rc4/README.md); manifest
-  and checksums are under
-  [`evidence/v1.0.0-rc.4/screenshots/`](/evidence/v1.0.0-rc.4/screenshots/).
-* **60-second video (AC-12):**
-  [`docs/video/privatevault-cfo-60s.mp4`](/docs/video/privatevault-cfo-60s.mp4)
-  — 60.000 s, 1920×1080, H.264/AAC, English voiceover and SRT/WebVTT captions.
-  Poster, review page and source script:
-  [`docs/video/`](/docs/video/), [`docs/video-script.md`](/docs/video-script.md).
-  Temporary public review page (ephemeral):
-  <https://taken-root-teenage-schools.trycloudflare.com/>. Evidence, manifest and
-  checksums: [`evidence/v1.0.0-rc.4/video/`](/evidence/v1.0.0-rc.4/video/).
-* **Social Preview artwork:** [`docs/social-preview/`](/docs/social-preview/)
-  contains the 1280×640 PNG, 2× export, 640×320 feed check, SVG source, final
-  alt text and owner upload instructions. GitHub upload is pending and is an
-  owner action; no API upload was performed.
-* **Acceptance evidence:** start at
-  [`evidence/v1.0.0-rc.4/`](/evidence/v1.0.0-rc.4/), with the generated
-  [`docs/acceptance-matrix.md`](/docs/acceptance-matrix.md). Regenerate the matrix after integrating the rc.4 AC-11/AC-12 evidence with
-  `python3 scripts/acceptance_matrix.py`; the matrix is not hand-edited.
-* **Known limitations:** [`docs/known-limitations.md`](/docs/known-limitations.md).
-  In particular: the demo/public-video links are ephemeral, the demo shares one
-  synthetic workspace, there is no per-visitor isolation or session reset, and
-  no live-provider/real-data claim is made.
+## Video and thumbnails
 
-## Artifact index
+* **Published video:** [PrivateVault CFO — Privacy-First Financial AI with n8n,
+  Local RAG & Ollama](https://youtu.be/G3Ae4k0_Zo0) (YouTube; 60-second demo).
+  Link/title/author verified via YouTube oEmbed on 2026-12-28. YouTube's bot
+  check prevented independent playback/caption inspection from this
+  environment; owner to confirm the YouTube caption track in YouTube Studio.
+* **Thumbnail:** [`docs/video/privatevault-cfo-youtube-thumbnail.png`](video/privatevault-cfo-youtube-thumbnail.png)
+  (1280×720) + SVG source; used for the YouTube link preview and available for
+  other uploads.
+* **Archive:** [`docs/video/README.md`](video/README.md) lists the updated v2
+  MP4 (real n8n scene), the v1.0.0 baseline MP4, SRT/WebVTT captions, posters,
+  no-subtitle variant, storyboard/narration/verification and technical details.
+  Direct download links and build details live there, not in the root README.
 
-| Artifact | Durable path | Public/temporary URL |
-| --- | --- | --- |
-| Screenshots (22) | `docs/screenshots/rc4/`; `evidence/v1.0.0-rc.4/screenshots/` | Demo tunnel (above) |
-| Local + public demo acceptance | `evidence/v1.0.0-rc.4/public-demo/` | Demo tunnel (above) |
-| Video MP4 | `docs/video/privatevault-cfo-60s.mp4` | `https://taken-root-teenage-schools.trycloudflare.com/` |
-| Video poster / captions | `docs/video/privatevault-cfo-60s-poster.png`, `.srt`, `.vtt` | Same review page |
-| Video evidence + manifest | `evidence/v1.0.0-rc.4/video/` | — |
-| Social Preview assets | `docs/social-preview/`; `evidence/v1.0.0-rc.4/social-preview/` | Owner upload pending |
-| Source video script | `docs/video-script.md` | — |
+## Demo and screenshots
 
-## Publication notes for the Lead
+* **Run locally:** `make demo-up` → `make demo-seed` → <http://127.0.0.1:28000>
+  with the intentionally public demo login documented in
+  [`docs/demo.md`](demo.md#demo-login). Stop with `make demo-down`.
+* **Demo limits:** synthetic P10 only, mock/replay, local-only, demo-mode
+  guards, shared workspace without per-visitor reset; no durable public demo is
+  claimed. Earlier public-demo acceptance used ephemeral Cloudflare Quick
+  Tunnels; those links are retired and are not durable. Do not treat any old
+  tunnel URL as live.
+* **Screenshots:** 22 real rc.4 desktop/mobile screenshots under
+  [`docs/screenshots/rc4/`](screenshots/rc4/README.md); four real n8n editor
+  captures plus compact presentation crops under
+  [`docs/screenshots/n8n/`](screenshots/n8n/README.md). Full-size originals are
+  preserved.
+* **Screenshots/video evidence:** `evidence/v1.0.0-rc.4/{screenshots,video,public-demo}/`
+  and `evidence/v1.0.0-rc.4/` are historical rc.4 acceptance records; current
+  v1.0.1 evidence is under `evidence/v1.0.1/` when published (see release notes).
 
-1. Re-check the two Quick Tunnel URLs and the demo login before publishing; both
-   tunnels are process-lifetime only.
-2. Verify the generated `docs/acceptance-matrix.md` (regenerated after integrating the rc.4 AC-11/AC-12 evidence); regenerate with the script
-   if evidence changes and do not hand-edit the generated statuses.
-3. Decide whether to upload the MP4 to a durable video platform (for example
-   YouTube) and replace the temporary review link in public artifacts with that
-   URL. The MP4/SRT/VTT are already in the repository.
-4. Upload the Social Preview image through the GitHub owner UI using
-   [`docs/social-preview/README.md`](/docs/social-preview/README.md) if it has not
-   already been done. No token/API upload was performed.
-5. Keep the synthetic/demo labels and the limitations statement alongside any
-   public announcement. Do not describe the demo as a durable public deployment
-   or the mock/replay results as live-provider measurements.
+## Architecture, code and results
+
+* [README](../README.md) — entry point and clean-checkout demo.
+* [System architecture](architecture/system-architecture.png) ·
+  [Hybrid AI data flow](architecture/hybrid-ai-data-flow.png) ·
+  [Architecture notes](architecture.md) · [Architecture visuals](architecture/README.md)
+* [n8n workflows](n8n-workflows.md) · [Privacy gateway](privacy-gateway.md) ·
+  [RAG-HARD](rag-hard-gate.md) · [Arm E](arm-e.md) ·
+  [Known limitations](known-limitations.md) · [Security triage v1.0.1](security-triage-v1.0.1.md)
+* [Acceptance matrix](acceptance-matrix.md) · [release notes v1.0.1](release-notes-v1.0.1.md) ·
+  [release notes v1.0.0](release-notes-v1.0.0.md) · [CHANGELOG](../CHANGELOG.md)
+* [Wiki](https://github.com/SergeyGer/PrivateVault-CFO/wiki) including
+  [Roadmap](https://github.com/SergeyGer/PrivateVault-CFO/wiki/Roadmap)
+
+## Release assets and source
+
+* [GitHub Releases](https://github.com/SergeyGer/PrivateVault-CFO/releases) —
+  published stable release assets; `v1.0.0` remains available. The `v1.0.1`
+  tag/release is published only after owner GO on the verified commit.
+* [Source repository](https://github.com/SergeyGer/PrivateVault-CFO) ·
+  [Issues](https://github.com/SergeyGer/PrivateVault-CFO/issues) ·
+  [Security policy](../SECURITY.md) · [vulnerability reporting](https://github.com/SergeyGer/PrivateVault-CFO/security/advisories/new)
+
+## Social Preview
+
+Artwork exists under [`docs/social-preview/`](social-preview/README.md)
+(1280×640, 2× export, 640×320 feed check, SVG, alt text and owner instructions).
+Owner approval is recorded; GitHub REST has no social-preview upload endpoint,
+so manual upload via Settings → Social preview remains optional.
+
+## Publication notes
+
+* Use only durable repository/release/YouTube links. Retired Quick Tunnel URLs
+  are historical evidence only and must not be reused or presented as live.
+* Keep synthetic/demo/mock labels and limitations alongside any announcement.
+* Do not describe mock/replay/local results as live-provider measurements, and
+  do not claim account-wide ZDR, independent audit, certification or absolute
+  confidentiality.
+* No paid promotion, paid inference or procurement is proposed.

@@ -989,7 +989,7 @@ def main(argv: list[str] | None = None) -> int:
             **_environment(_tesseract_version()),
             "ocr_language": args.ocr_language,
             "git": _git_info(),
-            "command": [sys.executable, *sys.argv],
+            "command": ["python", *[str(arg).replace(sys.executable, "python") for arg in sys.argv[1:]]],
             "sanitized": True,
             "note": "No OCR text, counterparty, description or reference values are stored; only identifiers and metrics.",
         },

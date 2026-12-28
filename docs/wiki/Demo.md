@@ -34,9 +34,10 @@ It is not a private vault credential and must never be reused for real data.
   public screenshots, 16 independent HTTP checks. Anonymous requests were
   denied without data; CSRF, demo guards and session-cookie isolation were
   exercised; replay labels were visible.
-* The tunnel URL is recorded in
-  `evidence/v1.0.0-rc.4/public-demo/README.md`; it is ephemeral and must not be
-  treated as a permanent deployment.
+* The rc.4 tunnel URL is recorded only in historical
+  `evidence/v1.0.0-rc.4/public-demo/`; it is retired and must not be treated as
+  a permanent deployment. Current demo: local `make demo-up`/`make demo-seed`
+  and the YouTube video; no durable public demo is claimed.
 * **No per-visitor workspace isolation or per-session reset.** All authenticated
   visitors share the single seeded synthetic workspace. Cookies are stateless
   HMAC tokens; logout clears browser cookies only.
@@ -44,16 +45,20 @@ It is not a private vault credential and must never be reused for real data.
 
 ## Video and social preview
 
-The 60-second video (AC-12) is **produced and verified**: 60.000 s, 1920×1080,
-H.264/AAC, English voiceover and captions, and the repository URL in the final
-5 s. It was recorded from this isolated synthetic demo. The durable artifacts
-are `docs/video/privatevault-cfo-60s.mp4` (with poster, SRT/WebVTT and review
-page) and `evidence/v1.0.0-rc.4/video/`. A temporary public review page is served
-through an ephemeral Cloudflare Quick Tunnel; mobile playback was verified. No
-YouTube or other durable video-platform upload has been made. Social-preview
-artwork is produced under `docs/social-preview/` with a 1280×640 PNG, 2× export,
-640×320 feed check, SVG source and evidence manifest/checksums; owner approval
-and GitHub upload are pending.
+**Current video:** [PrivateVault CFO — Privacy-First Financial AI with n8n,
+Local RAG & Ollama](https://youtu.be/G3Ae4k0_Zo0) (published on YouTube;
+60-second v2 with a real n8n consent-gated scene). Link/title/author verified
+via YouTube oEmbed 2026-12-28; YouTube's bot check blocked independent
+caption/playback inspection from this environment — owner to confirm the YouTube
+caption track in YouTube Studio. Durable MP4/SRT/VTT/poster archive:
+[video materials](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/README.md)
+and `evidence/v1.0.0-rc.4/video/`. The rc.4 60-second baseline and its ephemeral
+review-tunnel page are historical; the tunnel is retired and not a durable link.
+
+Social-preview artwork is produced under `docs/social-preview/` (1280×640 PNG,
+2× export, 640×320 feed check, SVG, alt text and evidence manifest/checksums);
+owner approval is recorded. GitHub REST exposes no upload endpoint, so manual
+upload via Settings → Social preview remains optional.
 
 ## References
 

@@ -1,6 +1,7 @@
 # Known limitations
 
-Snapshot: **`v1.0.0` stable** (2026-12-25; release tag `v1.0.0` published; runtime tested commit `a7d2327`; final evidence/tag commit adds provenance/acceptance/docs only). Historical rc.4 (`816a6e6` / `aa55b3a`) and rc.3 evidence remain preserved unchanged.
+Snapshot: **`v1.0.1` release candidate** (2026-12-28; tag/release only after owner GO) on top of **`v1.0.0` stable** (2026-12-25; tag `v1.0.0`; runtime tested commit `a7d2327`). Historical rc.4 (`816a6e6` / `aa55b3a`) and rc.3 evidence remain preserved; current-branch rc.3 video composition is documented in `evidence/v1.0.0-rc.3/video/RETIRED.md`.
+v1.0.1 adds synthetic-generator data-loss protection, security triage (CodeQL 8 open → 0; helper retired; synthetic-fixture alerts dismissed individually as false positives), public-materials/docs/Youtube refresh, and fresh verification; see [release notes v1.0.1](release-notes-v1.0.1.md), [security triage v1.0.1](security-triage-v1.0.1.md) and [public materials index](public-artifacts.md). No old-release metrics are carried forward as v1.0.1 results.
 This file lists limits of the implementation and of the evidence. Absence from
 this list is not proof of completeness. See [traceability.md](traceability.md)
 for requirement-level status and [testing.md](testing.md) for executed vs
@@ -22,11 +23,15 @@ unexecuted checks.
   evidence; RAG-HARD/Arm E/risk figures were not recomputed as new v1.0.0
   benchmark runs. Fresh provenance/clean-checkout verifies the 1.0.0 runtime.
   Benchmark/evidence tooling remains pinned to the rc.4 namespace.
-* **CodeQL after v1.0.0 rescan:** **8 open alerts**, all synthetic/test (9–12,
-  synthetic corpus writers) or immutable rc.3 historical (3–6, non-running video
-  helper); **no open alert on release runtime code**. Alerts 1/7/8/13 were fixed
-  and closed; 2/22/23 dismissed as reviewed false positives; 24 closed.
-  Roadmap: Issue #18.
+* **CodeQL history:** v1.0.0 ended with **8 open alerts** (3–6 non-running rc.3
+  helper; 9–12 synthetic corpus writers), none on release runtime code. **v1.0.1
+  rescan: 0 open** — 3–6 closed by retiring the helper from the current branch
+  (original in immutable tag); 9–12 dismissed individually as synthetic-data
+  false positives with per-alert data-flow comments. No scanner disabled and no
+  path excluded; Dependabot 0; secret scanning 0 with push protection. See
+  [security triage v1.0.1](security-triage-v1.0.1.md). Historical git objects,
+  old tags/branches and the rc.3 tag retain the original helper and old artefacts
+  — do not run the historical helper.
 * **Network/firewall:** read-only review; no changes. Pre-existing UFW active
   (only SSH 22); app/demo/LLM/UI loopback; optional project nftables template
   not applied; public demo/video review tunnels are ephemeral; no durable
@@ -48,19 +53,39 @@ unexecuted checks.
 * **Promotion/media refinement (post-v1.0.0, separate docs/media PR):** compact
   n8n presentation crops are composed from the real captures (originals kept),
   the LinkedIn architecture graphic is a mobile-first 4:5 variant (wide version
-  retained), and a YouTube thumbnail is prepared; the DEV article now separates
-  pre-egress denial from post-egress fallback and qualifies RAG false citations
-  to the unanswerable sets. The v1.0.0 tag/release and historical evidence are
-  unchanged; no external publication was performed.
+  retained), and a 1280×720 YouTube thumbnail is used for the published video;
+  the DEV article now separates pre-egress denial from post-egress fallback and
+  qualifies RAG false citations to the unanswerable sets. The v1.0.0 tag/release
+  and historical evidence are unchanged. The video is published on YouTube by
+  the owner; DEV article and LinkedIn posts remain unpublished drafts awaiting
+  owner publication. No agent-side external publication was performed.
 * **Promotion/media update (post-v1.0.0, separate docs/media PR):** the updated
   60-second video v2 adds a real n8n scene and new narration/captions, but its
   non-n8n UI footage remains the owner-accepted rc.4 visual baseline (not a full
   1.0.0 re-recording); no live provider traffic is shown. Architecture diagrams
   and n8n screenshots are documentation, not new evidence runs; n8n screenshots
   include the generic "Personal" workspace label and avatar initials. The DEV
-  article and LinkedIn posts are drafts and were **not published**; the updated
-  video is for owner review. The v1.0.0 tag/release and historical evidence are
-  unchanged.
+  article and LinkedIn posts are drafts and were **not published**; the video is
+  published on YouTube (link/title verified via oEmbed; YouTube caption track
+  not independently verified from this environment — owner to confirm in
+  Studio). The v1.0.0 tag/release and historical evidence are unchanged.
+* **v1.0.1 verification limits:** NFR-02 latency targets are **NOT RUN** (no
+  current measurements) and NFR-03 branch coverage is **partial/not verified at
+  ≥85%**; no historical metrics are carried forward. Full formal pen test,
+  independent audit, SBOM/supply-chain scan and host firewall application remain
+  out of scope. Backup/restore verification is recorded in the private owner
+  report; public demo/video review tunnels are retired and not durable. YouTube
+  playback/caption inspection was blocked by YouTube's bot check; the link,
+  title and author were verified via oEmbed, and downloadable captions are
+  verified in the repository.
+* **Public-materials residuals (owner decision):** historical git history, old
+  branches/tags and archived evidence retain developer-local path strings, dead
+  ephemeral tunnel URLs, one VPS hostname and the non-running rc.3 helper.
+  Current `main` removes the runnable helper and retires live tunnel links;
+  no history rewrite, old-release edit or secret rotation was performed.
+  A private inventory/plan is with the owner; old evidence remains verifiable
+  at its immutable tags. No real customer data, bank credentials, real public
+  IPs or active secrets were found.
 * **Budget:** $0 additional; no paid calls, GPU, purchases, Management Key or
   OpenRouter guardrail changes.
 
@@ -123,8 +148,10 @@ unexecuted checks.
   upload was made and the durable deliverable is the GitHub-hosted MP4.
   The rc.3 media is historical and must not be presented as rc.4. The owner
   accepted the rc.4 visual baseline (demo, video, screenshots); the updated v2
-  video with a real n8n scene is for owner review; the Social Preview is
-  approved and manual upload remains optional (GitHub REST has no endpoint).
+  video with a real n8n scene was subsequently published on YouTube
+  (<https://youtu.be/G3Ae4k0_Zo0>; title/author verified 2026-12-28; YouTube
+  caption track owner-confirm pending); the Social Preview is approved and manual
+  upload remains optional (GitHub REST has no endpoint).
 * **Provenance is PASS (PV-1305):** `evidence/v1.0.0-rc.4/provenance/` is final
   (tested runtime == commit `816a6e6`, worktree clean, clean-checkout 9/9
   suites, images/models/rc.3-preservation PASS, 0 blockers); the rc.4
@@ -375,7 +402,9 @@ unexecuted checks.
   ephemeral Cloudflare Quick Tunnel (URL not retained as a permanent link), no
   YouTube upload was made, and the durable deliverable is the GitHub-hosted MP4.
   The rc.3 video remains historical under `evidence/v1.0.0-rc.3/video/`.
-  The updated v2 video adds a real n8n scene and is for owner review; the
+  The updated v2 video adds a real n8n scene and is published on YouTube
+  (<https://youtu.be/G3Ae4k0_Zo0>); YouTube caption-track verification was
+  blocked by YouTube's bot check here; downloadable SRT/VTT are archived. The
   Social Preview is approved and manual upload remains optional (GitHub REST has
   no upload endpoint).
   The public GitHub repository is

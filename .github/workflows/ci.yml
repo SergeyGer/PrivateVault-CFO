@@ -99,6 +99,8 @@ jobs:
           pip install "PyYAML>=6.0"
       - name: Static checks
         run: python scripts/dev_static_checks.py
+      - name: Public material checks
+        run: python scripts/check_public_materials.py --root .
 
   security-controls:
     name: Security controls and privacy tests
