@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
-const URL=process.env.RC3_VIDEO_URL ?? 'https://jack-attractive-ink-matt.trycloudflare.com/';
+const URL=process.env.RC3_VIDEO_URL;
+if (!URL) { console.error('RC3_VIDEO_URL is required (set it to the reviewed review-page or local server URL)'); process.exit(2); }
 const OUT='/tmp/pvcfo-video';
 const browser=await chromium.launch({headless:true});
 const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,locale:'en-GB'});

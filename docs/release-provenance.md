@@ -1,7 +1,14 @@
 # Release provenance and clean-checkout verification (PV-1305)
 
-This document describes how `v1.0.0-rc.4` release provenance is collected and
-how the clean-checkout release gate is executed. It accompanies
+> **Status (2026-12-28):** v1.0.0 stable provenance is final (below and in
+> `evidence/v1.0.0/provenance/`). **v1.0.1** is the current candidate; its
+> provenance must be freshly collected on the final clean commit (no rc.4/v1.0.0
+> metrics are carried forward) and recorded in the owner pre-tag report before
+> any tag/release. The historical rc.4 provenance/tag remain unchanged.
+
+This document describes how release provenance is collected and how the
+clean-checkout release gate is executed (v1.0.0 details below are historical;
+use `--release v1.0.1` and explicit evidence namespaces for v1.0.1). It accompanies
 [`scripts/collect_release_provenance.py`](../scripts/collect_release_provenance.py)
 and
 [`scripts/verify_clean_checkout.py`](../scripts/verify_clean_checkout.py).

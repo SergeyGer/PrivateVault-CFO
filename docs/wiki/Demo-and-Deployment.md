@@ -25,10 +25,13 @@ permanent links; do not reuse dead URLs.
 ## Run the demo locally
 
 ```bash
+git clone https://github.com/SergeyGer/PrivateVault-CFO.git
+cd PrivateVault-CFO
 cp .env.example .env        # local-only defaults; never commit .env
-make bootstrap              # optional: import/publish n8n workflows, owner/API key
 make demo-up                # isolated synthetic demo → http://127.0.0.1:28000
-make seed-demo              # seed the synthetic demo workspace
+make demo-seed              # seed synthetic P10 data through the real pipeline
+# login: demo / synthetic-demo-2026 (intentionally public demo credentials)
+make demo-down              # stop the demo (volumes preserved)
 ```
 
 * Demo login is documented in [docs/demo.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/demo.md);
@@ -46,14 +49,18 @@ make seed-demo              # seed the synthetic demo workspace
 * Docker Compose profiles: `local` (default), `hybrid` (egress proxy + explicit
   live opt-in), `test` (capture/egress lab), `demo` (separate project/volumes;
   local-only). See [docs/deployment.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/deployment.md).
-* Release images and demo were rebuilt at `1.0.0`; local API health reports
-  `version: 1.0.0`, demo `demo_mode: true`, provider `mock`, no provider key.
+* v1.0.0 release images/demo were rebuilt at `1.0.0`; the v1.0.1 candidate is
+  rebuilt for the new patch version when tested. Demo health reports
+  `demo_mode: true`, provider `mock`, no provider key.
 * Persistent state: PostgreSQL + n8n/Qdrant volumes; Qdrant is a rebuildable
   masked index; backups/rollback/secret-rotation are in
   [docs/runbook.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/runbook.md).
-* **Release:** [v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
+* **Releases:** latest published stable [v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
   (tag `86060dc`; tested runtime `a7d2327`; 12/12 AC, 5/5 gates, fresh provenance
-  PASS). Release notes: [docs/release-notes-v1.0.0.md](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.0.md).
+  PASS); **v1.0.1 corrective candidate** — tag/release only after owner GO. See
+  [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md),
+  [v1.0.0 release notes](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.0.md)
+  and [Roadmap](Roadmap).
 * **Architecture:** [System Architecture](System-Architecture) ·
   [Hybrid AI Data Flow](Hybrid-AI-Data-Flow) ·
   [n8n Workflows](n8n-Workflows).

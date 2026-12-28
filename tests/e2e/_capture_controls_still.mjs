@@ -1,4 +1,7 @@
 import { chromium } from '@playwright/test';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BASE='http://127.0.0.1:28000';
 const browser=await chromium.launch({headless:true});
 const ctx=await browser.newContext({viewport:{width:1920,height:1080},storageState:'/tmp/pvcfo-video-state.json',locale:'en-GB'});
@@ -11,6 +14,6 @@ const panel=page.locator('.benchmark-screen .panel').nth(1);
 const y=await panel.evaluate(el=>el.getBoundingClientRect().top+window.scrollY-92);
 await page.evaluate((target)=>window.scrollTo({top:Math.max(0,target),behavior:'instant'}),y);
 await page.waitForTimeout(400);
-await page.screenshot({path:'/root/projects/PrivateVault-CFO/docs/video/security-controls-1920x1080.png',fullPage:false,animations:'disabled'});
+await page.screenshot({path:path.join(ROOT, 'docs/video/security-controls-1920x1080.png'),fullPage:false,animations:'disabled'});
 console.log('captured', await page.evaluate(()=>window.scrollY));
 await browser.close();

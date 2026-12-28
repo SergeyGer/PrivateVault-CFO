@@ -46,9 +46,9 @@ release baseline).
   0–17.0 s and 23.2–60.0 s; new n8n scene 17.0–23.2 s built from
   `docs/screenshots/n8n/workflow-c-advice-overview.png` and
   `...-detail.png` with slow zoom/pan, a crossfade, and title overlay.
-* Audio: existing `/tmp/video-audio/seg1,4,5,7,8.mp3` (original narration) plus
-  new free Edge TTS segments (`en-US-AndrewNeural`, rate −4%/+5%/−5%) generated
-  for this update. No paid LLM/OpenRouter calls; no API keys.
+* Audio: existing baseline narration segments (archived privately) plus new free
+  Edge TTS segments (`en-US-AndrewNeural`, rate −4%/+5%/−5%) generated for this
+  update. No paid LLM/OpenRouter calls; no API keys.
 * Script/timeline: [`evidence/post-v1.0.0/promotion/video/audio-timeline.json`](../../../evidence/post-v1.0.0/promotion/video/audio-timeline.json).
 * Verification details: [`verification.md`](verification.md).
 

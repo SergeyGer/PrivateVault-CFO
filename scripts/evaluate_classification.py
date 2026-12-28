@@ -338,7 +338,7 @@ def main(argv: list[str] | None = None) -> int:
             "python": sys.version.split()[0],
             "platform": platform.platform(),
             "git": _git_info(),
-            "command": [sys.executable, *sys.argv],
+            "command": ["python", *[str(arg).replace(sys.executable, "python") for arg in sys.argv[1:]]],
             "sanitized": True,
             "note": "Only category identifiers and aggregate counts are stored; no transaction text.",
         },

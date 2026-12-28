@@ -31,7 +31,7 @@ hidden on mobile) alongside the synthetic/demo/mock-replay labels.
 | Auth | Dedicated public demo credential (`demo`), not the private `.env` login. The password is not shown or pre-filled in any screenshot. |
 | Capture harness | `tests/e2e/rc4-demo.mjs` (sha256 `724b2644951d1476f5f05390cd51d40d1a3edceb88e031b03e1a8ec6c51837c7`) |
 | Local acceptance | 15/15 checks true, zero console/page errors (2026-12-25T06:59:13Z-07:00:23Z UTC) |
-| Public acceptance | 15/15 checks true at `https://contests-namespace-indoor-timely.trycloudflare.com` (2026-12-25T07:08:22Z-07:10:37Z UTC) |
+| Public acceptance | 15/15 checks true via an ephemeral Quick Tunnel on 2026-12-25 (07:08:22Z–07:10:37Z UTC); tunnel retired, URL not retained; see `evidence/v1.0.0-rc.4/public-demo/` |
 
 Core files in the running API image (`pvcfo/api/routes/privacy.py`,
 `pvcfo/demo/seed.py`) hashed equal to the host source at capture time. The
@@ -95,7 +95,7 @@ The rebuilt local and isolated demo images carry
 the runtime topbar shows `v1.0.0-rc.4`, and the demo authenticated session
 reports `demo_mode=true`, `provider=mock/replay`, `live_cloud_enabled=false`.
 Details (no cookies recorded):
-[`version-and-build-verification.json`](../../evidence/v1.0.0-rc.4/screenshots/version-and-build-verification.json).
+[`version-and-build-verification.json`](../../../evidence/v1.0.0-rc.4/screenshots/version-and-build-verification.json).
 
 ## Desktop captions (1440 x 900)
 

@@ -1,5 +1,7 @@
 # Security Final Review — four CodeQL categories and VPS network exposure
 
+> **Historical v1.0.0 security review.** Current v1.0.1 state: [security triage](security-triage-v1.0.1.md) — CodeQL 8 open → 0; Dependabot 0; secret scanning 0. Some v1.0.0-era network/alert notes are historical.
+
 **Date:** 2026-12-25 · **Scope:** release-finalization review requested by the
 owner. **Budget:** $0; no paid calls, no OpenRouter guardrail changes, no
 Management Key, no host firewall changes. Evidence:
@@ -65,8 +67,8 @@ is published in this document.
   ports 8000, 28000, 28100, 5678, 6333 and 11434 were **closed**.
 * **Loopback-only services:** API 8000, masking 8001, gateway 8002, n8n 5678,
   Qdrant 6333, Ollama 11434, demo API/masking/gateway 28000–28002, demo
-  n8n/Qdrant 25678/26333, video review 28100, Harness GUI 3081, cloudflared
-  control listeners 20241/20242 — all bound to `127.0.0.1` (or `[::1]`).
+  n8n/Qdrant 25678/26333, video review 28100 and internal harness/tunnel
+  control listeners — all bound to `127.0.0.1` (or `[::1]`).
 * **Docker:** all published project/demo ports use `127.0.0.1` loopback
   bindings via the port-relay; Postgres/Qdrant/internal services are not
   published. `pvcfo-net`/`pvcfo-demo_pvcfo-net` are `internal=true`; only the

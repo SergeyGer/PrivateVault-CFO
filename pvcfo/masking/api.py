@@ -222,7 +222,7 @@ async def health_live() -> dict[str, str]:
 def create_app() -> FastAPI:
     application = FastAPI(
         title="PrivateVault CFO Masking API",
-        version="1.0.0",
+        version="1.0.1",
         docs_url=None,
         redoc_url=None,
         openapi_url=None,

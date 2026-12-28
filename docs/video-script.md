@@ -11,7 +11,7 @@ repository. This file now documents the delivered cut, not a future storyboard.
 | SRT / WebVTT captions | [`docs/video/privatevault-cfo-60s.srt`](video/privatevault-cfo-60s.srt), [`docs/video/privatevault-cfo-60s.vtt`](video/privatevault-cfo-60s.vtt) |
 | Review page | [`docs/video/index.html`](video/index.html) |
 | Evidence, manifest, checksums | [`evidence/v1.0.0-rc.4/video/`](../evidence/v1.0.0-rc.4/video/README.md) |
-| Temporary public review page | [taken-root-teenage-schools.trycloudflare.com](https://taken-root-teenage-schools.trycloudflare.com/) (ephemeral Quick Tunnel) |
+| Published video | [YouTube](https://youtu.be/G3Ae4k0_Zo0) · [video materials and archive](video/README.md) |
 
 Acceptance target (`AC-12`): 60 ± 2 s, the first 5 s describe the problem, the
 final 5 s show the verified repository URL, English voiceover, optional separate

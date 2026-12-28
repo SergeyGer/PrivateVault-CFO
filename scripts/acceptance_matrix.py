@@ -2770,7 +2770,7 @@ def build_report(primary_release: str, fallback_release: str | None) -> dict[str
             "python": sys.version.split()[0],
             "platform": platform.platform(),
             "git": _git_current(),
-            "command": [sys.executable, *sys.argv],
+            "command": ["python", *[str(arg).replace(sys.executable, "python") for arg in sys.argv[1:]]],
         },
         "evidence_hashes": {
             name: _sha256(path)

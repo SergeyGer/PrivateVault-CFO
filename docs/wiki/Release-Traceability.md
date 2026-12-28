@@ -1,23 +1,27 @@
 # Release and traceability
 
-## Current stable release
+## Current state (2026-12-28)
 
-* Version metadata: `pyproject.toml`, `pvcfo/__init__.py`, `apps/web/package*.json`,
-  `apps/web/index.html` and Docker image labels report `1.0.0`.
-* Stable release tag `v1.0.0` is published
-  (<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0>);
-  runtime tested commit `a7d2327`; final evidence/tag commit adds fresh
-  provenance/final acceptance/docs only. Release images and the isolated demo
-  were rebuilt at `1.0.0`.
-* Acceptance matrix: **12 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN**, 5/5 mandatory
-  gates PASS, `v1_0_0_authorized=true` (owner GO in
-  `evidence/v1.0.0/owner-approval.json`). Acceptance evidence under
-  `evidence/v1.0.0/` reuses the unchanged rc.4 baseline symlinks plus rc.3
-  fallback for older risk/detector evidence; fresh provenance is v1.0.0.
-* Historical rc.4 (`v1.0.0-rc.4` → `aa55b3a`, tested runtime `816a6e6`) and
-  rc.3 (`v1.0.0-rc.3` → `f85f943`) tags/evidence remain preserved unchanged.
-  Benchmark/evidence tooling remains pinned to the rc.4 namespace for historical
-  reproducibility.
+* **Latest published stable release:** `v1.0.0` (2026-12-25; tag `v1.0.0` →
+  `86060dc`; runtime tested `a7d2327`; 12/12 AC, 5/5 gates; release assets 10).
+* **v1.0.1 corrective release candidate:** generator data-loss fix (PR #26),
+  security triage (PR #27; CodeQL 8 → 0), README/YouTube/public-materials
+  refresh, and fresh verification. Application metadata is being synchronized to
+  `1.0.1`; tag/release only after owner GO. See
+  [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md),
+  [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md)
+  and [Roadmap](Roadmap).
+* **v1.0.0 baseline:** version metadata `1.0.0`; acceptance evidence under
+  `evidence/v1.0.0/` reuses unchanged rc.4 symlinks plus rc.3 fallback for older
+  risk/detector evidence; fresh provenance is v1.0.0. Historical rc.4
+  (`v1.0.0-rc.4` → `aa55b3a`, tested runtime `816a6e6`) and rc.3
+  (`v1.0.0-rc.3` → `f85f943`) tags/evidence are preserved unchanged; benchmark
+  tooling remains pinned to the rc.4 namespace for historical reproducibility.
+* **PV-1301:** PASS, key-scoped (API/gateway-verified + owner-attested); no
+  account-wide ZDR or Management Key. **Not a pending gate.**
+* **Video:** published on YouTube at <https://youtu.be/G3Ae4k0_Zo0>; archive in
+  `docs/video/`. The historical rc.4 local/public review used ephemeral tunnels
+  that are retired and not durable links.
 
 ## Post-v1.0.0 documentation & media update
 
@@ -55,8 +59,8 @@ unchanged. See [Hybrid AI Data Flow](Hybrid-AI-Data-Flow),
 | AC-08 | PASS | Fault injection 10/10, policy-relaxation 126/126, no relaxation (rc.3 evidence retained) |
 | AC-09 | PASS | Three rc.3 live A–D/F repeats, D 1.0 vs A 0.9896/0.9917/0.9896 |
 | AC-10 | PASS | Frozen risk gate 16/16 high-risk denied; independent of the now-complete rc.4 Arm E 3/3 run |
-| AC-11 | PASS | rc.4 local/public acceptance via ephemeral quick tunnel (22 screenshots, desktop + mobile) |
-| AC-12 | PASS | rc.4 60-second video/public-review and mobile checks; ephemeral review tunnel, no YouTube upload; owner visual review pending |
+| AC-11 | PASS (historical) | rc.4 local/public acceptance via ephemeral quick tunnel (22 screenshots, desktop + mobile); tunnel retired, not durable. |
+| AC-12 | PASS (historical) | rc.4 60-second video/public-review and mobile checks; the later v2 video is published on YouTube (<https://youtu.be/G3Ae4k0_Zo0>); downloadable SRT/VTT archived. |
 
 ## Evidence index (rc.4)
 
@@ -67,7 +71,7 @@ unchanged. See [Hybrid AI Data Flow](Hybrid-AI-Data-Flow),
 | Arm E 3/3 repeats + 7B reference | `evidence/v1.0.0-rc.4/arm-e/`, `metrics/arm_e_summary.json` |
 | Security controls, egress, rotations, secret scan, OpenRouter | `evidence/v1.0.0-rc.4/security/` |
 | Suite runs and mock/replay benchmark | `evidence/v1.0.0-rc.4/{lint,static,unit,integration,security,benchmark}/` |
-| Provenance (scaffold, pending) | `evidence/v1.0.0-rc.4/provenance/` |
+| Historical rc.4 provenance (archived) | `evidence/v1.0.0-rc.4/provenance/`; final v1.0.0 provenance: `evidence/v1.0.0/provenance/` |
 | rc.3 live repeats + reconciliation (history) | `evidence/v1.0.0-rc.3/benchmark-repeats/` |
 | rc.3 risk gate (AC-10, retained) | `evidence/v1.0.0-rc.3/risk/` |
 | rc.3 extended retrieval v2 (history) | `evidence/v1.0.0-rc.3/retrieval/` |
@@ -75,18 +79,23 @@ unchanged. See [Hybrid AI Data Flow](Hybrid-AI-Data-Flow),
 | rc.3 screenshots/public demo/video (history) | `evidence/v1.0.0-rc.3/`, `docs/screenshots/rc3/` |
 | rc.3 reasoning benchmark config (no results) | `evidence/v1.0.0-rc.3/reasoning/` |
 
-## Next gates
+## Active roadmap / owner actions
 
-1. Complete owner visual/real-device review of the rc.4 video and upload the
-   Social Preview. The rc.4 demo/video review URLs are ephemeral; do not reuse
-   rc.3 URLs.
-2. Commit and tag rc.4, rebuild the local/demo images, then run the final
-   clean-checkout provenance gate (PV-1305).
-3. Complete the owner's separate project-key Guardrail Policy, key-exclusivity
-   confirmation and sanitized attestation for PV-1301.
-4. Apply (or explicitly decide not to apply) the optional host firewall.
-5. Re-run the acceptance matrix after final evidence and keep the generated file
-   authoritative; obtain explicit owner approval for any `v1.0.0` tag/release.
+Completed items (v1.0.0 release, PV-1301, YouTube publication, Social Preview
+approval, P0 fixes) are **not** future gates. Remaining owner-gated work is
+tracked in active issues and the [Roadmap](Roadmap):
+
+* #28 durable public demo/hosting; #29 n8n external task runner; #30 host
+  firewall apply/rollback; #31 OpenRouter evidence v2/re-sign; #32 NFR-02/NFR-03
+  measurement; #33 retrieval/local-model follow-ups; #34 historical
+  evidence/tag/branch residual decision.
+* Owner actions: confirm YouTube caption track in YouTube Studio; optional manual
+  Social Preview upload; approve/publish DEV/LinkedIn drafts; review v1.0.1
+  security triage and private historical-residual plan.
+* v1.0.1 release gate: 7/7 CI + CodeQL, clean-checkout verification, release
+  notes, exact SHA in owner pre-tag report, explicit GO, then tag/release and
+  demo redeploy/stop. Only afterwards prune verified-merged branches and perform
+  owner-approved machine cleanup.
 
 ## References
 

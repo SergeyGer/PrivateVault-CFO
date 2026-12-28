@@ -1,34 +1,37 @@
 # Synthetic demo
 
-Status (`v1.0.0-rc.4`, 2026-12-25): the isolated synthetic demo is **built,
-seeded and accepted locally**, and it was **publicly exercised through an
-ephemeral Cloudflare Quick Tunnel**. AC-11 checks passed on desktop and mobile
-in both runs; the evidence is under
-[`evidence/v1.0.0-rc.4/`](../evidence/v1.0.0-rc.4/).
+## Current demo (v1.0.1 candidate, 2026-12-28)
 
-* Local acceptance: 15/15 checks true (2026-12-25T06:59:13Z-07:00:23Z UTC),
-  22 real-application screenshots (`docs/screenshots/rc4/`), no browser console
-  or page errors.
-* Public acceptance: 15/15 checks true at
-  `https://contests-namespace-indoor-timely.trycloudflare.com`
-  (2026-12-25T07:08:22Z-07:10:37Z UTC), 22 public-URL screenshots and 16
-  independent HTTP checks. The quick tunnel was still running at report time
-  and is **ephemeral**; there is no uptime guarantee and no VPS/firewall
-  change.
-* The demo is still synthetic-only, mock/replay-only and demo-mode guarded. It
-  does **not** show live cloud calls and does not claim live network blocking.
-* A durable reviewed public deployment is still not made: the public URL is a
-  quick tunnel, login/session state is shared across visitors, there is no
-  per-visitor workspace isolation or per-session reset, and login cookies are
-  stateless. See [Known limitations](known-limitations.md).
+The isolated synthetic demo is the supported way to try PrivateVault CFO:
 
-Media status: the 22 real-stack screenshots and AC-11 public acceptance are
-recorded; the 60-second video is **produced and verified** (captions, poster,
-temporary public review page and mobile playback check) with evidence under
-[`evidence/v1.0.0-rc.4/video/`](../evidence/v1.0.0-rc.4/video/README.md), and the
-Social Preview artwork is produced with owner upload pending. See
-[`screenshots/rc4/README.md`](screenshots/rc4/README.md),
-[social-preview.md](social-preview.md) and [video-script.md](video-script.md).
+```bash
+make demo-up       # isolated pvcfo-demo project; UI/API http://127.0.0.1:28000
+make demo-seed     # seed synthetic P10 data through the real pipeline
+# login: demo / synthetic-demo-2026 (intentionally public synthetic credentials;
+# override with PVC_FO_DEMO_UI_* in docker-compose.demo.yml)
+make demo-down     # stop the demo (volumes preserved)
+```
+
+The video is published on [YouTube](https://youtu.be/G3Ae4k0_Zo0);
+durable MP4/posters/captions are archived in
+[docs/video/README.md](video/README.md). No durable public demo is claimed.
+The rc.4 public acceptance used an ephemeral Quick Tunnel that is **retired**
+and not a durable URL; its historical record is under
+`evidence/v1.0.0-rc.4/public-demo/` and the 22 screenshots are in
+[docs/screenshots/rc4/](screenshots/rc4/README.md) (historical rc.4 record).
+
+**Demo limits:** synthetic P10 only, `mock/replay`, demo-mode guarded, no
+OpenRouter key, forced `local_only`; shared workspace without per-visitor reset
+or per-session isolation; stateless login cookies; no live cloud calls or
+network-blocking claim; several demo writes remain blocked (review/retry,
+transaction metadata, goals). See [Known limitations](known-limitations.md).
+
+**Historical status (rc.4, 2026-12-25):** local acceptance 15/15, 22 real-stack
+screenshots, no console/page errors; public acceptance 15/15 via an ephemeral
+Quick Tunnel with 22 public screenshots and 16 HTTP checks. Evidence:
+`evidence/v1.0.0-rc.4/`. The 60-second rc.4 video was produced/verified; the
+published YouTube video is the later v2 with a real n8n scene; the Social
+Preview artwork remains approved with manual upload optional.
 
 ## 1. What the demo is
 
@@ -230,10 +233,11 @@ Evidence:
   topbar release label, and demo login session (`live_cloud_enabled=false`)
 * [`docs/screenshots/rc4/README.md`](screenshots/rc4/README.md)
 
-### Public quick-tunnel demo
+### Historical public quick-tunnel demo (retired)
 
-The same harness was run with `RC4_MODE=public` against
-`https://contests-namespace-indoor-timely.trycloudflare.com` after starting:
+The rc.4 harness was run with `RC4_MODE=public` against an ephemeral Quick
+Tunnel after starting a local tunnel (the old tunnel URL is retired and not a
+durable link; `RC4_BASE_URL` must be supplied explicitly):
 
 ```bash
 cloudflared tunnel --url http://127.0.0.1:28000 --no-autoupdate \
@@ -287,8 +291,9 @@ The public demo is replay/mock-only and labels this on the login, shell,
 Privacy Inspector and Benchmark pages. The separate live synthetic-provider
 evidence remains in [`benchmark-live.md`](benchmark-live.md) and
 `evidence/v1.0.0-rc.2/benchmark-live/`; it is not displayed as a live run by the
-demo. The repository URL `https://github.com/SergeyGer/PrivateVault-CFO` is
-public (verified 2026-12-25); pushing the rc.4 branch/content is a Lead action.
+demo. The repository URL is <https://github.com/SergeyGer/PrivateVault-CFO>.
+The public video is <https://youtu.be/G3Ae4k0_Zo0>; durable video/caption
+archive: [docs/video/README.md](video/README.md).
 
 ## 7. Demo safety
 

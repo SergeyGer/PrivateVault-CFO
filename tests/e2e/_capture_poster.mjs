@@ -1,4 +1,7 @@
 import { chromium } from '@playwright/test';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BASE='http://127.0.0.1:28000';
 const browser=await chromium.launch({headless:true});
 const ctx=await browser.newContext({viewport:{width:1920,height:1080},storageState:'/tmp/pvcfo-video-state.json',locale:'en-GB'});
@@ -9,6 +12,6 @@ await page.locator('.hero-panel').waitFor({state:'visible',timeout:45000});
 await page.waitForTimeout(900);
 await page.evaluate(()=>window.scrollTo(0,0));
 await page.waitForTimeout(250);
-await page.screenshot({path:'/root/projects/PrivateVault-CFO/docs/video/privatevault-cfo-60s-poster.png',fullPage:false,animations:'disabled'});
+await page.screenshot({path:path.join(ROOT, 'docs/video/privatevault-cfo-60s-poster.png'),fullPage:false,animations:'disabled'});
 console.log('poster captured');
 await browser.close();

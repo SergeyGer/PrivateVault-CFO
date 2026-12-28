@@ -1,4 +1,7 @@
 import { chromium } from '@playwright/test';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BASE='http://127.0.0.1:28000';
 const browser=await chromium.launch({headless:true});
 const ctx=await browser.newContext({viewport:{width:1920,height:1080},storageState:'/tmp/pvcfo-video-state.json',locale:'en-GB'});
@@ -9,6 +12,6 @@ await page.locator('.bench-table tbody tr').first().waitFor({timeout:30000});
 await page.waitForTimeout(400);
 await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
 await page.waitForTimeout(250);
-await page.screenshot({path:'/root/projects/PrivateVault-CFO/docs/video/benchmark-report-1920x1080.png',fullPage:false,animations:'disabled'});
+await page.screenshot({path:path.join(ROOT, 'docs/video/benchmark-report-1920x1080.png'),fullPage:false,animations:'disabled'});
 console.log('captured benchmark still');
 await browser.close();

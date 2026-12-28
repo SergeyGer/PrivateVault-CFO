@@ -1,3 +1,61 @@
+## [v1.0.1] — 2026-12-28 (corrective release candidate; tag/release only after owner GO)
+
+Corrective release on top of stable v1.0.0. **No new financial features,
+connectors, models, trading functions or durable public service.** Budget $0; no
+paid LLM/GPU/procurement; no OpenRouter guardrail, host firewall, secret or
+branch-protection changes. Tags `v1.0.0`, `v1.0.0-rc.3` and `v1.0.0-rc.4` are not
+moved; historical evidence is preserved (current-branch rc.3 video helper
+retirement documented below).
+
+* **P0 data-loss fix — synthetic corpus generator (PR #26).** Inputs and target
+  safety validated before any write; new/empty targets allowed; existing
+  non-empty targets require explicit `--force`/`force=True` and verified manifest,
+  exact composition, SHA-256/size and profile scope; generation staged in a
+  sibling 0700 temp dir, verified, then atomically swapped; failures preserve the
+  previous corpus and remove staging; dangerous destinations and symlink
+  components/members are refused. 13 new safety tests; full regeneration is
+  byte-identical to frozen `corpus_v1` (995 files, manifest equal). Docs updated
+  (`docs/synthetic-corpus.md`, `docs/engineering-contracts.md`); generator version
+  remains 1.0.0 and frozen corpus bytes are unchanged.
+* **P0 security triage (PR #27).** Open PRs 0; CodeQL 8 open → **0**; Dependabot 0;
+  secret scanning 0 with push protection; private vulnerability reporting enabled.
+  Non-running rc.3 review helper retired from current branch (original retained
+  in immutable `v1.0.0-rc.3` tag with RETIRED note; current-branch rc.3 video
+  manifest/checksums and root checksums updated; run instructions removed).
+  Synthetic-fixture clear-text alerts 9–12 dismissed individually as false
+  positives with per-alert data-flow comments; no scanner disabled and no path
+  excluded. New retirement tests; `docs/security-triage-v1.0.1.md`.
+* **README and public materials.** Compact README entry point: purpose,
+  non-claims, prominent [YouTube demo](https://youtu.be/G3Ae4k0_Zo0)/AI-role
+  paragraph, clean-checkout demo (demo-up → demo-seed → demo-down), demo limits,
+  architecture, current security/results, materials index. New
+  `docs/video/README.md` archive (YouTube link, v2/baseline MP4, posters,
+  SRT/VTT, thumbnail, technical details); `docs/public-artifacts.md` rewritten
+  as durable materials index (ephemeral review-tunnel links retired);
+  `SECURITY.md` rewritten for v1.0.x with real private-advisory channel, trust
+  boundaries and gaps; demo/deployment/known-limitations/AGENTS/CONTRIBUTING and
+  security docs reconciled; historical rc.4/v1.0.0 records marked as such.
+* **Roadmap/Issues/Wiki.** Live Wiki gains `Roadmap`; Home/Demo/Demo and
+  Deployment/Release Traceability/Limitations/Security updated; Issue #9 closed
+  with continuation links; #18 updated to the v1.0.1 alert state and remaining
+  decisions; Roadmap items link to active issues.
+* **Public-materials hygiene.** Active docs no longer contain ephemeral
+  Cloudflare Quick Tunnel URLs; e2e helper scripts use repo-relative paths and
+  require explicit URLs instead of defaults. Forward-looking provenance no longer
+  records `platform.node()`/absolute interpreter paths; sanitizer/check script
+  added (see `scripts/check_public_materials.py`). Historical evidence/tags/branches
+  retain legacy local-path strings, dead tunnel URLs, one VPS hostname and the
+  retired helper; they are listed for a separate owner decision (no history
+  rewrite/old-release edit this cycle). No real secrets, customer data or public
+  IPs were found.
+* **Version/release preparation.** Application version synchronised to `1.0.1`
+  in Python/API/masking/gateway/web metadata and Docker build args; frozen
+  policy/DTO/schema/parser/taxonomy/corpus versions unchanged. v1.0.1 release
+  notes, readiness report, verification evidence and owner pre-tag report added.
+  NFR-02 is NOT RUN; NFR-03 branch coverage is not verified at ≥85%; no old
+  metrics are carried forward. YouTube caption-track verification was blocked by
+  YouTube's bot check; link/title and downloadable captions verified.
+
 ## Post-v1.0.0 documentation/media refinement — 2026-12-25 (tag `v1.0.0` unchanged)
 
 Second docs/media-only refinement PR; **no runtime change, no new tag/release,

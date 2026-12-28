@@ -71,6 +71,9 @@ test-unit:
 test-integration:
 	$(PYTEST) tests/integration
 
+check-public: ## check public links, private paths and Cyrillic in public docs
+	$(PY) scripts/check_public_materials.py --root .
+
 test-security:
 	$(PYTEST) tests/security
 

@@ -1,7 +1,9 @@
 # Security
 
+> **v1.0.1 security status (2026-12-28):** CodeQL **0 open** (8 → 0: rc.3 helper retired from current branch, synthetic alerts 9–12 dismissed individually as false positives); Dependabot 0; secret scanning 0 with push protection; private vulnerability reporting enabled. See [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md). The v1.0.0 sections below are historical baseline evidence.
+
 > Threat model, defenses and residual risks: [Security & Threat Model](Security-and-Threat-Model).
-> Current triage: 8 open CodeQL alerts, all synthetic/test or rc.3 historical; none on runtime code.
+> Historical v1.0.0 triage: 8 open CodeQL alerts (synthetic/test or rc.3 historical); v1.0.1 rescan: 0 open. See [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
 
 PrivateVault CFO treats privacy and security as testable controls, not claims.
 The security lab (ST-01–ST-16) runs real components in temporary databases and
