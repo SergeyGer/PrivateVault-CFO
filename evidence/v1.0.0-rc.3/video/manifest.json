@@ -132,11 +132,6 @@
       "sha256": "cfbbefdbd2df4c3d6d0d1d8d6aaaf8de18840bbe931775d4c64bd190321baa42"
     },
     {
-      "path": "range-server.py",
-      "size_bytes": 3655,
-      "sha256": "312eb1a47efb4498983173a6d028d5e9288b8d19de9aabddeff67e321631e815"
-    },
-    {
       "path": "recording-timeline.json",
       "size_bytes": 2170,
       "sha256": "fe78495606a3184698b25f4ba52ce02aeda7d4798db693a47deb3b0b5dca1f28"
@@ -150,11 +145,17 @@
       "path": "security-controls-1920x1080.png",
       "size_bytes": 662565,
       "sha256": "48cebeb532ea25c75c0e51aef94f615985b31514ff0ef904e243a70a1c373c10"
+    },
+    {
+      "path": "RETIRED.md",
+      "size_bytes": 1491,
+      "sha256": "ba4c017d55bf0204ea90807995cf27f98f5a65e7b7dd28f9ea7d2ab4b4474589"
     }
   ],
   "notes": [
     "manifest.json excludes itself and checksums.sha256 from the files list; checksums.sha256 covers all files except itself, including this manifest.",
     "Raw Playwright WebM and intermediate TTS segments are build inputs and are not retained; the final MP4, captions, stills and timelines are retained.",
-    "See README.md for provenance, limitations and reproduction."
+    "See README.md for provenance, limitations and reproduction.",
+    "range-server.py retired from the current branch in v1.0.1; original retained in tag v1.0.0-rc.3; see RETIRED.md."
   ]
 }

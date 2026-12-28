@@ -126,8 +126,9 @@ make seed-demo
 # 2. Record raw UI (writes /tmp/pvcfo-video/ui.webm and timeline)
 node tests/e2e/rc3-video.mjs
 
-# 3. Review page (the public tunnel is optional and ephemeral)
-python3 evidence/v1.0.0-rc.3/video/range-server.py
+# 3. Review page: the old range-server.py helper is RETIRED from the current branch.
+#    Original (do not run): https://github.com/SergeyGer/PrivateVault-CFO/blob/v1.0.0-rc.3/evidence/v1.0.0-rc.3/video/range-server.py
+#    See RETIRED.md; use the fixed rc.4 allowlisted helper or static video artifacts.
 
 # 4. Media checks
 ffprobe -v error -show_format -show_streams -of json \
@@ -137,6 +138,14 @@ ffprobe -v error -show_format -show_streams -of json \
 The exact final edit is mapped in [`final-timeline.json`](final-timeline.json).
 The published review URL and the demo URL are ephemeral and must be re-checked
 before any external announcement.
+
+## Retired review helper (v1.0.1)
+
+`range-server.py` was removed from the current branch in v1.0.1. The immutable
+original remains in the `v1.0.0-rc.3` tag; do not run the historical helper.
+See [`RETIRED.md`](RETIRED.md) for the original hash and current-branch delta.
+The rc.4 allowlisted server and its tests remain the supported implementation
+for historical rc.4 review work; no durable public review server is required.
 
 ## Related acceptance evidence
 
