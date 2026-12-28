@@ -1,14 +1,22 @@
 {
   "release": "v1.0.1-candidate",
-  "runtime_tested_commit": "b7684898be920f8bea078ddc79927442b8a8a9f4",
-  "candidate_base_commit": "b7684898be920f8bea078ddc79927442b8a8a9f4",
-  "generated_at": "2026-12-28T10:35:39.130913+00:00",
-  "kind": "candidate verification evidence (not full PV-1305 provenance); added by PR #37; final SHA in owner report/tag",
+  "runtime_tested_commit": "5252c610b6531e8196b972a40dce3edbc05a9450",
+  "prior_candidate_commits": [
+    "b7684898be920f8bea078ddc79927442b8a8a9f4",
+    "4b6b2bab535872082b1e654842389e868050b44d"
+  ],
+  "generated_at": "2026-12-28T11:48:28.217371+00:00",
+  "kind": "candidate verification evidence (not full PV-1305 provenance); updated after PR #38 Nightly fix; final SHA in owner report/tag",
   "files": [
     {
       "path": "README.md",
-      "sha256": "48dea221e208646263c586717c8f280749ded51cec88805681cd3daa5a29891b",
-      "size": 3786
+      "sha256": "925de6c53ba3f12b0a66726a3119452b73d33d085659ee89685fa494e78f89f9",
+      "size": 4490
+    },
+    {
+      "path": "checks/nightly-ci-fix.md",
+      "sha256": "fdb052cb0f874aa1d1098ee3994cca8303014b7094fd3ad280c6c154bc9757c0",
+      "size": 2271
     },
     {
       "path": "checks/public-materials-check.txt",

@@ -67,6 +67,16 @@ Post-merge rescan on **`main` `b4453855`** (PR #27; CodeQL default setup, GitHub
 
 No scanner was disabled, no path was excluded, and no alert was closed without an individual reason. CI results for the merged security PR are recorded in the owner report; the GitHub checks are the authoritative source.
 
+## Nightly CI follow-up (2026-12-28)
+
+The scheduled Nightly run `52281166042` failed ST-07 because the nightly job did
+not build the web bundle. PR #38 adds Node 22 + `npm ci`/`npm run build`,
+Qdrant readiness before integration, separate mandatory integration/security
+steps and removes the exit-code-5 allowance. Manual full `workflow_dispatch` run
+`52287979960` passed all jobs (Nightly: integration 46/0 failed/3 skipped;
+security 45/0/0; ST-07 PASS). This is a CI fix only; no test disabled, no
+security criterion weakened.
+
 ## Residual risk / owner decisions
 
 * The `v1.0.0-rc.3` tag still contains the original non-running helper; do not
@@ -74,7 +84,14 @@ No scanner was disabled, no path was excluded, and no alert was closed without a
   rewritten.
 * Alerts #9–12 are dismissed as synthetic-data false positives; this is a
   documented classification, not evidence that writing real PII to disk is
-  safe. The generator must remain synthetic-only/public-corpus-only.
+  safe. The generator must remain synthetic-only/public-corpus-only. **Owner
+  confirmed and accepted these individual dismissals on 2026-12-28**; no further
+  change requested while open alerts remain 0 and scanners stay enabled.
+* **Owner accepted the historical residual risk (#34) for v1.0.1 on
+  2026-12-28** (no active secrets/current confidential addresses). Git history
+  is not rewritten; existing tags and signed evidence are preserved; #34 stays
+  open for deferred cleanup; current public materials must not add new
+  infrastructure identifiers.
 * Historical rc.3/rc.4 evidence and signed OpenRouter confirmations were not
   modified. The rc.3 current-branch video manifest/checksum files were updated
   for the retired helper (tag remains authority); the original hash is recorded

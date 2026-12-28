@@ -11,7 +11,10 @@ not a complete list; see [docs/known-limitations.md](https://github.com/SergeyGe
 **Latest published stable release:** `v1.0.0` (2026-12-25; 12/12 AC, 5/5 gates,
 provenance PASS; tag `v1.0.0`). **v1.0.1** is the current corrective release
 candidate (generator safety, security triage, docs/YouTube refresh, fresh
-verification); tag/release only after owner GO. See [Roadmap](Roadmap),
+verification, Nightly CI fix PR #38; owner NO-GO on `4b6b2ba` for the Nightly
+failure; manual full workflow dispatch run `52287979960` passed all jobs
+including ST-07); tag/release only after owner GO on the new final SHA in the
+owner report/tag. See [Roadmap](Roadmap),
 [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md)
 and
 [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
@@ -19,6 +22,18 @@ PV-1301 is PASS key-scoped; no account-wide ZDR claim.
 
 ## Still open / blocked
 
+* **Nightly CI failure/fix:** scheduled run `52281166042` failed ST-07
+  `NOT_RUN` (web bundle not built); PR #38 builds the bundle in the nightly job,
+  waits for Qdrant, requires security tests without an exit-code-5 allowance;
+  manual full dispatch run `52287979960`: integration 46/0 failed/3 skipped,
+  security 45/0/0, ST-07 PASS. No tests disabled/weakened.
+* **Owner decisions (2026-12-28):** CodeQL #9–12 dismissals accepted; historical
+  residual accepted for v1.0.1 (#34 open, no history/tag/signed-evidence
+  changes, no new infrastructure identifiers in current public materials);
+  NFR-02 NOT RUN / NFR-03 target unconfirmed accepted (#32 open); YouTube
+  publication confirmed, Studio caption check owner-side (not a blocker; no
+  PASS claim); Windows hosts N/A — project not deployed per owner rule (not
+  independently verified); no paid benchmark/PV-1305 repeat.
 * **rc.4 public demo/video (historical) and current video.** rc.4 local/public
   acceptance passed (22 screenshots each, desktop + mobile) via ephemeral
   tunnels that are retired and not durable; no per-visitor isolation/reset. The

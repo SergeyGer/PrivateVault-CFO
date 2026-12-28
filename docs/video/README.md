@@ -5,7 +5,8 @@ Local RAG & Ollama](https://youtu.be/G3Ae4k0_Zo0) on YouTube
 (channel: Sergey Gerasimov; 60-second demo). Link and title/author were
 verified 2026-12-28 via YouTube oEmbed; the public watch page was reachable,
 but YouTube's bot check prevented independent playback/caption inspection from
-this environment (owner to confirm the YouTube caption track in YouTube Studio).
+this environment; the owner confirmed publication and retains the YouTube Studio
+caption check (not a release blocker; no caption PASS claimed).
 No YouTube upload was performed by the agent. The same English cues are archived
 here as SRT/WebVTT and are embedded in the MP4.
 

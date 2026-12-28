@@ -1,8 +1,9 @@
 # Release readiness report — v1.0.1 candidate
 
-**Status:** candidate prepared 2026-12-28; **tag/release only after explicit
-owner GO** on the verified final commit (exact SHA and final rerun results are in
-the owner pre-tag report and tag). Latest published stable release remains
+**Status:** candidate prepared 2026-12-28; owner issued **NO-GO on `4b6b2ba`**
+for the failed 2026-12-28 Nightly run; the Nightly CI fix is in **PR #38** and
+the new final SHA/full rerun are in the updated owner pre-tag report. **Tag/release
+only after explicit owner GO** on the verified final commit. Latest published stable release remains
 `v1.0.0`. Budget $0; no paid calls, GPU, procurement, new models/connectors/
 trading functions or durable public service. No OpenRouter guardrail, secret,
 host-firewall or branch-protection changes; historical tags and signed evidence
@@ -29,6 +30,13 @@ are untouched.
   provenance sanitized; public-material check wired into CI; Wiki Roadmap/Home/
   Demo/Demo+Deployment/Release-Traceability/Limitations/Security; Issue #9
   closed, #18 updated, #28–#34 opened.
+* **Nightly CI fix (PR #38):** nightly job now installs Node 22, builds
+  `apps/web` for ST-07, waits for Qdrant `/readyz` before integration tests, runs
+  integration and security as separate mandatory steps, and no longer allows
+  exit code 5 for security tests. No tests disabled/weakened. Manual
+  `workflow_dispatch` run 52287979960 passed all jobs: integration 46 (0 failed,
+  3 skipped), security 45 (0 failed, 0 skipped), ST-07 PASS; final-main rerun in
+  the owner report.
 * **Version:** app `1.0.1` in Python/API/masking/gateway/web/lockfile/meta/Docker
   build args; frozen policy/DTO/schema/parser/taxonomy/corpus versions unchanged.
   Release notes/CHANGELOG.
@@ -39,7 +47,8 @@ Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/
 
 | Check | Result |
 | --- | --- |
-| PR #35 required CI | **7/7** (Python lint, unit/property, frontend typecheck/build, static/policy/secret/workflow, security controls, RAG gate/regression, Qdrant integration) |
+| Required CI | **7/7** on PR #35/#36/#37/#38 and final main (Python lint, unit/property, frontend typecheck/build, static/policy/secret/workflow, security controls, RAG gate/regression, Qdrant integration) |
+| Full manual workflow (workflow_dispatch) | **SUCCESS** run 52287979960 — all required jobs + Nightly; integration 46/0 failed/3 skipped; security 45/0/0; **ST-07 PASS**; local ST-07 16/16 PASS |
 | CodeQL / Dependabot / secret scanning | **0 open / 0 open / 0 open**; private vulnerability reporting enabled |
 | Generator | 13 safety + frozen corpus/tasks/determinism tests → **35 passed**; full regeneration **995 files byte-identical**; CLI no-force exit 2 / verified force exit 0; no leftovers |
 | Security tests | rc.3 retirement + rc.4 allowlist **7 passed**; `tests/unit/test_gateway.py` **48 passed** incl. `CONSENT_MISSING`; rc.3 checksum integrity **281/281** |
@@ -47,6 +56,19 @@ Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/
 | Static/public | `ruff` clean; static checks 6/6; public-material check 0 findings (135 files); links verified |
 | NFR-02 / NFR-03 | **NOT RUN** / **partial, not verified at ≥85%**; no old metrics carried forward |
 | Not performed | formal penetration test, independent audit, SBOM/supply-chain scan, host firewall application, account-wide ZDR verification, durable public demo |
+
+## Owner decisions (2026-12-28)
+
+* CodeQL #9–12 false-positive dismissals **accepted**; zero open alerts/scanners
+  kept enabled. Historical residual (#34) **accepted** for this release: no
+  history rewrite, existing tags unchanged, signed evidence preserved, #34 open
+  for deferred cleanup, no new infrastructure identifiers in current public
+  materials. NFR-02 NOT RUN / NFR-03 target unconfirmed **accepted**; #32 stays
+  open; no additional measurements ordered. YouTube publication confirmed;
+  Studio caption check stays with owner, not a blocker, no PASS claim. Windows:
+  no project deployment recorded; N/A — project not deployed per owner rule,
+  not independently verified. No repeat of paid benchmarks/PV-1305; v1.0.0 and
+  v1.0.1 results remain distinct.
 
 ## Residual risks and open owner decisions
 
@@ -70,11 +92,12 @@ Fresh sanitized candidate files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/
 
 ## GO / NO-GO recommendation
 
-**GO for owner review** of the candidate commit for tagging as `v1.0.1`, subject
-to: (a) final PR #35 review/merge and CI 7/7 on the merged commit; (b) owner
-confirmation of the exact SHA in the pre-tag report; (c) owner acceptance of the
-documented residual risks and dismissals. **NO-GO for claiming NFR-02/NFR-03
-targets or an independent audit/certification** — they remain not established.
+**GO for owner review** of the new final candidate commit (PR #38 Nightly fix
+merged, full manual dispatch green) for tagging as `v1.0.1`, subject to owner
+confirmation of the new exact SHA in the updated pre-tag report. The owner has
+already accepted the CodeQL dismissals, historical residual, NFR limits and
+YouTube/Windows positions. **NO-GO for claiming NFR-02/NFR-03 targets or an
+independent audit/certification** — they remain not established.
 **Not yet released:** tag/release pending explicit owner GO. After GO: tag,
 normal GitHub Release, verify assets/checksums, redeploy+stop synthetic demo from
 the tag, then (separately) branch and machine cleanup with verified backups.

@@ -12,7 +12,8 @@ review-tunnel links.
   Local RAG & Ollama](https://youtu.be/G3Ae4k0_Zo0) (YouTube; 60-second demo).
   Link/title/author verified via YouTube oEmbed on 2026-12-28. YouTube's bot
   check prevented independent playback/caption inspection from this
-  environment; owner to confirm the YouTube caption track in YouTube Studio.
+  environment; the owner confirmed publication and retains the YouTube Studio
+caption check (not a release blocker; no caption PASS claimed).
 * **Thumbnail:** [`docs/video/privatevault-cfo-youtube-thumbnail.png`](video/privatevault-cfo-youtube-thumbnail.png)
   (1280×720) + SVG source; used for the YouTube link preview and available for
   other uploads.

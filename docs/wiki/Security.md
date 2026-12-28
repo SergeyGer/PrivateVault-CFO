@@ -1,6 +1,8 @@
 # Security
 
-> **v1.0.1 security status (2026-12-28):** CodeQL **0 open** (8 → 0: rc.3 helper retired from current branch, synthetic alerts 9–12 dismissed individually as false positives); Dependabot 0; secret scanning 0 with push protection; private vulnerability reporting enabled. See [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md). The v1.0.0 sections below are historical baseline evidence.
+> **v1.0.1 security status (2026-12-28):** owner accepted the individual CodeQL
+> #9–12 false-positive dismissals; historical residual accepted (#34 open; no
+> history/tag/signed-evidence change). CodeQL **0 open** (8 → 0: rc.3 helper retired from current branch, synthetic alerts 9–12 dismissed individually as false positives); Dependabot 0; secret scanning 0 with push protection; private vulnerability reporting enabled. See [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md). The v1.0.0 sections below are historical baseline evidence.
 
 > Threat model, defenses and residual risks: [Security & Threat Model](Security-and-Threat-Model).
 > Historical v1.0.0 triage: 8 open CodeQL alerts (synthetic/test or rc.3 historical); v1.0.1 rescan: 0 open. See [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md).
@@ -8,6 +10,14 @@
 PrivateVault CFO treats privacy and security as testable controls, not claims.
 The security lab (ST-01–ST-16) runs real components in temporary databases and
 uses active egress probes for ST-09.
+
+## Nightly CI fix (PR #38)
+
+The scheduled Nightly run `52281166042` failed ST-07 because the web bundle was
+not built. PR #38 adds Node 22 + `npm ci`/`npm run build`, Qdrant readiness and
+separate mandatory integration/security steps; exit code 5 is no longer
+allowed. Manual full `workflow_dispatch` run `52287979960`: all jobs success,
+ST-07 PASS, 16/16 controls. No test disabled or criterion weakened.
 
 ## Controls (v1.0.0; rc.4 baseline evidence)
 

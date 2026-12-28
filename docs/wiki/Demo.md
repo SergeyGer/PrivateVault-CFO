@@ -49,8 +49,9 @@ It is not a private vault credential and must never be reused for real data.
 Local RAG & Ollama](https://youtu.be/G3Ae4k0_Zo0) (published on YouTube;
 60-second v2 with a real n8n consent-gated scene). Link/title/author verified
 via YouTube oEmbed 2026-12-28; YouTube's bot check blocked independent
-caption/playback inspection from this environment — owner to confirm the YouTube
-caption track in YouTube Studio. Durable MP4/SRT/VTT/poster archive:
+caption/playback inspection from this environment; the owner confirmed
+publication and retains the YouTube Studio caption check (not a blocker; no
+PASS claim). Durable MP4/SRT/VTT/poster archive:
 [video materials](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/video/README.md)
 and `evidence/v1.0.0-rc.4/video/`. The rc.4 60-second baseline and its ephemeral
 review-tunnel page are historical; the tunnel is retired and not a durable link.
