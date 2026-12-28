@@ -2,17 +2,16 @@
 
 ## Current state (2026-12-28)
 
-* **Latest published stable release:** `v1.0.0` (2026-12-25; tag `v1.0.0` →
-  `86060dc`; runtime tested `a7d2327`; 12/12 AC, 5/5 gates; release assets 10).
-* **v1.0.1 corrective release candidate:** generator data-loss fix (PR #26),
-  security triage (PR #27; CodeQL 8 → 0), README/YouTube/public-materials
-  refresh, fresh verification, and Nightly CI fix PR #38 (web build for ST-07,
-  Qdrant readiness, mandatory security tests). Owner issued NO-GO on `4b6b2ba`
-  for the Nightly failure; PR #38 manual full `workflow_dispatch` run
-  `52287979960` passed all jobs (Nightly integration 46/0 failed/3 skipped;
-  security 45/0/0; ST-07 PASS); final SHA and final-main manual rerun are in the
-  owner report/tag. Application metadata is `1.0.1`; fresh candidate checks in
-  `evidence/v1.0.1/`; tag/release only after owner GO. See
+* **Previous stable release (preserved):** `v1.0.0` (2026-12-25; tag `v1.0.0` →
+  `86060dc`; runtime tested `a7d2327`; 12/12 AC, 5/5 gates; 10 assets).
+* **v1.0.1 released:** 2026-12-28; tag `v1.0.1` →
+  `3fbb526e29d7d16bf3b1da3cb8eba2472d6e0b86`; normal **Latest** release with
+  **14** checksum-verified assets; demo deployed from the tag and stopped. PR
+  #38 fixed the Nightly failure that caused the owner NO-GO on `4b6b2ba`; final
+  full manual `workflow_dispatch` run `52289059655` passed all jobs (Nightly:
+  integration 46/0 failed/3 skipped; security 45/0/0; ST-07 PASS). Application
+  metadata `1.0.1`; evidence in `evidence/v1.0.1/`; project in maintenance mode
+  (public, not archived). See
   [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md),
   [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md)
   and [Roadmap](Roadmap).
@@ -94,17 +93,17 @@ tracked in active issues and the [Roadmap](Roadmap):
   firewall apply/rollback; #31 OpenRouter evidence v2/re-sign; #32 NFR-02/NFR-03
   measurement; #33 retrieval/local-model follow-ups; #34 historical
   evidence/tag/branch residual decision.
-* Owner decisions (2026-12-28): CodeQL #9–12 dismissals accepted; historical
-  residual (#34) accepted for v1.0.1 with no history/tag/signed-evidence changes
-  and #34 kept open; NFR-02/03 limits accepted and #32 kept open; YouTube
-  publication confirmed with Studio caption check owner-side (not a blocker; no
-  PASS claim); Windows N/A per owner rule (not independently verified); no
-  repeat of paid benchmarks/PV-1305. Owner actions: optional manual Social
-  Preview upload; approve/publish DEV/LinkedIn drafts.
-* v1.0.1 release gate: 7/7 CI + CodeQL, clean-checkout verification, release
-  notes, exact SHA in owner pre-tag report, explicit GO, then tag/release and
-  demo redeploy/stop. Only afterwards prune verified-merged branches and perform
-  owner-approved machine cleanup.
+* Owner decisions (2026-12-28, applied): CodeQL #9–12 dismissals accepted;
+  historical residual accepted for v1.0.1 (#34 open; no history/tag/signed-
+  evidence changes); NFR-02/03 limits accepted (#32 open); YouTube publication
+  confirmed, Studio caption check owner-side (not a blocker; no PASS claim);
+  Windows N/A per owner rule (not independently verified); no repeat of paid
+  benchmarks/PV-1305. Owner actions: optional manual Social Preview upload;
+  approve/publish DEV/LinkedIn drafts.
+* v1.0.1 release gate: **completed** — 7/7 CI + CodeQL, clean-checkout and
+  tag-demo verification, release notes, owner GO on `3fbb526`, tag/Latest
+  release/14 assets verified, tag demo stopped; merged branches and Linux VPS
+  cleanup executed under the owner-approved sequence; maintenance mode active.
 
 ## References
 

@@ -58,8 +58,9 @@ caption check (not a release blocker; no caption PASS claimed).
 ## Release assets and source
 
 * [GitHub Releases](https://github.com/SergeyGer/PrivateVault-CFO/releases) —
-  published stable release assets; `v1.0.0` remains available. The `v1.0.1`
-  tag/release is published only after owner GO on the verified commit.
+  latest stable release: [`v1.0.1`](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1)
+  (2026-12-28; 14 checksum-verified assets); `v1.0.0` remains available.
+  Project is in maintenance mode (public, not archived).
 * [Source repository](https://github.com/SergeyGer/PrivateVault-CFO) ·
   [Issues](https://github.com/SergeyGer/PrivateVault-CFO/issues) ·
   [Security policy](../SECURITY.md) · [vulnerability reporting](https://github.com/SergeyGer/PrivateVault-CFO/security/advisories/new)

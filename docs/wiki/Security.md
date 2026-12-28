@@ -1,6 +1,6 @@
 # Security
 
-> **v1.0.1 security status (2026-12-28):** owner accepted the individual CodeQL
+> **v1.0.1 released (2026-12-28; tag `v1.0.1` → `3fbb526`; 14 verified assets; maintenance mode).** Owner accepted the individual CodeQL
 > #9–12 false-positive dismissals; historical residual accepted (#34 open; no
 > history/tag/signed-evidence change). CodeQL **0 open** (8 → 0: rc.3 helper retired from current branch, synthetic alerts 9–12 dismissed individually as false positives); Dependabot 0; secret scanning 0 with push protection; private vulnerability reporting enabled. See [security triage v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/security-triage-v1.0.1.md). The v1.0.0 sections below are historical baseline evidence.
 

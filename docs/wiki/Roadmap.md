@@ -2,30 +2,34 @@
 
 **Status source:** [GitHub Issues](https://github.com/SergeyGer/PrivateVault-CFO/issues).
 **Published versions:** [GitHub Releases](https://github.com/SergeyGer/PrivateVault-CFO/releases).
-**Last checked:** 2026-12-28 (after PR #26/#27/#35–#38; owner NO-GO on `4b6b2ba` for Nightly failure; PR #38 fixes Nightly; manual full `workflow_dispatch` run `52287979960` success; final SHA in owner report/tag). This page is a
-navigation summary; the linked issues are authoritative for status and detail.
+**Last checked:** 2026-12-28 (v1.0.1 released; tag `v1.0.1` → `3fbb526`; Latest release with 14 verified assets; maintenance mode). This page is a navigation summary; the linked issues are authoritative for status and detail.
 
 ## Current release state
 
-* **Latest published stable release:** [v1.0.0](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0)
-  (2026-12-25). Tags `v1.0.0`, `v1.0.0-rc.3`, `v1.0.0-rc.4` are immutable.
-* **v1.0.1 corrective release candidate:** generator data-loss fix, security
-  triage (CodeQL 8 open → 0), README/public materials/YouTube refresh, fresh
-  verification and the Nightly CI fix (PR #38: build web bundle for ST-07,
-  Qdrant readiness, mandatory security tests without exit-5 allowance). Owner
-  issued NO-GO on `4b6b2ba` for the Nightly failure; manual full
-  `workflow_dispatch` run `52287979960` passed all jobs (Nightly integration
-  46/0 failed/3 skipped; security 45/0/0; ST-07 PASS). Tag/release only after
-  explicit owner GO on the new verified commit (SHA in owner report/tag).
-  See [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md) / [v1.0.0 release notes](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.0.md).
+* **Latest published stable release:** [v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1)
+  (2026-12-28; tag `v1.0.1` → `3fbb526e29d7d16bf3b1da3cb8eba2472d6e0b86`; normal
+  **Latest** release with **14** checksum-verified assets). v1.0.0 and its 10
+  assets remain available. Tags `v1.0.0`, `v1.0.0-rc.3`, `v1.0.0-rc.4` are
+  immutable. Project is in **maintenance mode** (public, not archived).
+* **v1.0.1 contents:** generator data-loss fix (PR #26), security triage (PR #27;
+  CodeQL 8 open → 0), README/public materials/YouTube refresh, fresh
+  verification, and Nightly CI fix PR #38 (web build for ST-07, Qdrant
+  readiness, mandatory security tests without exit-5 allowance). Owner NO-GO on
+  `4b6b2ba` was resolved by PR #38; final full manual `workflow_dispatch` run
+  `52289059655` passed all jobs (Nightly: integration 46/0 failed/3 skipped;
+  security 45/0/0; ST-07 PASS). See
+  [release notes v1.0.1](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.1.md) /
+  [v1.0.0 release notes](https://github.com/SergeyGer/PrivateVault-CFO/blob/main/docs/release-notes-v1.0.0.md).
 * **Video:** published on YouTube at <https://youtu.be/G3Ae4k0_Zo0>; durable
   MP4/captions/poster archive in `docs/video/`. Not a roadmap item.
 
 ## Completed — not future work
 
-* v1.0.0 stable release (12/12 AC, 5/5 gates, provenance PASS), v1.0.1 P0
-  generator and security fixes, CodeQL 0 open, Dependabot 0, secret scanning 0
-  with push protection, private vulnerability reporting enabled.
+* v1.0.0 stable release (12/12 AC, 5/5 gates, provenance PASS); **v1.0.1
+  released 2026-12-28** (generator/security fixes, Nightly CI fix, 14 verified
+  assets, demo-from-tag verified, then stopped); CodeQL 0 open, Dependabot 0,
+  secret scanning 0 with push protection, private vulnerability reporting
+  enabled.
 * PV-1301 key-scoped ZDR PASS (API/gateway-verified + owner-attested; no
   account-wide claim). **Not** a pending gate.
 * YouTube publication, Social Preview approval, README/public-materials refresh.
@@ -66,15 +70,19 @@ procurement without explicit owner approval; rewriting old tags/evidence without
 a separate owner decision. Historical rc.3/rc.4 artefacts remain verifiable at
 their immutable tags.
 
-## Release gate (v1.0.1)
+## v1.0.1 release gate — completed
 
-1. PR-only changes; seven required CI checks green; CodeQL review; no
-   unresolved blocking security finding. 2. Fresh clean-checkout verification and
-   release notes on the final commit; no old metrics carried forward.
-3. Owner pre-tag report with exact SHA, checks, residual risks and GO/NO-GO.
-4. On explicit GO: tag `v1.0.1` on the approved commit, publish a normal GitHub
-   Release, verify assets/checksums, redeploy+stop the synthetic demo from the
-   tag. 5. Only after release verification: prune confirmed merged branches and
-   perform verified owner-approved machine cleanup with backups/restore checks.
+1. PR-only changes; seven required CI checks green; CodeQL review; no unresolved
+   blocking security finding. 2. Fresh verification and release notes on the
+   final commit; no old metrics carried forward. 3. Owner pre-tag report with
+   exact SHA, checks, residual risks; owner NO-GO on `4b6b2ba`; Nightly fix
+   PR #38; new final SHA `3fbb526`. 4. Explicit owner final GO on `3fbb526`;
+   annotated tag, normal **Latest** release, 14 assets verified. 5. Demo deployed
+   from the published tag, verified, stopped. 6. Rechecked merged branches
+   removed; Linux VPS cleanup and restore verification recorded; project now in
+   maintenance mode.
+
+Maintenance mode: no new feature development; security/critical fixes only,
+with explicit owner approval. Repository remains public and not archived.
 
 **Do not list v1.0.0, PV-1301, YouTube or already-delivered fixes as pending.**

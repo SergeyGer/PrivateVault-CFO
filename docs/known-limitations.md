@@ -1,6 +1,6 @@
 # Known limitations
 
-Snapshot: **`v1.0.1` release candidate** (2026-12-28; tag/release only after owner GO) on top of **`v1.0.0` stable** (2026-12-25; tag `v1.0.0`; runtime tested commit `a7d2327`). Historical rc.4 (`816a6e6` / `aa55b3a`) and rc.3 evidence remain preserved; current-branch rc.3 video composition is documented in `evidence/v1.0.0-rc.3/video/RETIRED.md`.
+Snapshot: **`v1.0.1` released** (2026-12-28; tag `v1.0.1` → `3fbb526`; Latest release with 14 verified assets) on top of **`v1.0.0` stable** (2026-12-25; tag `v1.0.0`; runtime tested commit `a7d2327`). The project is in **Maintenance Mode** (public, not archived; security/critical fixes only). Historical rc.4 (`816a6e6` / `aa55b3a`) and rc.3 evidence remain preserved; current-branch rc.3 video composition is documented in `evidence/v1.0.0-rc.3/video/RETIRED.md`.
 v1.0.1 adds synthetic-generator data-loss protection, security triage (CodeQL 8 open → 0; helper retired; synthetic-fixture alerts dismissed individually as false positives), public-materials/docs/Youtube refresh, and fresh verification; see [release notes v1.0.1](release-notes-v1.0.1.md), [security triage v1.0.1](security-triage-v1.0.1.md) and [public materials index](public-artifacts.md). No old-release metrics are carried forward as v1.0.1 results. Fresh candidate checks are under [`evidence/v1.0.1/`](../evidence/v1.0.1/README.md) (not a full recomputed PV-1305 provenance/acceptance matrix).
 This file lists limits of the implementation and of the evidence. Absence from
 this list is not proof of completeness. See [traceability.md](traceability.md)
@@ -70,6 +70,13 @@ unexecuted checks.
   publication and retains the YouTube Studio caption check; it is not a release
   blocker and no caption-track PASS is claimed. The v1.0.0 tag/release and
   historical evidence are unchanged.
+* **v1.0.1 release and owner decisions:** published 2026-12-28 after owner GO;
+  owner accepted CodeQL #9–12 dismissals, historical residual (#34 stays open;
+  no history/tag/signed-evidence changes; no new infrastructure identifiers in
+  current public materials), NFR-02 NOT RUN / NFR-03 target unconfirmed (#32
+  stays open), YouTube Studio caption check owner-side (not a blocker; no PASS
+  claim), Windows N/A — project not deployed per owner rule (not independently
+  verified), and no repeat of paid benchmarks/PV-1305.
 * **v1.0.1 Nightly CI fix:** the 2026-12-28 scheduled Nightly run failed ST-07
   (`NOT_RUN`: web bundle not built). Fixed in PR #38: nightly installs Node 22,
   runs `npm ci`/`npm run build` before security tests, waits for Qdrant readiness

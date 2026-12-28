@@ -1,9 +1,12 @@
 # PrivateVault CFO v1.0.1 — release notes
 
-**Status:** corrective release candidate (2026-12-28). The `v1.0.1` tag and
-GitHub Release are published **only after explicit owner GO** on the verified
-commit. Until then, the latest published stable release remains
-[`v1.0.0`](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.0).
+**Status: published** — 2026-12-28. Tag [`v1.0.1`](https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1) →
+`3fbb526e29d7d16bf3b1da3cb8eba2472d6e0b86`; GitHub Release:
+<https://github.com/SergeyGer/PrivateVault-CFO/releases/tag/v1.0.1> (Latest).
+The latest published stable release is now **v1.0.1**; v1.0.0 and its assets
+remain available and unchanged. This release is published after explicit owner
+GO on the verified commit, following the owner NO-GO on `4b6b2ba` for the
+Nightly failure that PR #38 fixed.
 
 ## Highlights
 
@@ -65,21 +68,25 @@ commit. Until then, the latest published stable release remains
 * Images must be rebuilt for `1.0.1` to report the new version; `make demo-up`
   builds the isolated demo stack.
 
-## Verification (candidate)
+## Verification
 
-_Final exact SHA and rerun results are recorded in the owner pre-tag report; no
-v1.0.0 or rc.4 metrics are carried forward as fresh v1.0.1 results. Fresh
-candidate check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md).
-The owner issued NO-GO on `4b6b2ba` for the Nightly failure and requested this
-fix; the new final SHA is recorded in the updated owner report and tag._
+_No v1.0.0 or rc.4 metrics are carried forward as fresh v1.0.1 results. Candidate
+check files: [evidence/v1.0.1/README.md](../evidence/v1.0.1/README.md). The
+final-main manual full `workflow_dispatch` run
+[`52289059655`](https://github.com/SergeyGer/PrivateVault-CFO/actions/runs/52289059655)
+passed all seven required jobs and Nightly; prior runs and the failed Nightly
+that led to the owner NO-GO on `4b6b2ba` are documented in the evidence and
+owner report._
 
-* **Required CI:** 7/7 on PR #35, #36, #37 and #38; final-main CI 7/7. CodeQL
-  0 open; Dependabot 0; secret scanning 0 with push protection.
-* **Full manual workflow (`workflow_dispatch`):** run `52287979960` **success** —
-  all seven required jobs plus Nightly: integration 46 (0 failed, 3 skipped),
-  security 45 (0 failed, 0 skipped), ST-07 PASS; local confirmation: security
-  suite 45 passed, ST-07 16/16 PASS with the built bundle, integration 46
-  passed. Final-main manual rerun in the owner report.
+* **Required CI:** 7/7 on PR #35, #36, #37 and #38. Final-main full workflow was
+  run manually via `workflow_dispatch` (the concurrent push run was superseded
+  by it): run `52289059655` **success** — all seven required jobs plus Nightly.
+  CodeQL 0 open; Dependabot 0; secret scanning 0 with push protection.
+* **Nightly on final main:** job `161707797597` success — integration 46
+  (0 failed, 3 skipped), security 45 (0 failed, 0 skipped), **ST-07 PASS**
+  (16/16 controls locally). The branch manual full run `52287979960` also
+  passed; the preceding scheduled Nightly failure `52281166042` was fixed in
+  PR #38.
 * **Generator:** 35 tests passed (13 safety + frozen corpus/tasks/determinism);
   full regeneration byte-identical (995 files, manifest equal); CLI refuses an
   existing corpus without `--force` (exit 2) and succeeds with verified
@@ -169,14 +176,25 @@ fix; the new final SHA is recorded in the updated owner report and tag._
   [synthetic corpus guide](synthetic-corpus.md) · [demo](demo.md) ·
   [deployment](deployment.md)
 
-## Release assets (after GO)
+## Release assets
 
-The GitHub Release (normal, not pre-release) will include source archives plus
-the **14 prepared assets** (release notes, v2 MP4/SRT/VTT/poster, YouTube
-thumbnail, architecture diagrams, n8n workflow captures, candidate-evidence
-README/summary/archive and `SHA256SUMS`). Checksums and tag/SHA are recorded in
-the owner report and release publishing checklist. Asset contents are updated
-after the Nightly fix and re-checksummed before upload.
+The GitHub Release (normal, **Latest**, not pre-release) includes source archives
+plus **14 assets** uploaded from the owner-approved staging set (release notes,
+v2 MP4/SRT/VTT/poster, YouTube thumbnail, architecture diagrams, n8n workflow
+captures, candidate-evidence README/summary/archive and `SHA256SUMS`); each
+asset was downloaded after publication and verified against the checksums.
+Tag/SHA and asset checksums are recorded in the Final Release & Project Closure
+Report.
 
-**Not yet released:** `v1.0.1` tag and GitHub Release are pending explicit owner
-GO on the verified commit.
+## Maintenance mode
+
+v1.0.1 closes the current development stage. The repository remains **public**
+and **not archived**. The project moves to **Maintenance Mode**: no new feature
+development is planned; security and critical maintenance fixes may be prepared
+for a future patch release with explicit owner approval. Roadmap items remain
+tracked in Issues #28–#34 (#18 umbrella); #32 (NFR-02/03) and #34 (historical
+residual) stay open. The owner retains the YouTube Studio caption check; it is
+not a release blocker. Windows hosts are **N/A — project not deployed** per the
+owner rule (not independently verified). Direct questions and vulnerability
+reports use GitHub Issues and the private advisory channel in
+[SECURITY.md](../SECURITY.md).
